@@ -9,6 +9,27 @@
     - should_use_select_on_mobile: Whether to use a select element for the sorting component on mobile
 {% endcomment %}
 
+{%- liquid
+  assign cat_key = 'filter.p.m.custom.category_paths'
+
+  # 1) URL'den mevcut değer
+  assign cat_val = request.params[cat_key]
+
+  # 2) Facet filtrelerinden aktif label (tema formu zaten bunu submit edecektir)
+  assign category_filter__for_sort = collection.filters | where: 'param_name', cat_key | first
+  assign has_active_cat_filter = false
+  if category_filter__for_sort
+    assign active_value__for_sort = category_filter__for_sort.values | where: 'active', true | first
+    if active_value__for_sort
+      assign has_active_cat_filter = true
+      # cat_val boşsa, gösterimde kullanmak üzere label'ı doldur
+      if cat_val == blank
+        assign cat_val = active_value__for_sort.label
+      endif
+    endif
+  endif
+-%}
+
 {% stylesheet %}
   .sorting-filter__container {
     display: flex;
@@ -19,200 +40,77 @@
     margin-inline-end: var(--margin-md);
     position: relative;
   }
-
-  .sorting-filter__container .facets__label {
-    font-size: var(--font-h4--size);
-  }
+  .sorting-filter__container .facets__label { font-size: var(--font-h4--size); }
 
   .sorting-filter__select-wrapper {
-    display: flex;
-    position: relative;
+    display: flex; position: relative;
     border-radius: var(--variant-picker-button-radius);
-    align-items: center;
-    overflow: clip;
-    padding: var(--padding-2xs) var(--padding-xs);
+    align-items: center; overflow: clip; padding: var(--padding-2xs) var(--padding-xs);
   }
-
   .sorting-filter__select-wrapper:has(:focus-visible) {
-    outline: var(--focus-outline-width) solid currentcolor;
-    outline-offset: var(--focus-outline-offset);
+    outline: var(--focus-outline-width) solid currentcolor; outline-offset: var(--focus-outline-offset);
   }
-
-  .sorting-filter__select-wrapper:has(:focus-visible) .sorting-filter__select {
-    outline: none;
-  }
+  .sorting-filter__select-wrapper:has(:focus-visible) .sorting-filter__select { outline: none; }
 
   .sorting-filter__container .sorting-filter__select {
-    appearance: none;
-    border: 0;
-    margin: 0;
-    cursor: pointer;
-    width: 100%;
-    padding-inline-end: var(--icon-size-2xs);
-    text-align: right;
-    /* Needed for Safari */
-    text-align-last: right;
+    appearance: none; border: 0; margin: 0; cursor: pointer; width: 100%;
+    padding-inline-end: var(--icon-size-2xs); text-align: right; text-align-last: right;
   }
-
   .sorting-filter__select .icon {
-    position: absolute;
-    right: var(--padding-md);
-    top: 50%;
-    transform: translateY(-50%);
-    width: var(--icon-size-2xs);
-    height: var(--icon-size-2xs);
-    pointer-events: none;
+    position: absolute; right: var(--padding-md); top: 50%; transform: translateY(-50%);
+    width: var(--icon-size-2xs); height: var(--icon-size-2xs); pointer-events: none;
   }
-
-  .sorting-filter {
-    @media screen and (width >= 750px) {
-      z-index: var(--facets-upper-z-index);
-    }
-  }
+  .sorting-filter { @media screen and (width >= 750px) { z-index: var(--facets-upper-z-index); } }
 
   .sorting-filter__options {
-    display: flex;
-    right: 0;
-    flex-direction: column;
-    gap: var(--margin-3xs);
-    padding: calc(var(--drawer-padding) / 2);
-    color: var(--color-foreground);
-    overflow-y: auto;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-
-    &::-webkit-scrollbar {
-      display: none;
-    }
+    display: flex; right: 0; flex-direction: column; gap: var(--margin-3xs);
+    padding: calc(var(--drawer-padding) / 2); color: var(--color-foreground);
+    overflow-y: auto; scrollbar-width: none; -ms-overflow-style: none;
   }
+  .sorting-filter__options::-webkit-scrollbar { display: none; }
 
   .sorting-filter__option {
-    display: grid;
-    grid-template-columns: var(--icon-size-sm) 1fr;
-    gap: var(--margin-2xs);
-    min-width: 180px;
-    padding: var(--padding-2xs) calc(var(--drawer-padding) / 2) var(--padding-2xs) var(--padding-2xs);
+    display: grid; grid-template-columns: var(--icon-size-sm) 1fr; gap: var(--margin-2xs);
+    min-width: 180px; padding: var(--padding-2xs) calc(var(--drawer-padding) / 2) var(--padding-2xs) var(--padding-2xs);
     cursor: pointer;
-
-    &:hover {
-      border-radius: calc(var(--style-border-radius-popover) / 2);
-      background-color: rgb(from var(--color-foreground) r g b / 8%);
-    }
   }
+  .sorting-filter__option:hover { border-radius: calc(var(--style-border-radius-popover) / 2); background-color: rgb(from var(--color-foreground) r g b / 8%); }
 
-  .sorting-filter__input {
-    display: none;
+  .sorting-filter__input { display: none; }
+  .sorting-filter__input:checked + .sorting-filter__checkmark + .sorting-filter__label { font-weight: 500; }
+  .sorting-filter__checkmark { visibility: hidden; }
+  *:checked ~ .sorting-filter__checkmark { visibility: visible; }
+  .sorting-filter__label { cursor: pointer; pointer-events: none; }
 
-    &:checked + .sorting-filter__checkmark + .sorting-filter__label {
-      font-weight: 500;
-    }
-  }
-
-  .sorting-filter__checkmark {
-    visibility: hidden;
-  }
-
-  *:checked ~ .sorting-filter__checkmark {
-    visibility: visible;
-  }
-
-  .sorting-filter__label {
-    cursor: pointer;
-    pointer-events: none;
-  }
-
-  .facets-toggle--no-filters .sorting-filter__select-wrapper {
-    @media screen and (width < 750px) {
-      padding-inline-start: 0;
-    }
-  }
-
-  .facets-mobile-wrapper .sorting-filter .facets__panel {
-    padding-inline: 0;
-    position: relative;
-  }
-
-  .facets-mobile-wrapper .sorting-filter .facets__status {
-    display: none;
-  }
-
-  .facets-mobile-wrapper:has(> :nth-child(2)) .sorting-filter .sorting-filter__options {
-    left: 0;
-    right: unset;
-  }
-
-  .facets-mobile-wrapper .sorting-filter .facets__label {
-    margin-inline-end: var(--margin-2xs);
-    font-size: var(--font-paragraph--size);
-    color: var(--color-foreground-muted);
-  }
+  .facets-toggle--no-filters .sorting-filter__select-wrapper { @media screen and (width < 750px) { padding-inline-start: 0; } }
+  .facets-mobile-wrapper .sorting-filter .facets__panel { padding-inline: 0; position: relative; }
+  .facets-mobile-wrapper .sorting-filter .facets__status { display: none; }
+  .facets-mobile-wrapper:has(> :nth-child(2)) .sorting-filter .sorting-filter__options { left: 0; right: unset; }
+  .facets-mobile-wrapper .sorting-filter .facets__label { margin-inline-end: var(--margin-2xs); font-size: var(--font-paragraph--size); color: var(--color-foreground-muted); }
 
   .facets-mobile-wrapper .sorting-filter__options {
-    border-radius: var(--style-border-radius-popover);
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: max-content;
-    min-width: var(--facets-panel-min-width);
-    max-width: var(--facets-panel-width);
-    max-height: var(--facets-panel-height);
-    z-index: var(--facets-upper-z-index);
-    box-shadow: var(--shadow-popover);
-    border: var(--style-border-popover);
-    background-color: var(--color-background);
-    overflow-y: hidden;
-    padding: var(--padding-sm);
-    gap: var(--gap-sm);
+    border-radius: var(--style-border-radius-popover); position: absolute; top: 0; right: 0; width: max-content;
+    min-width: var(--facets-panel-min-width); max-width: var(--facets-panel-width); max-height: var(--facets-panel-height);
+    z-index: var(--facets-upper-z-index); box-shadow: var(--shadow-popover); border: var(--style-border-popover);
+    background-color: var(--color-background); overflow-y: hidden; padding: var(--padding-sm); gap: var(--gap-sm);
   }
 
-  .facets-toggle .sorting-filter__container {
-    @media screen and (width < 750px) {
-      padding: 0;
-    }
-  }
-
-  .facets-toggle .sorting-filter__container .facets__label {
-    @media screen and (width < 750px) {
-      display: none;
-    }
-  }
-
-  .facets-toggle .sorting-filter::before {
-    @media screen and (width < 750px) {
-      display: none;
-    }
-  }
-
-  .facets--drawer .sorting-filter {
-    @media screen and (width >= 750px) {
-      display: none;
-    }
-  }
+  .facets-toggle .sorting-filter__container { @media screen and (width < 750px) { padding: 0; } }
+  .facets-toggle .sorting-filter__container .facets__label { @media screen and (width < 750px) { display: none; } }
+  .facets-toggle .sorting-filter::before { @media screen and (width < 750px) { display: none; } }
+  .facets--drawer .sorting-filter { @media screen and (width >= 750px) { display: none; } }
 
   .sorting-filter__options {
-    block-size: 0;
-    overflow-y: clip;
-    opacity: 0;
-    interpolate-size: allow-keywords;
+    block-size: 0; overflow-y: clip; opacity: 0; interpolate-size: allow-keywords;
     transition: content-visibility var(--animation-speed-slow) allow-discrete,
       padding-block var(--animation-speed-slow) var(--animation-easing),
       opacity var(--animation-speed-slow) var(--animation-easing),
       block-size var(--animation-speed-slow) var(--animation-easing);
   }
-
   details[open] .sorting-filter__options {
-    opacity: 1;
-    block-size: auto;
-
-    @starting-style {
-      block-size: 0;
-      opacity: 0;
-      overflow-y: clip;
-    }
-
-    &:focus-within {
-      overflow-y: visible;
-    }
+    opacity: 1; block-size: auto;
+    @starting-style { block-size: 0; opacity: 0; overflow-y: clip; }
+    &:focus-within { overflow-y: visible; }
   }
 {% endstylesheet %}
 
@@ -224,6 +122,7 @@
 >
   {% liquid
     assign default_sort_by = results.default_sort_by
+    assign status = ''
     for option in results.sort_options
       if option.value == sort_by
         assign status = option.name
@@ -231,40 +130,38 @@
     endfor
   %}
 
-  <div class="sorting-filter__container {% if should_use_select_on_mobile %} desktop:hidden {% else %} hidden {% endif %}">
-    <label
-      for="sort-select-{{ section.id }}"
-      class="facets__label"
-      >Sort</label
+  {%- comment -%}
+    ÖNEMLİ:
+    - Facet tarafında kategori filtresi AKTİF ise (has_active_cat_filter == true) form zaten bu paramı gönderir.
+    - Bu durumda HİÇ hidden eklemiyoruz → ÇİFT parametre oluşmaz.
+    - Facet eklemiyorsa ve cat_val doluysa 1 adet hidden ekliyoruz.
+  {%- endcomment -%}
+  {%- if cat_val != blank and has_active_cat_filter == false -%}
+    <input
+      type="hidden"
+      name="{{ cat_key }}"
+      value="{{ cat_val | escape }}"
+      form="FacetFiltersForm--{{ section.id }}-{{ suffix }}"
     >
+  {%- endif -%}
+
+  <div class="sorting-filter__container {% if should_use_select_on_mobile %} desktop:hidden {% else %} hidden {% endif %}">
+    <label for="sort-select-{{ section.id }}" class="facets__label">Sort</label>
     <div class="sorting-filter__select-wrapper">
       <select
         id="sort-select-{{ section.id }}"
         name="sort_by"
         class="sorting-filter__select"
-        {% if should_use_select_on_mobile == false %}
-          disabled
-        {% endif %}
+        {% if should_use_select_on_mobile == false %}disabled{% endif %}
+        form="FacetFiltersForm--{{ section.id }}-{{ suffix }}"
       >
         {% for option in results.sort_options %}
-          <option
-            value="{{ option.value }}"
-            {% if option.value == sort_by %}
-              selected
-            {% endif %}
-          >
+          <option value="{{ option.value }}"{% if option.value == sort_by %} selected{% endif %}>
             {{ option.name }}
           </option>
         {% endfor %}
       </select>
-      <svg
-        aria-hidden="true"
-        focusable="false"
-        class="icon icon-caret"
-        width="8"
-        height="13"
-        viewBox="0 0 8 13"
-      >
+      <svg aria-hidden="true" focusable="false" class="icon icon-caret" width="8" height="13" viewBox="0 0 8 13">
         {%- render 'icon', icon: 'double-sided-caret' -%}
       </svg>
     </div>
@@ -288,23 +185,15 @@
     >
       <summary class="facets__summary">
         <span class="facets__label">Sort</span>
-        <span
-          class="facets__status h6 desktop:hidden"
-        >
-          {{- status -}}
-        </span>
+        <span class="facets__status h6 desktop:hidden">{{- status -}}</span>
         <span class="svg-wrapper icon-caret icon-animated">
           {{- 'icon-caret.svg' | inline_asset_content -}}
         </span>
       </summary>
-      <floating-panel-component
-        class="sorting-filter__options color-{{ settings.popover_color_scheme }}"
-      >
+
+      <floating-panel-component class="sorting-filter__options color-{{ settings.popover_color_scheme }}">
         {% for option in results.sort_options %}
-          <label
-            class="sorting-filter__option"
-            id="{{ option.value }}"
-          >
+          <label class="sorting-filter__option" id="{{ option.value }}">
             <input
               type="radio"
               name="sort_by"
@@ -312,9 +201,7 @@
               value="{{ option.value }}"
               class="sorting-filter__input"
               data-option-name="{{ option.name }}"
-              {% if option.value == sort_by %}
-                checked
-              {% endif %}
+              {% if option.value == sort_by %}checked{% endif %}
             >
             <span class="svg-wrapper icon-checkmark sorting-filter__checkmark">
               {{- 'icon-checkmark.svg' | inline_asset_content -}}

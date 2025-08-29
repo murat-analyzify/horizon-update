@@ -1,0 +1,399 @@
+{%- comment -%} snippets/hierarchy-tree.liquid {%- endcomment -%}
+
+{%- liquid
+  assign cat_key = 'filter.p.m.custom.hierarchy_paths'
+  assign category_filter = collection.filters | where: 'param_name', cat_key | first
+-%}
+
+{%- if category_filter -%}
+  {%- liquid
+    assign active_value = category_filter.values | where: 'active', true | first
+    assign active_label = active_value.label | default: ''
+  -%}
+
+  {%- comment -%} Koleksiyonun temsil ettiği “base” dizini bul (metafield > yedek metafield > handle) {%- endcomment -%}
+  {%- assign collection_hierarchy = collection.metafields.custom.hierarchy_paths.value | default: collection.metafields.hierarchy.path.value | default: '' -%}
+  {%- assign base_prefix = '' -%}
+
+  {%- if collection_hierarchy != blank -%}
+    {%- assign base_prefix = collection_hierarchy -%}
+  {%- endif -%}
+
+  {%- if base_prefix == blank and active_label == blank and collection.handle != blank -%}
+    {%- assign handle_parts = collection.handle | replace: 'no-index-', '' | replace: '-', ' ' | split: ' ' -%}
+    {%- assign potential_path = '' -%}
+    {%- for part in handle_parts -%}
+      {%- assign cap = part | capitalize -%}
+      {%- if potential_path == blank -%}
+        {%- assign potential_path = cap -%}
+      {%- else -%}
+        {%- assign potential_path = potential_path | append: '/' | append: cap -%}
+      {%- endif -%}
+    {%- endfor -%}
+    {%- for value in category_filter.values -%}
+      {%- if value.label == potential_path -%}
+        {%- assign base_prefix = potential_path -%}
+        {%- break -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+
+  {%- comment -%} active_label boşsa base’i aktif gibi kabul et {%- endcomment -%}
+  {%- if active_label == blank and base_prefix != blank -%}
+    {%- assign active_label = base_prefix -%}
+  {%- endif -%}
+
+  {%- comment -%} Derinlik ve ebeveyn prefiksleri {%- endcomment -%}
+  {%- if active_label == blank -%}
+    {%- assign target_depth = 1 -%}
+    {%- assign parent_prefix = '' -%}
+  {%- else -%}
+    {%- assign active_parts = active_label | split: '/' -%}
+    {%- assign current_depth = active_parts.size -%}
+    {%- assign target_depth = current_depth | plus: 1 -%}
+    {%- assign parent_prefix = active_label -%}
+  {%- endif -%}
+
+  {%- comment -%}
+    Breadcrumb’ı yalnızca BASE’den itibaren göster.
+    Ör: base_prefix = "L3", active_label = "L1/L2/L3/L4" => "L3 › L4"
+  {%- endcomment -%}
+  {%- assign base_parts = base_prefix | split:'/' -%}
+  {%- assign base_len = base_parts.size -%}
+  {%- assign base_last_index = base_len | minus: 1 -%} {%- comment -%} base son index {%- endcomment -%}
+
+  {%- assign vis_parts_buf = '' -%}
+  {%- if active_label != blank -%}
+    {%- assign active_parts = active_label | split:'/' -%}
+    {%- for p in active_parts -%}
+      {%- if base_prefix != blank -%}
+        {%- if forloop.index0 >= base_last_index -%}
+          {%- assign vis_parts_buf = vis_parts_buf | append: p | append:'||' -%}
+        {%- endif -%}
+      {%- else -%}
+        {%- assign vis_parts_buf = vis_parts_buf | append: p | append:'||' -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+  {%- assign vis_parts = vis_parts_buf | split:'||' -%}
+
+  <div class="htree"
+       data-htree
+       data-cat-key="{{ cat_key }}"
+       data-base-prefix="{{ base_prefix }}"
+       data-section-id="{{ section.id }}"
+       data-results-section-id="{{ section.id }}">
+
+    {%- if active_label != blank -%}
+      <nav class="htree__breadcrumb">
+        {%- if base_prefix != blank -%}
+          {%- assign enc_base = base_prefix | url_param_escape -%}
+          <a href="{{ collection.url }}?{{ cat_key }}={{ enc_base }}"
+             data-url="{{ collection.url }}?{{ cat_key }}={{ enc_base }}"
+             data-merge="1"
+             data-key="{{ cat_key }}"
+             data-val="{{ base_prefix }}">{{ base_parts | last }}</a>
+          {%- assign trail_path = base_prefix -%}
+          {%- for part in vis_parts -%}
+            {%- if forloop.first -%}{%- continue -%}{%- endif -%}
+            {%- assign trail_path = trail_path | append:'/' | append: part -%}
+            {%- assign enc = trail_path | url_param_escape -%}
+            <span class="sep">›</span>
+            <a href="{{ collection.url }}?{{ cat_key }}={{ enc }}"
+               data-url="{{ collection.url }}?{{ cat_key }}={{ enc }}"
+               data-merge="1"
+               data-key="{{ cat_key }}"
+               data-val="{{ trail_path }}">{{ part }}</a>
+          {%- endfor -%}
+        {%- else -%}
+          {%- comment -%} Base yoksa tam yolu göster {%- endcomment -%}
+          <a href="{{ collection.url }}"
+             data-url="{{ collection.url }}"
+             data-merge="1"
+             data-key="{{ cat_key }}"
+             data-val="">View All</a>
+          {%- assign path = '' -%}
+          {%- assign active_parts = active_label | split:'/' -%}
+          {%- for part in active_parts -%}
+            {%- assign path = path | append: part -%}
+            {%- assign enc = path | url_param_escape -%}
+            <span class="sep">›</span>
+            <a href="{{ collection.url }}?{{ cat_key }}={{ enc }}"
+               data-url="{{ collection.url }}?{{ cat_key }}={{ enc }}"
+               data-merge="1"
+               data-key="{{ cat_key }}"
+               data-val="{{ path }}">{{ part }}</a>
+            {%- assign path = path | append:'/' -%}
+          {%- endfor -%}
+        {%- endif -%}
+      </nav>
+    {%- endif -%}
+
+    <ul class="htree__list">
+      {%- comment -%}
+        Liste: base_prefix varsa sadece onun ALTINI gez (bir alt derinlik).
+        base yoksa ilk seviyeyi göster.
+      {%- endcomment -%}
+
+      {%- if base_prefix == blank and parent_prefix == blank -%}
+        {%- assign processed_roots = '' | split: ',' -%}
+        {%- for value in category_filter.values -%}
+          {%- assign parts = value.label | split:'/' -%}
+          {%- assign root_name = parts.first -%}
+          {%- unless processed_roots contains root_name -%}
+            {%- assign processed_roots = processed_roots | push: root_name -%}
+            {%- assign root_count = 0 -%}
+            {%- for v in category_filter.values -%}
+              {%- if v.label contains root_name -%}
+                {%- assign root_count = root_count | plus: v.count -%}
+              {%- endif -%}
+            {%- endfor -%}
+            {%- assign has_children = false -%}
+            {%- for v in category_filter.values -%}
+              {%- assign v_parts = v.label | split:'/' -%}
+              {%- if v_parts.size > 1 and v_parts.first == root_name -%}
+                {%- assign has_children = true -%}{%- break -%}
+              {%- endif -%}
+            {%- endfor -%}
+            <li>
+              <a class="htree__row"
+                 href="{{ collection.url }}?{{ cat_key }}={{ root_name | url_param_escape }}"
+                 data-url="{{ collection.url }}?{{ cat_key }}={{ root_name | url_param_escape }}"
+                 data-merge="1"
+                 data-key="{{ cat_key }}"
+                 data-val="{{ root_name }}">
+                <span class="htree__name">{{ root_name }}</span>
+                <span class="htree__meta">
+                  {%- if root_count > 0 -%}<span class="htree__count">{{ root_count }}</span>{%- endif -%}
+                  {%- if has_children -%}<span class="htree__chev">›</span>{%- endif -%}
+                </span>
+              </a>
+            </li>
+          {%- endunless -%}
+        {%- endfor -%}
+
+      {%- else -%}
+        {%- assign anchor_prefix = base_prefix | default: parent_prefix -%}
+        {%- assign anchor_depth = anchor_prefix | split:'/' | size -%}
+        {%- assign want_depth = anchor_depth | plus: 1 -%}
+
+        {%- assign processed_paths = '' | split: ',' -%}
+        {%- for value in category_filter.values -%}
+          {%- assign parts = value.label | split:'/' -%}
+          {%- assign depth = parts.size -%}
+          {%- if depth != want_depth -%}{%- continue -%}{%- endif -%}
+          {%- assign probe = anchor_prefix | append:'/' -%}
+          {%- if value.label == anchor_prefix -%}{%- continue -%}{%- endif -%}
+          {%- unless value.label contains probe -%}{%- continue -%}{%- endunless -%}
+          {%- unless processed_paths contains value.label -%}
+            {%- assign processed_paths = processed_paths | push: value.label -%}
+            {%- assign name = parts | last -%}
+            {%- assign has_children = false -%}
+            {%- assign child_probe = value.label | append:'/' -%}
+            {%- for v2 in category_filter.values -%}
+              {%- if v2.label != value.label and v2.label contains child_probe -%}
+                {%- assign has_children = true -%}{%- break -%}
+              {%- endif -%}
+            {%- endfor -%}
+            {%- assign target_enc = value.label | url_param_escape -%}
+            <li>
+              <a class="htree__row"
+                 href="{{ collection.url }}?{{ cat_key }}={{ target_enc }}"
+                 data-url="{{ collection.url }}?{{ cat_key }}={{ target_enc }}"
+                 data-merge="1"
+                 data-key="{{ cat_key }}"
+                 data-val="{{ value.label }}">
+                <span class="htree__name">{{ name }}</span>
+                <span class="htree__meta">
+                  {%- if value.count -%}<span class="htree__count">{{ value.count }}</span>{%- endif -%}
+                  {%- if has_children -%}<span class="htree__chev">›</span>{%- endif -%}
+                </span>
+              </a>
+            </li>
+          {%- endunless -%}
+        {%- endfor -%}
+      {%- endif -%}
+    </ul>
+
+    <style>
+      .htree__breadcrumb{margin-bottom:.5rem;font-size:14px}
+      .htree__breadcrumb a{color:#333;text-decoration:none}
+      .htree__breadcrumb .sep{margin:0 4px;color:#999}
+      .htree__list{list-style:none;margin:0;padding:0}
+      .htree__row{display:flex;align-items:center;justify-content:space-between;padding:6px 0;text-decoration:none;color:#222}
+      .htree__row:hover{text-decoration:underline}
+      .htree__meta{display:inline-flex;gap:8px;align-items:center}
+      .htree__count{font-size:12px;color:#666}
+      .htree__chev{font-weight:600}
+      .htree__showall{margin-top:.5rem}
+      .htree__showall a{text-decoration:underline}
+    </style>
+
+    <script>
+    ;(() => {
+      if (window.__htreeBoundV3) return;
+      window.__htreeBoundV3 = true;
+
+      const $  = (s, r=document) => r.querySelector(s);
+      const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+      const rootEl = () => $('[data-htree]') || document;
+
+      const catKey = () => rootEl()?.dataset.catKey || 'filter.p.m.custom.hierarchy_paths';
+
+      const getIds = r => {
+        const fid = r.getAttribute('data-section-id');
+        const rid = r.getAttribute('data-results-section-id') || fid;
+        return { fid, rid };
+      };
+
+      const paramOnce = (url, key) => {
+        const pairs = [];
+        url.searchParams.forEach((v,k) => pairs.push([k,v]));
+        url.search = '';
+        let used = false;
+        for (const [k,v] of pairs) {
+          if (k === key) { if (used) continue; used = true; url.searchParams.set(k,v); }
+          else url.searchParams.append(k,v);
+        }
+        return url;
+      };
+
+      const keepCat = (u) => {
+        const k = catKey();
+        const cur = new URL(location.href);
+        const v = cur.searchParams.get(k);
+        if (!v) return u;
+        const out = new URL(u, location.origin);
+        if (!out.searchParams.get(k)) out.searchParams.set(k, v);
+        return out;
+      };
+
+      const qMerge = (href, key, rawVal) => {
+        const cur  = new URL(location.href);
+        const base = new URL(href, location.origin);
+        const out  = new URL(base.pathname + base.search, location.origin);
+        cur.searchParams.forEach((v,k) => out.searchParams.append(k,v));
+        while (out.searchParams.has(key)) out.searchParams.delete(key);
+        if (rawVal) out.searchParams.set(key, rawVal);
+        return out;
+      };
+
+      const swapHtml = (id, html) => {
+        const el = document.getElementById(`shopify-section-${id}`) ||
+                   $(`[data-section-id="${id}"]`) ||
+                   document.getElementById(id);
+        if (!el) return false;
+        el.outerHTML = html;
+        return true;
+      };
+
+      const fetchSectionHtml = async (finalUrl, ids) => {
+        const u = new URL(finalUrl, location.origin);
+        u.searchParams.set('sections', ids.join(','));
+        const res = await fetch(u, { credentials:'same-origin' });
+        const ct  = res.headers.get('content-type') || '';
+        if (ct.includes('application/json')) {
+          const json = await res.json();
+          ids.forEach(id => json[id] && swapHtml(id, json[id]));
+          return;
+        }
+        await Promise.all(ids.map(async id => {
+          const u2 = new URL(finalUrl, location.origin);
+          u2.searchParams.set('section_id', id);
+          const html = await fetch(u2, { credentials:'same-origin' }).then(r=>r.text());
+          swapHtml(id, html);
+        }));
+      };
+
+      const syncCatHidden = () => {
+        const k = catKey();
+        const v = new URL(location.href).searchParams.get(k);
+        $$('form').forEach(f => {
+          const isFacetOrSort = f.querySelector('[name^="filter."]') || f.querySelector('[name="sort_by"]');
+          if (!isFacetOrSort) return;
+          f.querySelectorAll(`input[name="${k}"]`).forEach(n => n.remove());
+          if (v) {
+            const h = document.createElement('input');
+            h.type = 'hidden'; h.name = k; h.value = v;
+            f.insertBefore(h, f.firstChild);
+          }
+        });
+      };
+
+      const navigateSpa = async (finalUrl, r=rootEl()) => {
+        const { fid, rid } = getIds(r);
+        const ids = Array.from(new Set([rid, fid].filter(Boolean)));
+        await fetchSectionHtml(finalUrl, ids);
+        history.pushState({}, '', finalUrl.pathname + finalUrl.search);
+        syncCatHidden();
+      };
+
+      // Hiyerarşi/facet linkleri (SPA)
+      document.addEventListener('click', (e) => {
+        const a = e.target.closest('a');
+        if (!a) return;
+        const raw = a.dataset.url || a.getAttribute('href') || '';
+        console
+        if (!raw || !/filter\./.test(raw)) return;
+
+        const r = a.closest('[data-htree]') || rootEl();
+        if (!r) return;
+        e.preventDefault();
+
+        let target;
+        if (a.dataset.merge === '1') {
+          target = qMerge(raw, a.dataset.key, a.dataset.val || '');
+        } else {
+          target = keepCat(new URL(raw, location.origin));
+          target = paramOnce(target, catKey());
+        }
+        navigateSpa(target, r);
+      }, true);
+
+      // Form senkron
+      document.addEventListener('submit', (e) => {
+        const f = e.target.closest('form');
+        if (!f) return;
+        if (!(f.querySelector('[name^="filter."]') || f.querySelector('[name="sort_by"]'))) return;
+        syncCatHidden();
+      }, true);
+
+      // Sort değişimi (SPA)
+      document.addEventListener('change', (e) => {
+        const el = e.target;
+        if (!(el instanceof HTMLElement)) return;
+
+        if (el.matches('input[name="sort_by"], select[name="sort_by"]')) {
+          e.preventDefault();
+          const r = rootEl();
+          const k = catKey();
+          const u = new URL(location.href);
+          const val = el.tagName === 'SELECT' ? el.value : (el.getAttribute('value') || '');
+          if (val) u.searchParams.set('sort_by', val); else u.searchParams.delete('sort_by');
+
+          const cv = u.searchParams.get(k) || new URL(location.href).searchParams.get(k);
+          if (cv) u.searchParams.set(k, cv);
+
+          navigateSpa(paramOnce(u, k), r);
+          return;
+        }
+
+        const f = el.closest('form');
+        if (!f) return;
+        if (!(f.querySelector('[name^="filter."]') || f.querySelector('[name="sort_by"]'))) return;
+        syncCatHidden();
+      }, true);
+
+      // İlk ve sonraki senkronlar
+      syncCatHidden();
+      let t=null;
+      const mo = new MutationObserver(() => { clearTimeout(t); t=setTimeout(syncCatHidden,100); });
+      mo.observe(document.documentElement, { childList:true, subtree:true });
+
+      // Geri/ileri
+      window.addEventListener('popstate', () => navigateSpa(new URL(location.href), rootEl()));
+    })();
+    </script>
+
+  </div>
+{%- endif -%}

@@ -11,7 +11,7 @@
     assign active_label = active_value.label | default: ''
   -%}
 
-  {%- comment -%} Koleksiyonun temsil ettiği “base” dizini bul (metafield > yedek metafield > handle) {%- endcomment -%}
+  {%- comment -%} Koleksiyonun temsil ettiği "base" dizini bul (metafield > yedek metafield > handle) {%- endcomment -%}
   {%- assign collection_hierarchy = collection.metafields.custom.hierarchy_paths.value | default: collection.metafields.hierarchy.path.value | default: '' -%}
   {%- assign base_prefix = '' -%}
 
@@ -38,44 +38,18 @@
     {%- endfor -%}
   {%- endif -%}
 
-  {%- comment -%} active_label boşsa base’i aktif gibi kabul et {%- endcomment -%}
+  {%- comment -%} active_label boşsa base'i aktif gibi kabul et {%- endcomment -%}
   {%- if active_label == blank and base_prefix != blank -%}
     {%- assign active_label = base_prefix -%}
   {%- endif -%}
 
   {%- comment -%} Derinlik ve ebeveyn prefiksleri {%- endcomment -%}
   {%- if active_label == blank -%}
-    {%- assign target_depth = 1 -%}
     {%- assign parent_prefix = '' -%}
   {%- else -%}
     {%- assign active_parts = active_label | split: '/' -%}
-    {%- assign current_depth = active_parts.size -%}
-    {%- assign target_depth = current_depth | plus: 1 -%}
     {%- assign parent_prefix = active_label -%}
   {%- endif -%}
-
-  {%- comment -%}
-    Breadcrumb’ı yalnızca BASE’den itibaren göster.
-    Ör: base_prefix = "L3", active_label = "L1/L2/L3/L4" => "L3 › L4"
-  {%- endcomment -%}
-  {%- assign base_parts = base_prefix | split:'/' -%}
-  {%- assign base_len = base_parts.size -%}
-  {%- assign base_last_index = base_len | minus: 1 -%} {%- comment -%} base son index {%- endcomment -%}
-
-  {%- assign vis_parts_buf = '' -%}
-  {%- if active_label != blank -%}
-    {%- assign active_parts = active_label | split:'/' -%}
-    {%- for p in active_parts -%}
-      {%- if base_prefix != blank -%}
-        {%- if forloop.index0 >= base_last_index -%}
-          {%- assign vis_parts_buf = vis_parts_buf | append: p | append:'||' -%}
-        {%- endif -%}
-      {%- else -%}
-        {%- assign vis_parts_buf = vis_parts_buf | append: p | append:'||' -%}
-      {%- endif -%}
-    {%- endfor -%}
-  {%- endif -%}
-  {%- assign vis_parts = vis_parts_buf | split:'||' -%}
 
   <div class="htree"
        data-htree
@@ -84,50 +58,45 @@
        data-section-id="{{ section.id }}"
        data-results-section-id="{{ section.id }}">
 
-    {%- if active_label != blank -%}
-      <nav class="htree__breadcrumb">
-        {%- if base_prefix != blank -%}
-          {%- assign enc_base = base_prefix | url_param_escape -%}
-          <a href="{{ collection.url }}?{{ cat_key }}={{ enc_base }}"
-             data-url="{{ collection.url }}?{{ cat_key }}={{ enc_base }}"
-             data-merge="1"
-             data-key="{{ cat_key }}"
-             data-val="{{ base_prefix }}">{{ base_parts | last }}</a>
-          {%- assign trail_path = base_prefix -%}
-          {%- for part in vis_parts -%}
-            {%- if forloop.first -%}{%- continue -%}{%- endif -%}
-            {%- assign trail_path = trail_path | append:'/' | append: part -%}
-            {%- assign enc = trail_path | url_param_escape -%}
-            <span class="sep">›</span>
-            <a href="{{ collection.url }}?{{ cat_key }}={{ enc }}"
-               data-url="{{ collection.url }}?{{ cat_key }}={{ enc }}"
-               data-merge="1"
-               data-key="{{ cat_key }}"
-               data-val="{{ trail_path }}">{{ part }}</a>
-          {%- endfor -%}
-        {%- else -%}
-          {%- comment -%} Base yoksa tam yolu göster {%- endcomment -%}
-          <a href="{{ collection.url }}"
-             data-url="{{ collection.url }}"
-             data-merge="1"
-             data-key="{{ cat_key }}"
-             data-val="">View All</a>
-          {%- assign path = '' -%}
+       {%- if active_label != blank -%}
+        <nav class="htree__breadcrumb">
+          {%- assign parts_for_href = '' -%}
+          {%- assign parts_for_filter = '' -%}
           {%- assign active_parts = active_label | split:'/' -%}
           {%- for part in active_parts -%}
-            {%- assign path = path | append: part -%}
-            {%- assign enc = path | url_param_escape -%}
-            <span class="sep">›</span>
-            <a href="{{ collection.url }}?{{ cat_key }}={{ enc }}"
-               data-url="{{ collection.url }}?{{ cat_key }}={{ enc }}"
-               data-merge="1"
-               data-key="{{ cat_key }}"
-               data-val="{{ path }}">{{ part }}</a>
-            {%- assign path = path | append:'/' -%}
+            {%- if parts_for_href == '' -%}
+              {%- assign parts_for_href = part -%}
+            {%- else -%}
+              {%- assign parts_for_href = parts_for_href | append: ' ' | append: part -%}
+            {%- endif -%}
+            {%- assign coll_handle = parts_for_href | handleize -%}
+      
+            {%- if parts_for_filter == '' -%}
+              {%- assign parts_for_filter = part -%}
+            {%- else -%}
+              {%- assign parts_for_filter = parts_for_filter | append:'/' | append: part -%}
+            {%- endif -%}
+            {%- assign enc = parts_for_filter | url_param_escape -%}
+      
+            {%- unless forloop.first -%}
+              <span class="sep">›</span>
+            {%- endunless -%}
+      
+            {%- if forloop.last -%}
+              <a
+                href="{{ collection.url }}?{{ cat_key }}={{ enc }}"
+                data-url="{{ collection.url }}?{{ cat_key }}={{ enc }}"
+                data-merge="1"
+                data-key="{{ cat_key }}"
+                data-val="{{ parts_for_filter }}"
+              >{{ part }}</a>
+            {%- else -%}
+              <a class="htree__crumb" href="/collections/{{ coll_handle }}">{{ part }}</a>
+            {%- endif -%}
           {%- endfor -%}
-        {%- endif -%}
-      </nav>
-    {%- endif -%}
+        </nav>
+      {%- endif -%}
+      
 
     <ul class="htree__list">
       {%- comment -%}
@@ -155,13 +124,10 @@
                 {%- assign has_children = true -%}{%- break -%}
               {%- endif -%}
             {%- endfor -%}
+
+            {%- assign root_handle = root_name | handleize -%}
             <li>
-              <a class="htree__row"
-                 href="{{ collection.url }}?{{ cat_key }}={{ root_name | url_param_escape }}"
-                 data-url="{{ collection.url }}?{{ cat_key }}={{ root_name | url_param_escape }}"
-                 data-merge="1"
-                 data-key="{{ cat_key }}"
-                 data-val="{{ root_name }}">
+              <a class="htree__row" href="/collections/{{ root_handle }}">
                 <span class="htree__name">{{ root_name }}</span>
                 <span class="htree__meta">
                   {%- if root_count > 0 -%}<span class="htree__count">{{ root_count }}</span>{%- endif -%}
@@ -197,6 +163,7 @@
             {%- endfor -%}
             {%- assign target_enc = value.label | url_param_escape -%}
             <li>
+              {%- comment -%} Liste tıklamaları eski davranışını koruyor (SPA filter). {%- endcomment -%}
               <a class="htree__row"
                  href="{{ collection.url }}?{{ cat_key }}={{ target_enc }}"
                  data-url="{{ collection.url }}?{{ cat_key }}={{ target_enc }}"
@@ -238,7 +205,7 @@
       const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
       const rootEl = () => $('[data-htree]') || document;
 
-      const catKey = () => rootEl()?.dataset.catKey || 'filter.p.m.custom.hierarchy_paths';
+      const catKey = () => (rootEl()?.dataset.catKey) || 'filter.p.m.custom.hierarchy_paths';
 
       const getIds = r => {
         const fid = r.getAttribute('data-section-id');
@@ -328,27 +295,62 @@
         syncCatHidden();
       };
 
-      // Hiyerarşi/facet linkleri (SPA)
-      document.addEventListener('click', (e) => {
-        const a = e.target.closest('a');
-        if (!a) return;
-        const raw = a.dataset.url || a.getAttribute('href') || '';
-        console
-        if (!raw || !/filter\./.test(raw)) return;
+      // Linkler:
+      // - .htree__crumb = breadcrumb üst katmanlar => normal HREF (müdahale etme)
+      // - data-url içinde filter paramı olanlar => SPA (alt kategori veya liste)
+   // Linkler:
+// - .htree__crumb = breadcrumb üst katmanlar => normal HREF (tam sayfa) + mevcut query (cat_key hariç) eklenir
+// - data-url içinde filter paramı olanlar => SPA (alt kategori veya liste)
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a');
+  if (!a) return;
 
-        const r = a.closest('[data-htree]') || rootEl();
-        if (!r) return;
-        e.preventDefault();
+  // Üst breadcrumb segmentleri: normal yönlendirme,
+  // fakat mevcut URL query'sini (cat_key hariç) HREF'e ekle
+// Üst breadcrumb segmentleri: normal yönlendirme,
+// fakat mevcut URL query'sini (cat_key hariç) HREF'e ekle
+if (a.classList.contains('htree__crumb')) {
+  try {
+    const k   = (rootEl()?.dataset.catKey) || 'filter.p.m.custom.hierarchy_paths';
+    const cur = new URL(location.href);
 
-        let target;
-        if (a.dataset.merge === '1') {
-          target = qMerge(raw, a.dataset.key, a.dataset.val || '');
-        } else {
-          target = keepCat(new URL(raw, location.origin));
-          target = paramOnce(target, catKey());
-        }
-        navigateSpa(target, r);
-      }, true);
+    // orijinal href'ten handle çıkar
+    const rawHref = a.getAttribute('href') || '';
+    let handle = rawHref.replace(/^\/collections\//, '');
+
+    // başına no-index- ekle
+    handle = 'no-index-' + handle;
+
+    const out = new URL('/collections/' + handle, location.origin);
+
+    // mevcut query'yi taşı, sadece kategori paramını çıkar
+    cur.searchParams.forEach((v, key) => {
+      if (key !== k) out.searchParams.append(key, v);
+    });
+
+    // href'i güncelle (default navigation devam etsin)
+    a.setAttribute('href', out.pathname + out.search);
+  } catch (_) {}
+  return; // preventDefault yok; tam sayfa gider
+}
+
+
+  const raw = a.dataset.url || a.getAttribute('href') || '';
+  if (!raw || !/filter\./.test(raw)) return;
+
+  const r = a.closest('[data-htree]') || rootEl();
+  if (!r) return;
+  e.preventDefault();
+
+  let target;
+  if (a.dataset.merge === '1') {
+    target = qMerge(raw, a.dataset.key, a.dataset.val || '');
+  } else {
+    target = keepCat(new URL(raw, location.origin));
+    target = paramOnce(target, catKey());
+  }
+  navigateSpa(target, r);
+}, true);
 
       // Form senkron
       document.addEventListener('submit', (e) => {

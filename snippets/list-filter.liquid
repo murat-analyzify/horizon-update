@@ -403,78 +403,74 @@
   
   >    
 
-    <summary class="facets__summary">
-      <span class="facets__label">{{ filter.label }}</span>
+  <summary class="facets__summary">
+    <span class="facets__label">{{ filter.label }}</span>
 
-      <div class="facets__status-wrapper">
+    <div class="facets__status-wrapper">
 
-        {% if is_swatch %}
-          <facet-status-component
-            class="facets__status facets__status--swatches"
-            facet-type="swatches"
+      {% if is_swatch %}
+        <facet-status-component
+          class="facets__status facets__status--swatches"
+          facet-type="swatches"
+        >
+          <span
+            class="facets__swatch-wrapper{% if active_value_count > 3 %} bubble facets__bubble{% endif %}"
+            ref="facetStatus"
           >
-            <span
-              class="facets__swatch-wrapper{% if active_value_count > 3 %} bubble facets__bubble{% endif %}"
-              ref="facetStatus"
-            >
-              {%- liquid
-                if active_value_count > 3
-                  echo active_value_count
-                elsif active_value_count > 0 and active_value_count <= 3
-                  for value in filter.active_values
-                    render 'swatch', swatch: value.swatch, mode: 'filter'
-                  endfor
-                endif
-              -%}
-            </span>
-          </facet-status-component>
-        {% else %}
+            {%- liquid
+              if active_value_count > 3
+                echo active_value_count
+              elsif active_value_count > 0 and active_value_count <= 3
+                for value in filter.active_values
+                  render 'swatch', swatch: value.swatch, mode: 'filter'
+                endfor
+              endif
+            -%}
+          </span>
+        </facet-status-component>
+      {% else %}
 
-          <facet-status-component
-            class="facets__status"
-            facet-type="list"
+        <facet-status-component
+          class="facets__status"
+          facet-type="list"
+        >
+          <span
+            {% if active_value_count > 1 %}
+              class="bubble facets__bubble"
+            {% endif %}
+            hide-when-empty
+            ref="facetStatus"
           >
-            <span
-              {% if active_value_count > 1 %}
-                class="bubble facets__bubble"
-              {% endif %}
-              hide-when-empty
-              ref="facetStatus"
-            >
-              {%- liquid
-                if active_value_count == 1
-                  echo filter.active_values[0].label
-                elsif active_value_count > 1
-                  echo active_value_count
-                endif
-              -%}
-            </span>
-          </facet-status-component>
-        {% endif %}
-        <span class="svg-wrapper icon-caret icon-animated">
-          {{- 'icon-caret.svg' | inline_asset_content -}}
-        </span>
-      </div>
-    </summary>
-    {% if filter.param_name == 'filter.p.m.custom.category_paths' %}
-      <div class="facets__inputs facets__panel-content details-content">
-        {% render 'category-tree', filter: filter, sectionId: sectionId %}
-      </div>
-
-    {% continue %}
-    {% endif %}
-    
-    <floating-panel-component
-      {% unless filter_style == 'vertical' %}
-        data-close-on-resize
-      {% endunless %}
-      class="facets__inputs facets__panel-content details-content{% if filter_style == 'horizontal' %} color-{{ settings.popover_color_scheme }}{% endif %}"
-      id="facet-inputs-{{ filter.param_name | escape | replace: '.', '-' }}"
+            {%- liquid
+              if active_value_count == 1
+                echo filter.active_values[0].label
+              elsif active_value_count > 1
+                echo active_value_count
+              endif
+            -%}
+          </span>
+        </facet-status-component>
+      {% endif %}
+      <span class="svg-wrapper icon-caret icon-animated">
+        {{- 'icon-caret.svg' | inline_asset_content -}}
+      </span>
+    </div>
+  </summary>
+  
+  <floating-panel-component
+    {% unless filter_style == 'vertical' %}
+      data-close-on-resize
+    {% endunless %}
+    class="facets__inputs facets__panel-content details-content{% if filter_style == 'horizontal' %} color-{{ settings.popover_color_scheme }}{% endif %}"
+    id="facet-inputs-{{ filter.param_name | escape | replace: '.', '-' }}"
+  >
+    <facet-inputs-component
+      on:change="/updateFilters"
+      id="facet-inputs-component-{{ filter.param_name | escape | replace: '.', '-' }}"
     >
-      <facet-inputs-component
-        on:change="/updateFilters"
-        id="facet-inputs-component-{{ filter.param_name | escape | replace: '.', '-' }}"
-      >
+      {% if filter.param_name == 'filter.p.m.custom.category_paths' %}
+        {% render 'category-tree', filter: filter, sectionId: sectionId %}
+      {% else %}
         {% liquid
           assign has_active_values = false
           assign inital_visible_values = 10
@@ -766,25 +762,26 @@
           </button>
           {% echo '</show-more-component>' %}
         {% endif %}
+      {% endif %}
 
-        {% if should_render_clear %}
-          <facet-clear-component>
-            <div
-              class="facets__clear {% if has_active_values %}facets__clear--active{% endif %}"
-              ref="clearButton"
+      {% if should_render_clear %}
+        <facet-clear-component>
+          <div
+            class="facets__clear {% if has_active_values %}facets__clear--active{% endif %}"
+            ref="clearButton"
+          >
+            <button
+              type="button"
+              on:click="/clearFilter"
+              on:keydown="/clearFilter"
+              class="clear-filter button button-secondary"
             >
-              <button
-                type="button"
-                on:click="/clearFilter"
-                on:keydown="/clearFilter"
-                class="clear-filter button button-secondary"
-              >
-                {{- 'actions.clear' | t -}}
-              </button>
-            </div>
-          </facet-clear-component>
-        {% endif %}
-      </facet-inputs-component>
-    </floating-panel-component>
+              {{- 'actions.clear' | t -}}
+            </button>
+          </div>
+        </facet-clear-component>
+      {% endif %}
+    </facet-inputs-component>
+  </floating-panel-component>
   </details>
 </accordion-custom>

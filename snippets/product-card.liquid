@@ -9,48 +9,97 @@
 {% enddoc %}
 
 {% stylesheet %}
-  product-card-link {
+  /* Product card gallery */
+  .product-card__gallery {
     width: 100%;
+    position: relative;
+    background-color: var(--color-background-2, #f8f8f8);
+    border-radius: 8px;
+    overflow: hidden;
+    aspect-ratio: 3/4;
   }
 
-  .product-card__placeholder-image svg {
-    height: 100%;
+  /* Quick add button hover effect */
+  .product-card__gallery .quick-add {
+    opacity: 0;
+    transform: scale(0.8);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+
+  .product-card__gallery:hover .quick-add {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  @media screen and (width >= 750px) {
+    .product-card__gallery .quick-add {
+      opacity: 0;
+    }
+    
+    .product-card__gallery:hover .quick-add {
+      opacity: 1;
+    }
   }
 
   @media screen and (width < 750px) {
-    .product-card slideshow-arrows .slideshow-control {
-      display: none;
+    .product-card__gallery .quick-add {
+      opacity: 1;
+      transform: scale(1);
     }
   }
 
-  /* Hide the variant swatches for product cards that show a swatches variant picker */
-  :is(.product-card):has(swatches-variant-picker-component) .quick-add .variant-option--swatches {
-    display: none;
+  .product-card__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
   }
 
-  /* Hide "Add" button for single option product cards that show a swatches variant picker */
-  :is(.product-card):has(.quick-add__product-form-component--single-option):has(swatches-variant-picker-component)
-    .quick-add__button--choose {
-    display: none;
+  .product-card__placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-background-2, #f3f3f3);
   }
 
-  /* Hide "add" button for multi-variant product cards that don't show a swatches variant picker */
-  :is(.product-card):has(.quick-add__product-form-component--multi-variant):not(:has(swatches-variant-picker-component))
-    .quick-add__button--add {
-    display: none;
+  /* Product card info */
+  .product-card__info {
+    padding: 1.2rem 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    text-align: center;
   }
 
-  /* Hover effect for single variant product cards and product blocks */
+  .product-card__vendor {
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    color: rgba(18, 18, 18, 0.75);
+    margin: 0;
+  }
 
-  /* stylelint-disable selector-max-specificity */
-  :is(.product-card):has(.quick-add__product-form-component--single-variant) .card-gallery:hover {
-    & .quick-add__button--choose {
-      display: none;
-    }
+  .product-card__title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.4;
+    word-break: break-word;
+    color: rgba(18, 18, 18, 1);
+  }
 
-    & .quick-add__button--add {
-      display: grid;
-    }
+  .product-card__color {
+    color: rgba(18, 18, 18, 0.75);
+    font-weight: normal;
+  }
+
+  .product-card__price {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 500;
+    color: rgba(18, 18, 18, 1);
   }
 {% endstylesheet %}
 
@@ -74,11 +123,12 @@
     assign has_mobile_quick_add = true
   endif
 
-  assign product_card_id = 'product-card-link-' | append: block.id | append: '-' | append: product.id
-  assign product_card_gap_value = product_card_gap | default: block.settings.product_card_gap
+  assign target_variant = variant | default: product.selected_or_first_available_variant
+  assign product_card_id = 'product-card-link-' | append: product.id
+  assign product_card_gap_value = product_card_gap | default: 16
 
   if settings.transition_to_main_product
-    assign featured_media_url = product.selected_or_first_available_variant.featured_image | image_url: width: 500
+    assign featured_media_url = target_variant.featured_image | image_url: width: 500
     if featured_media_url == blank
       assign featured_media_url = product.featured_media.preview_image | image_url: width: 500
     endif
@@ -100,14 +150,13 @@
 <product-card
   class="product-card"
   data-product-variants-size="{{ product.variants.size }}"
-  id="product-card-{{ block.id }}"
+  id="product-card-default-{{ product.id }}"
   data-product-transition="{{ settings.transition_to_main_product }}"
-  {{ block.shopify_attributes }}
 >
   <a
     id="{{ product_card_id | md5 }}"
     {% unless onboarding %}
-      href="{{ product.selected_or_first_available_variant.url }}"
+      href="{{ target_variant.url }}"
       on:click="/navigateToProduct"
     {% endunless %}
     class="
@@ -118,23 +167,60 @@
       spacing-style
       border-style
       gap-style
-      {% if block.settings.inherit_color_scheme == false %} color-{{ block.settings.color_scheme }}{% endif %}
     "
     style="
-      {% render 'border-override', settings: block.settings %}
-      {% render 'layout-panel-style', settings: block.settings %}
-      {% render 'spacing-style', settings: block.settings %}
       {% render 'gap-style', value: product_card_gap_value, name: 'product-card-gap' %}
       --quick-add-display: {% if has_quick_add %}flex{% else %}none{% endif %};
       --quick-add-mobile-display: {% if has_mobile_quick_add %}flex{% else %}none{% endif %};
-      {% if block.settings.padding-inline-start > 0 %}--zoom-out-padding-inline-start: min(var(--padding-xs), {{ block.settings.padding-inline-start | times: 0.7}}px);{% endif %}
-      {% if block.settings.padding-inline-end > 0 %}--zoom-out-padding-inline-end: min(var(--padding-xs), {{ block.settings.padding-inline-end | times: 0.7}}px);{% endif %}
-      {% if block.settings.padding-block-start > 0 %}--zoom-out-padding-block-start: min(var(--padding-xs), {{ block.settings.padding-block-start | times: 0.7}}px);{% endif %}
-      {% if block.settings.padding-block-end > 0 %}--zoom-out-padding-block-end: min(var(--padding-xs), {{ block.settings.padding-block-end | times: 0.7}}px);{% endif %}
     "
     ref="productCardLink"
   >
-    {{ children }}
+    {% if children and children != blank %}
+      {{ children }}
+    {% else %}
+      <div class="product-card__gallery">
+        {% if variant and variant.featured_image %}
+          {{ variant.featured_image | image_url: width: 500 | image_tag: loading: 'lazy', alt: product.title, class: 'product-card__image' }}
+        {% elsif product.featured_image %}
+          {{ product.featured_image | image_url: width: 500 | image_tag: loading: 'lazy', alt: product.title, class: 'product-card__image' }}
+        {% else %}
+          <div class="product-card__placeholder">
+            {% render 'icon', icon: 'placeholder', size: 'large' %}
+          </div>
+        {% endif %}
+        
+        {% if has_quick_add and product.available %}
+          {% render 'quick-add', product: product %}
+        {% endif %}
+      </div>
+      
+      <div class="product-card__info">
+        {% if product.vendor and product.vendor != blank %}
+          <div class="product-card__vendor">{{ product.vendor | upcase }}</div>
+        {% endif %}
+        
+        <h3 class="product-card__title">{{ product.title }}</h3>
+        
+        {% if variant and variant != product.selected_or_first_available_variant %}
+          {% for option in product.options_with_values %}
+            {% assign option_name_lower = option.name | downcase %}
+            {% if option_name_lower contains 'color' or option_name_lower contains 'colour' or option_name_lower contains 'renk' %}
+              {% assign color_position = option.position | minus: 1 %}
+              <div class="product-card__color">{{ variant.options[color_position] }}</div>
+              {% break %}
+            {% endif %}
+          {% endfor %}
+        {% endif %}
+        
+        <div class="product-card__price">
+          {% if variant %}
+            {% render 'price', product_resource: variant, show_unit_price: false %}
+          {% else %}
+            {% render 'price', product_resource: product, show_unit_price: false %}
+          {% endif %}
+        </div>
+      </div>
+    {% endif %}
   </a>
 </product-card>
 {%- if settings.transition_to_main_product -%}

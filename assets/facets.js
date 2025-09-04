@@ -724,6 +724,37 @@ if (!customElements.get('facet-status-component')) {
 }
 
 /**
+ * Handles horizontal filter click events to prevent default and open vertical drawer
+ */
+document.addEventListener('DOMContentLoaded', () => {
+  // Prevent horizontal filters from opening their dropdown panels
+  document.addEventListener('click', (event) => {
+    if (!(event.target instanceof HTMLElement)) return;
+    
+    const summary = event.target.closest('.facets__summary');
+    if (!summary) return;
+    
+    const details = summary.closest('details');
+    if (!details) return;
+    
+    // Check if this is a horizontal filter
+    if (details.closest('.facets--horizontal')) {
+      // Prevent the details from opening
+      event.preventDefault();
+      
+      // Close the details if it's open
+      details.open = false;
+      
+      // Open the vertical filters drawer instead
+      const verticalDrawer = document.getElementById('vertical-filters-drawer');
+      if (verticalDrawer) {
+        /** @type {any} */ (verticalDrawer).showDialog();
+      }
+    }
+  });
+});
+
+/**
  * Default currency decimals used in most currenies
  * @constant {number}
  */

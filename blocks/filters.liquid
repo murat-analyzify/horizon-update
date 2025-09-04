@@ -147,6 +147,11 @@
     padding-inline: 0;
   }
 
+  .facets--drawer.vertical-filters-drawer {
+    border-right: none;
+    border-left: var(--style-border-drawer);
+  }
+
   .facets--drawer[open] {
     display: flex;
     flex-direction: column;
@@ -815,7 +820,7 @@
               <div class="facets__filters-wrapper">
                 {% if block.settings.filter_style == 'horizontal' %}
                   {% liquid
-                    assign more_attributes = 'on:click="#filters-drawer/showDialog"'
+                    assign more_attributes = 'on:click="#vertical-filters-drawer/showDialog"'
                     if block.settings.text_label_case == 'uppercase'
                       assign more_attributes = more_attributes | append: ' style="--text-transform: uppercase;"'
                     endif
@@ -1042,6 +1047,129 @@
         is_active: is_active,
         products_count: products_count,
         form_component: form_component,
+        should_show_clear_all: true
+      %}
+    </dialog>
+  </dialog-component>
+
+  {% comment %} Vertical Filters Drawer - Dikey Filtrelerin Tamam\u0131 {% endcomment %}
+  <dialog-component
+    id="vertical-filters-drawer"
+    class="facets-block-wrapper facets-block-wrapper--vertical facets-block-wrapper--drawer color-{{ settings.drawer_color_scheme }}"
+  >
+    <dialog
+      ref="dialog"
+      class="facets facets--drawer vertical-filters-drawer dialog-modal drawer dialog-drawer spacing-style"
+      style="{% render 'spacing-style', settings: block.settings %}"
+      scroll-lock
+    >
+      {% assign vertical_form_component = 'FacetFiltersFormComponent--' | append: section.id | append: '-vertical' %}
+
+      <facets-form-component
+        class="facets__form-wrapper"
+        section-id="{{ section.id }}"
+        id="{{ vertical_form_component }}"
+      >
+        <form
+          action="{{ results_url }}"
+          id="FacetFiltersForm--{{ section.id }}-vertical"
+          class="facets__form"
+          ref="facetsForm"
+        >
+          <div
+            class="facets__title-wrapper"
+            style="--color-shadow: rgb(from var(--color-foreground) r g b / {{ shadow_opacity }});"
+          >
+            <h2 class="facets-drawer__title h3">
+              {{ 'blocks.filter' | t }}
+
+              {% if total_active_values > 0 %}
+                <span
+                  class="bubble facets__bubble"
+                  aria-hidden="true"
+                >
+                  {{ total_active_values }}
+                </span>
+                <span class="visually-hidden">
+                  {{ 'accessibility.filter_count' | t: count: total_active_values }}
+                </span>
+              {% endif %}
+            </h2>
+            <button
+              class="button facets-drawer__close button-unstyled"
+              on:click="dialog-component/closeDialog"
+              type="button"
+            >
+              <span
+                class="svg-wrapper svg-wrapper--small"
+                title="{{ 'actions.close' | t }}"
+              >
+                {{ 'icon-close.svg' | inline_asset_content }}
+              </span>
+            </button>
+          </div>
+
+          {% if block.settings.enable_filtering %}
+            {% render 'filter-remove-buttons',
+              filters: filters,
+              results_url: results_url,
+              show_filter_label: block.settings.show_filter_label,
+              should_show_clear_all: false
+            %}
+
+            <div class="facets__filters-wrapper">
+              {% assign vertical_total_active_values = 0 %}
+              {% assign vertical_is_active = false %}
+
+              {%- for filter in filters -%}
+                {%- liquid
+                  assign should_autofocus = false
+                  if forloop.first and vertical_total_active_values == 0
+                    assign should_autofocus = true
+                  endif
+                %}
+                {% case filter.type %}
+                  {% when 'price_range' %}
+                    {%- liquid
+                      if filter.min_value.value != null or filter.max_value.value != null
+                        assign vertical_total_active_values = vertical_total_active_values | plus: 1
+                        assign vertical_is_active = true
+                      endif
+
+                      render 'price-filter', filter: filter, filter_style: 'vertical', should_render_clear: false, autofocus: should_autofocus
+                    -%}
+                  {% else %}
+                    {% liquid
+                      if filter.active_values.size > 0
+                        assign vertical_is_active = true
+                      endif
+
+                      assign active_value_count = filter.active_values | size
+                      assign vertical_total_active_values = vertical_total_active_values | plus: active_value_count
+                      render 'list-filter', filter: filter, filter_style: 'vertical', active_value_count: active_value_count, should_render_clear: false, autofocus: should_autofocus, in_drawer: true, sectionId: section.id
+                    %}
+                {% endcase %}
+              {%- endfor -%}
+            </div>
+          {% endif %}
+
+          {% if block.settings.enable_sorting %}
+            {% render 'sorting',
+              results: results,
+              sort_by: sort_by,
+              filter_style: block.settings.filter_style,
+              suffix: 'vertical',
+              should_use_select_on_mobile: should_use_select_on_mobile
+            %}
+          {% endif %}
+        </form>
+      </facets-form-component>
+
+      {% render 'facets-actions',
+        results_url: results_url,
+        is_active: vertical_is_active,
+        products_count: products_count,
+        form_component: vertical_form_component,
         should_show_clear_all: true
       %}
     </dialog>

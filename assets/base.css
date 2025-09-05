@@ -1154,13 +1154,13 @@ results-list[initialized] {
 
 /* stylelint-disable value-keyword-case */
 .dialog-drawer {
-  --dialog-drawer-opening-animation: slideInLeft;
-  --dialog-drawer-closing-animation: slideOutLeft;
+  --dialog-drawer-opening-animation: slideInRight;
+  --dialog-drawer-closing-animation: slideOutRight;
 }
 
 .dialog-drawer--right {
-  --dialog-drawer-opening-animation: slideInRight;
-  --dialog-drawer-closing-animation: slideOutRight;
+  --dialog-drawer-opening-animation: slideInLeft;
+  --dialog-drawer-closing-animation: slideOutLeft;
 }
 /* stylelint-enable value-keyword-case */
 

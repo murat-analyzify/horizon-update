@@ -15,6 +15,9 @@
   .facets input:checked + label {
     font-weight: 500;
   }
+  .facets__filters-wrapper .facets__label {
+  font-size: 16px;
+}
 
   .facets .checkbox .icon-checkmark {
     transition: border-color 0.2s ease, background-color 0.2s ease;
@@ -468,7 +471,7 @@
       on:change="/updateFilters"
       id="facet-inputs-component-{{ filter.param_name | escape | replace: '.', '-' }}"
     >
-      {% if filter.param_name == 'filter.p.m.custom.category_paths' %}
+      {% if filter.param_name == 'filter.p.m.custom.hierarchy_paths' %}
         {% render 'category-tree', filter: filter, sectionId: sectionId %}
       {% else %}
         {% liquid

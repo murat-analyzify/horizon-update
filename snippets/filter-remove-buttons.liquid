@@ -81,98 +81,100 @@
   }
 {% endstylesheet %}
 
-<div class="facets-remove facets-remove--mobile-and-vertical">
-  {%- for filter in filters -%}
-    {%- liquid
-      assign is_first_filter = forloop.first
-    -%}
-    {% if filter.type == 'price_range' and filter.min_value.value != null or filter.max_value.value != null %}
-      {%- liquid
-        assign is_active = true
-      -%}
-      <facet-remove-component
-        class="
-          pills__pill
-          pills__pill--desktop-small
-          facets-remove__pill
-        "
-        data-url="{{ filter.url_to_remove }}"
-        tabindex="0"
-        role="button"
-        on:click="/removeFilter?form="
-        on:keydown="/removeFilter?form="
-        {% if is_first_filter and forloop.first %}
-          autofocus
-        {% endif %}
-      >
-        {%- if filter.min_value.value != null and filter.max_value.value != null %}
-          {{- filter.min_value.value | money -}}
-          –
-          {{- filter.max_value.value | money -}}
-        {%- elsif filter.min_value.value != null -%}
-          {{ filter.min_value.value | money }}–{{ filter.range_max | money }}
-        {%- elsif filter.max_value.value != null -%}
-          {{- 0 | money -}}
-          –
-          {{- filter.max_value.value | money -}}
-        {%- endif -%}
-        <span class="svg-wrapper svg-wrapper--smaller">
-          {{- 'icon-filters-close.svg' | inline_asset_content -}}
-        </span>
-        <span class="visually-hidden">{{ 'actions.remove' | t }}</span>
-      </facet-remove-component>
-    {% else %}
-      {%- for value in filter.active_values -%}
-        {%- liquid
-          assign is_active = true
-        -%}
-        <facet-remove-component
-          class="
-            pills__pill
-            pills__pill--desktop-small
-            facets-remove__pill
-            {% if value.swatch %}pills__pill--swatch{% endif %}
-          "
-          data-url="{{ value.url_to_remove }}"
-          tabindex="0"
-          role="button"
-          on:click="/removeFilter?form="
-          on:keydown="/removeFilter?form="
-          {% if is_first_filter and forloop.first %}
-            autofocus
-          {% endif %}
-        >
-          {% if value.swatch %}
-            {% render 'swatch', swatch: value.swatch, mode: 'pill' %}
-          {% endif %}
-
-          {% if filter.type == 'boolean' or show_filter_label %}
-            {{ filter.label | escape }}: {{ value.label | escape }}
-          {% else %}
-            {{ value.label | escape }}
-          {% endif %}
-
-          <span class="svg-wrapper svg-wrapper--smaller">
-            {{- 'icon-filters-close.svg' | inline_asset_content -}}
-          </span>
-          <span class="visually-hidden">{{ 'actions.remove' | t }}</span>
-        </facet-remove-component>
-      {%- endfor -%}
-    {% endif %}
-  {%- endfor -%}
-  {% if should_show_clear_all and is_active %}
-    <facet-remove-component
-      data-url="{{ results_url }}"
-    >
-      <button
-        type="button"
-        class="button-unstyled facets__clear-all-link facets__clear-all{% if is_active %} active{% endif %}"
-        ref="clearButton"
-        on:click="/removeFilter?form="
-        on:keydown="/removeFilter?form="
-      >
-        {{- 'actions.clear_all' | t -}}
-      </button>
-    </facet-remove-component>
-  {% endif %}
+<div class="facets-remove facets-remove--mobile-and-vertical">   
+  {%- for filter in filters -%}     
+    {%- liquid       
+      assign is_first_filter = forloop.first     
+    -%}     
+    
+    {%- unless filter.label == 'Category' -%}
+      {% if filter.type == 'price_range' and filter.min_value.value != null or filter.max_value.value != null %}       
+        {%- liquid         
+          assign is_active = true       
+        -%}       
+        <facet-remove-component         
+          class="           
+            pills__pill           
+            pills__pill--desktop-small           
+            facets-remove__pill         
+          "         
+          data-url="{{ filter.url_to_remove }}"         
+          tabindex="0"         
+          role="button"         
+          on:click="/removeFilter?form="         
+          on:keydown="/removeFilter?form="         
+          {% if is_first_filter and forloop.first %}           
+            autofocus         
+          {% endif %}       
+        >         
+          {%- if filter.min_value.value != null and filter.max_value.value != null %}           
+            {{- filter.min_value.value | money -}}           
+            –           
+            {{- filter.max_value.value | money -}}         
+          {%- elsif filter.min_value.value != null -%}           
+            {{ filter.min_value.value | money }}–{{ filter.range_max | money }}         
+          {%- elsif filter.max_value.value != null -%}           
+            {{- 0 | money -}}           
+            –           
+            {{- filter.max_value.value | money -}}         
+          {%- endif -%}         
+          <span class="svg-wrapper svg-wrapper--smaller">           
+            {{- 'icon-filters-close.svg' | inline_asset_content -}}         
+          </span>         
+          <span class="visually-hidden">{{ 'actions.remove' | t }}</span>       
+        </facet-remove-component>     
+      {% else %}       
+        {%- for value in filter.active_values -%}         
+          {%- liquid           
+            assign is_active = true         
+          -%}         
+          <facet-remove-component           
+            class="             
+              pills__pill             
+              pills__pill--desktop-small             
+              facets-remove__pill             
+              {% if value.swatch %}pills__pill--swatch{% endif %}           
+            "           
+            data-url="{{ value.url_to_remove }}"           
+            tabindex="0"           
+            role="button"           
+            on:click="/removeFilter?form="           
+            on:keydown="/removeFilter?form="           
+            {% if is_first_filter and forloop.first %}             
+              autofocus           
+            {% endif %}         
+          >           
+            {% if value.swatch %}             
+              {% render 'swatch', swatch: value.swatch, mode: 'pill' %}           
+            {% endif %}            
+            {% if filter.type == 'boolean' or show_filter_label %}             
+              {{ filter.label | escape }}: {{ value.label | escape }}           
+            {% else %}             
+              {{ value.label | escape }}           
+            {% endif %}            
+            <span class="svg-wrapper svg-wrapper--smaller">             
+              {{- 'icon-filters-close.svg' | inline_asset_content -}}           
+            </span>           
+            <span class="visually-hidden">{{ 'actions.remove' | t }}</span>         
+          </facet-remove-component>       
+        {%- endfor -%}     
+      {% endif %}
+    {%- endunless -%}   
+  {%- endfor -%}   
+  
+  {% if should_show_clear_all and is_active %}     
+    <facet-remove-component       
+      data-url="{{ results_url }}"     
+    >       
+      <button         
+        type="button"         
+        class="button-unstyled facets__clear-all-link facets__clear-all{% if is_active %} active{% endif %}"         
+        ref="clearButton"         
+        on:click="/removeFilter?form="         
+        on:keydown="/removeFilter?form="       
+      >         
+        {{- 'actions.clear_all' | t -}}       
+      </button>     
+    </facet-remove-component>   
+  {% endif %} 
 </div>

@@ -172,7 +172,16 @@
   .facets__see-results {
     min-width: var(--facets-see-results-min-width);
     flex-grow: 1;
-    padding-block: var(--padding-lg);
+    padding-block: var(--padding-md);
+  }
+
+  /* When clear all button is not active, center the see results button */
+  .facets__actions:not(.facets__actions--active) {
+    justify-content: center;
+  }
+
+  .facets__actions:not(.facets__actions--active) .facets__see-results {
+    flex-grow: 0;
   }
 
   .facets:not(.facets--drawer) .facets__see-results {

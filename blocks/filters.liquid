@@ -150,6 +150,7 @@
   .facets--drawer.vertical-filters-drawer {
     border-right: none;
     border-left: var(--style-border-drawer);
+    width:400px;
   }
 
   .facets--drawer[open] {
@@ -373,7 +374,7 @@
     gap: var(--gap-sm);
 
     @media screen and (width >= 750px) {
-      --min-column-width: 50px;
+      --min-column-width: 40px;
     }
   }
 
@@ -557,6 +558,7 @@
     display: flex;
     align-items: center;
     gap: var(--gap-xs);
+    font-size: 18px!important;
 
     --variant-picker-swatch-width: 32px;
     --variant-picker-swatch-height: 32px;
@@ -1080,7 +1082,7 @@
             class="facets__title-wrapper"
             style="--color-shadow: rgb(from var(--color-foreground) r g b / {{ shadow_opacity }});"
           >
-            <h2 class="facets-drawer__title h3">
+            <h4 class="facets-drawer__title h4">
               {{ 'blocks.filter' | t }}
 
               {% if total_active_values > 0 %}
@@ -1094,7 +1096,7 @@
                   {{ 'accessibility.filter_count' | t: count: total_active_values }}
                 </span>
               {% endif %}
-            </h2>
+            </h4>
             <button
               class="button facets-drawer__close button-unstyled"
               on:click="dialog-component/closeDialog"

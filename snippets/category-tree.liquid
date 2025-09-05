@@ -180,7 +180,6 @@
             {%- endfor -%}
 
             <li>
-              {%- comment -%} Form-based checkbox (Shopify tarzı). {%- endcomment -%}
               <label class="htree__row" for="htree-{{ value.label | handleize }}" onclick="htreeSelectFilter('{{ value.label }}', event)">
                 <input
                   type="checkbox"
@@ -230,13 +229,57 @@
     </style>
 
     <script>
-      // Breadcrumb navigasyonu için (üst dizinlere çıkma)
+      // URL bazlı breadcrumb navigasyonu (üst dizinlere çıkma - URL değişimi ile)
       function htreeNavigate(button) {
         const filterValue = button.dataset.filterValue;
-        htreeSelectFilter(filterValue);
+        const htreeContainer = document.querySelector('[data-htree]');
+        const catKey = htreeContainer.dataset.catKey;
+        
+        // Mevcut URL parametrelerini al
+        const currentUrl = new URL(window.location);
+        const searchParams = new URLSearchParams(currentUrl.search);
+        
+        if (!filterValue) {
+          // Ana collections sayfasına git ama diğer filtreleri koru
+          const newUrl = new URL('/collections', window.location.origin);
+          // Hierarchy dışındaki tüm parametreleri koru
+          for (const [key, value] of searchParams.entries()) {
+            if (key !== catKey) {
+              newUrl.searchParams.append(key, value);
+            }
+          }
+          window.location.href = newUrl.toString();
+          return;
+        }
+        
+        // womans/clothings -> womans-clothings şeklinde çevir
+        const urlHandle = filterValue
+          .toLowerCase()
+          .split('/')
+          .map(part => part.trim())
+          .join('-')
+          .replace(/[^a-z0-9-]/g, '')  // Sadece harf, rakam ve tire
+          .replace(/-+/g, '-')         // Çoklu tireleri tek tire yap
+          .replace(/^-+|-+$/g, '');    // Başta ve sonda olan tireleri kaldır
+        
+        // Yeni collection URL'ini oluştur
+        const newUrl = new URL(`/collections/no-index-${urlHandle}`, window.location.origin);
+        
+        // Mevcut filtreleri yeni URL'e ekle (hierarchy hariç)
+        for (const [key, value] of searchParams.entries()) {
+          if (key !== catKey) {
+            newUrl.searchParams.append(key, value);
+          }
+        }
+        
+        // Yeni hierarchy değerini ekle
+        newUrl.searchParams.set(catKey, filterValue);
+        
+        // Collection URL'ine git (diğer filtreler korunarak)
+        window.location.href = newUrl.toString();
       }
       
-      // Yeni filtre seçimi için (alt dizinlere inme ve genel seçim)
+      // Filter bazlı kategori seçimi (alt dizinlere inme - filtre ile)
       function htreeSelectFilter(filterValue, event) {
         if (event) {
           event.preventDefault();

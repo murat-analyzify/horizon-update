@@ -34,6 +34,13 @@ class FacetsFormComponent extends Component {
 
     newParameters.delete('page');
 
+    // Mevcut URL'deki hierarchy_paths parametresini koru
+    const currentUrl = new URL(window.location.href);
+    const hierarchyParam = currentUrl.searchParams.get('filter.p.m.custom.hierarchy_paths');
+    if (hierarchyParam && !newParameters.has('filter.p.m.custom.hierarchy_paths')) {
+      newParameters.set('filter.p.m.custom.hierarchy_paths', hierarchyParam);
+    }
+
     const searchQuery = this.#getSearchQuery();
     if (searchQuery) newParameters.set(SEARCH_QUERY, searchQuery);
 
@@ -725,6 +732,7 @@ if (!customElements.get('facet-status-component')) {
 
 /**
  * Handles horizontal filter click events to prevent default and open vertical drawer
+ * Only applies to actual filter panels, not sorting or other controls
  */
 document.addEventListener('DOMContentLoaded', () => {
   // Prevent horizontal filters from opening their dropdown panels
@@ -737,8 +745,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const details = summary.closest('details');
     if (!details) return;
     
-    // Check if this is a horizontal filter
-    if (details.closest('.facets--horizontal')) {
+    // Check if this is a horizontal filter but NOT a sorting filter
+    if (details.closest('.facets--horizontal') && !details.closest('.sorting-filter')) {
       // Prevent the details from opening
       event.preventDefault();
       

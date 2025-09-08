@@ -242,7 +242,7 @@
         if (!filterValue) {
           // Ana collections sayfasına git ama diğer filtreleri koru
           const newUrl = new URL('/collections', window.location.origin);
-          // Hierarchy dışındaki tüm parametreleri koru
+          // Hierarchy dışındaki tüm parametreleri koru (sort_by dahil)
           for (const [key, value] of searchParams.entries()) {
             if (key !== catKey) {
               newUrl.searchParams.append(key, value);
@@ -256,7 +256,7 @@
         const urlHandle = filterValue
           .toLowerCase()
           .split('/')
-          .map(part => part.trim())
+          .map(part => part.trim().replace(/&/g, '-'))  // & işaretini - ile değiştir
           .join('-')
           .replace(/[^a-z0-9-]/g, '')  // Sadece harf, rakam ve tire
           .replace(/-+/g, '-')         // Çoklu tireleri tek tire yap
@@ -265,7 +265,7 @@
         // Yeni collection URL'ini oluştur
         const newUrl = new URL(`/collections/no-index-${urlHandle}`, window.location.origin);
         
-        // Mevcut filtreleri yeni URL'e ekle (hierarchy hariç)
+        // Mevcut filtreleri yeni URL'e ekle (hierarchy hariç, sort_by dahil)
         for (const [key, value] of searchParams.entries()) {
           if (key !== catKey) {
             newUrl.searchParams.append(key, value);

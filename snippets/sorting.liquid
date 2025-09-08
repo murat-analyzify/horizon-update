@@ -9,26 +9,7 @@
     - should_use_select_on_mobile: Whether to use a select element for the sorting component on mobile
 {% endcomment %}
 
-{%- liquid
-  assign cat_key = 'filter.p.m.custom.category_paths'
 
-  # 1) URL'den mevcut değer
-  assign cat_val = request.params[cat_key]
-
-  # 2) Facet filtrelerinden aktif label (tema formu zaten bunu submit edecektir)
-  assign category_filter__for_sort = collection.filters | where: 'param_name', cat_key | first
-  assign has_active_cat_filter = false
-  if category_filter__for_sort
-    assign active_value__for_sort = category_filter__for_sort.values | where: 'active', true | first
-    if active_value__for_sort
-      assign has_active_cat_filter = true
-      # cat_val boşsa, gösterimde kullanmak üzere label'ı doldur
-      if cat_val == blank
-        assign cat_val = active_value__for_sort.label
-      endif
-    endif
-  endif
--%}
 
 {% stylesheet %}
   .sorting-filter__container {

@@ -410,50 +410,51 @@
     <span class="facets__label">{{ filter.label }}</span>
 
     <div class="facets__status-wrapper">
-
-      {% if is_swatch %}
-        <facet-status-component
-          class="facets__status facets__status--swatches"
-          facet-type="swatches"
-        >
-          <span
-            class="facets__swatch-wrapper{% if active_value_count > 3 %} bubble facets__bubble{% endif %}"
-            ref="facetStatus"
+      {% unless filter.param_name == 'filter.p.m.custom.hierarchy_paths' %}
+        {% if is_swatch %}
+          <facet-status-component
+            class="facets__status facets__status--swatches"
+            facet-type="swatches"
           >
-            {%- liquid
-              if active_value_count > 3
-                echo active_value_count
-              elsif active_value_count > 0 and active_value_count <= 3
-                for value in filter.active_values
-                  render 'swatch', swatch: value.swatch, mode: 'filter'
-                endfor
-              endif
-            -%}
-          </span>
-        </facet-status-component>
-      {% else %}
+            <span
+              class="facets__swatch-wrapper{% if active_value_count > 3 %} bubble facets__bubble{% endif %}"
+              ref="facetStatus"
+            >
+              {%- liquid
+                if active_value_count > 3
+                  echo active_value_count
+                elsif active_value_count > 0 and active_value_count <= 3
+                  for value in filter.active_values
+                    render 'swatch', swatch: value.swatch, mode: 'filter'
+                  endfor
+                endif
+              -%}
+            </span>
+          </facet-status-component>
+        {% else %}
 
-        <facet-status-component
-          class="facets__status"
-          facet-type="list"
-        >
-          <span
-            {% if active_value_count > 1 %}
-              class="bubble facets__bubble"
-            {% endif %}
-            hide-when-empty
-            ref="facetStatus"
+          <facet-status-component
+            class="facets__status"
+            facet-type="list"
           >
-            {%- liquid
-              if active_value_count == 1
-                echo filter.active_values[0].label
-              elsif active_value_count > 1
-                echo active_value_count
-              endif
-            -%}
-          </span>
-        </facet-status-component>
-      {% endif %}
+            <span
+              {% if active_value_count > 1 %}
+                class="bubble facets__bubble"
+              {% endif %}
+              hide-when-empty
+              ref="facetStatus"
+            >
+              {%- liquid
+                if active_value_count == 1
+                  echo filter.active_values[0].label
+                elsif active_value_count > 1
+                  echo active_value_count
+                endif
+              -%}
+            </span>
+          </facet-status-component>
+        {% endif %}
+      {% endunless %}
       <span class="svg-wrapper icon-caret icon-animated">
         {{- 'icon-caret.svg' | inline_asset_content -}}
       </span>

@@ -10,7 +10,14 @@
 {%- liquid
   assign show_unit_price = show_unit_price | default: false
   assign show_sale_price_first = show_sale_price_first | default: false
-  assign selected_variant = product_resource.selected_or_first_available_variant
+  
+  # If product_resource is a variant, use it directly; otherwise use the product's selected variant
+  if product_resource.price
+    assign selected_variant = product_resource
+  else
+    assign selected_variant = product_resource.selected_or_first_available_variant
+  endif
+  
   assign price = selected_variant.price
   assign compare_at_price = selected_variant.compare_at_price
 
@@ -18,15 +25,24 @@
     assign price = 1999
   endif
 
+  # Determine the product handle for currency code checks
+  if product_resource.price
+    # If product_resource is a variant, get the product handle from its product
+    assign product_handle = selected_variant.product.handle
+  else
+    # If product_resource is a product, use its handle
+    assign product_handle = product_resource.handle
+  endif
+
   # Checks if product handle matches the closest product's handle (i.e. product page)
   # and if the currency code is enabled for product pages
-  if product.handle == closest.product.handle and settings.currency_code_enabled_product_pages
+  if product_handle == closest.product.handle and settings.currency_code_enabled_product_pages
     assign price = price | money_with_currency
     assign compare_at_price = compare_at_price | money_with_currency
 
     # Checks if product handle does not match the closest product's handle (i.e. product card)
     # and if the currency code is enabled for product cards
-  elsif product.handle != closest.product.handle and settings.currency_code_enabled_product_cards
+  elsif product_handle != closest.product.handle and settings.currency_code_enabled_product_cards
     assign price = price | money_with_currency
     assign compare_at_price = compare_at_price | money_with_currency
 
@@ -49,9 +65,9 @@
 
   {%- if selected_variant.unit_price and show_unit_price %}
     {%- liquid
-      if product.handle == closest.product.handle and settings.currency_code_enabled_product_pages
+      if product_handle == closest.product.handle and settings.currency_code_enabled_product_pages
         assign unit_price = selected_variant.unit_price | money_with_currency
-      elsif product.handle != closest.product.handle and settings.currency_code_enabled_product_cards
+      elsif product_handle != closest.product.handle and settings.currency_code_enabled_product_cards
         assign unit_price = selected_variant.unit_price | money_with_currency
       else
         assign unit_price = selected_variant.unit_price | money

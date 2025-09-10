@@ -25,6 +25,13 @@
     assign price = 1999
   endif
 
+  # Calculate discount percentage before money filters are applied
+  assign discount_percentage = 0
+  if compare_at_price > price and compare_at_price > 0
+    assign discount_amount = compare_at_price | minus: price
+    assign discount_percentage = discount_amount | times: 100 | divided_by: compare_at_price
+  endif
+
   # Determine the product handle for currency code checks
   if product_resource.price
     # If product_resource is a variant, get the product handle from its product
@@ -59,8 +66,12 @@
 
   <span class="price">{{ price | default: '&nbsp;' }}</span>
 
+
   {% if show_sale_price_first == true and compare_at_price > price %}
     <s class="compare-at-price">{{ compare_at_price }}</s>
+  {% endif %}
+  {% if discount_percentage > 0 %}
+    <span class="discount-badge">-{{ discount_percentage }}%</span>
   {% endif %}
 
   {%- if selected_variant.unit_price and show_unit_price %}

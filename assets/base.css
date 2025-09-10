@@ -3875,6 +3875,15 @@ text-component {
   display: none !important;
 }
 
+/* Collection title override - force 32px size */
+.text-block.h1 h1 {
+  font-size: 32px !important;
+  text-transform:uppercase !important;
+  display: block;
+  margin: 0 auto;
+
+}
+
 .product-card:hover,
 .collection-card:hover,
 .resource-card:hover,
@@ -3997,4 +4006,17 @@ text-component {
   .breadcrumb__separator {
     font-size: 0.65rem;
   }
+}
+.spacing-style.text-block.text-block--ANnNpYTErdGZvblcxb__text_cG8yL9.rte p {
+  font-size: 16px !important;
+  line-height: 110%!important;
+}
+rte-formatter.spacing-style.text-block.text-block--AUVBxMVJSdXExOGVVR__text_9wJJzK.rte.text-block--align-center.text-block--full-width.rte {
+  width: 85%!important;
+}
+rte-formatter.spacing-style.text-block.text-block--ATmw5MDdpcTUxUmxqd__text_JK9EP6.rte.rte p{
+  font-size: 18px;
+}
+.spacing-style.text-block.text-block--ASEdBZ2ZSK1dvK240W__text_xrnftG.h4.text-block--align-left p{
+  font-size: 16px;
 }

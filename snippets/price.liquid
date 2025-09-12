@@ -65,13 +65,6 @@
 -%}
 
 <div ref="priceContainer">
-  {% comment %} Debug info - remove after fixing {% endcomment %}
-  {% if request.design_mode %}
-    <div style="font-size: 10px; color: red;">
-      DEBUG: compare_at_price={{ selected_variant.compare_at_price }}, price={{ selected_variant.price }}, show_sale_price_first={{ show_sale_price_first }}
-    </div>
-  {% endif %}
-  
   {% if show_sale_price_first == false and raw_compare_at_price > raw_price %}
     <s class="compare-at-price">{{ compare_at_price }}</s>
   {% endif %}

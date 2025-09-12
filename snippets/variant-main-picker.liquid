@@ -62,25 +62,25 @@
 
   .variant-option__swatch-value {
     padding-inline-start: var(--padding-xs);
-    color: rgba(from var(--color-foreground) r g b / 70%);
+    color:#180405;
+    font-weight: bold;
   }
 
   .variant-option__button-label {
     --variant-picker-stroke-color: var(--color-variant-border);
 
     display: flex;
-    flex: 0 0 calc(3ch + 1.3em);
+    flex: 0 0 auto;
     align-items: center;
     position: relative;
-    padding-block: var(--padding-sm);
-    padding-inline: var(--padding-lg);
+    padding: var(--padding-xs);
     border: var(--style-border-width) solid var(--color-variant-border);
-    border-radius: var(--options-border-radius);
+    border-radius: 0;
     border-width: var(--options-border-width);
     overflow: clip;
     justify-content: center;
-    min-height: calc(3ch + 1.3em);
-    min-width: fit-content;
+    width: 44px;
+    height: 44px;
     white-space: nowrap;
     background-color: var(--color-variant-background);
     color: var(--color-variant-text);
@@ -101,12 +101,12 @@
   .variant-option--equal-width-buttons {
     --variant-min-width: max(44px, calc(var(--variant-option-padding-inline) * 2 + var(--variant-ch)));
 
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(var(--variant-min-width), 1fr));
+    display: flex;
+    /* grid-template-columns: repeat(auto-fit, minmax(var(--variant-min-width), 1fr)); */
 
-    .variant-option__button-label {
+    /* .variant-option__button-label {
       min-width: var(--variant-min-width);
-    }
+    } */
   }
 
   .variant-option__button-label:focus-visible {
@@ -123,23 +123,104 @@
     min-height: auto;
   }
 
+  /* Color variant grid design */
+  .variant-option--color-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  
+  @media (max-width: 480px) {
+    .variant-option--color-grid {
+      gap: 6px;
+    }
+  }
+
+  .variant-option--color-grid .variant-option__button-label--has-swatch {
+    width: 48px;
+    height: 64px!important;
+    border-radius: 0!important;
+    overflow: hidden;
+    position: relative;
+    background: transparent;
+  }
+
+
+  .variant-option--color-grid .swatch {
+    width: 100%;
+    height: 100%;
+    display: block;
+    border-radius: 2px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  /* Hide variants without featured media */
+  .variant-option__button-label--hidden {
+    display: none !important;
+  }
+
+  /* Hide color variants that don't have a featured media after dynamic updates */
+  .variant-option--color-grid .variant-option__button-label--has-swatch:not(:has(.swatch[style*="url"])) {
+    display: none !important;
+  }
+
+
+
+  .variant-option--color-grid .variant-option__button-label--has-swatch:has([data-option-available='false']) .swatch {
+    opacity: 0.4;
+  }
+
+  /* General variant button availability styles */
+  .variant-option__button-label:has([data-option-available='false']) {
+    opacity: 0.5;
+    position: relative;
+    pointer-events: auto;
+  }
+
+  .variant-option__button-label:has([data-option-available='false'])::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: calc(100% - 4px);
+    height: 1px;
+    background: currentColor;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+  }
+
+  /* Don't apply line-through to color grid variants (they have X instead) */
+  .variant-option--color-grid .variant-option__button-label:has([data-option-available='false'])::after {
+    display: none;
+  }
+
+  /* Hide default swatch styles for color grid */
+  .variant-option--color-grid .swatch--unscaled {
+    width: 100%;
+    height: 100%;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+  }
+
   .variant-option__button-label:has(:checked) {
-    color: var(--color-selected-variant-text);
-    background-color: var(--color-selected-variant-background);
+    background-color:transparent;
     border-color: var(--color-selected-variant-border);
     transition: background-color var(--animation-speed) var(--animation-easing),
       border-color var(--animation-speed) var(--animation-easing);
 
-    &:hover {
+    /* &:hover {
       background-color: var(--color-selected-variant-hover-background);
       border-color: var(--color-selected-variant-hover-border);
       color: var(--color-selected-variant-hover-text);
-    }
+    } */
   }
 
   .variant-option__button-label:has(:focus-visible) {
     outline: var(--focus-outline-width) solid currentcolor;
-    outline-offset: var(--focus-outline-offset);
   }
 
   .variant-option__button-label:has([data-option-available='false']) {
@@ -148,12 +229,11 @@
 
   .facets__inputs-list--swatches-grid .variant-option__button-label--has-swatch:hover .swatch {
     outline: var(--focus-outline-width) solid rgba(from var(--color-foreground) r g b / 30%);
-    outline-offset: var(--focus-outline-offset);
+    outline-offset: 2px;
   }
 
   .facets__inputs-list--swatches-grid .variant-option__button-label:has(:focus-visible) .swatch {
     outline: var(--focus-outline-width) solid currentcolor;
-    outline-offset: var(--focus-outline-offset);
   }
 
   .facets__inputs-list--swatches-grid .variant-option__button-label:has(:focus-visible) {
@@ -166,7 +246,7 @@
 
   .variant-option__button-label--has-swatch:hover {
     outline: var(--focus-outline-width) solid rgba(from var(--color-foreground) r g b / 30%);
-    outline-offset: var(--focus-outline-offset);
+    outline-offset: 2px;
   }
 
   .facets__inputs-list--swatches-grid .variant-option__button-label--has-swatch:has(:checked) {
@@ -175,12 +255,12 @@
 
   .facets__inputs-list--swatches-grid .variant-option__button-label--has-swatch:has(:checked) .swatch {
     outline: var(--focus-outline-width) solid var(--color-foreground);
-    outline-offset: var(--focus-outline-offset);
+    outline-offset: 2px;
   }
 
   .variant-option__button-label--has-swatch:has(:checked) {
     outline: var(--focus-outline-width) solid var(--color-foreground);
-    outline-offset: var(--focus-outline-offset);
+    outline-offset: 2px;
   }
 
   .variant-option__button-label:has([data-option-available='false']):has(:checked) {
@@ -336,21 +416,48 @@
         -%}
 
         {%- if variant_style == 'swatch' or block.settings.variant_style == 'buttons' -%}
+          {% liquid
+            # Check if this is a color option for special grid layout
+            assign is_color_option_grid = false
+            assign option_name_lower = product_option.name | downcase
+            if option_name_lower contains 'color' or option_name_lower contains 'colour' or option_name_lower contains 'renk'
+              assign is_color_option_grid = true
+            endif
+          %}
           <fieldset
-            class="variant-option variant-option--buttons{% if variant_style == 'swatch' %} variant-option--swatches{% else %} variant-option--{{ settings.variant_button_width }}{% endif %}"
+            class="variant-option variant-option--buttons{% if variant_style == 'swatch' %} variant-option--swatches{% else %} variant-option--{{ settings.variant_button_width }}{% endif %}{% if is_color_option_grid %} variant-option--color-grid{% endif %}"
             {{ option_id_attribute }}
+
           >
             <legend>
               {{ product_option.name | escape -}}
-              {%- if variant_style == 'swatch' -%}
-                <span class="variant-option__swatch-value">{{ product_option.selected_value }}</span>
-              {%- endif %}
+              <span class="variant-option__swatch-value">{{ product_option.selected_value }}</span>
             </legend>
             {%- for product_option_value in product_option.values -%}
               {% if product_option_value.size > longest_value and option_id_attribute %}
                 {% assign longest_value = product_option_value.size %}
               {% endif %}
-              <label class="variant-option__button-label{% if variant_style == 'swatch' %} variant-option__button-label--has-swatch{% endif %}">
+              {% liquid
+                # Check if this is a color option for class assignment
+                assign is_color_option_class = false
+                assign option_name_lower = product_option.name | downcase
+                if option_name_lower contains 'color' or option_name_lower contains 'colour' or option_name_lower contains 'renk'
+                  assign is_color_option_class = true
+                endif
+
+                # Check if color option has featured media, hide if not
+                assign hide_variant = false
+                if is_color_option_class
+                  assign featured_media_check = product_option_value.variant.featured_media
+                  if featured_media_check == blank and product_option_value.product_url
+                    assign featured_media_check = product_option_value.variant.product.featured_media
+                  endif
+                  if featured_media_check == blank
+                    assign hide_variant = true
+                  endif
+                endif
+              %}
+              <label class="variant-option__button-label{% if variant_style == 'swatch' or is_color_option_class %} variant-option__button-label--has-swatch{% endif %}{% if hide_variant %} variant-option__button-label--hidden{% endif %}"{% if hide_variant %} style="display: none;"{% endif %}>
                 <input
                   type="radio"
                   name="{{ product_option.name | escape }}-{{ block.id }}-{{ product_resource.id }}"
@@ -366,10 +473,22 @@
                   {% if product_option_value.variant.id %}
                     data-variant-id="{{ product_option_value.variant.id }}"
                   {% endif %}
+                  {% if product_option_value.variant.featured_media.id %}
+                    data-variant-media-id="{{ product_option_value.variant.featured_media.id }}"
+                  {% endif %}
                   {% if product_option_value.selected %}
                     checked
                   {% endif %}
                 >
+                {% liquid
+                  # Check if this is a color option
+                  assign is_color_option = false
+                  assign option_name_lower = product_option.name | downcase
+                  if option_name_lower contains 'color' or option_name_lower contains 'colour' or option_name_lower contains 'renk'
+                    assign is_color_option = true
+                  endif
+                %}
+                
                 {% if variant_style == 'swatch' %}
                   {% liquid
                     assign featured_media = product_option_value.variant.featured_media
@@ -385,14 +504,37 @@
                     swatch: product_option_value.swatch,
                     variant_image: featured_media,
                     show_variant_image: settings.show_variant_image,
+                    is_color_option: is_color_option,
                     mode: 'unscaled'
                   %}
+                {% elsif is_color_option %}
+                  {% liquid
+                    assign featured_media = product_option_value.variant.featured_media
+
+                    # If the variant has no featured media, and we have a combined listing product, then fall back to
+                    # using the featured media of the child product that is linked to this option value.
+                    if featured_media == blank and product_option_value.product_url
+                      assign featured_media = product_option_value.variant.product.featured_media
+                    endif
+                  %}
+                  
+                  {% if featured_media %}
+                    {% render 'swatch',
+                      swatch: product_option_value.swatch,
+                      variant_image: featured_media,
+                      show_variant_image: true,
+                      is_color_option: is_color_option,
+                      mode: 'unscaled'
+                    %}
+                  {% endif %}
                 {% else %}
                   <span>{{ product_option_value | escape }}</span>
                 {% endif %}
                 {% render 'strikethrough-variant', product_option: product_option_value %}
               </label>
             {%- endfor -%}
+            
+            
             {% if option_id_attribute %}
               <style>
                 [data-option-id="{{ fieldset_id }}"] {
@@ -417,7 +559,7 @@
           %}
 
           <div class="variant-option variant-option--dropdowns">
-            <label for="Option-{{ block.id }}-{{ forloop.index0 }}">{{ product_option.name | escape }}</label>
+            <label for="Option-{{ block.id }}-{{ forloop.index0 }}">{{ product_option.name | escape }}<span class="variant-option__swatch-value">{{ product_option.selected_value }}</span></label>
             <div
               class="variant-option__select-wrapper"
               style="

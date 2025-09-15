@@ -26,10 +26,25 @@
             "padding-inline-end": 0
           },
           "blocks": {}
+        },
+        "hierarchy_breadcrumb_block": {
+          "type": "_collection-hierarchy-breadcrumb",
+          "name": "Hierarchy Breadcrumb",
+          "settings": {
+            "font": "var(--font-body--family)",
+            "font_size": 0.9,
+            "line_height": "normal",
+            "case": "none",
+            "padding-block-start": 8,
+            "padding-block-end": 8,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          }
         }
       },
       "block_order": [
-        "breadcrumb_block"
+        "breadcrumb_block",
+        "hierarchy_breadcrumb_block"
       ],
       "name": "Breadcrumb",
       "settings": {

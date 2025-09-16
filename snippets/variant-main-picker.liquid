@@ -79,8 +79,8 @@
     border-width: var(--options-border-width);
     overflow: clip;
     justify-content: center;
-    width: 44px;
-    height: 44px;
+    width: 42px;
+    height: 42px;
     white-space: nowrap;
     background-color: var(--color-variant-background);
     color: var(--color-variant-text);
@@ -151,7 +151,7 @@
     width: 100%;
     height: 100%;
     display: block;
-    border-radius: 2px;
+    border-radius: 0;
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -180,7 +180,7 @@
     pointer-events: auto;
   }
 
-  .variant-option__button-label:has([data-option-available='false'])::after {
+  /* .variant-option__button-label:has([data-option-available='false'])::after {
     content: '';
     position: absolute;
     top: 50%;
@@ -190,7 +190,7 @@
     background: currentColor;
     transform: translate(-50%, -50%);
     z-index: 1;
-  }
+  } */
 
   /* Don't apply line-through to color grid variants (they have X instead) */
   .variant-option--color-grid .variant-option__button-label:has([data-option-available='false'])::after {

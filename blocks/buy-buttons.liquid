@@ -253,6 +253,8 @@
               {{- 'icon-error.svg' | inline_asset_content -}}
             </span>
           </span>
+          {% assign weight = product.selected_or_first_available_variant.weight_in_unit %}
+          {% render 'pickup-availability-select-legacy', weight: weight %}
           {% content_for 'block',
             type: 'accelerated-checkout',
             id: 'accelerated-checkout',

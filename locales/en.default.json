@@ -308,6 +308,24 @@
       "add_to_cart_error": "Error adding to cart",
       "sold_out": "Sold out",
       "unavailable": "Unavailable"
+    ,
+    "pickup_availability": {
+      "view_store_info": "View store information",
+      "check_other_stores": "Check availability at other stores",
+      "pick_up_available": "Pickup available",
+      "pick_up_available_at_html": "Pickup available at <span class=\"color-foreground\">{{ location_name }}</span>",
+      "pick_up_unavailable_at_html": "Pickup currently unavailable at <span class=\"color-foreground\">{{ location_name }}</span>",
+      "unavailable": "Couldn't load pickup availability",
+      "refresh": "Refresh",
+      "ship_or_pickup_heading": "Ship or pickup in store",
+      "pickup_heading": "Pickup in store",
+      "ship_or_pickup_select_subheading": "Select your store below for free curbside pickup.",
+      "option_ship": "Ship to me",
+      "pickup_tooltip": "Pickup Hours From 10am to 6pm",
+      "pickup_note": "Please note: This item is available for pickup only.",
+      "property_shipping_option": "Shipping Option"
     }
+
+  }
   }
 }

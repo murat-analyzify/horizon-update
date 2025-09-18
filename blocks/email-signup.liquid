@@ -16,11 +16,12 @@
     display: grid;
     grid-template-columns: 1fr auto;
     background-color: transparent;
+    height: 48px;
   }
-
+/* 
   .email-signup__input-group:not(:has(.email-signup__button--integrated)) {
     gap: var(--gap-xs);
-  }
+  } */
 
   .email-signup__input-group:not(:has(.email-signup__button--arrow)) {
     @media screen and (width < 750px) {
@@ -148,14 +149,25 @@
   }
 
   .email-signup__button.button-unstyled {
-    background-color: transparent;
-    color: var(--color-input-text);
+    background-color: black;
+    color: white;
+    height: 100%;
+    width: 156px;
   }
 
-  .email-signup__button.button-unstyled:hover {
+  .email-signup__input:hover {
+    background-color: white !important;
+  }
+
+  .email-signup__input:focus {
+    outline: none !important;
+    box-shadow: none !important;
+  }
+
+  /* .email-signup__button.button-unstyled:hover {
     color: rgb(from var(--color-input-text) r g b / 70%);
     cursor: pointer;
-  }
+  } */
 
   .email-signup__button-icon {
     fill: currentcolor;
@@ -174,6 +186,7 @@
     display: flex;
     align-items: center;
     gap: var(--gap-xs);
+    margin-top: 12px;
   }
 
   .email-signup__message-text {
@@ -205,7 +218,7 @@
         autocorrect="off"
         autocapitalize="off"
         autocomplete="email"
-        placeholder="{{ 'blocks.email_signup.placeholder' | t }}"
+        placeholder="Enter your email address"
         required
         {% if form.errors %}
           autofocus
@@ -224,15 +237,7 @@
         {% if block.settings.display_type == 'text' %}
           {{ block.settings.label }}
         {% else %}
-          <svg
-            viewBox="0 0 20 20"
-            xmlns="http://www.w3.org/2000/svg"
-            focusable="false"
-            aria-hidden="true"
-            class="email-signup__button-icon"
-          >
-            {% render 'icon', icon: 'arrow' %}
-          </svg>
+         SIGN UP
         {% endif %}
       </button>
     </div>

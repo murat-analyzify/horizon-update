@@ -461,10 +461,10 @@
               ]
             },
             "text_aEtTtq": {
-              "type": "text",
+              "type": "custom-liquid",
               "name": "Product description",
               "settings": {
-                "text": "{{ closest.product.description }}",
+                "custom_liquid": "{% render 'custom-product-description', product: product %}",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",

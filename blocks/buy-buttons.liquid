@@ -236,7 +236,7 @@
         >
         <div
           class="product-form-buttons spacing-style{% if block.settings.stacking %} product-form-buttons--stacked{% endif %}"
-          style="{% render 'spacing-style', settings: block.settings %}"
+          style="{% render 'spacing-style', settings: block.settings %} margin:24px 0;"
         >
           {% content_for 'block', type: 'quantity', id: 'quantity' %}
           {% content_for 'block',

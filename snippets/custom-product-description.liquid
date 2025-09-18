@@ -1,0 +1,121 @@
+<!-- custom-product-description.liquid -->
+{% if product and product.description %}
+  {% assign description = product.description %}
+  {% assign bold_sections = description | split: '<b>' %}
+  
+  <div class="custom-product-description">
+    <!-- İlk bölüm (bold öncesi) -->
+    {% if bold_sections[0] and bold_sections[0] != '' %}
+      <div class="description-intro">
+        {{ bold_sections[0] | replace: '<br><br>', '' | replace: '<br>', '' }}
+      </div>
+    {% endif %}
+    
+    <!-- Bold bölümleri accordion olarak -->
+    {% if bold_sections.size > 1 %}
+      <div class="accordion-container">
+        {% for section in bold_sections offset: 1 %}
+          {% assign parts = section | split: '</b>' %}
+          {% if parts.size >= 2 %}
+            {% assign title = parts[0] | strip | replace: ':', '' %}
+            {% assign content = parts[1] | strip | replace: '<br><br>', '' | replace: '<br>', '<br>' %}
+            
+            {% if title != '' and content != '' %}
+              <details class="accordion-item">
+                <summary class="accordion-title">
+                  <strong>{{ title }}</strong>
+                  <span class="accordion-icon"></span>
+                </summary>
+                <div class="accordion-content">
+                  {{ content }}
+                </div>
+              </details>
+            {% endif %}
+          {% endif %}
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+  
+  <style>
+    .custom-product-description {
+      margin: 0;
+    }
+    
+    .description-intro {
+      margin-bottom: 2rem;
+      font-size: 1rem;
+      line-height: 1.5;
+      color: #333;
+    }
+    
+    .accordion-container {
+      border: none;
+      border-radius: 0;
+    }
+    
+    .accordion-item {
+      border-top: 1px solid #e6e6e6;
+      border-bottom: none;
+    }
+    
+    .accordion-item:last-child {
+      border-bottom: 1px solid #e6e6e6;
+    }
+    
+    .accordion-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: transparent;
+      cursor: pointer;
+      list-style: none;
+      font-weight: 700;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #000;
+      transition: none;
+      margin: 0;
+    }
+    
+    .accordion-title:hover {
+      background: transparent;
+    }
+    
+    .accordion-icon {
+      font-size: 1.25rem;
+      font-weight: 300;
+      line-height: 1;
+    }
+    
+    .accordion-item[open] .accordion-icon::before {
+      content: '-';
+    }
+    
+    .accordion-icon::before {
+      content: '+';
+    }
+    
+    .accordion-content {
+      background: transparent;
+      line-height: 1.5;
+      color: #333;
+    }
+    
+    .accordion-content p {
+      margin: 0 0 1rem 0;
+    }
+    
+    .accordion-content p:last-child {
+      margin-bottom: 0;
+    }
+    
+    .accordion-content li {
+      margin-bottom: 0.25rem;
+    }
+  </style>
+  
+{% else %}
+  <p>Product description not available</p>
+{% endif %}

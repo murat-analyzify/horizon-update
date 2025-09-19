@@ -69,7 +69,7 @@
           "type": "email-signup",
           "settings": {
             "width": "custom",
-            "custom_width": 75,
+            "custom_width": 65,
             "inherit_color_scheme": false,
             "color_scheme": "",
             "border_style": "all",
@@ -526,6 +526,7 @@
           "blocks": {
             "copyright": {
               "type": "_footer-copyright",
+              "disabled": true,
               "static": true,
               "settings": {
                 "font_size": "0.75rem",

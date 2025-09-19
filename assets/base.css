@@ -2453,12 +2453,14 @@ deferred-media[class] :is(.deferred-media__poster-button img, .deferred-media__p
 button#BuyButtons-ProductSubmitButton-AaDR1eHUrdk8vbmM0R__add-to-cart {
   height: 48px!important;
 } 
-.spacing-style.text-block.text-block--AOU1JV2xmZnI5SU1OY__text_cbcgyb.custom.custom-typography.custom-color{
+rte-formatter.spacing-style.text-block.text-block--AOU1JV2xmZnI5SU1OY__text_cbcgyb.rte.rte h3{
   font-family: var(--font-butler--family)!important;
-}
-.spacing-style.text-block.text-block--AOU1JV2xmZnI5SU1OY__text_cbcgyb.custom.custom-typography.custom-color h3{
   font-size: 32px!important;
 }
+#shopify-section-sections--18704709091382__footer .spacing-style.layout-panel-flex.layout-panel-flex--column.section-content-wrapper.mobile-column{
+  padding-bottom: 10px;
+}
+
 /* Quantity selector */
 .quantity-selector {
   --quantity-selector-width: 88px;

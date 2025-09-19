@@ -61,7 +61,9 @@
   {{ block.shopify_attributes }}
 >
   <div class="footer-utilities__group footer-utilities__group--left">
-    {% content_for 'block', type: '_footer-copyright', id: 'copyright' %}
+    <span class="footer-utilities__text" style="font-size: 14px; color: #180405;">
+      &copy; 2025 saintbernard.com
+    </span>
     {% content_for 'block', type: '_footer-policy-list', id: 'policy_list' %}
   </div>
 

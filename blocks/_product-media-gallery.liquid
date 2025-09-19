@@ -216,22 +216,58 @@
 {%- endcomment -%}
 {%- liquid
   assign sorted_media = '' | split: ','
-  if selected_variant_media
-    assign sorted_media = sorted_media | concat: selected_product.media | where: 'id', selected_variant_media.id
-
+  assign selected_variant = selected_product.selected_or_first_available_variant
+  
+  # Seçilen varyantın color option değerini bul
+  assign selected_color = ''
+  for option in selected_variant.options
+    assign option_name = selected_product.options[forloop.index0] | downcase
+    if option_name contains 'color' or option_name contains 'colour' or option_name contains 'renk'
+      # Varyant adındaki boşlukları kaldır ve büyük harfe çevir
+      assign selected_color = option | upcase | replace: ' ', ''
+      break
+    endif
+  endfor
+  
+  # Eğer color varyantı bulunduysa, sadece adında bu rengi içeren medyaları filtrele
+  if selected_color != blank
     for media in selected_product.media
-      if block.settings.hide_variants and variant_images contains media.src and sorted_media.size > 0
-        continue
-      endif
-
-      if media.id != selected_variant_media.id
+      # Dosya adını çıkarmak için URL'den son kısmı al
+      assign media_url = media.src
+      assign media_filename_parts = media_url | split: '/'
+      assign media_filename = media_filename_parts.last
+      
+      # Dosya adını büyük harfe çevir ve kontrol et
+      assign media_filename_upper = media_filename | upcase
+      
+      if media_filename_upper contains selected_color
         assign found_media = selected_product.media | where: 'id', media.id
         assign sorted_media = sorted_media | concat: found_media
       endif
     endfor
+    
+    # Eğer color bazlı filtreleme sonucu hiç media bulunamadıysa, boş array kalsın
+    # Böylece eşleşmeyen medyalar görünmez
   else
-    assign sorted_media = selected_product.media
+    # Color varyantı yoksa orijinal mantığı kullan
+    if selected_variant_media
+      assign sorted_media = sorted_media | concat: selected_product.media | where: 'id', selected_variant_media.id
+
+      for media in selected_product.media
+        if block.settings.hide_variants and variant_images contains media.src and sorted_media.size > 0
+          continue
+        endif
+
+        if media.id != selected_variant_media.id
+          assign found_media = selected_product.media | where: 'id', media.id
+          assign sorted_media = sorted_media | concat: found_media
+        endif
+      endfor
+    else
+      assign sorted_media = selected_product.media
+    endif
   endif
+  
   assign has_image_drop = sorted_media | has: 'media_type', 'image'
 -%}
 {%- if has_image_drop -%}

@@ -2450,11 +2450,13 @@ deferred-media[class] :is(.deferred-media__poster-button img, .deferred-media__p
   align-items: center;
   justify-content: center;
 }
-
+button#BuyButtons-ProductSubmitButton-AaDR1eHUrdk8vbmM0R__add-to-cart {
+  height: 48px!important;
+} 
 /* Quantity selector */
 .quantity-selector {
   --quantity-selector-width: 88px;
-
+  height: 48px!important;
   display: flex;
   justify-content: space-between;
   align-items: center;

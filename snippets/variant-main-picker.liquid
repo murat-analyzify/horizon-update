@@ -57,7 +57,7 @@
 
   .variant-option--buttons legend {
     padding: 0;
-    margin-block-end: var(--margin-xs);
+    margin-block-end: var(--margin-xxs);
   }
 
   .variant-option__swatch-value {
@@ -74,12 +74,13 @@
     flex: 0 0 auto;
     align-items: center;
     position: relative;
-    padding: var(--padding-xs);
+    padding: 0;
     border: var(--style-border-width) solid var(--color-variant-border);
     border-radius: 0;
     border-width: var(--options-border-width);
     overflow: clip;
     justify-content: center;
+    text-align: center;
     width: 42px;
     height: 42px;
     white-space: nowrap;
@@ -87,15 +88,15 @@
     color: var(--color-variant-text);
     transition: background-color var(--animation-speed) var(--animation-easing),
       border-color var(--animation-speed) var(--animation-easing);
-
-    &:hover {
+ 
+    /* &:hover {
       background-color: var(--color-variant-hover-background);
       border-color: var(--color-variant-hover-border);
       color: var(--color-variant-hover-text);
-    }
+    }  */
 
     @media screen and (width >= 750px) {
-      padding: var(--padding-xs) var(--variant-option-padding-inline);
+      padding: 0 var(--variant-option-padding-inline);
     }
   }
 
@@ -117,8 +118,8 @@
   }
 
   .variant-option__button-label--has-swatch {
-    padding: 0;
-    border: none;
+    padding: 2px;
+    border: 2px solid #ccc;
     display: block;
     flex-basis: auto;
     min-height: auto;
@@ -145,6 +146,8 @@
     overflow: hidden;
     position: relative;
     background: transparent;
+    padding: 2px;
+    border: 1px solid #ccc;
   }
 
 
@@ -156,11 +159,19 @@
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
+    box-shadow: none;
+    border: none;
   }
 
   /* Hide variants without featured media */
   .variant-option__button-label--hidden {
     display: none !important;
+  }
+
+  /* Remove swatch borders and shadows for flat appearance */
+  .swatch {
+    box-shadow: none !important;
+    border: none !important;
   }
 
   /* Hide color variants that don't have a featured media after dynamic updates */
@@ -217,7 +228,7 @@
       background-color: var(--color-selected-variant-hover-background);
       border-color: var(--color-selected-variant-hover-border);
       color: var(--color-selected-variant-hover-text);
-    } */
+    }  */
   }
 
   .variant-option__button-label:has(:focus-visible) {
@@ -228,10 +239,10 @@
     color: rgba(from var(--color-variant-text) r g b / 60%);
   }
 
-  .facets__inputs-list--swatches-grid .variant-option__button-label--has-swatch:hover .swatch {
+  /* .facets__inputs-list--swatches-grid .variant-option__button-label--has-swatch:hover .swatch {
     outline: var(--focus-outline-width) solid rgba(from var(--color-foreground) r g b / 30%);
     outline-offset: 2px;
-  }
+  } */
 
   .facets__inputs-list--swatches-grid .variant-option__button-label:has(:focus-visible) .swatch {
     outline: var(--focus-outline-width) solid currentcolor;
@@ -246,8 +257,7 @@
   }
 
   .variant-option__button-label--has-swatch:hover {
-    outline: var(--focus-outline-width) solid rgba(from var(--color-foreground) r g b / 30%);
-    outline-offset: 2px;
+    outline: none;
   }
 
   .facets__inputs-list--swatches-grid .variant-option__button-label--has-swatch:has(:checked) {
@@ -256,12 +266,15 @@
 
   .facets__inputs-list--swatches-grid .variant-option__button-label--has-swatch:has(:checked) .swatch {
     outline: var(--focus-outline-width) solid var(--color-foreground);
-    outline-offset: 2px;
+    /* outline-offset: 2px; */
+  }
+
+  .variant-option--color-grid .variant-option__button-label--has-swatch:has(:checked) {
+    border-color: #000;
   }
 
   .variant-option__button-label--has-swatch:has(:checked) {
-    outline: var(--focus-outline-width) solid var(--color-foreground);
-    outline-offset: 2px;
+    border-color: #000;
   }
 
   .variant-option__button-label:has([data-option-available='false']):has(:checked) {
@@ -298,6 +311,12 @@
     stroke: var(--variant-picker-stroke-color);
   }
 
+  .variant-option__button-label span {
+    margin-bottom: -3px;
+  }
+  fieldset.variant-option.variant-option--buttons.variant-option--equal-width-buttons{
+    gap:6px;
+  }
   .variant-option__select-wrapper {
     display: flex;
     position: relative;
@@ -315,9 +334,9 @@
     --variant-picker-swatch-height: 20px;
   }
 
-  .variant-option__select-wrapper:hover {
+  /* .variant-option__select-wrapper:hover {
     border-color: var(--color-variant-hover-border);
-  }
+  } */
 
   .variant-option__select:focus-visible {
     outline: var(--focus-outline-width) solid currentcolor;

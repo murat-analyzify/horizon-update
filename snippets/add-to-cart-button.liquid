@@ -67,6 +67,10 @@
       opacity: 0;
     }
   }
+
+  .add-to-cart-text__content {
+    text-transform: uppercase;
+  }
 {% endstylesheet %}
 
 {%- liquid
@@ -95,10 +99,10 @@
     <span
       class="add-to-cart-text"
     >
-      {% if can_add_to_cart %}
+      {% comment %} {% if can_add_to_cart %}
         <span class="svg-wrapper add-to-cart-icon{% if text_only_on_mobile %} is-visually-hidden-mobile{% endif %}">
         </span>
-      {% endif %}
+      {% endif %} {% endcomment %}
       <span class="add-to-cart-text__content{% if icon_only_on_mobile %} is-visually-hidden-mobile{% endif %}">
         {{- add_to_cart_text | default: default_add_to_cart_text -}}
       </span>

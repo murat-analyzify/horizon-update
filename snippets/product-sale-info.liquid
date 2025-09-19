@@ -37,10 +37,10 @@
 {% endif %}
 
 {% if product_variant.available %}
-  {% comment %} {% unless request.page_type == 'cart' %}
+{% unless request.page_type == 'cart' %}
     <div class="sale-info">{{ saleTermsText }}</div>
     {%- if saleTermsAttribute != blank -%}{{ saleTermsAttribute }}{%- endif -%}
-  {% endunless %} {% endcomment %}
+  {% endunless %} 
 
   {%- unless product_variant.product.gift_card? or product_variant.product.handle == 'e-gift-card' -%}
     {% assign cashback_amount = rewardDollars | money %}

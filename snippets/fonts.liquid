@@ -14,6 +14,15 @@
   crossorigin
 >
 
+{%- comment -%} Preload ButlerPro custom font {%- endcomment -%}
+<link
+  rel="preload"
+  as="font"
+  href="{{ 'ButlerPro-Bold-Ital-Ds' | file_url }}"
+  type="font/woff2"
+  crossorigin
+>
+
 {%- unless settings.type_body_font.system?
   and settings.type_subheading_font.system?
   and settings.type_heading_font.system?

@@ -34,6 +34,17 @@
     font-display: swap;
   }
 
+  {%- comment -%} ButlerPro Custom Font {%- endcomment -%}
+  @font-face {
+    font-family: 'ButlerPro';
+    src: url('https://cdn.shopify.com/s/files/1/1038/6190/files/ButlerPro-Bold-Ital-Ds.otf?v=1758287573') format('woff2'),
+    font-weight: 500;
+    font-style: italic;
+    font-display: swap;
+  }
+
+  {%- comment -%} ButlerPro CSS variables for manual usage {%- endcomment -%}
+
   {{ settings.type_body_font | font_face: font_display: 'swap' }}
   {{ primary_font_bold | font_face: font_display: 'swap' }}
   {{ primary_font_italic | font_face: font_display: 'swap' }}
@@ -94,6 +105,11 @@
     --font-body--family: 'Nimbus Sans Extended', {{ settings.type_body_font.family }}, {{ settings.type_body_font.fallback_families }};
     --font-body--style: {{ settings.type_body_font.style }};
     --font-body--weight: {{ settings.type_body_font.weight }};
+    
+    /* ButlerPro font variables for CSS usage */
+    --font-butler--family: 'ButlerPro', serif;
+    --font-butler--weight: 500;
+    --font-butler--style: italic;
     --font-paragraph--family: 'Nimbus Sans Extended', {{ settings.type_body_font.family }}, {{ settings.type_body_font.fallback_families }};
     --font-paragraph--style: {{ settings.type_body_font.style }};
     --font-paragraph--weight: {{ settings.type_body_font.weight }};

@@ -129,11 +129,11 @@
                   },
                   "blocks": {}
                 },
-                "text_JK9EP6": {
-                  "type": "text",
-                  "name": "t:names.text",
+                "product_title_UdnYpY": {
+                  "type": "product-title",
+                  "name": "t:names.product_title",
                   "settings": {
-                    "text": "<p>{{ closest.product.title }}</p>",
+                    "product": "{{ closest.product }}",
                     "width": "fit-content",
                     "max_width": "normal",
                     "alignment": "left",
@@ -193,7 +193,7 @@
               },
               "block_order": [
                 "text_xrnftG",
-                "text_JK9EP6",
+                "product_title_UdnYpY",
                 "price_tVjtKg",
                 "product_sale_info_L3yhdD"
               ]

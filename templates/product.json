@@ -286,7 +286,7 @@
                 "overlay_color": "#00000026",
                 "overlay_style": "solid",
                 "gradient_direction": "to top",
-                "padding-block-start": 0,
+                "padding-block-start": 10,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
                 "padding-inline-end": 0
@@ -336,7 +336,8 @@
                       "name": "t:names.icon",
                       "settings": {
                         "icon": "truck",
-                        "width": 16,
+                        "image_upload": "shopify://shop_images/shipping.svg",
+                        "width": 26,
                         "link": "",
                         "open_in_new_tab": false
                       },
@@ -346,7 +347,7 @@
                       "type": "text",
                       "name": "t:names.text",
                       "settings": {
-                        "text": "<p>Reliable shipping</p>",
+                        "text": "<p><a href=\"https://www.saintbernard.com/pages/free-shipping-v2\" title=\"https://www.saintbernard.com/pages/free-shipping-v2\"><span style=\"text-decoration:underline\">Free 2-Day Shipping</span></a> on Most Orders Over $199*</p>",
                         "width": "fit-content",
                         "max_width": "normal",
                         "alignment": "left",
@@ -418,7 +419,8 @@
                       "name": "t:names.icon",
                       "settings": {
                         "icon": "return",
-                        "width": 16,
+                        "image_upload": "shopify://shop_images/cashback.svg",
+                        "width": 26,
                         "link": "",
                         "open_in_new_tab": false
                       },
@@ -469,6 +471,14 @@
                 "custom_liquid": "{% render 'custom-product-description', product: product %}"
               },
               "blocks": {}
+            },
+            "product_pfid_block": {
+              "type": "custom-liquid",
+              "name": "Product PFID",
+              "settings": {
+                "custom_liquid": "{% render 'product-pfid', product: product %}"
+              },
+              "blocks": {}
             }
           },
           "block_order": [
@@ -476,7 +486,8 @@
             "variant_picker_R3rGDr",
             "buy_buttons_eYQEYi",
             "group_JbmQwr",
-            "text_aEtTtq"
+            "text_aEtTtq",
+            "product_pfid_block"
           ]
         }
       },

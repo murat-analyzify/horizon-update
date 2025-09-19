@@ -541,7 +541,22 @@
                       href="{{ item.url }}"
                       class="cart-items__title"
                     >
-                      {{- item.product.title -}}
+                      {% liquid
+                        assign clean_title = item.product.title
+                        if item.product.vendor and item.product.vendor != blank
+                          assign vendor_upper = item.product.vendor | upcase
+                          assign title_upper = item.product.title | upcase
+                          if title_upper contains vendor_upper
+                            assign vendor_length = vendor_upper.size
+                            assign title_start = title_upper | slice: 0, vendor_length
+                            if title_start == vendor_upper
+                              assign clean_title = item.product.title | slice: vendor_length, item.product.title.size
+                              assign clean_title = clean_title | strip
+                            endif
+                          endif
+                        endif
+                      %}
+                      {{- clean_title -}}
                     </a>
                   </p>
                   {% if item.product.vendor and block.settings.vendor %}

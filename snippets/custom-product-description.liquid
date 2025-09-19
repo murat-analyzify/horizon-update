@@ -1,14 +1,32 @@
 <!-- custom-product-description.liquid -->
 {% if product and product.description %}
   {% assign description = product.description %}
-  {% assign bold_sections = description | split: '<b>' %}
+  
+  {% comment %} Başındaki <br> etiketlerini temizle {% endcomment %}
+  {% assign cleaned_description = description %}
+  {% assign cleaned_description = cleaned_description | replace: '<br><br>', '<br>' %}
+  {% for i in (1..10) %}
+    {% if cleaned_description contains '<br>' %}
+      {% assign first_char_check = cleaned_description | slice: 0, 4 %}
+      {% if first_char_check == '<br>' %}
+        {% assign cleaned_description = cleaned_description | replace_first: '<br>', '' %}
+      {% else %}
+        {% break %}
+      {% endif %}
+    {% endif %}
+  {% endfor %}
+  
+  {% assign bold_sections = cleaned_description | split: '<b>' %}
   
   <div class="custom-product-description">
     <!-- İlk bölüm (bold öncesi) -->
     {% if bold_sections[0] and bold_sections[0] != '' %}
-      <div class="description-intro">
-        {{ bold_sections[0] | replace: '<br><br>', '' | replace: '<br>', '' }}
-      </div>
+      {% assign intro_content = bold_sections[0] | strip %}
+      {% if intro_content != '' %}
+        <div class="description-intro">
+          {{ intro_content }}
+        </div>
+      {% endif %}
     {% endif %}
     
     <!-- Bold bölümleri accordion olarak -->
@@ -18,7 +36,20 @@
           {% assign parts = section | split: '</b>' %}
           {% if parts.size >= 2 %}
             {% assign title = parts[0] | strip | replace: ':', '' %}
-            {% assign content = parts[1] | strip | replace: '<br><br>', '' | replace: '<br>', '<br>' %}
+            {% assign content = parts[1] | strip %}
+            
+            {% comment %} Content başındaki <br> etiketlerini temizle {% endcomment %}
+            {% assign content = content | replace: '<br><br>', '<br>' %}
+            {% for i in (1..10) %}
+              {% if content contains '<br>' %}
+                {% assign first_char_check = content | slice: 0, 4 %}
+                {% if first_char_check == '<br>' %}
+                  {% assign content = content | replace_first: '<br>', '' %}
+                {% else %}
+                  {% break %}
+                {% endif %}
+              {% endif %}
+            {% endfor %}
             
             {% if title != '' and content != '' %}
               <details class="accordion-item">
@@ -77,11 +108,10 @@
       color: #000;
       transition: none;
       margin: 0;
+      padding-top:24px;
+      padding-bottom:24px;
     }
     
-    .accordion-title:hover {
-      background: transparent;
-    }
     
     .accordion-icon {
       font-size: 1.25rem;
@@ -101,6 +131,8 @@
       background: transparent;
       line-height: 1.5;
       color: #333;
+      margin-bottom: 20px;
+      margin-top: -10px;
     }
     
     .accordion-content p {

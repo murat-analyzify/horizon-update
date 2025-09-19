@@ -5,7 +5,22 @@
   {% assign product_title = '<p>' | append: text | append: '</p>' %}
   {% render 'text', fallback_text: product_title, block: block %}
 {% elsif block.settings.product != blank %}
-  {% assign product_title = '<p>' | append: block.settings.product.title | append: '</p>' %}
+  {% liquid
+    assign clean_title = block.settings.product.title
+    if block.settings.product.vendor and block.settings.product.vendor != blank
+      assign vendor_upper = block.settings.product.vendor | upcase
+      assign title_upper = block.settings.product.title | upcase
+      if title_upper contains vendor_upper
+        assign vendor_length = vendor_upper.size
+        assign title_start = title_upper | slice: 0, vendor_length
+        if title_start == vendor_upper
+          assign clean_title = block.settings.product.title | slice: vendor_length, block.settings.product.title.size
+          assign clean_title = clean_title | strip
+        endif
+      endif
+    endif
+  %}
+  {% assign product_title = '<p>' | append: clean_title | append: '</p>' %}
   {% render 'text', fallback_text: product_title, block: block %}
 {% endif %}
 

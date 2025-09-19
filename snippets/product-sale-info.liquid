@@ -1,0 +1,52 @@
+{% comment %}
+  Renders product sale information
+
+  Accepts:
+  - product_variant: {Object} Product variant object or Line item variant object in case of cart page
+
+  Usage:
+  {% render 'product-sale-info',
+    product_variant: product.selected_or_first_available_variant
+  %}
+{% endcomment %}
+
+{%- liquid
+  assign rewardDollars = product_variant.price | times: 0.05
+  if product.compare_at_price != null
+    assign rewardDollars = product_variant.price | times: 0.025
+  endif
+  assign saleTermsText = ''
+  assign saleTermsAttribute = empty
+
+  assign final_sale = product_variant.price | times: 1.00
+  if final_sale > 0 and product_variant.compare_at_price != null
+    assign final_sale = final_sale | divided_by: product_variant.compare_at_price
+    assign final_sale = 1 | minus: final_sale | round: 2 | times: 100
+  endif
+-%}
+
+{% if product_variant.compare_at_price != null %}
+  {%- if final_sale >= 30 and final_sale < 50 -%}
+    {% capture saleTermsText %}{{ 'products.product.sale_info.store_credit_only' | t }}{% endcapture %}
+    {% capture saleTermsAttribute %}<input type="hidden" name="properties[Sale Info]" value="{{ 'products.product.sale_info.store_credit_only' | t }}">{% endcapture %}
+  {%- endif -%}
+  {%- if final_sale >= 50 -%}
+    {% capture saleTermsText %}{{ 'products.product.sale_info.no_returns' | t }}{% endcapture %}
+    {% capture saleTermsAttribute %}<input type="hidden" name="properties[Sale Info]" value="{{ 'products.product.sale_info.no_returns' | t }}">{% endcapture %}
+  {%- endif -%}
+{% endif %}
+
+{% if product_variant.available %}
+  {% comment %} {% unless request.page_type == 'cart' %}
+    <div class="sale-info">{{ saleTermsText }}</div>
+    {%- if saleTermsAttribute != blank -%}{{ saleTermsAttribute }}{%- endif -%}
+  {% endunless %} {% endcomment %}
+
+  {%- unless product_variant.product.gift_card? or product_variant.product.handle == 'e-gift-card' -%}
+    {% assign cashback_amount = rewardDollars | money %}
+    <div class="saint-bernard-rewards">
+      {{ 'products.product.cashback_amount' | t: cashback_amount: cashback_amount }}
+    </div>
+  {% endunless %}
+{% endif %}
+{% comment %} {% render 'discount-badge', product: product, variant_sale: section.settings.variant_sale, allproducts_sale: section.settings.allproducts_sale %} {% endcomment %}

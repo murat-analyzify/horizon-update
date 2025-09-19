@@ -6,7 +6,13 @@
   @param {boolean} [show_unit_price] - Whether to show the unit price
   @param {boolean} [show_sale_price_first] - Whether to show the sale price first
 {% enddoc %}
-
+{% stylesheet %}
+  .product-details.sticky-content--desktop .price {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #180405;
+  }
+{% endstylesheet %}
 {%- liquid
   assign show_unit_price = show_unit_price | default: false
   assign show_sale_price_first = show_sale_price_first | default: false

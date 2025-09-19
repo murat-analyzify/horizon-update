@@ -2453,7 +2453,7 @@ deferred-media[class] :is(.deferred-media__poster-button img, .deferred-media__p
 
 /* Quantity selector */
 .quantity-selector {
-  --quantity-selector-width: 124px;
+  --quantity-selector-width: 88px;
 
   display: flex;
   justify-content: space-between;
@@ -2462,7 +2462,7 @@ deferred-media[class] :is(.deferred-media__poster-button img, .deferred-media__p
   background-color: var(--color-input-background);
   border: var(--style-border-width-inputs) solid var(--color-input-border);
   border-radius: var(--style-border-radius-buttons-primary);
-  flex: 1 1 var(--quantity-selector-width);
+  /* flex: 1 1 var(--quantity-selector-width); */
   align-self: stretch;
   transition: background-color var(--animation-speed) var(--animation-easing);
 
@@ -2505,10 +2505,17 @@ deferred-media[class] :is(.deferred-media__poster-button img, .deferred-media__p
 }
 
 .quantity-selector svg {
-  width: var(--icon-size-xs);
-  height: var(--icon-size-xs);
+  width: var(--icon-size-2xs);
+  height: var(--icon-size-2xs);
 }
-
+button.button.quantity-minus.button-unstyled{
+  width: 24px;
+  height: 24px;
+}
+button.button.quantity-plus.button-unstyled{
+  width: 24px;
+  height: 24px;
+}
 :is(.quantity-minus, .quantity-plus):active .svg-wrapper {
   transform: scale(0.9);
 }
@@ -2522,6 +2529,7 @@ deferred-media[class] :is(.deferred-media__poster-button img, .deferred-media__p
   border-radius: var(--style-border-radius-buttons);
   color: var(--color-input-text);
   background-color: transparent;
+  min-width: 40px;
 }
 
 /* Chrome, Safari, Edge, Opera */
@@ -2533,6 +2541,13 @@ deferred-media[class] :is(.deferred-media__poster-button img, .deferred-media__p
 /* Firefox */
 .quantity-selector input[type='number'] {
   appearance: textfield;
+}
+
+/* Responsive adjustments for quantity selector */
+@media screen and (width < 750px) {
+  .quantity-selector {
+    --quantity-selector-width: 110px;
+  }
 }
 
 /* Pills (used in facets and predictive search) */
@@ -4023,9 +4038,22 @@ rte-formatter.spacing-style.text-block.text-block--AUVBxMVJSdXExOGVVR__text_9wJJ
 }
 rte-formatter.spacing-style.text-block.text-block--ATmw5MDdpcTUxUmxqd__text_JK9EP6.rte.rte p{
   font-size: 18px;
+  line-height: 120%!important;
+}
+.product-details.sticky-content--desktop .group-block-content.layout-panel-flex.layout-panel-flex--column.mobile-column{
+  gap:6px!important;
+}
+.product-price.text-block.text-block--align-left.custom-typography.custom-font-size.custom-color.text-left.custom.spacing-style{
+padding-top: 4px;
+}
+.product-details.sticky-content--desktop .group-block-content.layout-panel-flex.layout-panel-flex--column{
+  gap:10px!important;
 }
 .spacing-style.text-block.text-block--ASEdBZ2ZSK1dvK240W__text_xrnftG.h4.text-block--align-left p{
   font-size: 16px;
+}
+.product-sale-info-block.spacing-style{
+  padding-bottom: 0!important;
 }
 
 /* Header Icons */

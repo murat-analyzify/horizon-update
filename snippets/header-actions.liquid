@@ -211,27 +211,44 @@
 
   .header-actions__cart-icon {
     position: relative;
-    --cart-bubble-size: 20px;
-    --cart-bubble-top: 4.5px;
-    --cart-bubble-right: 2.5px;
+    --cart-bubble-size: 18px;
+    --cart-bubble-bottom: 4.5px;
+    --cart-bubble-left: 2.5px;
   }
   .header-actions__cart-icon .cart-bubble {
     position: absolute;
     width: var(--cart-bubble-size, 20px);
-    top: var(--cart-bubble-top);
-    right: var(--cart-bubble-right);
+    bottom: var(--cart-bubble-bottom);
+    left: var(--cart-bubble-left);
   }
-
+  span.cart-bubble__text-count {
+height:8px;
+  }
   .header-actions__cart-icon .cart-bubble__text,
   .cart-drawer__heading .cart-bubble__text {
     font-family: var(--font-paragraph--family);
     font-weight: var(--font-paragraph--weight);
   }
 
+  .header-actions__cart-icon .cart-bubble {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .header-actions__cart-icon .cart-bubble__text {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    margin: 0;
+    padding: 0;
+  }
+
   .header-actions__cart-icon.header-actions__cart-icon--has-cart svg {
     /* Create donut mask where the cart bubble sits */
     mask: radial-gradient(
-      calc(var(--cart-bubble-size) + 2px) at calc(100% - var(--cart-bubble-right)) var(--cart-bubble-top),
+      calc(var(--cart-bubble-size) + 2px) at var(--cart-bubble-left) calc(100% - var(--cart-bubble-bottom)),
       transparent 45.45%,
       white 45.45%,
       white 100%

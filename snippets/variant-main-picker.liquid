@@ -430,7 +430,7 @@
 
           >
             <legend>
-              {{ product_option.name | escape -}}
+              {{ product_option.name | escape -}}:
               <span class="variant-option__swatch-value">{{ product_option.selected_value }}</span>
             </legend>
             {%- for product_option_value in product_option.values -%}

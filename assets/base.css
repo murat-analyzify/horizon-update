@@ -3453,6 +3453,19 @@ slideshow-controls:has(.slideshow-controls__dots) {
     margin-inline: auto;
   }
 }
+
+/* Counter'ı resim altında ortala */
+slideshow-controls:not([controls-on-media])[pagination-position='center']:has(.slideshow-controls__counter) {
+  justify-content: center;
+  padding-top: var(--padding-md);
+
+}
+
+slideshow-controls:not([controls-on-media]) .slideshow-controls__counter {
+  margin-inline: 0;
+  background-color: white;
+  color: #5D5758;
+}
 div#ProductInformation-template--18704709320758__main{
   padding-left: 16px;
 }
@@ -4103,4 +4116,16 @@ padding-top: 4px;
 .header__icon span {
   margin-left: var(--margin-xs);
   font-size: var(--font-size--sm);
+}
+@media (max-width: 768px) {
+  .header-icons{
+    display: none!important;
+  }
+  div#ProductInformation-template--18704709320758__main {
+    margin-top: 10px;
+  }
+  .spacing-style.text-block.text-block--ASEdBZ2ZSK1dvK240W__text_xrnftG.h4.text-block--align-left p {
+    font-size: 16px!important;
+    font-weight: 700!important;
+  }
 }

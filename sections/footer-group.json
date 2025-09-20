@@ -119,8 +119,8 @@
         "overlay_color": "#00000026",
         "overlay_style": "solid",
         "gradient_direction": "to top",
-        "padding-block-start": 40,
-        "padding-block-end": 40
+        "padding-block-start": 34,
+        "padding-block-end": 34
       }
     },
     "section_b8iBbP": {
@@ -208,7 +208,7 @@
               "name": "t:names.menu",
               "settings": {
                 "menu": "my-account-v2",
-                "heading": "MY ACCOUNT",
+                "heading": "",
                 "menu_spacing": 0,
                 "show_as_accordion": true,
                 "accordion_icon": "plus",
@@ -300,7 +300,7 @@
               "name": "t:names.menu",
               "settings": {
                 "menu": "customer-support-v2",
-                "heading": "CUSTOMER SUPPORT",
+                "heading": "",
                 "menu_spacing": 0,
                 "show_as_accordion": true,
                 "accordion_icon": "plus",
@@ -392,7 +392,7 @@
               "name": "t:names.menu",
               "settings": {
                 "menu": "about-us-v2",
-                "heading": "ABOUT US",
+                "heading": "",
                 "menu_spacing": 0,
                 "show_as_accordion": true,
                 "accordion_icon": "plus",
@@ -458,7 +458,7 @@
               "name": "t:names.menu",
               "settings": {
                 "menu": "company-info-1",
-                "heading": "COMPANY INFO",
+                "heading": "",
                 "menu_spacing": 0,
                 "show_as_accordion": true,
                 "accordion_icon": "plus",

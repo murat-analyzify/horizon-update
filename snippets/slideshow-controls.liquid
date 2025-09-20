@@ -128,30 +128,7 @@
           {% endfor %}
         </div>
       </scroll-hint>
-    {% when 'counter' %}
-      <div class="slideshow-controls__counter">
-        <span ref="current">1</span><span class="slash">/</span>{{ item_count -}}
-      </div>
-    {% when 'dots' %}
-      <ol class="slideshow-controls__{{ style }}">
-        {% for i in (1..item_count) %}
-          <li>
-            <button
-              class="slideshow-control button button-unstyled"
-              style="animation-timeline: --slide-{{ forloop.index }}"
-              aria-label="{{ 'accessibility.slide_status' | t: index: forloop.index, length: forloop.length }}"
-              on:click="/select/{{ forloop.index0 }}"
-              ref="dots[]"
-              {% if forloop.first %}
-                aria-selected="true"
-              {% endif %}
-            >
-              {{ forloop.index }}
-            </button>
-          </li>
-        {% endfor %}
-      </ol>
-  {% endcase %}
+ 
 
   {% if show_arrows_separately == false and show_arrows and pagination_position != 'right' %}
     <div class="slideshow-controls__arrows">
@@ -170,3 +147,27 @@
     {%- render 'slideshow-arrow', action: 'next', icon_style: icon_style, shape: shape -%}
   </div>
 {% endif %}
+{% when 'counter' %}
+  <div class="slideshow-controls__counter">
+    <span ref="current">1</span><span class="slash">/</span>{{ item_count -}}
+  </div>
+{% when 'dots' %}
+  <ol class="slideshow-controls__{{ style }}">
+    {% for i in (1..item_count) %}
+      <li>
+        <button
+          class="slideshow-control button button-unstyled"
+          style="animation-timeline: --slide-{{ forloop.index }}"
+          aria-label="{{ 'accessibility.slide_status' | t: index: forloop.index, length: forloop.length }}"
+          on:click="/select/{{ forloop.index0 }}"
+          ref="dots[]"
+          {% if forloop.first %}
+            aria-selected="true"
+          {% endif %}
+        >
+          {{ forloop.index }}
+        </button>
+      </li>
+    {% endfor %}
+  </ol>
+{% endcase %}

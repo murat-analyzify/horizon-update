@@ -22,16 +22,13 @@
       </ul>
       {% if block.settings.contact_email %}
         <div class="company-info-block__contact-item">
-          <svg class="company-info-block__icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M4 4H20C21.1 4 22 4.9 22 6V18C22 19.1 21.1 20 20 20H4C2.9 20 2 19.1 2 18V6C2 4.9 2.9 4 4 4Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            <polyline points="22,6 12,13 2,6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
+          {% render 'icon-email' %}
           <a href="mailto:{{ block.settings.contact_email }}">{{ block.settings.contact_email }}</a>
         </div>
       {% endif %}
       {% if block.settings.contact_phone %}
         <div class="company-info-block__contact-item">
-          {% render 'icon-phone' %}
+          {% render 'icon-phone-new' %}
           <div class="company-info-block__phone">
             <a href="tel:{{ block.settings.contact_phone | replace: ' ', '' | replace: '(', '' | replace: ')', '' | replace: '-', '' }}">{{ block.settings.contact_phone }}</a>
             {% if block.settings.phone_hours %}
@@ -83,7 +80,7 @@
   .company-info-block__column {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 12px;
     flex: 0 0 auto;
   }
 
@@ -106,7 +103,8 @@
     margin: 0;
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: 12px;
+    margin-top:8px;
   }
 
   .company-info-block__links a {
@@ -199,7 +197,11 @@
     color:#180405!important;
   }
   
-
+@media (max-width: 768px) {
+  .company-info-block__phone {
+    align-items: flex-start;
+  }
+}
   @media (max-width: 480px) {
     .company-info-block__content {
       gap: 1.5rem;

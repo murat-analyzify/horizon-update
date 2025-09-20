@@ -1,8 +1,9 @@
 
 {% stylesheet %}
   .email-signup-block {
-    @media screen and (width < 750px) {
+    @media screen and (width < 768px) {
       width: 100%;
+      /* Remove global order, let natural flow work */
     }
   }
 
@@ -11,12 +12,54 @@
     flex-direction: column;
   }
 
+  /* Ensure proper mobile stacking in parent section */
+  @media screen and (width < 768px) {
+    .layout-panel-flex.mobile-column {
+      flex-direction: column;
+    }
+    
+    /* Text elements stay in natural order (text blocks come first) */
+    .layout-panel-flex.mobile-column [class*="text"] {
+      order: 0;
+    }
+    
+    /* Email signup comes after text */
+    .layout-panel-flex.mobile-column .email-signup-block {
+      order: 1;
+    }
+    
+    /* Images and other content appear after email signup */
+    .layout-panel-flex.mobile-column [class*="image"],
+    .layout-panel-flex.mobile-column [class*="media"] {
+      order: 2;
+    }
+    
+    /* Title font size for mobile */
+    .layout-panel-flex.mobile-column .text-block h2 {
+      font-size: 22px !important;
+    }
+    
+    /* Paragraph font size for mobile */
+    rte-formatter.spacing-style.text-block.text-block--ASU9vUkdsNnJBTmFoN__text_HQcjtq.paragraph.text-block--align-center.rtep {
+      font-size: 14px !important;
+      line-height:120% !important;
+    }
+  }
+
   .email-signup__input-group {
     position: relative;
     display: grid;
     grid-template-columns: 1fr auto;
     background-color: transparent;
     height: 48px;
+    
+    @media screen and (width < 768px) {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto auto;
+      height: auto;
+      gap: var(--gap-xs, 8px);
+      margin-top:20px;
+    }
   }
 /* 
   .email-signup__input-group:not(:has(.email-signup__button--integrated)) {
@@ -24,8 +67,9 @@
   } */
 
   .email-signup__input-group:not(:has(.email-signup__button--arrow)) {
-    @media screen and (width < 750px) {
+    @media screen and (width < 768px) {
       grid-template-columns: 1fr;
+      margin-bottom: var(--gap-sm, 16px); /* Add spacing below form on mobile */
     }
   }
 
@@ -35,14 +79,21 @@
     border-radius: var(--border-radius);
     border-style: solid;
     border-color: var(--color-input-border);
+    
+    @media screen and (width < 768px) {
+      grid-row: 1; /* Input birinci satırda */
+      height: 48px; /* Consistent height */
+    }
   }
 
   .email-signup__button {
     white-space: nowrap;
     padding: 0;
 
-    @media screen and (width < 750px) {
+    @media screen and (width < 768px) {
       width: 100%;
+      grid-row: 2; /* Buton ikinci satırda */
+      height: 48px; /* Consistent height */
     }
   }
 
@@ -103,8 +154,12 @@
     top: calc(var(--button-offset) + var(--border-width));
 
     @media screen and (width < 750px) {
-      width: fit-content;
+      position: static; /* Remove absolute positioning on mobile */
+      width: 100%;
+      height: 48px;
+      grid-row: 2;
     }
+  }
 
     &.email-signup__button--text {
       padding: 0 var(--padding-3xl);
@@ -153,6 +208,11 @@
     color: white;
     height: 100%;
     width: 156px;
+    
+    @media screen and (width < 750px) {
+      width: 100%;
+      height: 48px;
+    }
   }
 
   .email-signup__input:hover {

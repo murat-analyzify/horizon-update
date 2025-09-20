@@ -88,13 +88,11 @@
   transition: opacity 0.3s ease, max-height 0.3s ease;
 }
 
-/* İkona hover edilince görünür hale getir */
-.pickup-locations:has(.pickup-tooltip__icon:hover) .pickup-tooltip__text {
-  color: red;
-  opacity: 1;
-  max-height: 50px; /* yazının yüksekliğinden biraz büyük bir değer */
+@media (max-width: 768px) {
+  .pickup-locations {
+   margin-top:28px;
+  }
 }
-
 
 
 

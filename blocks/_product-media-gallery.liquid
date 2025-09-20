@@ -144,7 +144,7 @@
     assign variant_images = product.images | where: 'attached_to_variant?', true | map: 'src'
   endif
 
-  if block.settings.slideshow_controls_style == 'thumbnails'
+  if block.settings.slideshow_controls_style == 'thumbnails' or block.settings.slideshow_controls_style == 'counter'
     assign controls_on_media = false
   else
     assign controls_on_media = true

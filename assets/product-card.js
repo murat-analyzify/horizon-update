@@ -525,27 +525,39 @@ class ProductCard extends Component {
 
     const priceData = selectedSwatch.dataset.price;
     const comparePriceData = selectedSwatch.dataset.comparePrice;
+    const priceRaw = selectedSwatch.dataset.priceRaw;
+    const comparePriceRaw = selectedSwatch.dataset.comparePriceRaw;
+
 
     if (priceData) {
       // Update price display
       const priceElement = priceContainer.querySelector('.price');
-      const comparePriceElement = priceContainer.querySelector('.compare-at-price');
+      let comparePriceElement = priceContainer.querySelector('.compare-at-price');
 
       if (priceElement) {
         priceElement.textContent = priceData;
       }
 
-      // Handle compare at price (sale price)
-      if (comparePriceData && comparePriceData !== priceData) {
+      // Handle compare at price (sale price) using raw values for comparison
+      if (comparePriceRaw && priceRaw && parseFloat(comparePriceRaw) > parseFloat(priceRaw)) {
         if (comparePriceElement) {
-          comparePriceElement.textContent = comparePriceData;
+          comparePriceElement.textContent = comparePriceData || '';
           /** @type {HTMLElement} */ (comparePriceElement).style.display = '';
         } else {
           // Create compare price element if it doesn't exist
           const newComparePriceElement = document.createElement('s');
           newComparePriceElement.className = 'compare-at-price';
-          newComparePriceElement.textContent = comparePriceData;
-          priceContainer.insertBefore(newComparePriceElement, priceElement);
+          newComparePriceElement.textContent = comparePriceData || '';
+          
+          // Find the ref="priceContainer" div and insert before price element
+          const priceContainerDiv = priceContainer.querySelector('[ref="priceContainer"]') || priceContainer;
+          const targetPriceElement = priceContainerDiv.querySelector('.price');
+          
+          if (targetPriceElement) {
+            priceContainerDiv.insertBefore(newComparePriceElement, targetPriceElement);
+          } else {
+            priceContainerDiv.appendChild(newComparePriceElement);
+          }
         }
       } else {
         // Hide compare price if not on sale

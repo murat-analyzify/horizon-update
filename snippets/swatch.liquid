@@ -21,6 +21,11 @@
   elsif swatch.color
     assign swatch_value = 'rgb(' | append: swatch.color.rgb | append: ')'
   endif
+%}
+
+{% comment %}SWATCH DEBUG: show_variant_image={{ settings.show_variant_image }}, has_variant_image={{ variant_image != blank }}, has_swatch_image={{ swatch.image != blank }}, has_swatch_color={{ swatch.color != blank }}, final_value={{ swatch_value }}{% endcomment %}
+
+{% liquid
   assign classes =
   case mode
     when 'unscaled'

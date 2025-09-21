@@ -366,3 +366,22 @@
   "presets": []
 }
 {% endschema %}
+
+{% javascript %}
+  document.addEventListener('DOMContentLoaded', function() {
+    // Tüm brand linklerini bul
+    const brandLinks = document.querySelectorAll('a[href*="/collections/brand-"]');
+    
+    brandLinks.forEach(function(link) {
+      const currentHref = link.getAttribute('href');
+      if (currentHref) {
+        // Mevcut href'den vendor adını çıkar
+        const vendor = decodeURIComponent(currentHref.replace('/collections/brand-', ''));
+        // Vendor adını küçük harfe çevir ve boşlukları tire ile değiştir
+        const formattedVendor = vendor.toLowerCase().replace(/\s+/g, '-');
+        const collectionUrl = `/collections/brand-${formattedVendor}`;
+        link.href = collectionUrl;
+      }
+    });
+  });
+{% endjavascript %}

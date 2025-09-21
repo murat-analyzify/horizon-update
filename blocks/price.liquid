@@ -17,7 +17,6 @@
   .installments:not(:has(.shopify-payment-terms)) {
     display: none;
   }
-
   .discount-badge {
     background-color: #000;
     color: #fff;
@@ -25,9 +24,17 @@
     font-size: 0.875rem;
     font-weight: 600;
     margin-left: 0.5rem;
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     vertical-align: middle;
-  }
+  height: 18px;
+  padding-top: 6px;
+}
+.product-card__price.text-block.paragraph .discount-badge{
+  margin-bottom:6px;
+}
+
 {% endstylesheet %}
 
 {% liquid

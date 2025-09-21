@@ -95,9 +95,15 @@
 
   .product-card__price {
     margin: 0;
-    font-size: 0.875rem;
-    font-weight: 500;
-    color: #180405;
+    text-align: center;
+  }
+
+  .product-card__price [ref="priceContainer"] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
   }
 
   /* Product card swatches */
@@ -106,7 +112,7 @@
     gap: 0.5rem;
     justify-content: center;
     align-items: center;
-    margin-top: 0.875rem;
+    margin-top: 0.5rem;
     flex-wrap: wrap;
     /* Removed all transitions and transforms to prevent DOM changes */
   }
@@ -129,10 +135,12 @@
     height: 100%;
     border-radius: 0;
     display: block;
-    background-size: cover;
-    background-position: center;
+    background-size: cover !important;
+    background-position: center !important;
     background-repeat: no-repeat;
-    border:none;
+    border: none;
+    --swatch-width: 100% !important;
+    --swatch-height: 100% !important;
   }
 
   .product-card__swatch--active {
@@ -272,16 +280,17 @@
         <h3 class="product-card__title">{{ clean_title }}</h3>
         
     
-        <div class="product-card__price">
-          {% if target_variant %}
-            {% render 'price', product_resource: target_variant, show_unit_price: false %}
+        <div class="product-card__price text-block paragraph">
+          {% assign price_variant = target_variant | default: product.selected_or_first_available_variant | default: product.variants.first %}
+          {% if price_variant %}
+            {% render 'price', product_resource: price_variant, show_unit_price: false, show_sale_price_first: false %}
           {% else %}
-            {% render 'price', product_resource: product, show_unit_price: false %}
+            {% render 'price', product_resource: product, show_unit_price: false, show_sale_price_first: false %}
           {% endif %}
         </div>
 
         {% comment %} Color Swatches for product variants {% endcomment %}
-        {% if product.variants.size > 1 and product.images.size > 1 %}
+        {% if product.variants.size > 1 %}
           {% assign color_option = null %}
           {% for option in product.options_with_values %}
             {% assign option_name_lower = option.name | downcase %}
@@ -291,19 +300,40 @@
             {% endif %}
           {% endfor %}
 
-           {% if color_option and color_option.values.size > 1 %}
-             <div class="product-card__swatches" data-product-id="{{ product.id }}" data-active-variant-id="{{ target_variant.id | default: product.selected_or_first_available_variant.id }}">
-               {% for color_value in color_option.values limit: 4 %}
-                 {% assign color_variant = null %}
-                 {% for variant_check in product.variants %}
-                   {% assign color_position = color_option.position | minus: 1 %}
-                   {% if variant_check.options[color_position] == color_value %}
-                     {% assign color_variant = variant_check %}
-                     {% break %}
-                   {% endif %}
-                 {% endfor %}
+          {% if color_option and color_option.values.size > 1 %}
+            <div class="product-card__swatches" data-product-id="{{ product.id }}" data-active-variant-id="{{ target_variant.id | default: product.selected_or_first_available_variant.id }}">
+              {% for color_value in color_option.values %}
+                {% assign color_variant = null %}
+                {% assign has_available_variant = false %}
+                {% assign color_position = color_option.position | minus: 1 %}
+                
+                {% comment %} Find featured image variant and check for availability {% endcomment %}
+                {% assign featured_variant = null %}
+                {% assign available_variant_for_color = null %}
+                
+                {% for variant_check in product.variants %}
+                  {% if variant_check.options[color_position] == color_value %}
+                    {% comment %} Store featured image variant {% endcomment %}
+                    {% if variant_check.featured_image and featured_variant == null %}
+                      {% assign featured_variant = variant_check %}
+                    {% endif %}
+                    {% comment %} Find first available variant for this color (smallest size first) {% endcomment %}
+                    {% if variant_check.available and available_variant_for_color == null %}
+                      {% assign available_variant_for_color = variant_check %}
+                      {% assign has_available_variant = true %}
+                    {% endif %}
+                  {% endif %}
+                {% endfor %}
+                
+                {% comment %} Use available variant if it has featured image, otherwise use featured variant {% endcomment %}
+                {% if available_variant_for_color and available_variant_for_color.featured_image %}
+                  {% assign color_variant = available_variant_for_color %}
+                {% elsif featured_variant %}
+                  {% assign color_variant = featured_variant %}
+                {% endif %}
 
-                 {% if color_variant and color_variant.featured_image %}
+                {% if color_variant and has_available_variant %}
+                  {% comment %}DEBUG_VARIANT: Color={{ color_value }}, Variant_ID={{ color_variant.id }}, Price={{ color_variant.price }}, Compare={{ color_variant.compare_at_price }}, Has_Featured_Image={{ color_variant.featured_image != blank }}, Any_Size_Available={{ has_available_variant }}{% endcomment %}
                   {% comment %} Check if this is the active variant color {% endcomment %}
                   {% assign is_active_color = false %}
                   {% if target_variant %}
@@ -315,35 +345,39 @@
                     {% assign is_active_color = true %}
                   {% endif %}
 
-                   <label 
-                     class="product-card__swatch{% if is_active_color %} product-card__swatch--active{% endif %}"
-                     data-media-id="{{ color_variant.featured_image.id }}"
-                     data-variant-id="{{ color_variant.id }}"
-                     data-image-url="{{ color_variant.featured_image | image_url: width: 500 }}"
-                     data-color="{{ color_value | escape }}"
-                     data-price="{{ color_variant.price | money }}"
-                     data-compare-price="{{ color_variant.compare_at_price | money }}"
-                     title="{{ color_value }}"
-                     on:click="/selectVariant/{{ color_variant.featured_image.id }}"
-                   >
-                     <input
-                       type="radio"
-                       name="color-{{ product.id }}"
-                       value="{{ color_value | escape }}"
-                       data-option-media-id="{{ color_variant.featured_image.id }}"
-                       data-variant-id="{{ color_variant.id }}"
-                       {% if is_active_color %}checked{% endif %}
-                       style="display: none;"
-                     >
-                     {% render 'swatch', 
-                       swatch: color_variant.metafields.custom.swatch, 
-                       variant_image: color_variant.featured_image 
-                     %}
-                   </label>
-                 {% endif %}
-               {% endfor %}
-             </div>
-           {% endif %}
+                  <label 
+                    class="product-card__swatch{% if is_active_color %} product-card__swatch--active{% endif %}"
+                    data-media-id="{{ color_variant.featured_image.id }}"
+                    data-variant-id="{{ color_variant.id }}"
+                    data-image-url="{{ color_variant.featured_image | image_url: width: 500 }}"
+                    data-color="{{ color_value | escape }}"
+                    data-price="{{ color_variant.price | money }}"
+                    data-compare-price="{{ color_variant.compare_at_price | money }}"
+                    data-price-raw="{{ color_variant.price }}"
+                    data-compare-price-raw="{{ color_variant.compare_at_price }}"
+                    title="{{ color_value }}"
+                    on:click="/selectVariant/{{ color_variant.featured_image.id }}"
+                  >
+                    <input
+                      type="radio"
+                      name="color-{{ product.id }}"
+                      value="{{ color_value | escape }}"
+                      data-option-media-id="{{ color_variant.featured_image.id }}"
+                      data-variant-id="{{ color_variant.id }}"
+                      {% if is_active_color %}checked{% endif %}
+                      style="display: none;"
+                    >
+                    {% comment %}DEBUG: Color variant: {{ color_value }}, Has featured_image: {{ color_variant.featured_image != blank }}, Show variant image: {{ settings.show_variant_image }}{% endcomment %}
+                    {% render 'swatch', 
+                      swatch: color_variant.metafields.custom.swatch, 
+                      variant_image: color_variant.featured_image,
+                      show_variant_image: settings.show_variant_image
+                    %}
+                  </label>
+                {% endif %}
+              {% endfor %}
+            </div>
+          {% endif %}
         {% endif %}
       </div>
     {% endif %}

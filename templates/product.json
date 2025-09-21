@@ -107,11 +107,11 @@
                 "text_xrnftG": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>{{ closest.product.vendor }}</p>",
+                        "text": "<p><a href=\"/collections/brand-{{ closest.product.vendor }}\">{{ closest.product.vendor }}</a></p>",
                     "width": "100%",
                     "max_width": "normal",
                     "alignment": "left",
-                    "type_preset": "h4",
+                    "type_preset": "rte",
                     "font": "var(--font-heading--family)",
                     "font_size": "",
                     "line_height": "normal",

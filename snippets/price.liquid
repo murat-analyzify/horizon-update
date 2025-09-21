@@ -6,91 +6,70 @@
   @param {boolean} [show_unit_price] - Whether to show the unit price
   @param {boolean} [show_sale_price_first] - Whether to show the sale price first
 {% enddoc %}
-{% stylesheet %}
-  .product-details.sticky-content--desktop .price {
-    font-size: 1rem;
-    font-weight: 600;
-    color: #180405;
-  }
-{% endstylesheet %}
+
 {%- liquid
   assign show_unit_price = show_unit_price | default: false
   assign show_sale_price_first = show_sale_price_first | default: false
   
-  # If product_resource is a variant, use it directly; otherwise use the product's selected variant
-  if product_resource.price
+  # Check if product_resource is already a variant or a product
+  # If product_resource has a price property directly, it's a variant
+  # If it has variants property, it's a product
+  if product_resource.variants == blank and product_resource.price != blank
+    # product_resource is a variant
     assign selected_variant = product_resource
   else
+    # product_resource is a product
     assign selected_variant = product_resource.selected_or_first_available_variant
   endif
   
-  assign price = selected_variant.price
-  assign compare_at_price = selected_variant.compare_at_price
-  
-  # Store raw numeric values for comparison
-  assign raw_price = selected_variant.price
-  assign raw_compare_at_price = selected_variant.compare_at_price
+  # Store raw prices for comparison
+  assign price_raw = selected_variant.price
+  assign compare_at_price_raw = selected_variant.compare_at_price
 
   if product_resource == blank and request.design_mode
-    assign price = 1999
-    assign raw_price = 1999
-  endif
-
-  # Calculate discount percentage before money filters are applied
-  assign discount_percentage = 0
-  if raw_compare_at_price > raw_price and raw_compare_at_price > 0
-    assign discount_amount = raw_compare_at_price | minus: raw_price
-    assign discount_percentage = discount_amount | times: 100 | divided_by: raw_compare_at_price
-  endif
-
-  # Determine the product handle for currency code checks
-  if product_resource.price
-    # If product_resource is a variant, get the product handle from its product
-    assign product_handle = selected_variant.product.handle
-  else
-    # If product_resource is a product, use its handle
-    assign product_handle = product_resource.handle
+    assign price_raw = 1999
   endif
 
   # Checks if product handle matches the closest product's handle (i.e. product page)
   # and if the currency code is enabled for product pages
-  if product_handle == closest.product.handle and settings.currency_code_enabled_product_pages
-    assign price = price | money_with_currency
-    assign compare_at_price = compare_at_price | money_with_currency
+  if product.handle == closest.product.handle and settings.currency_code_enabled_product_pages
+    assign price = price_raw | money_with_currency
+    assign compare_at_price = compare_at_price_raw | money_with_currency
 
     # Checks if product handle does not match the closest product's handle (i.e. product card)
     # and if the currency code is enabled for product cards
-  elsif product_handle != closest.product.handle and settings.currency_code_enabled_product_cards
-    assign price = price | money_with_currency
-    assign compare_at_price = compare_at_price | money_with_currency
+  elsif product.handle != closest.product.handle and settings.currency_code_enabled_product_cards
+    assign price = price_raw | money_with_currency
+    assign compare_at_price = compare_at_price_raw | money_with_currency
 
   else
-    assign price = price | money
-    assign compare_at_price = compare_at_price | money
+    assign price = price_raw | money
+    assign compare_at_price = compare_at_price_raw | money
   endif
 -%}
 
 <div ref="priceContainer">
-  {% if show_sale_price_first == false and raw_compare_at_price > raw_price %}
+  {% if show_sale_price_first == false and compare_at_price_raw and compare_at_price_raw > price_raw %}
     <s class="compare-at-price">{{ compare_at_price }}</s>
   {% endif %}
-
 
   <span class="price">{{ price | default: '&nbsp;' }}</span>
 
-
-  {% if show_sale_price_first == true and raw_compare_at_price > raw_price %}
+  {% if show_sale_price_first == true and compare_at_price_raw and compare_at_price_raw > price_raw %}
     <s class="compare-at-price">{{ compare_at_price }}</s>
   {% endif %}
-  {% if discount_percentage > 0 %}
+
+  {%- if compare_at_price_raw and compare_at_price_raw > price_raw -%}
+    {%- assign discount_amount = compare_at_price_raw | minus: price_raw -%}
+    {%- assign discount_percentage = discount_amount | times: 100.0 | divided_by: compare_at_price_raw | round -%}
     <span class="discount-badge">-{{ discount_percentage }}%</span>
-  {% endif %}
+  {%- endif -%}
 
   {%- if selected_variant.unit_price and show_unit_price %}
     {%- liquid
-      if product_handle == closest.product.handle and settings.currency_code_enabled_product_pages
+      if product.handle == closest.product.handle and settings.currency_code_enabled_product_pages
         assign unit_price = selected_variant.unit_price | money_with_currency
-      elsif product_handle != closest.product.handle and settings.currency_code_enabled_product_cards
+      elsif product.handle != closest.product.handle and settings.currency_code_enabled_product_cards
         assign unit_price = selected_variant.unit_price | money_with_currency
       else
         assign unit_price = selected_variant.unit_price | money

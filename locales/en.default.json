@@ -70,6 +70,7 @@
       "one": "See {{ count }} item",
       "other": "See {{ count }} items"
     },
+
     "show_filters": "Filter",
     "show_less": "Show less",
     "show_more": "Show more",
@@ -84,6 +85,10 @@
     "sign_up": "Sign up",
     "submit": "Submit",
     "view_store_information": "View store information"
+  },
+  "sale_info": {
+    "no_returns": "Final sale. No returns.",
+    "store_credit_only": "No refunds. Store credit only."
   },
   "blocks": {
     "contact_form": {

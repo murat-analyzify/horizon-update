@@ -4140,5 +4140,11 @@ rte-formatter.spacing-style.text-block.text-block--ASEdBZ2ZSK1dvK240W__text_xrnf
 div#shopify-block-AOHErRmpBaXhIaWNVM__product_sale_info_L3yhdD{
   margin-top: 4px;
 }
-
-
+@media (max-width: 768px) {
+#shopify-section-template--18704709189686__section .spacing-style.layout-panel-flex.layout-panel-flex--column.section-content-wrapper.mobile-column{
+padding:0!important;
+}
+#shopify-section-template--18704709189686__section h1{
+  font-size: 22px!important;
+}
+}

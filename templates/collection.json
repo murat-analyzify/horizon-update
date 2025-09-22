@@ -89,36 +89,25 @@
           },
           "blocks": {}
         },
-        "text_9wJJzK": {
-          "type": "text",
-          "name": "t:names.text",
+        "text_truncate_7BzA99": {
+          "type": "_text-truncate",
+          "name": "Metin Kısaltma",
           "settings": {
             "text": "{{ closest.collection.description }}",
-            "width": "100%",
-            "max_width": "none",
-            "alignment": "center",
-            "type_preset": "rte",
-            "font": "var(--font-body--family)",
-            "font_size": "1rem",
-            "line_height": "normal",
-            "letter_spacing": "normal",
-            "case": "none",
-            "wrap": "pretty",
-            "color": "var(--color-foreground)",
-            "background": false,
-            "background_color": "#00000026",
-            "corner_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
+            "max_lines": 3,
+            "text_alignment": "left",
+            "font_size": "0.875rem",
+            "line_height": "110%",
+            "text_color": "#000000",
+            "read_more_text": "Read More",
+            "read_less_text": "Read Less"
           },
           "blocks": {}
         }
       },
       "block_order": [
         "text_tqQTNE",
-        "text_9wJJzK"
+        "text_truncate_7BzA99"
       ],
       "name": "Heading",
       "settings": {
@@ -145,8 +134,8 @@
         "overlay_color": "#00000026",
         "overlay_style": "solid",
         "gradient_direction": "to top",
-        "padding-block-start": 48,
-        "padding-block-end": 48
+        "padding-block-start": 0,
+        "padding-block-end": 0
       }
     },
     "main": {

@@ -19,6 +19,46 @@ body {
   --hover-shadow-color: var(--color-shadow);
   --hover-transition-duration: 0.25s;
   --hover-transition-timing: ease-out;
+
+  /* Color filter variables */
+  --colorfilter--animal-print: #9C8A70;
+  --colorfilter--beige: #F5F5DC;
+  --colorfilter--black: #000000;
+  --colorfilter--blue: #0000FF;
+  --colorfilter--bronze: #CD7F32;
+  --colorfilter--brown: #8B4513;
+  --colorfilter--burgundy: #800020;
+  --colorfilter--clear: #FFFFFF00;
+  --colorfilter--coral: #FF7F50;
+  --colorfilter--cream: #FFFDD0;
+  --colorfilter--gold: #FFD700;
+  --colorfilter--gray: #808080;
+  --colorfilter--green: #008000;
+  --colorfilter--grey: #808080;
+  --colorfilter--ivory: #FFFFF0;
+  --colorfilter--khaki: #C3B091;
+  --colorfilter--lilac: #C8A2C8;
+  --colorfilter--lime: #BFFF00;
+  --colorfilter--mare: #4B3621;
+  --colorfilter--metallic: #A8A9AD;
+  --colorfilter--multi: linear-gradient(135deg, #FF69B4, #FF8C00, #FFD700, #32CD32, #1E90FF, #8A2BE2);
+  --colorfilter--natural: #E4D5B7;
+  --colorfilter--navy: #000080;
+  --colorfilter--nude: #E3BC9A;
+  --colorfilter--orange: #FFA500;
+  --colorfilter--pink: #FFC0CB;
+  --colorfilter--plaid: #B22222;
+  --colorfilter--poppy: #E4002B;
+  --colorfilter--print: #999999;
+  --colorfilter--purple: #800080;
+  --colorfilter--red: #FF0000;
+  --colorfilter--silver: #C0C0C0;
+  --colorfilter--tan: #D2B48C;
+  --colorfilter--taupe: #483C32;
+  --colorfilter--teal: #008080;
+  --colorfilter--turquoise: #40E0D0;
+  --colorfilter--white: #FFFFFF;
+  --colorfilter--yellow: #FFFF00;
 }
 
 html {
@@ -2343,6 +2383,8 @@ deferred-media[class] :is(.deferred-media__poster-button img, .deferred-media__p
 
   &:has(.checkbox__input:checked) {
     --checkbox-path-opacity: 1;
+    --checkbox-checked-font-weight: bold;
+    --checkbox-checked-color: #000000;
   }
 
   &:has(.checkbox__input:disabled) {

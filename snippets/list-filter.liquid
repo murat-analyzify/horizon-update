@@ -409,8 +409,11 @@
   >    
 
   <summary class="facets__summary" style="display:flex; align-items:start;">
-    <span class="facets__label">{{ filter.label }}</span>
-
+    {% if filter.label contains 'Color' %}
+      <p class="facets__label">{{ filter.label }}</p>
+    {% else %}
+      <span class="facets__label">{{ filter.label }}</span>
+    {% endif %}
     <div class="facets__status-wrapper">
       {% unless filter.param_name == 'filter.p.m.custom.hierarchy_paths' %}
         {% if is_swatch %}
@@ -686,6 +689,23 @@
                       </label>
                     </label>
                   </fieldset>
+                {% elsif filter.label contains 'Color' %}
+                  {% liquid
+                    assign color_name = value.label | downcase | replace: ' ', '-'
+                    assign color_var = '--colorfilter--' | append: color_name
+                  %}
+                  {% render 'checkbox',
+                    name: value.param_name,
+                    value: value.value,
+                    label: value.label,
+                    checked: value.active,
+                    id: input_id,
+                    disabled: is_disabled,
+                    inputRef: 'facetInputs[]',
+                    events: 'on:pointerenter="/prefetchPage" on:pointerleave="/cancelPrefetchPage"',
+                    autofocus: autofocus,
+                    color_swatch: color_var
+                  %}
                 {% else %}
                   {% if should_use_pills %}
                     <div

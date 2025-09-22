@@ -43,8 +43,16 @@
       ref="{{ labelRef }}"
     {% endif %}
     role="checkbox"
+    {% if color_swatch != blank %}
+      style="align-items: center;"
+    {% endif %}
   >
-    {{ 'icon-checkmark.svg' | inline_asset_content }}
-    <span class="checkbox__label-text">{{- label -}}</span>
+    {% unless color_swatch != blank %}
+      {{ 'icon-checkmark.svg' | inline_asset_content }}
+    {% endunless %}
+    {% if color_swatch != blank %}
+      <div style="width: 12px; height: 12px; background: var({{ color_swatch }}); margin-right: 6px; flex-shrink: 0; border-radius: 2px;"></div>
+    {% endif %}
+    <span class="checkbox__label-text" {% if color_swatch != blank %}style="font-weight: var(--checkbox-checked-font-weight, normal); color: var(--checkbox-checked-color, inherit); margin-top: 4px;"{% endif %}>{{- label -}}</span>
   </label>
 </div>

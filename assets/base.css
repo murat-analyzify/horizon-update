@@ -3009,7 +3009,7 @@ fly-to-cart {
   padding: 0 6px;
   background-color: rgb(from var(--color-foreground) r g b / 10%);
   color: var(--color-foreground);
-  align-items: center;
+  align-items: baseline;
   justify-content: center;
 }
 

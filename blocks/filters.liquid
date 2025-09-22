@@ -772,12 +772,14 @@
             class="facets__form"
             ref="facetsForm"
           >
-            {% render 'filter-remove-buttons',
-              filters: filters,
-              results_url: results_url,
-              show_filter_label: block.settings.show_filter_label,
-              should_show_clear_all: true
-            %}
+            {% unless block.settings.filter_style == 'horizontal' %}
+              {% render 'filter-remove-buttons',
+                filters: filters,
+                results_url: results_url,
+                show_filter_label: block.settings.show_filter_label,
+                should_show_clear_all: true
+              %}
+            {% endunless %}
 
             {% if block.settings.enable_filtering %}
               {% assign total_active_values = 0 %}
@@ -833,17 +835,27 @@
                     more-attributes: more_attributes,
                     minimum-items: 2
                   %}
+                  
+                  {% comment %} Remove buttons for horizontal filters {% endcomment %}
+                  {% render 'filter-remove-buttons',
+                    filters: filters,
+                    results_url: results_url,
+                    show_filter_label: block.settings.show_filter_label,
+                    should_show_clear_all: true
+                  %}
                 {% else %}
                   {{ rendered_filters }}
                 {% endif %}
               </div>
 
-              {% render 'facets-actions',
-                results_url: results_url,
-                is_active: is_active,
-                products_count: products_count,
-                should_show_clear_all: should_show_vertical_clear_all
-              %}
+              {% unless block.settings.filter_style == 'horizontal' %}
+                {% render 'facets-actions',
+                  results_url: results_url,
+                  is_active: is_active,
+                  products_count: products_count,
+                  should_show_clear_all: should_show_vertical_clear_all
+                %}
+              {% endunless %}
             {% endif %}
             {% if block.settings.filter_style == 'horizontal' %}
               <div class="products-count-wrapper">

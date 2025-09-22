@@ -2387,6 +2387,12 @@ deferred-media[class] :is(.deferred-media__poster-button img, .deferred-media__p
     --checkbox-checked-color: #000000;
   }
 
+  /* Color swatch için seçili durumda siyah border - renk ile border arasında beyaz boşluk */
+  &:has(.checkbox__input:checked) .checkbox__label div[style*="background: var("] {
+    box-shadow: 0 0 0 2px #ffffff, 0 0 0 3px #000000 !important;
+    border-radius: 0 !important;
+  }
+
   &:has(.checkbox__input:disabled) {
     --checkbox-cursor: not-allowed;
   }

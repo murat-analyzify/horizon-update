@@ -27,12 +27,12 @@
 
 {% if product_variant.compare_at_price != null %}
   {%- if final_sale >= 30 and final_sale < 50 -%}
-    {% capture saleTermsText %}{{ 'products.product.sale_info.store_credit_only' | t }}{% endcapture %}
-    {% capture saleTermsAttribute %}<input type="hidden" name="properties[Sale Info]" value="{{ 'products.product.sale_info.store_credit_only' | t }}">{% endcapture %}
+    {% capture saleTermsText %}{{ 'sale_info.store_credit_only' | t }}{% endcapture %}
+    {% capture saleTermsAttribute %}<input type="hidden" name="properties[Sale Info]" value="{{ 'sale_info.store_credit_only' | t }}">{% endcapture %}
   {%- endif -%}
   {%- if final_sale >= 50 -%}
-    {% capture saleTermsText %}{{ 'products.product.sale_info.no_returns' | t }}{% endcapture %}
-    {% capture saleTermsAttribute %}<input type="hidden" name="properties[Sale Info]" value="{{ 'products.product.sale_info.no_returns' | t }}">{% endcapture %}
+    {% capture saleTermsText %}{{ 'sale_info.no_returns' | t }}{% endcapture %}
+    {% capture saleTermsAttribute %}<input type="hidden" name="properties[Sale Info]" value="{{ 'sale_info.no_returns' | t }}">{% endcapture %}
   {%- endif -%}
 {% endif %}
 

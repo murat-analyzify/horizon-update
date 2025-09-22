@@ -106,6 +106,7 @@
     flex-wrap: wrap;
   }
 
+
   /* Product card swatches */
   .product-card__swatches {
     display: flex;
@@ -187,6 +188,26 @@
   endif
 
   assign target_variant = variant | default: product.selected_or_first_available_variant
+  
+  # If color_filter_group is provided, try to find matching variant by simple_color
+  if color_filter_group and variant == null
+    for check_variant in product.variants
+      if check_variant.metafields.sbs.simple_color == color_filter_group and check_variant.available and check_variant.inventory_quantity > 0
+        assign target_variant = check_variant
+        break
+      endif
+    endfor
+    
+    # If no exact match with stock found, try without inventory_quantity check (fallback for track_inventory = false)
+    if target_variant == null or target_variant.id == blank
+      for check_variant in product.variants
+        if check_variant.metafields.sbs.simple_color == color_filter_group and check_variant.available
+          assign target_variant = check_variant
+          break
+        endif
+      endfor
+    endif
+  endif
   assign product_card_id = 'product-card-link-' | append: product.id
   assign product_card_gap_value = product_card_gap | default: 16
 
@@ -289,6 +310,7 @@
           {% endif %}
         </div>
 
+
         {% comment %} Color Swatches for product variants {% endcomment %}
         {% if product.variants.size > 1 %}
           {% assign color_option = null %}
@@ -341,11 +363,36 @@
                   {% comment %}DEBUG_VARIANT: Color={{ color_value }}, Variant_ID={{ color_variant.id }}, Price={{ color_variant.price }}, Compare={{ color_variant.compare_at_price }}, Has_Featured_Image={{ color_variant.featured_image != blank }}, Any_Size_Available={{ has_available_variant }}{% endcomment %}
                   {% comment %} Check if this is the active variant color {% endcomment %}
                   {% assign is_active_color = false %}
-                  {% if target_variant %}
+                  
+                  {% comment %} First priority: Check if color filter group matches variant's simple_color and has stock {% endcomment %}
+                  {% assign color_filter_has_stock = false %}
+                  {% if color_filter_group %}
+                    {% for stock_check_variant in product.variants %}
+                      {% if stock_check_variant.metafields.sbs.simple_color == color_filter_group and stock_check_variant.available and stock_check_variant.inventory_quantity > 0 %}
+                        {% assign color_filter_has_stock = true %}
+                        {% break %}
+                      {% endif %}
+                    {% endfor %}
+                    {% comment %} Fallback for track_inventory = false {% endcomment %}
+                    {% unless color_filter_has_stock %}
+                      {% for stock_check_variant in product.variants %}
+                        {% if stock_check_variant.metafields.sbs.simple_color == color_filter_group and stock_check_variant.available %}
+                          {% assign color_filter_has_stock = true %}
+                          {% break %}
+                        {% endif %}
+                      {% endfor %}
+                    {% endunless %}
+                  {% endif %}
+                  
+                  {% if color_filter_group and color_variant.metafields.sbs.simple_color == color_filter_group and color_filter_has_stock %}
+                    {% assign is_active_color = true %}
+                  {% comment %} Second priority: Check target_variant {% endcomment %}
+                  {% elsif target_variant %}
                     {% assign current_color = target_variant.options[color_position] %}
                     {% if current_color == color_value %}
                       {% assign is_active_color = true %}
                     {% endif %}
+                  {% comment %} Third priority: Default to first swatch {% endcomment %}
                   {% elsif swatch_count == 0 %}
                     {% assign is_active_color = true %}
                   {% endif %}

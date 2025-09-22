@@ -1,51 +1,51 @@
 {% stylesheet %}
   .main-collection-grid {
     grid-column: var(--grid-column--mobile);
-    @media screen and (width >= 750px) {
+    @media screen and (width > = 750px) {
       grid-column: var(--grid-column--desktop);
     }
   }
 
   .collection-wrapper {
-    @media screen and (width >= 750px) {
-      grid-template-columns: 1fr repeat(var(--centered-column-number), minmax(0, calc((var(--page-width) - var(--page-margin) * 2) / var(--centered-column-number)))) 1fr;
-    }
+  @media screen and (width > = 750px) {
+    grid-template-columns: 1fr repeat(var(--centered-column-number), minmax(0, calc((var(--page-width) - var(--page-margin) * 2) / var(--centered-column-number)))) 1fr;
   }
+}
 
-  .collection-wrapper:has(.facets-block-wrapper--full-width),
-  .collection-wrapper:has(.collection-wrapper--full-width) {
-    @media screen and (width >= 750px) {
-      grid-column: 1 / -1;
-      grid-template-columns: minmax(var(--page-margin), 1fr) repeat(var(--centered-column-number), minmax(0, calc((var(--page-width) - var(--page-margin) * 2) / var(--centered-column-number)))) minmax(var(--page-margin), 1fr);
-    }
-  }
+.collection-wrapper:has(.facets-block-wrapper--full-width),
+.collection-wrapper:has(.collection-wrapper--full-width) {
+@media screen and (width > = 750px) {
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(var(--page-margin), 1fr) repeat(var(--centered-column-number), minmax(0, calc((var(--page-width) - var(--page-margin) * 2) / var(--centered-column-number)))) minmax(var(--page-margin), 1fr);
+}
+}
 
-  .collection-wrapper:has(.facets--vertical) .main-collection-grid {
-    @media screen and (width >= 750px) {
-      grid-column: var(--facets-vertical-col-width) / var(--full-width-column-number);
-    }
-  }
+.collection-wrapper:has(.facets--vertical) .main-collection-grid {
+@media screen and (width > = 750px) {
+  grid-column: var(--facets-vertical-col-width) / var(--full-width-column-number);
+}
+}
 
-  .collection-wrapper:has(.facets-block-wrapper--vertical:not(#filters-drawer)):has(.collection-wrapper--full-width) {
-    @media screen and (width >= 750px) {
-      grid-column: 1 / -1;
-      grid-template-columns: 0fr repeat(var(--centered-column-number), minmax(0, 1fr)) 0fr;
-    }
-  }
+.collection-wrapper:has(.facets-block-wrapper--vertical:not(#filters-drawer)):has(.collection-wrapper--full-width) {
+@media screen and (width > = 750px) {
+  grid-column: 1 / -1;
+  grid-template-columns: 0 repeat(var(--centered-column-number), minmax(0, 1fr)) 0;
+}
+}
 
-  :is(.collection-wrapper--full-width, .collection-wrapper--full-width-on-mobile) [product-grid-view='default'] .product-grid__item .group-block {
-    @media screen and (width < 750px) {
-      padding-inline-start: max(var(--padding-xs), var(--padding-inline-start));
-      padding-inline-end: max(var(--padding-xs), var(--padding-inline-end));
-    }
-  }
+:is(.collection-wrapper--full-width, .collection-wrapper--full-width-on-mobile) [product-grid-view='default'] .product-grid__item .group-block {
+@media screen and (width < 750px) {
+  padding-inline-start: max(var(--padding-xs), var(--padding-inline-start));
+  padding-inline-end: max(var(--padding-xs), var(--padding-inline-end));
+}
+}
 
-  :is(.collection-wrapper--full-width, .collection-wrapper--full-width-on-mobile) [product-grid-view='mobile-single'] .product-grid__item .group-block {
-    @media screen and (width < 750px) {
-      padding-inline-start: max(var(--padding-xs), var(--padding-inline-start));
-      padding-inline-end: max(var(--padding-xs), var(--padding-inline-end));
-    }
-  }
+:is(.collection-wrapper--full-width, .collection-wrapper--full-width-on-mobile) [product-grid-view='mobile-single'] .product-grid__item .group-block {
+@media screen and (width < 750px) {
+  padding-inline-start: max(var(--padding-xs), var(--padding-inline-start));
+  padding-inline-end: max(var(--padding-xs), var(--padding-inline-end));
+}
+}
 {% endstylesheet %}
 {% liquid
   # Onboarding: When no products are available, we show placeholder items
@@ -56,6 +56,18 @@
     endfor
     assign products = products | split: ','
   endif
+
+  # Extract color filter group value from URL filters
+  assign global_color_filter_group = null
+  for filter in collection.filters
+    if filter.param_name == 'filter.p.m.custom.color_filter_group'
+      for active_value in filter.active_values
+        assign global_color_filter_group = active_value.value
+        break
+      endfor
+      break
+    endif
+  endfor
 %}
 
 <script src="{{ 'results-list.js' | asset_url }}" type="module"></script>
@@ -101,7 +113,7 @@
               data-view-transition-id="{{ product.id }}"
               ref="cards[]"
             >
-              {% render 'product-card', product: product %}
+              {% render 'product-card', product: product, color_filter_group: global_color_filter_group %}
             </li>
           {% endfor %}
         {% endcapture %}
@@ -116,13 +128,46 @@
         {% capture children %}
           {% assign global_card_index = 0 %}
           {% for product in collection.products %}
-            {% assign show_multiple_colors = false %}
-            {% for tag in product.tags %}
-              {% if tag == 'show_multiple_color' %}
-                {% assign show_multiple_colors = true %}
-                {% break %}
+            {% comment %} Check if product should be shown based on color filter {% endcomment %}
+            {% assign show_product = true %}
+            {% if global_color_filter_group %}
+              {% assign show_product = false %}
+              
+              {% comment %} Get the target variant for this product {% endcomment %}
+              {% assign product_target_variant = product.selected_or_first_available_variant %}
+              
+              {% comment %} Try to find matching variant by simple_color first {% endcomment %}
+              {% for check_variant in product.variants %}
+                {% if check_variant.metafields.sbs.simple_color == global_color_filter_group and check_variant.available and check_variant.inventory_quantity > 0 %}
+                  {% assign product_target_variant = check_variant %}
+                  {% break %}
+                {% endif %}
+              {% endfor %}
+              
+              {% comment %} Fallback for track_inventory = false {% endcomment %}
+              {% unless product_target_variant.metafields.sbs.simple_color == global_color_filter_group %}
+                {% for check_variant in product.variants %}
+                  {% if check_variant.metafields.sbs.simple_color == global_color_filter_group and check_variant.available %}
+                    {% assign product_target_variant = check_variant %}
+                    {% break %}
+                  {% endif %}
+                {% endfor %}
+              {% endunless %}
+              
+              {% comment %} Show product only if the target variant matches the color filter {% endcomment %}
+              {% if product_target_variant.metafields.sbs.simple_color == global_color_filter_group %}
+                {% assign show_product = true %}
               {% endif %}
-            {% endfor %}
+            {% endif %}
+            
+            {% if show_product %}
+              {% assign show_multiple_colors = false %}
+              {% for tag in product.tags %}
+                {% if tag == 'show_multiple_color' %}
+                  {% assign show_multiple_colors = true %}
+                  {% break %}
+                {% endif %}
+              {% endfor %}
             
             {% if show_multiple_colors and product.variants.size > 1 %}
               {% comment %} Find color option and render separate cards for each color {% endcomment %}
@@ -154,7 +199,7 @@
                         ref="cards[]"
                       >
                         {% # theme-check-disable %}
-                        {% render 'product-card', product: product, variant: variant %}
+                        {% render 'product-card', product: product, variant: variant, color_filter_group: global_color_filter_group %}
                         {% # theme-check-enable %}
                       </li>
                       {% assign global_card_index = global_card_index | plus: 1 %}
@@ -178,7 +223,7 @@
                   ref="cards[]"
                 >
                   {% # theme-check-disable %}
-                  {% render 'product-card', product: product, variant: first_variant %}
+                  {% render 'product-card', product: product, variant: first_variant, color_filter_group: global_color_filter_group %}
                   {% # theme-check-enable %}
                 </li>
                 {% assign global_card_index = global_card_index | plus: 1 %}
@@ -193,10 +238,11 @@
                 ref="cards[]"
               >
                 {% # theme-check-disable %}
-                {% render 'product-card', product: product %}
+                {% render 'product-card', product: product, color_filter_group: global_color_filter_group %}
                 {% # theme-check-enable %}
               </li>
               {% assign global_card_index = global_card_index | plus: 1 %}
+            {% endif %}
             {% endif %}
           {% endfor %}
         {% endcapture %}

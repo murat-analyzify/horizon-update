@@ -487,6 +487,25 @@ class ProductCard extends Component {
       if (radioInput) {
         radioInput.checked = true;
       }
+
+      // For split by color products, also update the main image to match the active variant
+      const imageUrl = /** @type {HTMLElement} */ (activeSwatch).dataset.imageUrl;
+      const colorName = /** @type {HTMLElement} */ (activeSwatch).dataset.color;
+      if (imageUrl) {
+        let mainImage = /** @type {HTMLImageElement | null} */ (this.querySelector('.product-card__image'));
+        
+        // Try alternative selectors if first one doesn't work
+        if (!mainImage) {
+          mainImage = /** @type {HTMLImageElement | null} */ (this.querySelector('img'));
+        }
+        if (!mainImage) {
+          mainImage = /** @type {HTMLImageElement | null} */ (this.querySelector('.product-card__gallery img'));
+        }
+        
+        if (mainImage) {
+          this.#updateImageSmooth(mainImage, imageUrl, colorName || '');
+        }
+      }
     }
   }
 

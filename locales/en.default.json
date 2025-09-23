@@ -44,7 +44,8 @@
     "slideshow_pause": "Pause slideshow",
     "slideshow_play": "Play slideshow",
     "slideshow_previous": "Previous slide",
-    "unit_price": "Unit price"
+    "unit_price": "Unit price",
+    "close": "Close",
   },
   "actions": {
     "add": "Add",
@@ -313,7 +314,9 @@
       "added_to_cart": "Added to cart",
       "add_to_cart_error": "Error adding to cart",
       "sold_out": "Sold out",
+      "size_chart": "Size guide",
       "unavailable": "Unavailable",
+      "gift_card_option_name": "Amount",
       "cashback_amount": "You're getting {{ cashback_amount }} in St. Bernard Rewards",
       "pickup_availability": {
         "view_store_info": "View store information",

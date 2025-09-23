@@ -223,8 +223,8 @@
   for option in selected_variant.options
     assign option_name = selected_product.options[forloop.index0] | downcase
     if option_name contains 'color' or option_name contains 'colour' or option_name contains 'renk'
-      # Varyant adındaki boşlukları kaldır ve büyük harfe çevir
-      assign selected_color = option | upcase | replace: ' ', ''
+      # Varyant adındaki boşlukları, / ve & karakterlerini kaldır ve büyük harfe çevir
+      assign selected_color = option | upcase | replace: ' ', '' | replace: '/', '' | replace: '&', ''
       break
     endif
   endfor

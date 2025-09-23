@@ -176,6 +176,7 @@
 {% capture attributes %}
   class="{{ class }} spacing-style text-block text-block--{{ block.id }} {{ block.settings.type_preset }}
     {{ text_block_classes }}
+    {% if block.settings.custom_class != blank %}{{ block.settings.custom_class }}{% endif %}
   "
 
   style="

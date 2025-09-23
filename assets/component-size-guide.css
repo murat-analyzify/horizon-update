@@ -65,8 +65,8 @@
 }
 
 .size-guide__content--page {
-  max-width: 100%;
-  margin: 0;
+  max-width: fit-content;
+  margin: 0 auto;
   text-align: left;
 }
 

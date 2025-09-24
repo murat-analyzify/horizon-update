@@ -4187,13 +4187,53 @@ padding-top: 4px;
 } */
 .vendor-title p {
   height: 16px;
+  margin-top:-4px;
 }
 .vendor-title a{
   text-decoration: none;
   font-weight: 700;
   font-size: 16px;
 }
-  
+
+/* Mobil Sticky Filters */
+.facets-toggle--sticky {
+  transition: box-shadow 0.2s ease;
+}
+
+.facets-toggle--sticky-preparing {
+  /* Hazırlık aşamasında transition yok */
+  transition: none !important;
+}
+
+.sticky-filters-mobile-placeholder {
+  visibility: hidden !important;
+  pointer-events: none !important;
+  box-sizing: border-box !important;
+  flex-shrink: 0 !important;
+}
+
+.filters-mobile-sticky-active {
+  /* Mobil sticky aktif olduğunda body'ye eklenen sınıf */
+  position: relative;
+}
+
+@media (min-width: 750px) {
+  .facets-toggle--sticky,
+  .facets-toggle--sticky-preparing,
+  .sticky-filters-mobile-placeholder {
+    /* Desktop'ta mobil sticky sistemini devre dışı bırak */
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    width: auto !important;
+    z-index: auto !important;
+    margin: auto !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+}
 
 @media (max-width: 768px) {
 #shopify-section-template--18704709189686__section .spacing-style.layout-panel-flex.layout-panel-flex--column.section-content-wrapper.mobile-column{

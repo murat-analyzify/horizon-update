@@ -24,6 +24,14 @@
     }
   }
 
+  .facets-block-wrapper--horizontal {
+    width: 100%;
+
+    @media screen and (width >= 750px) {
+      grid-column: 1 / -1;
+    }
+  }
+
   .facets-block-wrapper--vertical {
     @media screen and (width >= 750px) {
       grid-column: var(--grid-column--desktop);
@@ -34,6 +42,39 @@
     @media screen and (width < 750px) {
       margin: 0;
     }
+  }
+
+  /* Sticky filter behavior */
+  .facets-block-wrapper--sticky {
+    position: fixed !important;
+    z-index: 999 !important;
+    background-color: var(--color-background);
+    /* Transition'ları kaldır - JavaScript tarafından kontrol edilir */
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .facets-block-wrapper--sticky-preparing {
+    /* Hazırlık aşamasında da transition yok */
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+
+  /* Sticky placeholder için stil */
+  .sticky-filters-placeholder {
+    visibility: hidden !important;
+    pointer-events: none !important;
+    /* Layout shift'i önlemek için */
+    box-sizing: border-box !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* Destroy sırasında smooth geçiş için */
+  .facets-block-wrapper {
+    /* Layout stability için */
+    contain: layout style !important;
   }
 
   .facets-mobile-wrapper {
@@ -628,6 +669,16 @@
 
 <script
   src="{{ 'facets.js' | asset_url }}"
+  type="module"
+></script>
+
+<script
+  src="{{ 'sticky-filters.js' | asset_url }}"
+  type="module"
+></script>
+
+<script
+  src="{{ 'sticky-filters-mobile.js' | asset_url }}"
   type="module"
 ></script>
 

@@ -68,6 +68,8 @@ class StickyFilters {
       const filter = this.filter;
       if (this.isSticky || !(filter instanceof HTMLElement)) return;
       const r = filter.getBoundingClientRect();
+      const measuredTop = Math.round(r.top);
+      const appliedTop = measuredTop >= 0 ? measuredTop : this.stickyOffset;
 
       if (!this.placeholder) {
         this.placeholder = document.createElement('div');
@@ -78,7 +80,7 @@ class StickyFilters {
       // placeholder boyutunu ayarla
       const placeholder = this.placeholder;
       if (placeholder instanceof HTMLElement) {
-        placeholder.style.height = `${r.height + 6}px`;
+        placeholder.style.height = `${r.height + 10}px`;
         placeholder.style.width = `${r.width}px`;
       }
 
@@ -92,6 +94,7 @@ class StickyFilters {
         margin: '0'
       });
 
+      const stickyRect = filter.getBoundingClientRect();
       filter.classList.add('facets-block-wrapper--sticky');
       document.body.classList.add('filters-sticky-active');
       this.isSticky = true;
@@ -105,8 +108,11 @@ class StickyFilters {
       const filter = this.filter;
       if (!this.isSticky || !(filter instanceof HTMLElement)) return;
 
+      const beforeResetRect = filter.getBoundingClientRect();
+
       this.isSticky = false;
       filter.classList.remove('facets-block-wrapper--sticky');
+      this.stickyOffset = this.threshold;
 
       // inline stilleri temizle
       const resetProps = /** @type {Array<'position' | 'top' | 'left' | 'width' | 'zIndex' | 'margin'>} */ (['position','top','left','width','zIndex','margin']);
@@ -117,6 +123,8 @@ class StickyFilters {
       const placeholder = this.placeholder;
       if (placeholder?.parentNode) placeholder.parentNode.removeChild(placeholder);
       this.placeholder = null;
+
+      const afterResetRect = filter.getBoundingClientRect();
 
       document.body.classList.remove('filters-sticky-active');
       this.dispatch('sticky-deactivated');

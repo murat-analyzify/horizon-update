@@ -1,25 +1,47 @@
+// @ts-check
+
+/**
+ * Masaüstü filtre bileşenini yapışkan hale getirmek için kontrol sınıfı.
+ */
 class StickyFilters {
+    /**
+     * @param {number} [threshold=95]
+     * @constructor
+     */
     constructor(threshold = 95) {
+      /** @type {number} */
       this.threshold = threshold;
+      /** @type {HTMLElement | null} */
       this.filter = null;
+      /** @type {IntersectionObserver | null} */
       this.observer = null;
+      /** @type {HTMLElement | null} */
       this.placeholder = null;
+      /** @type {boolean} */
       this.isSticky = false;
+      /** @type {number} */
       this.stickyOffset = threshold;
       this.init();
     }
-  
+
+    /**
+     * @return {void}
+     */
     init() {
       const el = document.querySelector('.facets-block-wrapper');
-      if (!el) return;
+      if (!(el instanceof HTMLElement)) return;
       this.filter = el;
       this.filter.classList.add('facets-block-wrapper--sticky-preparing');
       this.createTrigger();
     }
-  
+
+    /**
+     * @return {void}
+     */
     createTrigger() {
-      if (!this.filter) return;
-  
+      const filter = this.filter;
+      if (!(filter instanceof HTMLElement)) return;
+
       const trigger = document.createElement('div');
       trigger.className = 'sticky-filters-trigger';
       Object.assign(trigger.style, {
@@ -29,32 +51,39 @@ class StickyFilters {
         width: '100%',
         pointerEvents: 'none'
       });
-      this.filter.parentNode?.insertBefore(trigger, this.filter);
-  
+      filter.parentNode?.insertBefore(trigger, filter);
+
       this.observer?.disconnect();
       this.observer = new IntersectionObserver((entries) => {
         entries.forEach(e => e.isIntersecting ? this.removeSticky() : this.addSticky());
       }, { threshold: 0 });
-  
+
       this.observer.observe(trigger);
     }
-  
+
+    /**
+     * @return {void}
+     */
     addSticky() {
-      if (this.isSticky || !this.filter) return;
-      const r = this.filter.getBoundingClientRect();
-  
+      const filter = this.filter;
+      if (this.isSticky || !(filter instanceof HTMLElement)) return;
+      const r = filter.getBoundingClientRect();
+
       if (!this.placeholder) {
         this.placeholder = document.createElement('div');
         this.placeholder.className = 'sticky-filters-placeholder';
-        this.filter.parentNode?.insertBefore(this.placeholder, this.filter);
+        filter.parentNode?.insertBefore(this.placeholder, filter);
       }
-  
+
       // placeholder boyutunu ayarla
-      this.placeholder.style.height = `${r.height+6}px`;
-      this.placeholder.style.width = `${r.width}px`;
-  
+      const placeholder = this.placeholder;
+      if (placeholder instanceof HTMLElement) {
+        placeholder.style.height = `${r.height + 6}px`;
+        placeholder.style.width = `${r.width}px`;
+      }
+
       // sabitle
-      Object.assign(this.filter.style, {
+      Object.assign(filter.style, {
         position: 'fixed',
         top: `${this.stickyOffset}px`,
         left: `${r.left}px`,
@@ -62,64 +91,92 @@ class StickyFilters {
         zIndex: '999',
         margin: '0'
       });
-  
-      this.filter.classList.add('facets-block-wrapper--sticky');
+
+      filter.classList.add('facets-block-wrapper--sticky');
       document.body.classList.add('filters-sticky-active');
       this.isSticky = true;
       this.dispatch('sticky-activated');
     }
-  
+
+    /**
+     * @return {void}
+     */
     removeSticky() {
-      if (!this.isSticky || !this.filter) return;
-  
+      const filter = this.filter;
+      if (!this.isSticky || !(filter instanceof HTMLElement)) return;
+
       this.isSticky = false;
-      this.filter.classList.remove('facets-block-wrapper--sticky');
-  
+      filter.classList.remove('facets-block-wrapper--sticky');
+
       // inline stilleri temizle
-      ['position','top','left','width','zIndex','margin'].forEach(p => this.filter.style[p] = '');
-  
-      if (this.placeholder?.parentNode) this.placeholder.parentNode.removeChild(this.placeholder);
+      const resetProps = /** @type {Array<'position' | 'top' | 'left' | 'width' | 'zIndex' | 'margin'>} */ (['position','top','left','width','zIndex','margin']);
+      resetProps.forEach((prop) => {
+        filter.style[prop] = '';
+      });
+
+      const placeholder = this.placeholder;
+      if (placeholder?.parentNode) placeholder.parentNode.removeChild(placeholder);
       this.placeholder = null;
-  
+
       document.body.classList.remove('filters-sticky-active');
       this.dispatch('sticky-deactivated');
     }
-  
+
+    /**
+     * @param {'sticky-activated' | 'sticky-deactivated'} type
+     * @return {void}
+     */
     dispatch(type) {
       document.dispatchEvent(new CustomEvent(type, { detail: { filterElement: this.filter, isSticky: this.isSticky } }));
     }
-  
+
+    /**
+     * @param {number} value
+     * @return {void}
+     */
     setThreshold(value) {
       this.threshold = value;
       this.stickyOffset = value;
       const trigger = document.querySelector('.sticky-filters-trigger');
-      if (trigger) trigger.style.top = `-${this.threshold}px`;
+      if (trigger instanceof HTMLElement) {
+        trigger.style.top = `-${this.threshold}px`;
+      }
     }
-  
+
+    /**
+     * @return {void}
+     */
     destroy() {
       this.observer?.disconnect();
       document.querySelector('.sticky-filters-trigger')?.remove();
       if (this.isSticky) this.removeSticky();
-  
-      if (this.filter) {
-        this.filter.classList.remove('facets-block-wrapper--sticky', 'facets-block-wrapper--sticky-preparing');
-        ['position','top','left','width','zIndex','margin','willChange'].forEach(p => this.filter.style[p] = '');
+
+      const filter = this.filter;
+      if (filter instanceof HTMLElement) {
+        filter.classList.remove('facets-block-wrapper--sticky', 'facets-block-wrapper--sticky-preparing');
+        const resetProps = /** @type {Array<'position' | 'top' | 'left' | 'width' | 'zIndex' | 'margin' | 'willChange'>} */ (['position','top','left','width','zIndex','margin','willChange']);
+        resetProps.forEach((prop) => {
+          filter.style[prop] = '';
+        });
       }
-  
+
       document.body.classList.remove('filters-sticky-active');
     }
   }
-  
+
   /* Başlatma */
   document.addEventListener('DOMContentLoaded', () => {
-    if (document.querySelector('.facets-block-wrapper')) window.stickyFilters = new StickyFilters(95);
+    if (document.querySelector('.facets-block-wrapper')) {
+      /** @type {any} */ (window).stickyFilters = new StickyFilters(95);
+    }
   });
-  
+
   document.addEventListener('shopify:section:load', () => {
-    window.stickyFilters?.destroy();
+    /** @type {any} */ (window).stickyFilters?.destroy();
     // kısa gecikme: section yüklenince yeni elementi bulmak için
     setTimeout(() => {
-      if (document.querySelector('.facets-block-wrapper')) window.stickyFilters = new StickyFilters(95);
+      if (document.querySelector('.facets-block-wrapper')) {
+        /** @type {any} */ (window).stickyFilters = new StickyFilters(95);
+      }
     }, 10);
   });
-  

@@ -677,6 +677,11 @@
   type="module"
 ></script>
 
+<script
+  src="{{ 'sticky-filters-mobile.js' | asset_url }}"
+  type="module"
+></script>
+
 {%- liquid
   assign products_count = results_size
   assign sort_by = results.sort_by | default: results.default_sort_by

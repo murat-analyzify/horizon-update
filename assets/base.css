@@ -4179,15 +4179,18 @@ padding-top: 4px;
     font-weight: 700!important;
   }
 }
-rte-formatter.spacing-style.text-block.text-block--ANUhuN0pDRWhCMC82d__text_xrnftG.rte.text-block--align-left.rte a{
+
+rte-formatter.spacing-style.text-block.text-block--ASEdBZ2ZSK1dvK240W__text_xrnftG.rte.text-block--align-left.rte a{
   text-decoration: none;
   font-weight: 700;
   font-size: 16px;
 
 } 
-rte-formatter.spacing-style.text-block.text-block--ANUhuN0pDRWhCMC82d__text_xrnftG.rte.text-block--align-left.rte p{
+rte-formatter.spacing-style.text-block.text-block--ASEdBZ2ZSK1dvK240W__text_xrnftG.rte.text-block--align-left.rte p{
+
   height: 16px;
-} */
+  margin-top: -4px;
+} 
 .vendor-title p {
   height: 16px;
   margin-top:-4px;

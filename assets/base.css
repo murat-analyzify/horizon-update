@@ -4187,6 +4187,7 @@ padding-top: 4px;
 } */
 .vendor-title p {
   height: 16px;
+  margin-top:-4px;
 }
 .vendor-title a{
   text-decoration: none;

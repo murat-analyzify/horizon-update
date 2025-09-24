@@ -24,6 +24,14 @@
     }
   }
 
+  .facets-block-wrapper--horizontal {
+    width: 100%;
+
+    @media screen and (width >= 750px) {
+      grid-column: 1 / -1;
+    }
+  }
+
   .facets-block-wrapper--vertical {
     @media screen and (width >= 750px) {
       grid-column: var(--grid-column--desktop);
@@ -35,6 +43,7 @@
       margin: 0;
     }
   }
+
 
   .facets-mobile-wrapper {
     display: flex;
@@ -630,6 +639,8 @@
   src="{{ 'facets.js' | asset_url }}"
   type="module"
 ></script>
+
+
 
 {%- liquid
   assign products_count = results_size

@@ -17,6 +17,32 @@
   .cart__installments {
     color: var(--color-foreground);
   }
+
+  .cart__ctas-buttons {
+    display: flex;
+    gap: var(--gap-xs);
+    width: 100%;
+  }
+
+  .cart__ctas-buttons .button {
+    flex: 1;
+    min-height: 48px;
+  }
+
+  .cart__view-cart-button {
+    background-color: transparent;
+    border: 1px solid var(--color-button-primary);
+    color: var(--color-button-primary);
+  }
+
+  .cart__view-cart-button:hover {
+    background-color: var(--color-button-primary);
+    color:1px solid black;
+  }
+  a.cart__view-cart-button.button{
+    border: 1px solid black;
+  }
+  
 {% endstylesheet %}
 
 <div class="cart__summary-totals">
@@ -101,18 +127,30 @@
 </div>
 
 <div class="cart__ctas">
-  <button
-    type="submit"
-    id="checkout"
-    class="cart__checkout-button button"
-    name="checkout"
-    {% if cart == empty %}
-      disabled
-    {% endif %}
-    form="cart-form"
-  >
-    {{ 'content.checkout' | t }}
-  </button>
+  <div class="cart__ctas-buttons">
+    <a
+      href="{{ routes.cart_url }}"
+      class="cart__view-cart-button button"
+      {% if cart == empty %}
+        style="pointer-events: none; opacity: 0.5;"
+      {% endif %}
+    >
+      {{ 'content.view_cart' | t }}
+    </a>
+    
+    <button
+      type="submit"
+      id="checkout"
+      class="cart__checkout-button button"
+      name="checkout"
+      {% if cart == empty %}
+        disabled
+      {% endif %}
+      form="cart-form"
+    >
+      {{ 'content.checkout' | t }}
+    </button>
+  </div>
 
   {% if additional_checkout_buttons and settings.show_accelerated_checkout_buttons %}
     <div class="additional-checkout-buttons additional-checkout-buttons--vertical">

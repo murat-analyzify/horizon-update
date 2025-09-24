@@ -4177,17 +4177,64 @@ padding-top: 4px;
     font-weight: 700!important;
   }
 }
-rte-formatter.spacing-style.text-block.text-block--ASEdBZ2ZSK1dvK240W__text_xrnftG.rte.text-block--align-left.rte a{
+/* rte-formatter.spacing-style.text-block.text-block--ASEdBZ2ZSK1dvK240W__text_xrnftG.rte.text-block--align-left.rte a{
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 16px;
+} */
+/* rte-formatter.spacing-style.text-block.text-block--ASEdBZ2ZSK1dvK240W__text_xrnftG.rte.text-block--align-left.rte p{
+  height: 16px;
+} */
+.vendor-title p {
+  height: 16px;
+  margin-top:-4px;
+}
+.vendor-title a{
   text-decoration: none;
   font-weight: 700;
   font-size: 16px;
 }
-rte-formatter.spacing-style.text-block.text-block--ASEdBZ2ZSK1dvK240W__text_xrnftG.rte.text-block--align-left.rte p{
-  height: 16px;
+
+/* Mobil Sticky Filters */
+.facets-toggle--sticky {
+  transition: box-shadow 0.2s ease;
 }
-div#shopify-block-AOHErRmpBaXhIaWNVM__product_sale_info_L3yhdD{
-  margin-top: 4px;
+
+.facets-toggle--sticky-preparing {
+  /* Hazırlık aşamasında transition yok */
+  transition: none !important;
 }
+
+.sticky-filters-mobile-placeholder {
+  visibility: hidden !important;
+  pointer-events: none !important;
+  box-sizing: border-box !important;
+  flex-shrink: 0 !important;
+}
+
+.filters-mobile-sticky-active {
+  /* Mobil sticky aktif olduğunda body'ye eklenen sınıf */
+  position: relative;
+}
+
+@media (min-width: 750px) {
+  .facets-toggle--sticky,
+  .facets-toggle--sticky-preparing,
+  .sticky-filters-mobile-placeholder {
+    /* Desktop'ta mobil sticky sistemini devre dışı bırak */
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    width: auto !important;
+    z-index: auto !important;
+    margin: auto !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+}
+
 @media (max-width: 768px) {
 #shopify-section-template--18704709189686__section .spacing-style.layout-panel-flex.layout-panel-flex--column.section-content-wrapper.mobile-column{
 padding:0!important;

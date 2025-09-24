@@ -323,7 +323,46 @@
           {% endfor %}
 
           {% if color_option and color_option.values.size > 1 %}
-            <div class="product-card__swatches" data-product-id="{{ product.id }}" data-active-variant-id="{{ target_variant.id | default: product.selected_or_first_available_variant.id }}">
+            {% comment %} Determine active variant ID based on passed variant parameter, color filter, or first color {% endcomment %}
+            {% assign active_variant_id = null %}
+            
+            {% comment %} First priority: Use the variant parameter if it's passed (for split by color products) {% endcomment %}
+            {% if variant and variant.id %}
+              {% assign active_variant_id = variant.id %}
+            {% comment %} Second priority: Use color filter group if available {% endcomment %}
+            {% elsif color_filter_group %}
+              {% for variant_check in product.variants %}
+                {% if variant_check.metafields.sbs.simple_color == color_filter_group and variant_check.available %}
+                  {% assign active_variant_id = variant_check.id %}
+                  {% break %}
+                {% endif %}
+              {% endfor %}
+            {% endif %}
+            
+            {% comment %} Fallback: Use first color's variant ID if no variant parameter, filter group, or no matching variant found {% endcomment %}
+            {% unless active_variant_id %}
+              {% assign first_color_value = color_option.values.first %}
+              {% assign first_color_position = color_option.position | minus: 1 %}
+              {% for variant_check in product.variants %}
+                {% if variant_check.options[first_color_position] == first_color_value %}
+                  {% if variant_check.available and active_variant_id == null %}
+                    {% assign active_variant_id = variant_check.id %}
+                    {% break %}
+                  {% endif %}
+                {% endif %}
+              {% endfor %}
+              {% comment %} Final fallback to any variant of first color {% endcomment %}
+              {% unless active_variant_id %}
+                {% for variant_check in product.variants %}
+                  {% if variant_check.options[first_color_position] == first_color_value %}
+                    {% assign active_variant_id = variant_check.id %}
+                    {% break %}
+                  {% endif %}
+                {% endfor %}
+              {% endunless %}
+            {% endunless %}
+            
+            <div class="product-card__swatches" data-product-id="{{ product.id }}" data-active-variant-id="{{ active_variant_id }}">
               {% assign swatch_count = 0 %}
               {% for color_value in color_option.values %}
                 {% if swatch_count >= 5 %}
@@ -364,9 +403,12 @@
                   {% comment %} Check if this is the active variant color {% endcomment %}
                   {% assign is_active_color = false %}
                   
-                  {% comment %} First priority: Check if color filter group matches variant's simple_color and has stock {% endcomment %}
-                  {% assign color_filter_has_stock = false %}
-                  {% if color_filter_group %}
+                  {% comment %} First priority: Check if this color variant matches the active variant ID (for split by color products) {% endcomment %}
+                  {% if active_variant_id and color_variant.id == active_variant_id %}
+                    {% assign is_active_color = true %}
+                  {% comment %} Second priority: Check if color filter group matches variant's simple_color and has stock {% endcomment %}
+                  {% elsif color_filter_group %}
+                    {% assign color_filter_has_stock = false %}
                     {% for stock_check_variant in product.variants %}
                       {% if stock_check_variant.metafields.sbs.simple_color == color_filter_group and stock_check_variant.available and stock_check_variant.inventory_quantity > 0 %}
                         {% assign color_filter_has_stock = true %}
@@ -382,17 +424,11 @@
                         {% endif %}
                       {% endfor %}
                     {% endunless %}
-                  {% endif %}
-                  
-                  {% if color_filter_group and color_variant.metafields.sbs.simple_color == color_filter_group and color_filter_has_stock %}
-                    {% assign is_active_color = true %}
-                  {% comment %} Second priority: Check target_variant {% endcomment %}
-                  {% elsif target_variant %}
-                    {% assign current_color = target_variant.options[color_position] %}
-                    {% if current_color == color_value %}
+                    
+                    {% if color_variant.metafields.sbs.simple_color == color_filter_group and color_filter_has_stock %}
                       {% assign is_active_color = true %}
                     {% endif %}
-                  {% comment %} Third priority: Default to first swatch {% endcomment %}
+                  {% comment %} Third priority: Default to first swatch if no variant parameter, filter group, or no matching filter found {% endcomment %}
                   {% elsif swatch_count == 0 %}
                     {% assign is_active_color = true %}
                   {% endif %}

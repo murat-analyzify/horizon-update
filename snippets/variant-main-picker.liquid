@@ -3,6 +3,8 @@
 
   @param {product} product_resource - The product resource object.
 {% endcomment %}
+{{ 'component-size-guide.css' | asset_url | stylesheet_tag }}
+
 
 {% stylesheet %}
   .variant-picker {
@@ -399,6 +401,29 @@
   }
 {% endstylesheet %}
 
+{% liquid
+  assign has_size_guide = false
+%}
+  
+  
+{% for tag in product.tags %}
+  {% if tag contains 'meta-size-chart-' %}
+    {% assign handle = tag | remove: 'meta-size-chart-' | handle %}
+    {% assign page = pages[handle] %}
+    {% if page and page.content != blank %}
+      {% assign has_size_guide = true %}
+    {% endif %}
+    {% break %}
+  {% endif %}
+{% endfor %}
+  
+
+{% liquid
+  assign is_gift_card = false
+  if product.gift_card? or product.handle == 'e-gift-card'
+    assign is_gift_card = true
+  endif
+%}
 {% unless product_resource.has_only_default_variant %}
   {% liquid
     assign button_background_brightness = section.settings.color_scheme.settings.foreground | color_brightness
@@ -408,6 +433,7 @@
       assign strikethrough_color_mix = '#fff'
     endif
   %}
+  
   <variant-picker
     class="variant-picker spacing-style variant-picker--{{ block.settings.alignment }}"
     style="--color-strikethrough-mix: {{ strikethrough_color_mix }}; {% render 'spacing-style', settings: block.settings %}"
@@ -426,6 +452,32 @@
   >
     <form class="variant-picker__form">
       {%- for product_option in product_resource.options_with_values -%}
+        {% liquid
+          assign is_option_size = false
+          if product_option.name == 'Size' or product_option.name == 'size'
+            assign is_option_size = true
+          endif
+          assign option_label = product_option.name
+          if is_gift_card and is_option_size == true
+            assign option_label = 'products.product.gift_card_option_name' | t
+          endif
+
+          assign downcased_option_name = product_option.name | downcase
+
+          assign capitalized_option_value = ''
+          assign option_value_string = option.selected_value | split: ' '
+          for string in option_value_string
+            assign capitalized_string = string | capitalize
+            assign capitalized_option_value = capitalized_option_value | append: capitalized_string | append: ' '
+          endfor
+
+          unless downcased_option_name == 'size'
+            assign option_selected_value = capitalized_option_value
+          else
+            assign option_selected_value = option.selected_value
+          endunless
+        %}
+     
         {%- liquid
           assign swatch_count = product_option.values | map: 'swatch' | compact | size
           assign variant_style = block.settings.variant_style
@@ -444,7 +496,8 @@
             assign longest_value = 0
           endif
         -%}
-
+      
+   
         {%- if variant_style == 'swatch' or block.settings.variant_style == 'buttons' -%}
           {% liquid
             # Check if this is a color option for special grid layout
@@ -453,14 +506,36 @@
             if option_name_lower contains 'color' or option_name_lower contains 'colour' or option_name_lower contains 'renk'
               assign is_color_option_grid = true
             endif
+            
+            # Size guide variables
+            assign has_size_guide = false
+            assign size_chart_page_handle = ''
+            
+            # Check product tags for size chart
+            for tag in product.tags
+              if tag contains 'meta-size-chart-'
+                assign handle = tag | remove: 'meta-size-chart-' | handle
+                assign page = pages[handle]
+                if page and page.content != blank
+                  assign has_size_guide = true
+                  assign size_chart_page_handle = handle
+                endif
+                break
+              endif
+            endfor
           %}
           <fieldset
             class="variant-option variant-option--buttons{% if variant_style == 'swatch' %} variant-option--swatches{% else %} variant-option--{{ settings.variant_button_width }}{% endif %}{% if is_color_option_grid %} variant-option--color-grid{% endif %}"
             {{ option_id_attribute }}
           >
-            <legend>
-              {{ product_option.name | escape -}}:
-              <span class="variant-option__swatch-value">{{ product_option.selected_value }}</span>
+            <legend class="variant-option__legend">
+              <span class="variant-option__name">
+                {{ product_option.name | escape -}}:
+                <span class="variant-option__swatch-value">{{ product_option.selected_value }}</span>
+              </span>
+              {% if is_option_size and has_size_guide %}
+                {% render 'size-guide', size_chart_page_handle: size_chart_page_handle %}
+              {% endif %}
             </legend>
             {%- for product_option_value in product_option.values -%}
               {% if product_option_value.size > longest_value and option_id_attribute %}

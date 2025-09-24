@@ -2501,12 +2501,15 @@ deferred-media[class] :is(.deferred-media__poster-button img, .deferred-media__p
 button#BuyButtons-ProductSubmitButton-AaDR1eHUrdk8vbmM0R__add-to-cart {
   height: 48px!important;
 } 
-rte-formatter.spacing-style.text-block.text-block--AOU1JV2xmZnI5SU1OY__text_cbcgyb.rte.rte h3{
-  font-family: var(--font-butler--family)!important;
-  font-size: 32px!important;
-}
+
+
 #shopify-section-sections--18704709091382__footer .spacing-style.layout-panel-flex.layout-panel-flex--column.section-content-wrapper.mobile-column{
   padding-bottom: 10px;
+}
+
+.section-resource-list__content h3{
+  font-size: 32px!important;
+  font-family: var(--font-butler--family)!important;
 }
 
 /* Quantity selector */
@@ -3514,9 +3517,7 @@ slideshow-controls:not([controls-on-media]) .slideshow-controls__counter {
   background-color: white;
   color: #5D5758;
 }
-div#ProductInformation-template--18704709320758__main{
-  padding-left: 16px;
-}
+
 .group-block-content.layout-panel-flex.layout-panel-flex--row{
   gap:8px!important;
 }
@@ -4127,6 +4128,7 @@ rte-formatter.spacing-style.text-block.text-block--ATmw5MDdpcTUxUmxqd__text_JK9E
 }
 .product-details.sticky-content--desktop .group-block-content.layout-panel-flex.layout-panel-flex--column.mobile-column{
   gap:8px!important;
+  margin-top: -4px;
 }
 .product-price.text-block.text-block--align-left.custom-typography.custom-font-size.custom-color.text-left.custom.spacing-style{
 padding-top: 4px;
@@ -4134,9 +4136,9 @@ padding-top: 4px;
 .product-details.sticky-content--desktop .group-block-content.layout-panel-flex.layout-panel-flex--column{
   gap:10px!important;
 }
-.spacing-style.text-block.text-block--ASEdBZ2ZSK1dvK240W__text_xrnftG.h4.text-block--align-left p{
+/* .spacing-style.text-block.text-block--ASEdBZ2ZSK1dvK240W__text_xrnftG.h4.text-block--align-left p{
   font-size: 16px;
-}
+} */
 .product-sale-info-block.spacing-style{
   padding-bottom: 0!important;
 }
@@ -4172,11 +4174,12 @@ padding-top: 4px;
   div#ProductInformation-template--18704709320758__main {
     margin-top: 10px;
   }
-  .spacing-style.text-block.text-block--ASEdBZ2ZSK1dvK240W__text_xrnftG.h4.text-block--align-left p {
+  .spacing-style.text-block.text-block--ANUhuN0pDRWhCMC82d__text_xrnftG.h4.text-block--align-left p {
     font-size: 16px!important;
     font-weight: 700!important;
   }
 }
+
 rte-formatter.spacing-style.text-block.text-block--ASEdBZ2ZSK1dvK240W__text_xrnftG.rte.text-block--align-left.rte a{
   text-decoration: none;
   font-weight: 700;
@@ -4184,6 +4187,7 @@ rte-formatter.spacing-style.text-block.text-block--ASEdBZ2ZSK1dvK240W__text_xrnf
 
 } 
 rte-formatter.spacing-style.text-block.text-block--ASEdBZ2ZSK1dvK240W__text_xrnftG.rte.text-block--align-left.rte p{
+
   height: 16px;
   margin-top: -4px;
 } 
@@ -4195,6 +4199,7 @@ rte-formatter.spacing-style.text-block.text-block--ASEdBZ2ZSK1dvK240W__text_xrnf
   text-decoration: none;
   font-weight: 700;
   font-size: 16px;
+  margin-top: -4px;
 }
 
 /* Mobil Sticky Filters */

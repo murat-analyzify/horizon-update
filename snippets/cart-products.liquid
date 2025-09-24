@@ -1,3 +1,5 @@
+{{ 'component-pickup-locations.css' | asset_url | stylesheet_tag }}
+
 {% stylesheet %}
   .cart-items {
     --cart-item-media-width-min: 2.5rem;
@@ -6,6 +8,13 @@
     container-name: cart-items;
     container-type: inline-size;
     width: 100%;
+  }
+  .cart-page{
+    .pickup-locations {
+    border:none!important;
+    padding:0;
+
+  }
   }
 
   .cart__summary-inner,
@@ -26,6 +35,9 @@
   .cart-items__table * {
     margin: 0;
   }
+
+
+    
 
   .cart-items__table-row {
     display: grid;
@@ -403,12 +415,229 @@
       transform: translate(0, 0);
     }
   }
+
+  /* Pickup Select Styles for Cart */
+  .cart-pickup-select {
+    margin-top: var(--margin-xs);
+  }
+
+  .cart-pickup-select .pickup-select select {
+    width: 100%;
+    padding: var(--padding-xs);
+    border: 1px solid var(--color-border);
+    border-radius: var(--style-border-radius-inputs);
+    font-size: var(--cart-font-size--sm);
+  }
+
+  .cart-pickup-select h3 {
+    margin-bottom: var(--margin-2xs);
+    font-size: var(--cart-font-size--sm);
+  }
 {% endstylesheet %}
+
 
 <script
   src="{{ 'component-cart-items.js' | asset_url }}"
   type="module"
 ></script>
+
+<script>
+  if (typeof routes === 'undefined') {
+    window.routes = {
+      cart_change_url: '/cart/change.js',
+      cart_url: '/cart',
+      cart_add_url: '/cart/add.js',
+      cart_update_url: '/cart/update.js'
+    };
+  }
+
+  // fetchConfig fonksiyonu (eğer tanımlı değilse)
+  if (typeof fetchConfig === 'undefined') {
+    function fetchConfig(type = 'json') {
+      return {
+        method: 'POST',
+        headers: { 
+          'Content-Type': 'application/json', 
+          'Accept': `application/${type}` 
+        },
+      };
+    }
+    window.fetchConfig = fetchConfig;
+  }
+
+  // Pickup Availability JavaScript for Cart
+  let cartInventoryParser = {
+    inventoryJson: {},
+    locationMap: {
+      "gid://shopify/Location/21433221174": "Houston Curbside Pickup",
+      "gid://shopify/Location/21364015158": "Inwood Curbside Pickup",
+      "gid://shopify/Location/21913600054": "Outlet Curbside Pickup",
+      "gid://shopify/Location/60916564022": "Southlake Curbside Pickup",
+      "gid://shopify/Location/62768611382": "San Antonio Curbside Pickup",
+      "gid://shopify/Location/63259443254": "Austin Curbside Pickup"
+    },
+    
+    loadData: function(variantId, inventoryJson) {
+      let selectedVariantId = variantId;
+      return inventoryJson.inventory["gid://shopify/ProductVariant/" + selectedVariantId];
+    },
+    
+    createDropdown: function(inventoryData, dropdownElem, selectedLoc = "", itemWeight, lineId) {
+      let selectBox = document.createElement('select');
+      selectBox.id = "pickup-select-" + lineId;
+      selectBox.name = "properties[Shipping Option]";
+      // Change event listener ekle
+      selectBox.addEventListener('change', function(event) {
+        // Sadece gerçekten değişiklik olduğunda istek at
+        const previousValue = this.dataset.previousValue || this.options[0]?.value;
+        const currentValue = event.target.value;
+        
+        if (previousValue !== currentValue) {
+          // Önceki değeri sakla
+          this.dataset.previousValue = currentValue;
+          
+          // Shipping option güncelleme isteği at
+          cartInventoryParser.updateSelectedPickup(event);
+        }
+      });
+      
+      // Add "Ship to me" option
+      if (itemWeight != '9999.0') {
+        var option = document.createElement('option');
+        option.text = "Ship To Me";
+        option.value = "Ship to me";
+        
+        if (selectedLoc == "Ship to me") {
+          option.selected = true;
+        }
+        selectBox.appendChild(option);
+      }
+      
+      // Loop over the locations in our location map
+      for (i in cartInventoryParser.locationMap) {
+        // Skip if we don't have this location in the inventory object
+        if (typeof(inventoryData[i]) == "undefined") {
+          continue;
+        }
+        
+        var option = document.createElement('option');
+        option.value = "pickup " + cartInventoryParser.locationMap[i];
+        
+        if (selectedLoc == i || selectedLoc == "pickup " + cartInventoryParser.locationMap[i]) {
+          option.selected = true;
+        }
+        
+        option.text = cartInventoryParser.locationMap[i] + " - " + inventoryData[i];
+        if (inventoryData[i] <= 0) {
+          option.disabled = true;
+        }
+        selectBox.appendChild(option);
+      }
+      
+      // Başlangıç değerini sakla
+      const initialValue = selectedLoc || "Ship to me";
+      selectBox.dataset.previousValue = initialValue;
+      
+      dropdownElem.innerHTML = "";
+      dropdownElem.appendChild(selectBox);
+      
+      // Component yüklendi, görünür yap (sadece cart page'de)
+      if (document.querySelector('.cart-page')) {
+        dropdownElem.style.opacity = '1';
+        dropdownElem.style.visibility = 'visible';
+      }
+    },
+    
+    updateSelectedPickup: function(event) {
+      // Seçilen değeri al
+      const selectedValue = event.target.value;
+      const lineId = event.target.parentElement.dataset.lineId;
+      
+      // İstek gövdesini hazırla
+      const body = JSON.stringify({
+        line: lineId,
+        properties: {
+          'Shipping Option': selectedValue,
+        }
+      });
+      
+      // Loading state göster (opsiyonel)
+      event.target.disabled = true;
+      
+      // Cart change URL'ini belirle
+      const cartChangeUrl = (typeof routes !== 'undefined' && routes.cart_change_url) 
+        ? routes.cart_change_url 
+        : '/cart/change.js';
+      
+      // Debug için
+      console.log('Sending request to:', cartChangeUrl);
+      console.log('Request body:', body);
+      console.log('Line ID:', lineId);
+      
+      // Shopify cart change API'sine istek at
+      fetch(cartChangeUrl, { ...fetchConfig(), ...{ body } })
+      .then((response) => {
+        console.log('Response status:', response.status);
+        console.log('Response ok:', response.ok);
+        
+        if (!response.ok) {
+          throw new Error(`Network response was not ok: ${response.status}`);
+        }
+        return response.json();
+      })
+      .then((data) => {
+        const textContainer = event.target.closest('.cart-items__details').querySelector('.pickup_shipping_option');
+        if (textContainer) {
+          // "pickup " ön ekini kaldır ve "Shipping Option:" ekle
+          const displayValue = selectedValue.startsWith('pickup ') ? selectedValue.substring(7) : selectedValue;
+          textContainer.textContent = 'Shipping Option: ' + displayValue;
+        }
+        
+        event.target.disabled = false;
+        
+        window.location.reload();
+      })
+      .catch((error) => {
+        console.error('Error updating shipping option:', error);
+        console.error('Error details:', error.message);
+        
+        // Hata durumunda select'i eski haline getir
+        event.target.disabled = false;
+        alert('Shipping option güncellenirken bir hata oluştu: ' + error.message);
+      });
+    }
+  };
+  
+  function initCartPickupSelects() {
+    let products = document.querySelectorAll('[data-inventory-json]');
+    for (elem of products) {
+      let inventoryData = cartInventoryParser.loadData(
+        elem.dataset.productVariantId, 
+        JSON.parse(elem.dataset.inventoryJson)
+      );
+      
+      let dropDownHolder = document.getElementById('pickup_select_holder_' + elem.dataset.productVariantId);
+      if (!dropDownHolder) continue;
+      
+      let itemWeight = elem.dataset.weight;
+      let lineId = dropDownHolder.dataset.lineId;
+      let selectedOption = dropDownHolder.dataset.selectedOption;
+      
+      cartInventoryParser.createDropdown(inventoryData, dropDownHolder, selectedOption, itemWeight, lineId);
+    }
+  }
+  
+  window.addEventListener('load', function () {
+    initCartPickupSelects();
+    
+    // Re-initialize when cart updates
+    if (typeof subscribe !== 'undefined' && typeof PUB_SUB_EVENTS !== 'undefined') {
+      subscribe(PUB_SUB_EVENTS.cartUpdate, () => {
+        initCartPickupSelects();
+      });
+    }
+  });
+</script>
 
 <div
   {{ block.shopify_attributes }}
@@ -557,7 +786,8 @@
                         endif
                       %}
                       {{- clean_title -}}
-                    </a>
+                    </a>               
+
                   </p>
                   {% if item.product.vendor and block.settings.vendor %}
                     <p>
@@ -597,7 +827,7 @@
 
                       {%- for property in item.properties -%}
                         {%- assign property_first_char = property.first | slice: 0 -%}
-                        {%- if property.last != blank and property_first_char != '_' -%}
+                        {%- if property.last != blank and property_first_char != '_' and property.first != 'Shipping Option' -%}
                           <div class="cart-items__properties">
                             <dt class="visually-hidden">{{ property.first }}:</dt>
                             <dd>
@@ -655,6 +885,42 @@
                       {% endif %}
                     {% endif %}
                   </div>
+
+                  {%- comment -%} Pickup Availability Select for Cart {%- endcomment -%}
+                  {%- liquid
+                    if item.product.metafields.inv_qty
+                      assign strlen = item.product.metafields.inv_qty | json | size
+                    else
+                      assign strlen = 0
+                    endif
+                  -%}
+                  
+                  {% if strlen > 2 and template.name == 'cart' %}
+                    <div class="pickup-locations cart-pickup-select" style="margin-top: var(--margin-xs);">
+                      <div class="pickup_shipping_option" style="margin-bottom: var(--margin-2xs); font-size: var(--cart-font-size--sm); color: rgb(from var(--color-foreground) r g b / 70%);">
+                        {% assign shipping_option = item.properties['Shipping Option'] | default: 'Ship to me' %}
+                        {% if shipping_option contains 'pickup ' %}
+                          Shipping Option: {{ shipping_option | remove_first: 'pickup ' }}
+                        {% else %}
+                          Shipping Option: {{ shipping_option }}
+                        {% endif %}
+                      </div>
+                      <div 
+                        id="pickup_select_holder_{{ item.variant.id }}" 
+                        class="pickup-select"
+                        style="opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s ease;"
+                        data-line-id="{{ item.index | plus: 1 }}"
+                        data-selected-option="{{ item.properties['Shipping Option'] | default: 'Ship to me' }}"
+                      ></div>
+                    </div>
+                    
+                    <div 
+                      style="display: none;" 
+                      data-inventory-json="{{ item.product.metafields.inv_qty | json | escape }}"
+                      data-product-variant-id="{{ item.variant.id }}"
+                      data-weight="{{ item.variant.weight }}"
+                    ></div>
+                  {% endif %}
                 </td>
                 <td
                   class="cart-items__quantity"

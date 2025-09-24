@@ -17,14 +17,14 @@
 -%}
 
 {% if strlen > 2 or template == 'cart' %}
-  {% style %}
+  {% comment %} {% style %}
     #pickup-select {
       background: url("{{ 'icon-arrow-dropdown.svg' | asset_url }}");
       background-repeat: no-repeat;
-      background-position: calc(100% - 1.6rem) center;
-      background-size: 1.6rem;
+      background-position: calc(100% - 1.2rem) center;
+      background-size: 1.0rem;
     }
-  {% endstyle %}
+  {% endstyle %} {% endcomment %}
 
   <script>
     let inventoryParser = {

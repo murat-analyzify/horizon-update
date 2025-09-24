@@ -16,7 +16,7 @@ li.menu__item.paragraph:not(last-child) {
 }
 
 @media (max-width: 768px) {
-    rte-formatter.spacing-style.text-block.text-block--ATUt1MzJTcmNhSlF6R__text_tEK89K.rte.rte h4 {
+    /* rte-formatter.spacing-style.text-block.text-block--ATUt1MzJTcmNhSlF6R__text_tEK89K.rte.rte h4 {
       display: none;
     }
     rte-formatter.spacing-style.text-block.text-block--ATVhwWkJBcjh4TVM3U__text_R6f7Lw.rte.rte h4 {
@@ -24,7 +24,7 @@ li.menu__item.paragraph:not(last-child) {
     }
     rte-formatter.spacing-style.text-block.text-block--AaHlibzloVjhMNlMvS__text_xRKrbN.rte.rte h4 {
       display: none;
-    }
+    } */
     .company-info-block__heading {
       display: none;
     }

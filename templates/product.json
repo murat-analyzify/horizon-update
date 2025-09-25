@@ -107,7 +107,7 @@
                 "text_xrnftG": {
                   "type": "text",
                   "settings": {
-                    "text": "<p><a href=\"/collections/brand-<shopify-token value=\">{{ closest.product.vendor }}</a></p>",
+                    "text": "<p>{{ closest.product.vendor }}</p>",
                     "width": "100%",
                     "max_width": "normal",
                     "alignment": "left",

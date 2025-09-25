@@ -4186,20 +4186,17 @@ rte-formatter.spacing-style.text-block.text-block--ASEdBZ2ZSK1dvK240W__text_xrnf
   font-size: 16px;
 
 } 
-rte-formatter.spacing-style.text-block.text-block--ASEdBZ2ZSK1dvK240W__text_xrnftG.rte.text-block--align-left.rte p{
 
-  height: 16px;
-  margin-top: -4px;
-} 
 .vendor-title p {
   height: 16px;
   margin-top:-4px;
+  font-weight: 700;
 }
-.vendor-title a{
+
+.vendor-title {
   text-decoration: none;
   font-weight: 700;
   font-size: 16px;
-  margin-top: -4px;
 }
 
 /* Mobil Sticky Filters */

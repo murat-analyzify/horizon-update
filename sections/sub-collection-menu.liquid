@@ -1,0 +1,270 @@
+{%- liquid
+  assign sub_collections = collection.metafields.custom.brand_navigation.value
+  assign has_images = false
+
+  for item in sub_collections
+    if item.image
+      assign has_images = true
+      break
+    endif
+  endfor
+-%}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+
+  .sub-collection-menu__header {
+    margin-bottom: 30px;
+    text-align: center;
+  }
+  
+  .sub-collection-menu__grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+  }
+  
+  .sub-collection-menu__grid--cards {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 20px;
+    margin-bottom: -20px;
+    cursor: grab;
+    gap: 20px;
+    user-select: none;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .sub-collection-menu__grid--cards::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sub-collection-menu__grid--cards:active {
+    cursor: grabbing;
+  }
+  
+  .sub-collection-menu__item--card {
+    text-align: center;
+    flex-shrink: 0;
+    width: 150px;
+  }
+  
+  @media screen and (min-width: 750px) {
+    .sub-collection-menu__grid--cards .sub-collection-menu__item--card {
+      width: auto;
+      flex-basis: calc((100% - 8 * 25px) / 9);
+    }
+  }
+  
+  .sub-collection-menu__link--card {
+    display: block;
+    text-decoration: none;
+    user-select: none;
+  }
+  
+  .sub-collection-menu__image-wrapper {
+    width: 100%;
+    aspect-ratio: 150 / 200;
+    background-color: #D9D9D9;
+    overflow: hidden;
+    margin: 0 auto 16px;
+  }
+
+  .sub-collection-menu__image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+    pointer-events: none;
+  }
+  
+  .sub-collection-menu__link--card:hover .sub-collection-menu__image-wrapper img {
+    transform: scale(1.05);
+  }
+
+  .sub-collection-menu__title {
+    font-family: 'Nimbus Sans Extended', sans-serif;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 120%;
+    text-align: center;
+    text-transform: uppercase;
+    color: #180405;
+  }
+  
+  /* --- No have Image --- */
+  .sub-collection-menu__grid--pills {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  
+  .sub-collection-menu__link--pill {
+    display: flex;
+    justify-content: center;
+    text-transform: uppercase;
+    align-items: center;
+    padding: 8px 20px;
+    background: #F8F6F1;
+    border-radius: 24px;
+    text-decoration: none;
+    font-family: 'Nimbus Sans Extd', sans-serif;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 120%;
+    text-align: center;
+    letter-spacing: -0.01em;
+    color: #180405;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  
+  .sub-collection-menu__link--pill:hover {
+    background-color: #e9e5dd;
+  }
+{%- endstyle -%}
+
+<div class="color-{{ section.settings.color_scheme }}">
+  <div class="section-{{ section.id }}-padding page-width">
+    {%- if section.settings.heading != blank -%}
+      <div class="sub-collection-menu__header">
+        <h2 class="h2">{{ section.settings.heading | escape }}</h2>
+      </div>
+    {%- endif -%}
+
+    {%- if sub_collections != blank -%}
+      <ul 
+        class="sub-collection-menu__grid {% if has_images %}sub-collection-menu__grid--cards{% else %}sub-collection-menu__grid--pills{% endif %}"
+        {% if has_images %}id="SubCollectionSlider-{{ section.id }}"{% endif %}
+      >
+        {%- for sub_collection in sub_collections -%}
+          <li class="sub-collection-menu__item {% if has_images %}sub-collection-menu__item--card{% else %}sub-collection-menu__item--pill{% endif %}">
+            
+            {%- if has_images -%}
+              <a href="{{ sub_collection.url }}" class="sub-collection-menu__link--card" draggable="false">
+                <div class="sub-collection-menu__image-wrapper">
+                  {%- if sub_collection.image -%}
+                    {{ sub_collection.image | image_url: width: 300 | image_tag: loading: 'lazy', sizes: '150px', widths: '150, 300', alt: sub_collection.title | escape }}
+                  {%- else -%}
+                     <div style="width: 100%; height: 100%; background: #D9D9D9;"></div>
+                  {%- endif -%}
+                </div>
+                <span class="sub-collection-menu__title">{{ sub_collection.title | escape }}</span>
+              </a>
+            {%- else -%}
+               <a href="{{ sub_collection.url }}" class="sub-collection-menu__link--pill">
+                 {{ sub_collection.title | escape }}
+               </a>
+            {%- endif -%}
+
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</div>
+
+{% if has_images %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const slider = document.getElementById('SubCollectionSlider-{{ section.id }}');
+  if (!slider) return;
+
+  let isDown = false;
+  let startX;
+  let scrollLeft;
+  let isDragged = false;
+
+  slider.addEventListener('mousedown', (e) => {
+    isDown = true;
+    startX = e.pageX - slider.offsetLeft;
+    scrollLeft = slider.scrollLeft;
+    isDragged = false;
+  });
+
+  slider.addEventListener('mouseleave', () => {
+    isDown = false;
+  });
+
+  slider.addEventListener('mouseup', () => {
+    isDown = false;
+    
+    if (isDragged) {
+      slider.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', preventLinkClick, { once: true });
+      });
+    }
+  });
+
+  const preventLinkClick = (e) => e.preventDefault();
+
+  slider.addEventListener('mousemove', (e) => {
+    if (!isDown) return;
+    e.preventDefault();
+    isDragged = true;
+    const x = e.pageX - slider.offsetLeft;
+    const walk = x - startX;
+    slider.scrollLeft = scrollLeft - walk;
+  });
+});
+</script>
+{% endif %}
+
+
+{% schema %}
+{
+  "name": "Sub-collection Menu",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Shop By Category"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "background-1"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 36
+    }
+  ],
+  "presets": [
+    {
+      "name": "Sub-collection Menu"
+    }
+  ]
+}
+{% endschema %}

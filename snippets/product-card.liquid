@@ -52,6 +52,24 @@
     height: 100%;
     object-fit: cover;
     display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    transition: opacity 0.3s ease-in-out;
+  }
+  
+  .product-card__image--hover {
+    opacity: 0;
+    z-index: 2;
+  }
+
+  .product-card__gallery:hover .product-card__image--hover {
+    opacity: 1;
+  }
+  
+  .product-card__gallery .quick-add {
+    z-index: 3;
+    position: relative;
   }
 
   .product-card__placeholder {
@@ -262,11 +280,14 @@
     {% if children and children != blank %}
       {{ children }}
     {% else %}
-      <div class="product-card__gallery">
-        {% if target_variant and target_variant.featured_image %}
-          {{ target_variant.featured_image | image_url: width: 500 | image_tag: loading: 'lazy', alt: product.title, class: 'product-card__image' }}
-        {% elsif product.featured_image %}
-          {{ product.featured_image | image_url: width: 500 | image_tag: loading: 'lazy', alt: product.title, class: 'product-card__image' }}
+            <div class="product-card__gallery">
+        {%- assign first_image = target_variant.featured_image | default: product.featured_image -%}
+        
+        {% if first_image != blank %}
+          {{ first_image | image_url: width: 500 | image_tag: loading: 'lazy', alt: product.title, class: 'product-card__image' }}
+
+          {% assign hover_image = product.images[1] | default: first_image %}
+          {{ hover_image | image_url: width: 500 | image_tag: loading: 'lazy', alt: product.title, class: 'product-card__image product-card__image--hover' }}
         {% else %}
           <div class="product-card__placeholder">
             {% render 'icon', icon: 'placeholder', size: 'large' %}

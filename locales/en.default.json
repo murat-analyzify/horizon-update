@@ -45,7 +45,7 @@
     "slideshow_play": "Play slideshow",
     "slideshow_previous": "Previous slide",
     "unit_price": "Unit price",
-    "close": "Close",
+    "close": "Close"
   },
   "actions": {
     "add": "Add",
@@ -61,8 +61,10 @@
     // Continue shopping link on the cart page which takes the user back to a collection page
     "continue_shopping": "Continue shopping",
     "enter_password": "Enter password",
-    "log_in_html": "Have an account? <a href=\"{{ link }}\">Log in</a> to check out faster.",
-    "log_in": "Sign in",
+    "log_in_html_title": "Have an account?",
+    "log_in_html_link": "<a href=\"{{ link }}\">Log in</a> to check out faster.",
+    "log_in": "Log in",
+    "log_in_suffix": "to check out faster.",
     "log_out": "Log out",
     "open_image_in_full_screen": "Open image in full screen",
     "remove": "Remove",
@@ -178,13 +180,13 @@
     "account_profile": "Profile",
     "blog_details_separator": "|",
     "cart_estimated_total": "Estimated total",
-    "cart_title": "Cart",
+    "cart_title": "Shopping Cart",
     "cart_subtotal": "Subtotal",
     "cart_total": "Cart total",
     "checkout": "Check out",
     "view_cart": "View Cart",
     "collection_placeholder": "Collection title",
-    "discount_code": "Discount code",
+    "discount_code": "Discount code or gift card",
     "discount_code_error": "Discount code cannot be applied to your cart",
     "discounts": "Discounts",
     "duties_and_taxes_included": "Duties and taxes included.",
@@ -216,6 +218,7 @@
       "one": "{{ count }} item",
       "other": "{{ count }} items"
     },
+    "seller_note_placeholder": "You can enter a message",
     "language": "Language",
     "localization_region_and_language": "Region and language",
     "no_products_found": "No products found.",
@@ -261,7 +264,7 @@
     "search_results_resource_queries": "Search suggestions",
     "search_results_view_all": "View all",
     "search_results_view_all_button": "View all",
-    "seller_note": "Special instructions",
+    "seller_note": "Is this a gift?",
     "shipping_policy": "Shipping calculated at checkout.",
     "shipping_policy_html": "<a href=\"{{ link }}\">Shipping</a> calculated at checkout.",
     "taxes_at_checkout_shipping_at_checkout_with_policy_html": "Taxes, discounts and <a href=\"{{ link }}\">shipping</a> calculated at checkout.",
@@ -270,7 +273,7 @@
     "taxes_at_checkout_shipping_at_checkout_without_policy_without_discounts": "Taxes and shipping calculated at checkout.",
     "taxes_included": "Taxes included.",
     "taxes_included_shipping_at_checkout_with_policy_html": "Taxes included. Discounts and <a href=\"{{ link }}\">shipping</a> calculated at checkout.",
-    "taxes_included_shipping_at_checkout_with_policy_without_discounts_html": "Taxes included. Shipping is calculated at checkout.",
+    "taxes_included_shipping_at_checkout_wcart-discount__inputith_policy_without_discounts_html": "Taxes included. Shipping is calculated at checkout.",
     "taxes_included_shipping_at_checkout_without_policy": "Taxes included. Discounts and shipping calculated at checkout.",
     "taxes_included_shipping_at_checkout_without_policy_without_discounts": "Taxes included. Shipping is calculated at checkout.",
     "unavailable": "Unavailable",
@@ -279,7 +282,10 @@
     "your_cart_is_empty": "Your cart is empty",
     "product_count": "Product count",
     "errors": "Errors",
-    "wrong_password": "Wrong password"
+    "wrong_password": "Wrong password",
+    "shipping_sale_info": "*Sale items are excluded from the subtotal needed for free shipping."
+
+    
   },
   "fields": {
     "separator": "to"

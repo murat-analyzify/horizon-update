@@ -1,28 +1,24 @@
-<script
-  type="module"
-  src="{{ 'cart-note.js' | asset_url }}"
-></script>
-
-<cart-note style="display: flex;">
+<script type="module" src="{{ 'cart-note.js' | asset_url }}"></script>
+<style>
+  .cart-note__instructions::placeholder {
+    color: #999;
+    opacity: 1;
+  }
+</style>
+<cart-note style="display: flex;width: 100%;">
   <accordion-custom class="cart-note">
-    <details
-      class="details"
-    >
+    <details class="details">
       <summary class="cart-note__summary">
-        <span class="cart-note__label h6">
+        <p class="cart-note__label ">
           {{ 'content.seller_note' | t }}
-        </span>
-
-        <span class="svg-wrapper icon-plus">
-          {{- 'icon-plus.svg' | inline_asset_content -}}
+        </p>
+        <span class="svg-wrapper icon-caret">
+          {{- 'icon-caret.svg' | inline_asset_content -}}
         </span>
       </summary>
 
       <div class="details-content cart-note__inner">
-        <label
-          for="cart-note"
-          class="visually-hidden"
-        >
+        <label for="cart-note" class="visually-hidden">
           {{- 'content.seller_note' | t -}}
         </label>
         <textarea
@@ -31,7 +27,7 @@
           id="cart-note"
           class="cart-note__instructions"
           name="note"
-        >{{ cart.note }}</textarea>
+          placeholder="{{ 'content.seller_note_placeholder' | t }}">{{ cart.note }}</textarea>
       </div>
     </details>
   </accordion-custom>

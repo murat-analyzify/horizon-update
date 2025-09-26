@@ -1772,7 +1772,7 @@
         "type": "checkbox",
         "id": "show_cart_note",
         "label": "t:settings.seller_note",
-        "default": false
+        "default": true
       },
       {
         "type": "checkbox",
@@ -1784,14 +1784,14 @@
         "type": "checkbox",
         "id": "show_installments",
         "label": "t:settings.installments",
-        "default": true
+        "default": false
       },
       {
         "type": "checkbox",
         "id": "show_accelerated_checkout_buttons",
         "label": "t:settings.checkout_buttons",
         "info": "t:info.checkout_buttons",
-        "default": true
+        "default": false
       }
     ]
   },

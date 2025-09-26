@@ -156,10 +156,18 @@
     padding-inline: 0;
   }
 
-  .facets--drawer.vertical-filters-drawer {
+  .facets--drawer.filter-drawer {
     border-right: none;
     border-left: var(--style-border-drawer);
-    width:400px;
+    width: 400px;
+    transform: translateX(-100%);
+    left: 0;
+    right: auto;
+    transition: transform var(--animation-speed) var(--animation-easing);
+  }
+
+  .facets--drawer.filter-drawer[open] {
+    transform: translateX(0);
   }
 
   .facets--drawer[open] {
@@ -961,7 +969,7 @@
   >
     <dialog
       ref="dialog"
-      class="facets facets--drawer dialog-modal drawer dialog-drawer dialog-drawer--right spacing-style"
+      class="facets facets--drawer dialog-modal filter-drawer spacing-style"
       style="{% render 'spacing-style', settings: block.settings %}"
       scroll-lock
     >
@@ -1084,7 +1092,7 @@
   >
     <dialog
       ref="dialog"
-      class="facets facets--drawer vertical-filters-drawer dialog-modal drawer dialog-drawer spacing-style"
+      class="facets facets--drawer filter-drawer dialog-modal spacing-style"
       style="{% render 'spacing-style', settings: block.settings %}"
       scroll-lock
     >

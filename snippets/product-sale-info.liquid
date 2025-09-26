@@ -3,10 +3,12 @@
 
   Accepts:
   - product_variant: {Object} Product variant object or Line item variant object in case of cart page
+  - hide_rewards: {Boolean} Whether to hide Saint Bernard Rewards (default: false)
 
   Usage:
   {% render 'product-sale-info',
-    product_variant: product.selected_or_first_available_variant
+    product_variant: product.selected_or_first_available_variant,
+    hide_rewards: false
   %}
 {% endcomment %}
 
@@ -17,6 +19,7 @@
   endif
   assign saleTermsText = ''
   assign saleTermsAttribute = empty
+  assign hide_rewards = hide_rewards | default: false
 
   assign final_sale = product_variant.price | times: 1.00
   if final_sale > 0 and product_variant.compare_at_price != null
@@ -43,10 +46,12 @@
   {% endunless %} 
 
   {%- unless product_variant.product.gift_card? or product_variant.product.handle == 'e-gift-card' -%}
-    {% assign cashback_amount = rewardDollars | money %}
-    <div class="saint-bernard-rewards">
-      {{ 'products.product.cashback_amount' | t: cashback_amount: cashback_amount }}
-    </div>
+    {% unless hide_rewards %}
+      {% assign cashback_amount = rewardDollars | money %}
+      <div class="saint-bernard-rewards">
+        {{ 'products.product.cashback_amount' | t: cashback_amount: cashback_amount }}
+      </div>
+    {% endunless %}
   {% endunless %}
 {% endif %}
 {% comment %} {% render 'discount-badge', product: product, variant_sale: section.settings.variant_sale, allproducts_sale: section.settings.allproducts_sale %} {% endcomment %}

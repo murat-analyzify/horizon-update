@@ -225,7 +225,7 @@ p:empty {
 :is(p, h1, h2, h3, h4, h5, h6):first-child,
 :empty:first-child + :where(p, h1, h2, h3, h4, h5, h6) {
   margin-block-start: 0;
-}
+} 
 
 :is(p, h1, h2, h3, h4, h5, h6):last-child,
 :where(p, h1, h2, h3, h4, h5, h6) + :has(+ :empty:last-child) {
@@ -1201,11 +1201,11 @@ results-list[initialized] {
 
 /* stylelint-disable value-keyword-case */
 .dialog-drawer {
-  --dialog-drawer-opening-animation: slideInRight;
-  --dialog-drawer-closing-animation: slideOutRight;
+  --dialog-drawer-opening-animation: slideInLeft;
+  --dialog-drawer-closing-animation: slideOutLeft;
 }
 
-.dialog-drawer--right {
+.dialog-drawer--left {
   --dialog-drawer-opening-animation: slideInLeft;
   --dialog-drawer-closing-animation: slideOutLeft;
 }
@@ -2016,7 +2016,7 @@ deferred-media[class] :is(.deferred-media__poster-button img, .deferred-media__p
 
 .tax-note,
 .unit-price {
-  color: rgb(from var(--color-foreground) r g b / var(--opacity-subdued-text));
+  color:#180405;
 }
 
 .card-gallery {
@@ -2049,6 +2049,21 @@ deferred-media[class] :is(.deferred-media__poster-button img, .deferred-media__p
   transform: translateX(-120%);
   transition: transform var(--animation-speed) var(--animation-easing);
 }
+/* opposite direction of the drawer */
+.filter-drawer {
+  background-color: var(--color-background);
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: var(--sidebar-width);
+  z-index: var(--layer-raised);
+  transform: translateX(120%);
+  transition: transform var(--animation-speed) var(--animation-easing);
+}
+
+  
+
 
 .drawer[data-open='true'] {
   transform: translateX(0);
@@ -4246,4 +4261,22 @@ padding:0!important;
 #shopify-section-template--18704709189686__section h1{
   font-size: 22px!important;
 }
+}
+span.cart__total-label.cart-primary-typography{
+  font-size: 18px;
+  font-weight: 600;
+}
+text-component.cart__total-value.cart-secondary-typography{
+  font-size: 18px;
+  font-weight: 600;
+}
+cart-discount-component {
+width: 100%;
+margin-top: 12px;
+}
+.sale-info {
+  font-size: var(--text-sm);
+  line-height: var(--leading-tight);
+  color:rgb(205, 32, 39);
+  margin-top: 0.3rem;
 }

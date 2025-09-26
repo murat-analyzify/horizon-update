@@ -5,10 +5,10 @@
     border-width: var(--style-border-width-inputs);
     border-color: var(--color-input-border);
     border-style: solid;
-    border-radius: var(--style-border-radius-inputs);
     padding: var(--padding-sm) var(--padding-md);
     height: 100%;
     flex-grow: 1;
+    border-radius: 0;
   }
 
   .cart-discount__input::placeholder {
@@ -20,6 +20,8 @@
     align-items: flex-start;
     gap: var(--gap-2xs);
     font-size: var(--cart-font-size--sm);
+    margin-bottom: 0;
+    margin-top: 0;
   }
 
   .cart-discount__pill-code {
@@ -34,16 +36,6 @@
     width: 100%;
   }
 
-  .cart-discount__summary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .cart-discount__summary:hover {
-    color: rgb(from var(--color-foreground) r g b / var(--opacity-subdued-text));
-  }
-
   .cart-discount__codes {
     display: none;
     gap: var(--padding-xs);
@@ -51,6 +43,7 @@
     list-style: none;
     padding-inline: 0;
     margin: 0;
+    margin-bottom: var(--margin-sm);
   }
 
   .cart-discount__codes:has(.cart-discount__pill) {
@@ -59,10 +52,13 @@
 
   .cart-discount__button {
     height: 100%;
+    background-color: #fff;
+    color: #000;
+    border: 1px solid #000;
   }
 
   .cart-discount__content {
-    height: calc(var(--button-size) + var(--padding-2xs) + var(--padding-sm));
+    height: 40px;
   }
 
   .cart-discount__pill {
@@ -81,7 +77,7 @@
     gap: var(--padding-md);
     align-items: center;
     height: 100%;
-    padding-block: var(--padding-2xs) var(--padding-sm);
+    padding-block: 0;
   }
 
   :is(.cart-discount__pill-remove, .cart-discount__pill-remove:hover) {
@@ -113,7 +109,7 @@
   }
 
   cart-discount-component {
-    display: flex;
+    display: block;
   }
 {% endstylesheet %}
 
@@ -133,85 +129,72 @@
 <cart-discount-component
   data-section-id="{{ section.id }}"
 >
-  <accordion-custom class="cart-discount">
-    <details
-      class="details discount-details"
-      {% if discount_codes.size > 0 %}
-        open
-      {% endif %}
-      declarative-open
-    >
-      <summary class="cart-discount__summary">
-        <span class="cart-discount__label h6">Discount</span>
-
-        <span class="svg-wrapper icon-plus">
-          {{- 'icon-plus.svg' | inline_asset_content -}}
-        </span>
-      </summary>
-
-      <div class="details-content">
-        <div class="cart-discount__content">
-          <form
-            on:submit="/applyDiscount"
-            onsubmit="return false;"
-            class="cart-discount__form"
-          >
-            <label
-              for="cart-discount"
-              class="visually-hidden"
-            >
-              {{- 'accessibility.discount' | t -}}
-            </label>
-            <input
-              id="cart-discount"
-              class="cart-discount__input"
-              name="discount"
-              placeholder="{{ 'content.discount_code' | t }}"
-            >
-            <button
-              type="submit"
-              class="button button--primary cart-discount__button"
-            >
-              {{ 'actions.apply' | t }}
-            </button>
-          </form>
-        </div>
-        <div
-          class="cart-discount__error hidden"
-          role="alert"
-          ref="cartDiscountError"
+  <div class="cart-discount">
+    <h6 class="cart-discount__label">Discount Code</h6>
+    
+    <ul class="cart-discount__codes">
+      {% for discount_code in discount_codes %}
+        <li
+          class="cart-discount__pill"
+          data-discount-code="{{ discount_code }}"
+          aria-label="{{ 'accessibility.discount_applied' | t: code: discount_code }}"
         >
-          <span class="svg-wrapper">
-            {{- 'icon-error.svg' | inline_asset_content -}}
-          </span>
-          <small
-            class="cart-discount__error-text cart-primary-typography"
+          <p class="cart-discount__pill-code">
+            {{ discount_code }}
+          </p>
+          <button
+            type="button"
+            on:click="/removeDiscount"
+            class="cart-discount__pill-remove svg-wrapper svg-wrapper--smaller button-unstyled"
+            aria-label="{{ 'actions.remove_discount' | t: code: discount_code }}"
           >
-            {{ 'content.discount_code_error' | t: code: 'test' }}
-          </small>
-        </div>
-        <ul class="cart-discount__codes">
-          {% for discount_code in discount_codes %}
-            <li
-              class="cart-discount__pill"
-              data-discount-code="{{ discount_code }}"
-              aria-label="{{ 'accessibility.discount_applied' | t: code: discount_code }}"
-            >
-              <p class="cart-discount__pill-code">
-                {{ discount_code }}
-              </p>
-              <button
-                type="button"
-                on:click="/removeDiscount"
-                class="cart-discount__pill-remove svg-wrapper svg-wrapper--smaller button-unstyled"
-                aria-label="{{ 'actions.remove_discount' | t: code: discount_code }}"
-              >
-                {{- 'icon-filters-close.svg' | inline_asset_content -}}
-              </button>
-            </li>
-          {% endfor %}
-        </ul>
-      </div>
-    </details>
-  </accordion-custom>
+            {{- 'icon-filters-close.svg' | inline_asset_content -}}
+          </button>
+        </li>
+      {% endfor %}
+    </ul>
+
+    <div class="cart-discount__content">
+      <form
+        on:submit="/applyDiscount"
+        onsubmit="return false;"
+        class="cart-discount__form"
+      >
+        <label
+          for="cart-discount"
+          class="visually-hidden"
+        >
+          {{- 'accessibility.discount' | t -}}
+        </label>
+        <input
+          id="cart-discount"
+          class="cart-discount__input"
+          name="discount"
+          placeholder="{{ 'content.discount_code' | t }}"
+        >
+        <button
+          type="submit"
+          class="button button--primary cart-discount__button"
+        >
+          {{ 'actions.apply' | t }}
+        </button>
+      </form>
+    </div>
+
+    <!-- Hata mesajı -->
+    <div
+      class="cart-discount__error hidden"
+      role="alert"
+      ref="cartDiscountError"
+    >
+      <span class="svg-wrapper">
+        {{- 'icon-error.svg' | inline_asset_content -}}
+      </span>
+      <small
+        class="cart-discount__error-text cart-primary-typography"
+      >
+        {{ 'content.discount_code_error' | t: code: 'test' }}
+      </small>
+    </div>
+  </div>
 </cart-discount-component>

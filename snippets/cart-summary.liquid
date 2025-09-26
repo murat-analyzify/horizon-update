@@ -3,25 +3,29 @@
     display: flex;
     flex-direction: column;
     gap: var(--gap-2xs);
-    border-block: 1px solid var(--color-border);
-    padding-block: var(--padding-sm);
-    margin-block-start: var(--margin-3xs);
+   width: 100%;
+   align-items: start;
   }
 
   .cart__summary-totals:not(:has(.cart-actions)) {
-    margin-block-start: var(--margin-3xs);
-    border-block-start: 1px solid var(--color-border);
-    padding-block-start: var(--margin-xl);
+    /* margin-block-start: var(--margin-3xs);
+    border-block-start: 1px solid var(--color-border); */
+    /* padding-block-start: var(--margin-xl); */
   }
 
   .cart__installments {
     color: var(--color-foreground);
   }
+  .cart-note__summary{
+    padding-block: 0;
+    margin-block: 0
+}
 
   .cart__ctas-buttons {
     display: flex;
     gap: var(--gap-xs);
     width: 100%;
+    margin-bottom: 12px;
   }
 
   .cart__ctas-buttons .button {
@@ -82,17 +86,6 @@
     {%- endif -%}
   </div>
 
-  {% if settings.show_cart_note or settings.show_add_discount_code %}
-    <div class="cart-actions">
-      {% if settings.show_cart_note %}
-        {% render 'cart-note' %}
-      {% endif %}
-
-      {% if settings.show_add_discount_code %}
-        {% render 'cart-discount' %}
-      {% endif %}
-    </div>
-  {% endif %}
 
   {%- liquid
     if settings.currency_code_enabled_cart_total
@@ -100,6 +93,8 @@
     else
       assign total_price = cart.total_price | money
     endif
+
+    assign total_price = total_price | remove: ' USD'
   -%}
 
   <div class="cart__total-container">
@@ -107,7 +102,7 @@
       class="cart__summary-item cart__total"
       role="status"
     >
-      <span class="cart__total-label cart-primary-typography">{{ 'content.cart_estimated_total' | t }}</span>
+      <span class="cart__total-label cart-primary-typography">{{ 'content.cart_subtotal' | t }}</span>
       <text-component
         ref="cartTotal"
         value="{{ total_price }}"
@@ -118,6 +113,26 @@
         {{ total_price }}
       </text-component>
     </span>
+    
+    {%- liquid
+      assign total_saving = 0.00
+      for item in cart.items
+        if item.variant.compare_at_price > item.variant.price
+          assign saving = item.variant.compare_at_price | minus: item.variant.price | times: item.quantity
+          assign total_saving = saving | plus: total_saving
+        endif
+      endfor
+      assign total_discount_amount = total_saving | plus: cart.total_discount
+    -%}
+    
+   
+      <span class="cart__summary-item cart__discount-total">
+        <span class="cart__discount-total-label cart-primary-typography">Total savings</span>
+        <span class="cart__discount-total-value cart-secondary-typography">
+          {{ total_discount_amount | money_with_currency }}
+        </span>
+      </span>
+   
     {% if settings.show_installments %}
       <span class="cart__summary-item cart__installments">
         {% form 'cart', cart %}
@@ -125,11 +140,20 @@
         {% endform %}
       </span>
     {% endif %}
-    <div class="cart__summary-item tax-note cart-primary-typography">
-      {% render 'tax-info', has_discounts_enabled: settings.show_add_discount_code %}
-    </div>
+   
   </div>
 </div>
+{% render 'cart-discount' %}
+<div class="cart__summary-item tax-note cart-primary-typography">
+  {% comment %} {% render 'tax-info', has_discounts_enabled: settings.show_add_discount_code %} {% endcomment %}
+  {{ 'content.shipping_sale_info' | t }}
+</div>
+{% if settings.show_cart_note%}
+  <div class="cart-actions">   
+      {% render 'cart-note' %}
+
+  </div>
+{% endif %}
 
 <div class="cart__ctas">
   <div class="cart__ctas-buttons">

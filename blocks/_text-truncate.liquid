@@ -124,15 +124,13 @@
       // Reset to collapsed state to measure
       this.content.classList.remove('is-expanded');
       
-      // Check if content is overflowing
-      const lineHeight = parseFloat(getComputedStyle(this.content).lineHeight);
-      const maxHeight = lineHeight * this.maxLines;
-      
-      if (this.content.scrollHeight > maxHeight) {
+      // Check if content is overflowing by comparing scrollHeight and clientHeight
+      if (this.content.scrollHeight > this.content.clientHeight) {
         this.toggle.classList.remove('is-hidden');
       } else {
         this.toggle.classList.add('is-hidden');
         this.isExpanded = false;
+        this.toggle.textContent = this.readMoreText;
       }
     }
     

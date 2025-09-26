@@ -154,7 +154,7 @@
   {%- endif -%}
 {%- endcapture -%}
 
-<div class="section-background color-{{ block.settings.color_scheme }}"></div>
+<div class="section-background" style="background-color: var(--color-white);"></div>
 <div
   class="cart__summary-container border-style{% if block.settings.extend_summary == true %} cart__container--extend {% if block.settings.inherit_color_scheme == false %} color-{{ block.settings.color_scheme }} inherit-parent-scheme--mobile{% endif %}{% endif %}{% if block.settings.border_radius > 0 %} has-border-radius{% endif %}"
   style="{% render 'border-override', settings: block.settings %}"

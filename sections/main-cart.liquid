@@ -7,10 +7,9 @@
     --cart-font-size--sm: var(--font-size--sm);
     --cart-font-size--md: var(--font-size--md);
     --cart-font-size--2xl: var(--font-size--2xl);
-
     display: grid;
     grid-template-columns: 1fr;
-    gap: 0 var(--padding-5xl);
+    padding-right: var(--padding-3xl);
   }
 
   .cart-page--empty {
@@ -41,7 +40,7 @@
     padding-top: var(--padding-xl);
   }
 
-  @media screen and (width >= 750px) {
+  @media screen and (width >= 996px) {
     .cart-page {
       grid-template-columns: 1fr min(50vw, var(--sidebar-width));
       grid-template-rows: min-content min-content 1fr;
@@ -60,7 +59,6 @@
     }
 
     .section--page-width .cart-page:has(.cart__container--extend) {
-      grid-column: 2 / 4;
       grid-template-columns: 1fr minmax(
           var(--sidebar-width),
           calc((100vw - var(--page-width)) / 2 + var(--sidebar-width))
@@ -81,6 +79,50 @@
   .cart-items-component {
     width: 100%;
   }
+  .cart-page__items {
+    border-top: 1px solid var(--color-border);
+  }
+  .cart-page .cart-page__summary .cart__summary-inner {
+    padding-left: 12px;
+    padding-right: 12px;
+    border: 1px solid #F2F2F2;
+  }
+
+  @media screen and (width >= 750px) {
+    .cart-page .cart-page__summary .cart__summary-inner {
+      padding-left: 12px;
+      padding-right: 12px;
+    }
+  }
+
+  .cart-page .cart-page__summary .cart__container--extend .cart__summary-inner {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+.cart-page .cart-page__items {
+  margin-top: 0px !important;
+}
+
+.cart-page .cart-page__items{
+  margin-right: 96px!important;
+}
+@media screen and (width <= 996px) {
+  .cart__container--extend .cart__summary-inner {
+  width:auto!important;
+  }
+  .cart-page .cart-page__summary {
+    margin-left: 0px!important;
+}
+.cart-page__title+.cart-page__items{
+  margin-right: 0px!important;
+}
+}
+.cart-page span.svg-wrapper.icon-caret{
+  display: none;
+}
+
+
 {% endstylesheet %}
 
 <cart-items-component

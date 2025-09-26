@@ -9,7 +9,7 @@
 
   .cart__summary-totals:not(:has(.cart-actions)) {
     /* margin-block-start: var(--margin-3xs);
-    border-block-start: 1px solid var(--color-border); */
+    border-block-start: 1px solid var(--color-border);  */
     /* padding-block-start: var(--margin-xl); */
   }
 
@@ -46,7 +46,6 @@
 
   .cart__view-cart-button:hover {
     background-color: var(--color-button-primary);
-    color:1px solid black;
   }
   a.cart__view-cart-button.button{
     border: 1px solid black;
@@ -124,7 +123,6 @@
       endfor
       assign total_discount_amount = total_saving | plus: cart.total_discount
     -%}
-    
    
       <span class="cart__summary-item cart__discount-total">
         <span class="cart__discount-total-label cart-primary-typography">Total savings</span>
@@ -183,8 +181,8 @@
     </button>
   </div>
 
-  {% if additional_checkout_buttons and settings.show_accelerated_checkout_buttons %}
-    <div class="additional-checkout-buttons additional-checkout-buttons--vertical">
+  {% if additional_checkout_buttons and settings.show_accelerated_checkout_buttons and template.name == 'cart' %}
+    <div class="additional-checkout-buttons additional-checkout-buttons--horizontal">
       {{ content_for_additional_checkout_buttons }}
     </div>
   {% endif %}

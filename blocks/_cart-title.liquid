@@ -32,6 +32,12 @@
     font-family: var(--font-paragraph--family);
     font-size: clamp(var(--cart-font-size--2xs), 0.7lh, var(--cart-font-size--xs));
   }
+
+  .cart-title .item-count {
+    font-weight: normal;
+    font-size: 16px;
+    color: rgb(from var(--color-foreground) r g b / 70%);
+  }
 {% endstylesheet %}
 
 <div
@@ -43,7 +49,7 @@
     {%- if cart.empty? -%}
       {{ 'content.your_cart_is_empty' | t }}
     {%- else -%}
-      {{ block.settings.title }}
+      {{ block.settings.title }} <span class="item-count">({{ cart.item_count }} items)</span>
       {%- if block.settings.show_count -%}{% render 'cart-bubble' %}{%- endif -%}
     {%- endif -%}
   </h1>

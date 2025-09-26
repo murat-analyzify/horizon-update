@@ -85,11 +85,36 @@
       "settings": {
         "columns_on_mobile": "1"
       }
+    },
+    "split_banner_qr8qh9": {
+      "type": "split-banner",
+      "name": "Split Banner",
+      "settings": {
+        "heading": "New For Him",
+        "eyebrow": "",
+        "subheading": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>",
+        "button_text": "Shop Men's Skiwear",
+        "button_url": "shopify://collections",
+        "layout_type": "image_image",
+        "layout_ratio": "1:1",
+        "text_alignment": "left",
+        "image_side": "left",
+        "content_position": "bottom-left",
+        "image_1": "shopify://shop_images/new_for_him_1.jpg",
+        "overlay_1_enable": false,
+        "overlay_1_color": "#000000",
+        "overlay_1_opacity": 0.3,
+        "image_2": "shopify://shop_images/new_for_him_2.jpg",
+        "overlay_2_enable": false,
+        "overlay_2_color": "#000000",
+        "overlay_2_opacity": 0.3
+      }
     }
   },
   "order": [
     "hero_banner_NNTVXa",
     "product_highlights_LhGHmH",
-    "multi_column_promo_sections_G7GcRd"
+    "multi_column_promo_sections_G7GcRd",
+    "split_banner_qr8qh9"
   ]
 }

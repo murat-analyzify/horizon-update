@@ -129,6 +129,62 @@
         "background_color": "#ffffff",
         "products_per_row_mobile": "2"
       }
+    },
+    "collection_list_card_jC3NgC": {
+      "type": "collection-list-card",
+      "blocks": {
+        "collection_card_yfWUGX": {
+          "type": "collection_card",
+          "settings": {
+            "image": "shopify://shop_images/new_season1.jpg",
+            "title": "TAILORED FOR NOW",
+            "link_text": "Shop Pants",
+            "link_url": "shopify://collections"
+          }
+        },
+        "collection_card_VCgdRD": {
+          "type": "collection_card",
+          "settings": {
+            "image": "shopify://shop_images/new_season2.jpg",
+            "title": "FLATTERING FLATS",
+            "link_text": "Shop LOAFERS",
+            "link_url": "shopify://collections"
+          }
+        },
+        "collection_card_jCQ8CL": {
+          "type": "collection_card",
+          "settings": {
+            "image": "shopify://shop_images/new_season3.jpg",
+            "title": "FINISHING TOUCHES",
+            "link_text": "Shop Accessories",
+            "link_url": "shopify://collections"
+          }
+        },
+        "collection_card_rDc7Aj": {
+          "type": "collection_card",
+          "settings": {
+            "image": "shopify://shop_images/new_season4.jpg",
+            "title": "TRANSITION WARDROBE",
+            "link_text": "Shop NEW TOPS",
+            "link_url": "shopify://collections"
+          }
+        }
+      },
+      "block_order": [
+        "collection_card_yfWUGX",
+        "collection_card_VCgdRD",
+        "collection_card_jCQ8CL",
+        "collection_card_rDc7Aj"
+      ],
+      "name": "Collection List (Cards)",
+      "settings": {
+        "text_alignment": "center",
+        "section_title": "New Season Trends",
+        "section_subtitle": "These are on our radar for the upcoming season!",
+        "columns_on_mobile_collection": "1",
+        "link_text": "",
+        "link_url": ""
+      }
     }
   },
   "order": [
@@ -136,6 +192,7 @@
     "product_highlights_LhGHmH",
     "multi_column_promo_sections_G7GcRd",
     "split_banner_qr8qh9",
-    "product_highlights_BCAVgd"
+    "product_highlights_BCAVgd",
+    "collection_list_card_jC3NgC"
   ]
 }

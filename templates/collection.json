@@ -139,6 +139,16 @@
         "padding-block-end": 0
       }
     },
+    "sub_collection_menu_tLYXfQ": {
+      "type": "sub-collection-menu",
+      "name": "Sub-collection Menu",
+      "settings": {
+        "heading": "",
+        "color_scheme": "",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
     "main": {
       "type": "main-collection",
       "blocks": {
@@ -185,6 +195,7 @@
   "order": [
     "breadcrumb",
     "section",
+    "sub_collection_menu_tLYXfQ",
     "main"
   ]
 }

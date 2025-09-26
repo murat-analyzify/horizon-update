@@ -216,6 +216,50 @@
       "settings": {
         "columns_on_mobile": "1"
       }
+    },
+    "split_banner_Cacpi8": {
+      "type": "split-banner",
+      "name": "Split Banner",
+      "settings": {
+        "heading": "Anna Quan",
+        "eyebrow": "Brand Spotlight",
+        "subheading": "<p>Elevate your skiing experience with our sophisticated Ski Collection. Discover comfort and elegance in every descent.</p>",
+        "button_text": "Shop The Brand",
+        "button_url": "shopify://collections",
+        "layout_type": "image_text",
+        "layout_ratio": "2:1",
+        "text_alignment": "left",
+        "image_side": "left",
+        "content_position": "center-right",
+        "image_1": "shopify://shop_images/anna_quan.jpg",
+        "overlay_1_enable": false,
+        "overlay_1_color": "#000000",
+        "overlay_1_opacity": 0.3,
+        "overlay_2_enable": false,
+        "overlay_2_color": "#000000",
+        "overlay_2_opacity": 0.3
+      }
+    },
+    "product_highlights_KVxCf6": {
+      "type": "product-highlights",
+      "name": "Product Highlights",
+      "settings": {
+        "section_title": "",
+        "products": [
+          "525-womens-contrast-button-up-maxi-dress",
+          "9-seed-tulum-low-back-maxi",
+          "9-seed-st-barts-low-back-mini",
+          "9-seed-womens-core-cotton-tier-martinique-maxi-skirt",
+          "9-seed-womens-majorca-blue-ric-rac-maxi-cover-up-dress",
+          "9-speed-womens-lightweight-gauze-low-back-maxi",
+          "9-seed-womens-tunisia-caftan",
+          "9-seed-womens-tulum-cover-up-dress"
+        ],
+        "link_text": "",
+        "link_url": "shopify://collections",
+        "background_color": "#ffffff",
+        "products_per_row_mobile": "2"
+      }
     }
   },
   "order": [
@@ -225,6 +269,8 @@
     "split_banner_qr8qh9",
     "product_highlights_BCAVgd",
     "collection_list_card_jC3NgC",
-    "multi_column_promo_sections_BLdCtw"
+    "multi_column_promo_sections_BLdCtw",
+    "split_banner_Cacpi8",
+    "product_highlights_KVxCf6"
   ]
 }

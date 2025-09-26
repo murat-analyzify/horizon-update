@@ -185,6 +185,37 @@
         "link_text": "",
         "link_url": ""
       }
+    },
+    "multi_column_promo_sections_BLdCtw": {
+      "type": "multi-column-promo-sections",
+      "blocks": {
+        "image_card_EMhXYB": {
+          "type": "image_card",
+          "settings": {
+            "image": "shopify://shop_images/2-column-banner-1.jpg",
+            "title": "Fall Layers",
+            "subtitle": "Shop The Looks",
+            "subtitle_link_url": "shopify://collections"
+          }
+        },
+        "image_card_pKPetQ": {
+          "type": "image_card",
+          "settings": {
+            "image": "shopify://shop_images/2-column-banner-2.jpg",
+            "title": "Dress Refresh",
+            "subtitle": "Shop The Looks",
+            "subtitle_link_url": "shopify://collections"
+          }
+        }
+      },
+      "block_order": [
+        "image_card_EMhXYB",
+        "image_card_pKPetQ"
+      ],
+      "name": "Multi Column Promo",
+      "settings": {
+        "columns_on_mobile": "1"
+      }
     }
   },
   "order": [
@@ -193,6 +224,7 @@
     "multi_column_promo_sections_G7GcRd",
     "split_banner_qr8qh9",
     "product_highlights_BCAVgd",
-    "collection_list_card_jC3NgC"
+    "collection_list_card_jC3NgC",
+    "multi_column_promo_sections_BLdCtw"
   ]
 }

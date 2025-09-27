@@ -197,9 +197,9 @@ class ProductFormComponent extends Component {
           // except stanley and jellcat vendors
           const productVendorElement = this.dataset.productVendor;
           const vendorName = productVendorElement?.toUpperCase() || '';
-          const isStanleyOrJellcat = vendorName === 'STANLEY' || vendorName === 'JELLYCAT';
+          const isStanleyOrJellycat = vendorName === 'STANLEY' || vendorName === 'JELLYCAT';
 
-          if (!isStanleyOrJellcat) {
+          if (!isStanleyOrJellycat) {
             this.dispatchEvent(
               new CartAddEvent({}, this.id, {
                 didError: true,
@@ -209,7 +209,7 @@ class ProductFormComponent extends Component {
               })
             );
           }
-          if (isStanleyOrJellcat) {
+          if (isStanleyOrJellycat) {
             // Reset quantity 1
             setTimeout(() => {
               this.#resetQuantityToOne();

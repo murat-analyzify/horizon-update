@@ -18,7 +18,7 @@
           "type": "text",
           "name": "t:names.heading",
           "settings": {
-            "text": "<h2>JOIN TO THE CLUB!</h2>",
+            "text": "<h2>Subscribe</h2>",
             "width": "100%",
             "max_width": "normal",
             "alignment": "center",
@@ -121,8 +121,8 @@
         "overlay_color": "#00000026",
         "overlay_style": "solid",
         "gradient_direction": "to top",
-        "padding-block-start": 34,
-        "padding-block-end": 34
+        "padding-block-start": 64,
+        "padding-block-end": 64
       }
     },
     "section_b8iBbP": {
@@ -418,7 +418,7 @@
             "horizontal_alignment": "flex-start",
             "vertical_alignment": "center",
             "align_baseline": false,
-            "horizontal_alignment_flex_direction_column": "flex-start",
+            "horizontal_alignment_flex_direction_column": "center",
             "vertical_alignment_flex_direction_column": "center",
             "gap": 12,
             "width": "fill",
@@ -441,7 +441,7 @@
             "overlay_style": "solid",
             "gradient_direction": "to top",
             "padding-block-start": 0,
-            "padding-block-end": 0,
+            "padding-block-end": 24,
             "padding-inline-start": 0,
             "padding-inline-end": 0
           },
@@ -498,6 +498,10 @@
         "group_qP9xfV",
         "group_gVyMmD"
       ],
+      "custom_css": [
+        "h4 {font-size: 16px; text-transform: uppercase;}",
+        "@media screen and (width < 750px) {.menu__heading__accordion {font-size: 16px; }}"
+      ],
       "name": "t:names.custom_section",
       "settings": {
         "content_direction": "row",
@@ -547,8 +551,8 @@
           "name": "t:names.footer_utilities",
           "settings": {
             "divider_thickness": 0,
-            "padding-block-start": 53,
-            "padding-block-end": 35
+            "padding-block-start": 0,
+            "padding-block-end": 24
           },
           "blocks": {
             "policy_list": {
@@ -633,7 +637,7 @@
         "align_baseline": false,
         "horizontal_alignment_flex_direction_column": "center",
         "vertical_alignment_flex_direction_column": "center",
-        "gap": 48,
+        "gap": 24,
         "section_width": "page-width",
         "section_height": "",
         "color_scheme": "scheme-1",
@@ -641,7 +645,7 @@
         "video_position": "cover",
         "background_image_position": "cover",
         "padding-block-start": 0,
-        "padding-block-end": 48
+        "padding-block-end": 0
       }
     }
   },

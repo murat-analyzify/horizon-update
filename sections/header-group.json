@@ -18,20 +18,7 @@
           "type": "_announcement",
           "name": "t:names.announcement",
           "settings": {
-            "text": "Free 2-Day Shipping on Orders of $199+*",
-            "link": "",
-            "font": "var(--font-body--family)",
-            "font_size": "1rem",
-            "weight": "",
-            "letter_spacing": "normal",
-            "case": "none"
-          },
-          "blocks": {}
-        },
-        "announcement_fdinYt": {
-          "type": "_announcement",
-          "settings": {
-            "text": "Get Up To 5% Back In St. Bernard Rewards",
+            "text": "<a href=\"/collections\" title=\"All collections\">Free 2-Day Shipping on Orders of $199+*</a> | <a href=\"/collections\" title=\"All collections\">Get Up To 5% Back In St. Bernard Rewards</a>",
             "link": "",
             "font": "var(--font-body--family)",
             "font_size": "1rem",
@@ -43,8 +30,7 @@
         }
       },
       "block_order": [
-        "announcement_wzEbCh",
-        "announcement_fdinYt"
+        "announcement_wzEbCh"
       ],
       "name": "t:names.announcement_bar",
       "settings": {

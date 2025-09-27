@@ -156,6 +156,12 @@
                   },
                   "blocks": {}
                 },
+                "okendo_star_rating_FYyGfL": {
+                  "type": "shopify://apps/okendo/blocks/star-rating/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+                  "settings": {
+                    "product": "{{ closest.product }}"
+                  }
+                },
                 "price_tVjtKg": {
                   "type": "price",
                   "settings": {
@@ -195,15 +201,10 @@
               "block_order": [
                 "text_xrnftG",
                 "product_title_UdnYpY",
+                "okendo_star_rating_FYyGfL",
                 "price_tVjtKg",
                 "product_sale_info_L3yhdD"
               ]
-            },
-            "okendo_star_rating_xFJjFY": {
-              "type": "shopify://apps/okendo/blocks/star-rating/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
-              "settings": {
-                "product": "{{ closest.product }}"
-              }
             },
             "variant_picker_R3rGDr": {
               "type": "variant-picker",
@@ -492,7 +493,6 @@
           },
           "block_order": [
             "group_icgrde",
-            "okendo_star_rating_xFJjFY",
             "variant_picker_R3rGDr",
             "buy_buttons_eYQEYi",
             "group_JbmQwr",

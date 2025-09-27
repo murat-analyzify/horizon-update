@@ -199,6 +199,12 @@
                 "product_sale_info_L3yhdD"
               ]
             },
+            "okendo_star_rating_xFJjFY": {
+              "type": "shopify://apps/okendo/blocks/star-rating/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+              "settings": {
+                "product": "{{ closest.product }}"
+              }
+            },
             "variant_picker_R3rGDr": {
               "type": "variant-picker",
               "settings": {
@@ -486,6 +492,7 @@
           },
           "block_order": [
             "group_icgrde",
+            "okendo_star_rating_xFJjFY",
             "variant_picker_R3rGDr",
             "buy_buttons_eYQEYi",
             "group_JbmQwr",
@@ -513,8 +520,50 @@
         "section_title": "Complete The Look",
         "link_text": "",
         "link_url": "",
-        "background_color": "#FFFFFF",
+        "background_color": "#ffffff",
         "products_per_row_mobile": "2"
+      }
+    },
+    "17589639830169e509": {
+      "type": "_blocks",
+      "blocks": {
+        "okendo_reviews_widget_RyVgrU": {
+          "type": "shopify://apps/okendo/blocks/reviews-widget/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {
+            "product": "{{closest.product}}",
+            "widget_type": "reviews_widget"
+          }
+        }
+      },
+      "block_order": [
+        "okendo_reviews_widget_RyVgrU"
+      ],
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 12,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "color_scheme": "",
+        "background_media": "none",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_radius": 0,
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "padding-block-start": 0,
+        "padding-block-end": 0
       }
     },
     "customer_also_bought_WjgCAw": {
@@ -525,7 +574,7 @@
         "max_products": 8,
         "link_text": "",
         "link_url": "",
-        "background_color": "#FFFFFF",
+        "background_color": "#ffffff",
         "products_per_row_mobile": "2"
       }
     }
@@ -533,6 +582,7 @@
   "order": [
     "main",
     "complete_the_look_PJzdLy",
+    "17589639830169e509",
     "customer_also_bought_WjgCAw"
   ]
 }

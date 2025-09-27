@@ -43,7 +43,7 @@ export class AddToCartComponent extends Component {
   handleClick(event) {
     this.animateAddToCart();
 
-    if (!event.target.closest('.quick-add-modal')) this.#animateFlyToCart();
+    // if (!event.target.closest('.quick-add-modal')) this.#animateFlyToCart();
   }
 
   #preloadImage = () => {
@@ -149,7 +149,7 @@ class ProductFormComponent extends Component {
 
     // Send the add to cart information to the cart
     const form = this.querySelector('form');
-
+    
     if (!form) throw new Error('Product form element missing');
 
     const formData = new FormData(form);
@@ -191,25 +191,30 @@ class ProductFormComponent extends Component {
 
           // Create or get existing error live region for screen readers
           this.#setLiveRegionText(response.message);
-
-          this.#timeout = setTimeout(() => {
-            if (!addToCartTextError) return;
-            addToCartTextError.classList.add('hidden');
-
-            // Clear the announcement
-            this.#clearLiveRegionText();
-          }, 10000);
-
+          
           // When we add more than the maximum amount of items to the cart, we need to dispatch a cart update event
           // because our back-end still adds the max allowed amount to the cart.
-          this.dispatchEvent(
-            new CartAddEvent({}, this.id, {
-              didError: true,
-              source: 'product-form-component',
-              itemCount: Number(formData.get('quantity')),
-              productId: this.dataset.productId,
-            })
-          );
+          // except stanley and jellcat vendors
+          const productVendorElement = this.dataset.productVendor;
+          const vendorName = productVendorElement?.toUpperCase() || '';
+          const isStanleyOrJellycat = vendorName === 'STANLEY' || vendorName === 'JELLYCAT';
+
+          if (!isStanleyOrJellycat) {
+            this.dispatchEvent(
+              new CartAddEvent({}, this.id, {
+                didError: true,
+                source: 'product-form-component',
+                itemCount: Number(formData.get('quantity')),
+                productId: this.dataset.productId,
+              })
+            );
+          }
+          if (isStanleyOrJellycat) {
+            // Reset quantity 1
+            setTimeout(() => {
+              this.#resetQuantityToOne();
+            }, 500);
+          }
 
           return;
         } else {
@@ -252,6 +257,20 @@ class ProductFormComponent extends Component {
         // add more thing to do in here if needed.
         cartPerformance.measureFromEvent('add:user-action', event);
       });
+  }
+
+  /**
+ * Quantity reset 1
+ */
+  #resetQuantityToOne() {
+    const form = this.querySelector('form');
+    if (!form) return;
+
+    const quantityInput = form.querySelector('input[ref="quantityInput"]');
+    if (quantityInput instanceof HTMLInputElement) {
+      quantityInput.value = '1';
+      quantityInput.dispatchEvent(new Event('change', { bubbles: true }));
+    }
   }
 
   /**
@@ -306,6 +325,12 @@ class ProductFormComponent extends Component {
       const productVariantMedia = event.detail.resource.featured_media?.preview_image?.src;
       productVariantMedia &&
         addToCartButtonContainer?.setAttribute('data-product-variant-media', productVariantMedia + '&width=100');
+    }
+
+    const { addToCartTextError } = this.refs;
+    if (addToCartTextError) {
+      addToCartTextError.classList.add('hidden');
+      addToCartTextError.removeAttribute('aria-live');
     }
   };
 }

@@ -71,6 +71,53 @@
   .add-to-cart-text__content {
     text-transform: uppercase;
   }
+
+  .svg-wrapper .spinner {
+    width: 1.8rem;
+    display: inline-block;
+  }
+
+  .svg-wrapper .spinner {
+    animation: rotator 1.4s linear infinite;
+  }
+
+  @keyframes rotator {
+    0% {
+      transform: rotate(0deg);
+    }
+    100% {
+      transform: rotate(270deg);
+    }
+  }
+
+  .svg-wrapper .path {
+    stroke-dasharray: 280;
+    stroke-dashoffset: 0;
+    transform-origin: center;
+    stroke: rgb(var(--color-foreground));
+    animation: dash 1.4s ease-in-out infinite;
+  }
+
+  @media screen and (forced-colors: active) {
+    .svg-wrapper .path {
+      stroke: CanvasText;
+    }
+  }
+
+@keyframes dash {
+  0% {
+    stroke-dashoffset: 280;
+  }
+  50% {
+    stroke-dashoffset: 75;
+    transform: rotate(135deg);
+  }
+  100% {
+    stroke-dashoffset: 280;
+    transform: rotate(450deg);
+  }
+}
+
 {% endstylesheet %}
 
 {%- liquid
@@ -107,16 +154,20 @@
         {{- add_to_cart_text | default: default_add_to_cart_text -}}
       </span>
     </span>
+    
     <span
       aria-hidden="true"
       class="add-to-cart-text--added"
     >
       <span class="svg-wrapper add-to-cart-icon--added">
-        {{- 'icon-checkmark.svg' | inline_asset_content -}}
+        {% comment %} {{- 'icon-arrow.svg' | inline_asset_content -}} {% endcomment %}
+        <svg aria-hidden="true" stroke="currentColor" focusable="false" class="spinner" width="18px" viewBox="0 0 66 66" xmlns="http://www.w3.org/2000/svg"> 
+          <circle class="path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle>
+        </svg>
       </span>
-      <span class="{% if icon_only_on_mobile %}is-visually-hidden-mobile{% endif %}">
+      {% comment %} <span class="{% if icon_only_on_mobile %}is-visually-hidden-mobile{% endif %}">
         {{- 'actions.added' | t -}}
-      </span>
+      </span> {% endcomment %}
     </span>
   </button>
 </add-to-cart-component>

@@ -85,7 +85,7 @@
   }
 
   .quantity-selector {
-    height: var(--height-buy-buttons);
+    height: var(--height-buy-buttons) !important;
   }
 
   .product__pickup-availabilities {
@@ -158,6 +158,8 @@
     display: flex;
     align-items: flex-start;
     gap: var(--gap-xs);
+    font-size: 12px;
+    color: var(--color-error);
   }
 
   .pickup-location__button {
@@ -219,6 +221,7 @@
       data-section-id="{{ section.id }}"
       data-product-id="{{ product.id }}"
       data-product-url="{{ product.url }}"
+      data-product-vendor="{{ product.vendor }}"
       on:submit="/handleSubmit"
     >
       <div

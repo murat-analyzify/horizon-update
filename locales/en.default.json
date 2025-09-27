@@ -314,6 +314,11 @@
     "product_title": "Product title",
     "collection_title": "Collection title"
   },
+  "rewards": {
+    "regular_rewards_html": "You're getting <span class=\"rewards-amount\">{{ amount }}</span> in St. Bernard Rewards",
+    "extra_rewards_html": "and extra <span class=\"rewards-amount\">{{ amount }}</span>  with code <span class=\"rewards-amount\">{{ code }}</span> ",
+    "total_rewards_html": "Total <span class=\"rewards-amount font-body-bold\">{{ amount }}</span> in St. Bernard Rewards"
+  },
   "products": {
     "product": {
       "add_to_cart": "Add to cart",

@@ -1,0 +1,98 @@
+{% comment %}
+  Renders St. Bernard Rewards earned
+
+  Accepts:
+  - items: {Array|Object} Array of or Line item object
+  - display: {"summary"|"line"} Display line item rewards or cart's order summary rewards
+
+  Usage:
+  {% render 'rewards',
+    items: cart.items,
+    display: 'summary'
+  %}
+{% endcomment %}
+
+{% liquid
+  assign display = display | default: 'summary'
+
+  if items == blank
+    assign items = '' | split: ''
+  endif
+
+  assign rewards_regular_item_multiplier = settings.rewards_regular_item_multiplier | divided_by: 100.00
+  assign rewards_discounted_item_multiplier = settings.rewards_discounted_item_multiplier | divided_by: 100.00
+  assign regular_rewards = 0
+
+  assign extra_rewards_code = settings.extra_rewards_code
+  assign extra_rewards_multiplier = settings.extra_rewards_multiplier | times: 1.00
+  assign extra_rewards = 0
+  assign is_extra_rewards_code_applied = false
+
+  for discount_application in cart.discount_applications
+    if discount_application.title == extra_rewards_code
+      assign is_extra_rewards_code_applied = true
+    endif
+  endfor
+
+  for item in items
+    if item.product.gift_card? or item.product.handle == 'e-gift-card'
+      continue
+    endif
+
+    assign final_sale_discount = 0
+    if item.variant.compare_at_price != null
+      assign final_sale_discount = item.variant.compare_at_price | minus: item.variant.price | times: 1.00 | divided_by: item.variant.compare_at_price | times: 100 | round
+    endif
+
+    if final_sale_discount != 0
+      assign item_rewards = item.final_line_price | times: rewards_discounted_item_multiplier
+      assign regular_rewards = regular_rewards | plus: item_rewards
+    else
+      assign item_rewards = item.final_line_price | times: rewards_regular_item_multiplier
+      assign regular_rewards = regular_rewards | plus: item_rewards
+    endif
+    
+    if is_extra_rewards_code_applied
+        assign item_extra_rewards = item_rewards | times: extra_rewards_multiplier | minus: item_rewards
+        assign extra_rewards = extra_rewards | plus: item_extra_rewards
+      endif
+  endfor
+
+  assign regular_rewards_money = regular_rewards | divided_by: 100.00 | round: 2 | times: 100 | money
+  assign extra_rewards_money = extra_rewards | divided_by: 100.00 | round: 2 | times: 100 | money
+  assign total_rewards = regular_rewards | plus: extra_rewards
+  assign total_rewards_money = total_rewards | divided_by: 100.00 | round: 2 | times: 100 | money
+%}
+
+{%- case display -%}
+  {%- when 'summary' -%}
+    {%- if total_rewards > 0 -%}
+      <div class="rewards">
+        <p>
+          {{ 'rewards.regular_rewards_html' | t: amount: regular_rewards_money }}
+          {% if extra_rewards_code and is_extra_rewards_code_applied %}
+            {% if extra_rewards > 0 %}
+              {{ 'rewards.extra_rewards_html' | t: amount: extra_rewards_money, code: extra_rewards_code }}
+            {%- endif -%}
+            <div>
+              {{ 'rewards.total_rewards_html' | t: amount: total_rewards_money }}
+            </div>
+          {% endif %}
+        </p>
+      </div>
+    {%- endif -%}
+
+  {%- when 'line' -%}
+    {%- if total_rewards > 0 -%}
+      <div class="saint-bernard-rewards">
+        {{ 'general.cart.cashback_amount' | t: cashback_amount: total_rewards_money }}
+        {%- if extra_rewards > 0 -%}
+          with
+          <span class="discounts__discount">
+            {%- render 'icon-discount' -%}
+            {{ extra_rewards_code }}
+          </span>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+{%- endcase -%}

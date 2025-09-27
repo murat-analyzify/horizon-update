@@ -2240,5 +2240,41 @@
         "default": "equal-width-buttons"
       }
     ]
+  },
+  {
+    "name": "t:names.rewards",
+    "settings": [
+      {
+        "type": "number",
+        "id": "rewards_regular_item_multiplier",
+        "label": "Rewards multiplier for regular items",
+        "default": 5,
+        "info": "Percentage"
+      },
+      {
+        "type": "number",
+        "id": "rewards_discounted_item_multiplier",
+        "label": "Rewards multiplier for discounted items",
+        "default": 2,
+        "info": "Percentage"
+      },
+      {
+        "type": "header",
+        "content": "Settings of Extra Rewards Promo"
+      },
+      {
+        "type": "text",
+        "id": "extra_rewards_code",
+        "label": "Extra rewards code",
+        "info": "Type in the Discount code used for identifying enhanced rewards, E.g. DOUBLEREWARDS"
+      },
+      {
+        "type": "number",
+        "id": "extra_rewards_multiplier",
+        "label": "Extra rewards multiplier",
+        "info": "Value that rewards get multiplied by",
+        "default": 2
+      }
+    ]
   }
 ]

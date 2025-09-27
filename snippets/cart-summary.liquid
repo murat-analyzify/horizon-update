@@ -130,6 +130,7 @@
           {{ total_discount_amount | money_with_currency }}
         </span>
       </span>
+      {% render 'rewards', items: cart.items, display: 'summary' %}
    
     {% if settings.show_installments %}
       <span class="cart__summary-item cart__installments">

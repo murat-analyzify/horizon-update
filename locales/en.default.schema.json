@@ -149,7 +149,12 @@
     "video_alt_text": "Describe the video for assistive tech users",
     "video_autoplay": "Videos will be muted by default",
     "video_external": "Use a YouTube or Vimeo URL",
-    "pills_usage": "Used for applied filters, discount codes, and search suggestions"
+    "pills_usage": "Used for applied filters, discount codes, and search suggestions",
+    "rewards_settings": "Rewards Settings",
+    "rewards_regular_item_multiplier_info": "Percentage of rewards earned for regular price items",
+    "rewards_discounted_item_multiplier_info": "Percentage of rewards earned for discounted items",
+    "extra_rewards_code_info": "Discount code that triggers extra rewards",
+    "extra_rewards_multiplier_info": "Multiplier for extra rewards when code is applied"
 
   },
   "names": {
@@ -284,6 +289,7 @@
     "pull_quote": "Pull quote",
     "quantity": "Quantity",
     "read_only": "Read only",
+    "rewards": "Rewards",
     "row": "Row",
     "search": "Search",
     "search_input": "Search input",
@@ -824,6 +830,10 @@
     "quick_add_colors": "Quick add colors",
     "ratio": "Ratio",
     "read_only": "Read only",
+    "rewards_regular_item_multiplier": "Regular items rewards percentage",
+    "rewards_discounted_item_multiplier": "Discounted items rewards percentage",
+    "extra_rewards_code": "Extra rewards discount code",
+    "extra_rewards_multiplier": "Extra rewards multiplier",
     "reflection_opacity": "Reflection opacity",
     "regular": "Regular",
     "review_count": "Review count",

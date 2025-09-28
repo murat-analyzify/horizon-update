@@ -4,6 +4,8 @@
   assign columns_on_mobile_collection = section.settings.columns_on_mobile_collection
   assign link_text = section.settings.link_text
   assign link_url = section.settings.link_url
+  assign color_scheme = section.settings.color_scheme
+
 
   assign block_count = section.blocks.size
 
@@ -11,6 +13,10 @@
 -%}
 
 <style>
+  #collection-list-card-{{ section.id }} {
+    --color-scheme: {{ color_scheme }};
+  }
+
    .collection-list-card {
      --cl-cols-mobile: {{ columns_on_mobile_collection }};
      --cl-mobile-grid-item-width: {{ mobile_grid_item_width }}%;
@@ -31,6 +37,7 @@
      font-size: 2.5rem;
      letter-spacing: 0%;
      margin: 0 0 10px 0;
+     color: var(--color-foreground-heading);
    }
 
    .collection-list-card__subtitle {
@@ -126,78 +133,85 @@
   }
 </style>
 
-
-<div class="collection-list-card">
-  <div class="page-width">
-    <div class="collection-list-card__header">
-      {%- if section_title != blank -%}
-        <h2 class="collection-list-card__title">{{ section_title }}</h2>
-      {%- endif -%}
-      {%- if section_subtitle != blank -%}
-        <p class="collection-list-card__subtitle">{{ section_subtitle }}</p>
-      {%- endif -%}
-    </div>
-  </div>
-
-
-  <div class="collection-list-card__slider-wrapper">
-    <div class="collection-list-card__grid">
-      {%- for block in section.blocks -%}
-        <div class="collection-list-card__item" {{ block.shopify_attributes }}>
-          <a href="{{ block.settings.link_url }}">
-            {%- if block.settings.image != blank -%}
-              <img
-                class="collection-list-card__item-image"
-                src="{{ block.settings.image | image_url: width: 400 }}"
-                alt="{{ block.settings.image.alt | default: block.settings.title | escape }}"
-                width="400"
-                height="{{ 400 | divided_by: block.settings.image.aspect_ratio | round }}"
-                loading="lazy"
-              >
-            {%- else -%}
-              {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
-            {%- endif -%}
-          </a>
-          <div class="collection-list-card__item-content">
-            {%- if block.settings.title != blank -%}
-              <h3 class="collection-list-card__item-title">{{ block.settings.title }}</h3>
-            {%- endif -%}
-            {%- if block.settings.link_text != blank and block.settings.link_url != blank -%}
-              <a href="{{ block.settings.link_url }}" class="collection-list-card__item-link">
-                {{ block.settings.link_text }}
-              </a>
-            {%- endif -%}
-          </div>
-        </div>
-      {%- else -%}
-        {%- for i in (1..4) -%}
-          <div class="collection-list-card__item">
-            {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
-            <div class="collection-list-card__item-content">
-              <h3 class="collection-list-card__item-title">Collection Title</h3>
-              <a href="#" class="collection-list-card__item-link">Shop The Looks</a>
-            </div>
-          </div>
-        {%- endfor -%}
-      {%- endfor -%}
-    </div>
-  </div>
-
-  {%- if link_text != blank and link_url != blank -%}
+<div id="collection-list-card-{{ section.id }}" class="color-{{ color_scheme }}">
+  <div class="section collection-list-card">
     <div class="page-width">
-      <div class="collection-list-card__footer">
-        <a href="{{ link_url }}" class="button">{{ link_text }}</a>
+      <div class="collection-list-card__header">
+        {%- if section_title != blank -%}
+          <h2 class="collection-list-card__title">{{ section_title }}</h2>
+        {%- endif -%}
+        {%- if section_subtitle != blank -%}
+          <p class="collection-list-card__subtitle">{{ section_subtitle }}</p>
+        {%- endif -%}
       </div>
     </div>
-  {%- endif -%}
+
+
+    <div class="collection-list-card__slider-wrapper">
+      <div class="collection-list-card__grid">
+        {%- for block in section.blocks -%}
+          <div class="collection-list-card__item" {{ block.shopify_attributes }}>
+            <a href="{{ block.settings.link_url }}">
+              {%- if block.settings.image != blank -%}
+                <img
+                  class="collection-list-card__item-image"
+                  src="{{ block.settings.image | image_url: width: 400 }}"
+                  alt="{{ block.settings.image.alt | default: block.settings.title | escape }}"
+                  width="400"
+                  height="{{ 400 | divided_by: block.settings.image.aspect_ratio | round }}"
+                  loading="lazy"
+                >
+              {%- else -%}
+                {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+              {%- endif -%}
+            </a>
+            <div class="collection-list-card__item-content">
+              {%- if block.settings.title != blank -%}
+                <h3 class="collection-list-card__item-title">{{ block.settings.title }}</h3>
+              {%- endif -%}
+              {%- if block.settings.link_text != blank and block.settings.link_url != blank -%}
+                <a href="{{ block.settings.link_url }}" class="collection-list-card__item-link">
+                  {{ block.settings.link_text }}
+                </a>
+              {%- endif -%}
+            </div>
+          </div>
+        {%- else -%}
+          {%- for i in (1..4) -%}
+            <div class="collection-list-card__item">
+              {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+              <div class="collection-list-card__item-content">
+                <h3 class="collection-list-card__item-title">Collection Title</h3>
+                <a href="#" class="collection-list-card__item-link">Shop The Looks</a>
+              </div>
+            </div>
+          {%- endfor -%}
+        {%- endfor -%}
+      </div>
+    </div>
+
+    {%- if link_text != blank and link_url != blank -%}
+      <div class="page-width">
+        <div class="collection-list-card__footer">
+          <a href="{{ link_url }}" class="button">{{ link_text }}</a>
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
 </div>
 
 {% schema %}
 {
   "name": "Collection List (Cards)",
   "tag": "section",
-  "class": "section",
+  "class": "section section--full-width",
   "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color Scheme",
+      "default": "scheme-1"
+    },
     {
       "type": "header",
       "content": "Content settings"

@@ -4,82 +4,80 @@
   assign link_text = section.settings.link_text
   assign link_url = section.settings.link_url
   assign bg_color = section.settings.background_color
+  assign page_padding = section.settings.page_padding | default: 80 | append: 'px'
+  assign page_padding_top = section.settings.page_padding_top | default: 50 | append: 'px'
+  assign page_padding_bottom = section.settings.page_padding_bottom | default: 50 | append: 'px'
 
   assign products_per_row_mobile = section.settings.products_per_row_mobile
   assign mobile_grid_item_width = 100 | divided_by: products_per_row_mobile
 -%}
 
 <style>
-  :root {
+  #ProductHighlights-{{ section.id }} {
     --products-per-row-mobile: {{ products_per_row_mobile }};
     --mobile-grid-item-width: {{ mobile_grid_item_width }}%;
+    --page-padding: {{ page_padding }}
   }
 
-  .page-highlight-width {
-    width: 100%;
-    height: 100%;
-    padding: 50px 0;
+  #ProductHighlights-{{ section.id }} .product-highlights {
+    padding-top: {{ page_padding_top }};
+    padding-bottom: {{ page_padding_bottom }};
+  }
+
+  #ProductHighlights-{{ section.id }} .page-width {
+    padding: 0 var(--page-padding);
   }
 
   .product-highlights__header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 40px;
+    margin-bottom: 24px;
   }
 
   .product-highlights__title {
-    width: 595px;
-    height: 48px;
     font-family: 'ButlerPro', serif;
     font-style: normal;
-    display: flex;
-    margin-bottom: auto;
-    align-items: center;
     font-weight: 500;
     font-size: 32px;
     line-height: 100%;
+    margin-bottom: 0;
+    margin-top: 0;
     color: #000000;
   }
 
   .product-highlights__link {
-    text-align: right;
     text-decoration: none;
     display: flex;
     align-items: center;
     gap: 12px;
     font-family: 'Nimbus Sans Extended', sans-serif;
-    font-style: normal;
     font-weight: 700;
     font-size: 18px;
-    line-height: 26px;
-    text-align: right;
     letter-spacing: 0.015em;
-    text-decoration: none;
     color: #000000;
-    transition: transform 0.3s ease;
   }
 
   .product-highlights__link svg {
     width: 24px;
     height: 14px;
-    margin-bottom: 6px;
+    margin-bottom: 5px;
+    transition: transform 0.3s ease;
   }
 
-  .product-highlights__link:hover {
-    transform: scale(1.05);
+  .product-highlights__link:hover svg {
+    transform: translateX(5px);
   }
 
   .product-highlights__slider-wrapper {
     position: relative;
-    overflow-x: hidden;
+    margin-left: {{ page_padding }};
   }
 
   .product-highlights__grid {
     display: grid;
     grid-auto-flow: column;
-    grid-auto-columns: calc(19% - 16px);
-    padding-left: 0px;
+    grid-auto-columns: 250px;
     list-style-type: none;
     gap: 20px;
     overflow-x: auto;
@@ -87,6 +85,8 @@
     -ms-overflow-style: none;
     scrollbar-width: none;
     padding-bottom: 20px;
+    padding-left: 0;
+    padding-right: var(--page-padding);
   }
 
 
@@ -113,7 +113,7 @@
     filter: drop-shadow(8px 8px 30px rgba(0, 0, 0, 0.2));
   }
 
-    .product-highlights__slider-arrow:hover {
+  .product-highlights__slider-arrow:hover {
     opacity: 1;
     background-color: #e8e6e6;
     transform: scale(1.15);
@@ -121,11 +121,11 @@
 
 
   .product-highlights__slider-arrow--prev {
-    left: 80px;
+    left: calc(var(--page-padding) - 21px);
   }
 
   .product-highlights__slider-arrow--next {
-    right: 80px;
+    right: var(--page-padding);
   }
 
   .product-highlights__slider-arrow svg {
@@ -142,77 +142,85 @@
     text-decoration: none;
     color: inherit;
     display: block;
+    width: 100%;
+    cursor: pointer;
   }
 
+  .product-highlights__product-card-info{
+    width: 100%;
+    height: auto;
+  }
 
   .product-highlights__product-card-image-wrapper {
     background-color: #f5f5f5;
+    width: 100%;
     margin-bottom: 15px;
+    aspect-ratio: 250 / 333;
+    overflow: hidden;
+    position: relative;
+    transition: transform 0.3s ease;
+  }
+
+  .product-highlights__product-card a:hover .product-highlights__product-card-image-wrapper {
+    transform: scale(1.05);
   }
 
   .product-highlights__product-card-image {
     width: 100%;
-    height: auto;
+    height: 100%;
     display: block;
+    object-fit: cover;
+    transition: opacity 0.3s ease;
+  }
+
+  .product-highlights__product-card-image--secondary {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+  }
+
+  .product-highlights__product-card a:hover .product-highlights__product-card-image--secondary {
+    opacity: 1;
   }
 
   .product-highlights__product-card-vendor {
-    font-size: 1.125rem;
+    font-size: 14px;
     font-weight: bold;
     text-align: center;
   }
 
   .product-highlights__product-card-title {
-    font-size: 0.875rem;
+    font-size: 14px;
     text-align: center;
   }
 
   .product-highlights__product-card-price {
-    font-size: 0.875rem;
-    font-weight: 700;
+    font-size: 14px;
+    font-weight: 400;
     text-align: center;
   }
 
-  @media (max-width: 990px) {
-    .product-highlights__grid {
-      grid-auto-columns: calc(33.33% - 14px);
-    }
-    .product-highlights__slider-arrow {
-      right: 10px;
-      left: auto;
-      top: 40%;
-      transform: translateY(-50%);
-    }
-    .product-highlights__slider-arrow--prev {
-      left: 10px;
-    }
-  }
-
-
-  /* Mobile */
   @media (max-width: 768px) {
+     #ProductHighlights-{{ section.id }} .page-width {
+        padding: 0 15px;
+    }
+
     .product-highlights__header {
-      display: flex;
       flex-direction: column;
       align-items: flex-start;
-      justify-content: space-between;
-      margin-bottom: 0px;
+      margin-bottom: 20px;
       gap: 4px;
     }
 
     .product-highlights__title {
       font-size: 1.8rem;
-      padding: 0;
-      margin: 0;
     }
 
      .product-highlights__link {
-      position: static;
-      width: auto;
       font-size: 14px;
       text-decoration: underline;
       text-underline-offset: 3px;
-      transition: transform 0.3s ease;
     }
 
     .product-highlights__link svg {
@@ -220,17 +228,15 @@
     }
 
     .product-highlights__slider-wrapper {
-      margin: 0 0;
+      margin: 0;
     }
 
     .product-highlights__grid {
-      display: grid;
-      grid-auto-flow: column;
-      overflow-x: auto;
       grid-auto-columns: calc(var(--mobile-grid-item-width) - 15px + (15px / var(--products-per-row-mobile)));
       scroll-snap-type: x mandatory;
       gap: 15px;
-      padding: 0 15px;
+      padding-left: 15px;
+      padding-right: 15px;
     }
 
     .product-highlights__product-card {
@@ -243,11 +249,12 @@
   }
 </style>
 
-<product-highlights-slider>
-  <div class="product-highlights" style="background-color: {{ bg_color }}; padding: 0; margin: 0;">
-    <div class="page-highlight-width section">
+
+<product-highlights-slider id="ProductHighlights-{{ section.id }}">
+  <div class="product-highlights" style="background-color: {{ bg_color }};">
+    <div class="page-width">
       {% if section_title != blank or link_text != blank %}
-        <div class="product-highlights__header page-width">
+        <div class="product-highlights__header">
           {% if section_title != blank %}
             <h2 class="product-highlights__title">{{ section_title | escape }}</h2>
           {% endif %}
@@ -262,72 +269,82 @@
           {% endif %}
         </div>
       {% endif %}
+    </div>
 
-      <div class="product-highlights__slider-wrapper">
-        <ul class="product-highlights__grid js-slider" role="list">
-          {% for product in products %}
+    <div class="product-highlights__slider-wrapper">
+      <ul class="product-highlights__grid js-slider" role="list">
+        {% for product in products %}
+          <li class="product-highlights__product-card">
+            <a href="{{ product.url }}">
+              <div class="product-highlights__product-card-image-wrapper">
+                {%- if product.featured_image -%}
+                  <img
+                    class="product-highlights__product-card-image product-highlights__product-card-image--primary"
+                    src="{{ product.featured_image | image_url: width: 400 }}"
+                    alt="{{ product.featured_image.alt | escape }}"
+                    width="400"
+                    height="{{ 400 | divided_by: product.featured_image.aspect_ratio | round }}"
+                    loading="lazy"
+                  >
+                {%- endif -%}
+                {%- if product.images[1] != blank -%}
+                  <img
+                    class="product-highlights__product-card-image product-highlights__product-card-image--secondary"
+                    src="{{ product.images[1] | image_url: width: 400 }}"
+                    alt="{{ product.images[1].alt | escape }}"
+                    width="400"
+                    height="{{ 400 | divided_by: product.images[1].aspect_ratio | round }}"
+                    loading="lazy"
+                  >
+                {%- endif -%}
+              </div>
+              <div class="product-highlights__product-card-info">
+                <div class="product-highlights__product-card-vendor">{{ product.vendor }}</div>
+                <div class="product-highlights__product-card-title">{{ product.title }}</div>
+                <div class="product-highlights__product-card-price">{{ product.price | money }}</div>
+              </div>
+            </a>
+          </li>
+        {% else %}
+          {% for i in (1..5) %}
             <li class="product-highlights__product-card">
-              <a href="{{ product.url }}">
-                <div class="product-highlights__product-card-image-wrapper">
-                  {%- if product.featured_image -%}
-                    <img
-                      class="product-highlights__product-card-image"
-                      src="{{ product.featured_image | image_url: width: 400 }}"
-                      alt="{{ product.featured_image.alt | escape }}"
-                      width="400"
-                      height="{{ 400 | divided_by: product.featured_image.aspect_ratio | round }}"
-                      loading="lazy"
-                    >
-                  {%- endif -%}
-                </div>
-                <div class="product-highlights__product-card-info">
-                  <div class="product-highlights__product-card-vendor">{{ product.vendor }}</div>
-                  <div class="product-highlights__product-card-title">{{ product.title }}</div>
-                  <div class="product-highlights__product-card-price">{{ product.price | money }}</div>
-                </div>
-              </a>
+              <div class="product-highlights__product-card-image-wrapper">
+                {{ 'product-' | append: i | placeholder_svg_tag: 'placeholder-svg' }}
+              </div>
+              <div class="product-highlights__product-card-info">
+                <div class="product-highlights__product-card-vendor">Brand</div>
+                <div class="product-highlights__product-card-title">Product Title</div>
+                <div class="product-highlights__product-card-price">$99.00</div>
+              </div>
             </li>
-          {% else %}
-            {% for i in (1..5) %}
-              <li class="product-highlights__product-card">
-                <div class="product-highlights__product-card-image-wrapper">
-                  {{ 'product-' | append: i | placeholder_svg_tag: 'placeholder-svg' }}
-                </div>
-                <div class="product-highlights__product-card-info">
-                  <div class="product-highlights__product-card-vendor">Brand</div>
-                  <div class="product-highlights__product-card-title">Product Title</div>
-                  <div class="product-highlights__product-card-price">$99.00</div>
-                </div>
-              </li>
-            {% endfor %}
           {% endfor %}
-        </ul>
+        {% endfor %}
+      </ul>
 
-        <button
-          class="product-highlights__slider-arrow product-highlights__slider-arrow--prev js-slider-prev is-hidden"
-          aria-label="Previous"
+      <button
+        class="product-highlights__slider-arrow product-highlights__slider-arrow--prev js-slider-prev is-hidden"
+        aria-label="Previous"
+      >
+        <svg
+          transform="scale(-1 1)"
+          width="16"
+          height="12"
+          viewBox="0 0 16 12"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
         >
-          <svg
-            transform="scale(-1 1)"
-            width="16"
-            height="12"
-            viewBox="0 0 16 12"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path d="M12.4958 6.87812C12.511 6.86258 12.5078 6.85481 12.4863 6.85481C2.96734 6.85507 10.3707 6.85507 0.848845 6.85481C0.509235 6.85481 0.185587 6.64618 0.0630715 6.32822C-0.118506 5.8555 0.10258 5.33816 0.58865 5.1834C0.677243 5.15526 0.921875 5.1412 0.921875 5.1412C0.921875 5.1412 2.91028 5.1428 12.4787 5.1428C12.5058 5.1428 12.5098 5.13329 12.4907 5.11426C11.2839 3.8995 10.089 2.69546 8.9062 1.50213C8.79818 1.39333 8.72542 1.29511 8.6879 1.20748C8.36905 0.46303 9.10094 -0.239217 9.83165 0.0783415C9.91944 0.116663 10.0595 0.233236 10.2519 0.428059C11.8466 2.04346 13.436 3.64559 15.0204 5.23445C15.185 5.39926 15.2881 5.52334 15.3296 5.60668C15.4893 5.92705 15.4394 6.33425 15.1844 6.59111C13.5048 8.28369 11.8075 9.99448 10.0922 11.7235C9.7211 12.0973 9.13806 12.101 8.80164 11.6801C8.53267 11.3428 8.55382 10.85 8.85591 10.5449C10.0696 9.32078 11.2829 8.09851 12.4958 6.87812Z" fill="currentColor"/>
-          </svg>
-        </button>
+          <path d="M12.4958 6.87812C12.511 6.86258 12.5078 6.85481 12.4863 6.85481C2.96734 6.85507 10.3707 6.85507 0.848845 6.85481C0.509235 6.85481 0.185587 6.64618 0.0630715 6.32822C-0.118506 5.8555 0.10258 5.33816 0.58865 5.1834C0.677243 5.15526 0.921875 5.1412 0.921875 5.1412C0.921875 5.1412 2.91028 5.1428 12.4787 5.1428C12.5058 5.1428 12.5098 5.13329 12.4907 5.11426C11.2839 3.8995 10.089 2.69546 8.9062 1.50213C8.79818 1.39333 8.72542 1.29511 8.6879 1.20748C8.36905 0.46303 9.10094 -0.239217 9.83165 0.0783415C9.91944 0.116663 10.0595 0.233236 10.2519 0.428059C11.8466 2.04346 13.436 3.64559 15.0204 5.23445C15.185 5.39926 15.2881 5.52334 15.3296 5.60668C15.4893 5.92705 15.4394 6.33425 15.1844 6.59111C13.5048 8.28369 11.8075 9.99448 10.0922 11.7235C9.7211 12.0973 9.13806 12.101 8.80164 11.6801C8.53267 11.3428 8.55382 10.85 8.85591 10.5449C10.0696 9.32078 11.2829 8.09851 12.4958 6.87812Z" fill="currentColor"/>
+        </svg>
+      </button>
 
-        <button
-          class="product-highlights__slider-arrow product-highlights__slider-arrow--next js-slider-next"
-          aria-label="Next"
-        >
-          <svg width="16" height="12" viewBox="0 0 16 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M12.4958 6.87812C12.511 6.86258 12.5078 6.85481 12.4863 6.85481C2.96734 6.85507 10.3707 6.85507 0.848845 6.85481C0.509235 6.85481 0.185587 6.64618 0.0630715 6.32822C-0.118506 5.8555 0.10258 5.33816 0.58865 5.1834C0.677243 5.15526 0.921875 5.1412 0.921875 5.1412C0.921875 5.1412 2.91028 5.1428 12.4787 5.1428C12.5058 5.1428 12.5098 5.13329 12.4907 5.11426C11.2839 3.8995 10.089 2.69546 8.9062 1.50213C8.79818 1.39333 8.72542 1.29511 8.6879 1.20748C8.36905 0.46303 9.10094 -0.239217 9.83165 0.0783415C9.91944 0.116663 10.0595 0.233236 10.2519 0.428059C11.8466 2.04346 13.436 3.64559 15.0204 5.23445C15.185 5.39926 15.2881 5.52334 15.3296 5.60668C15.4893 5.92705 15.4394 6.33425 15.1844 6.59111C13.5048 8.28369 11.8075 9.99448 10.0922 11.7235C9.7211 12.0973 9.13806 12.101 8.80164 11.6801C8.53267 11.3428 8.55382 10.85 8.85591 10.5449C10.0696 9.32078 11.2829 8.09851 12.4958 6.87812Z" fill="currentColor"/>
-          </svg>
-        </button>
-      </div>
+      <button
+        class="product-highlights__slider-arrow product-highlights__slider-arrow--next js-slider-next"
+        aria-label="Next"
+      >
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12.4958 6.87812C12.511 6.86258 12.5078 6.85481 12.4863 6.85481C2.96734 6.85507 10.3707 6.85507 0.848845 6.85481C0.509235 6.85481 0.185587 6.64618 0.0630715 6.32822C-0.118506 5.8555 0.10258 5.33816 0.58865 5.1834C0.677243 5.15526 0.921875 5.1412 0.921875 5.1412C0.921875 5.1412 2.91028 5.1428 12.4787 5.1428C12.5058 5.1428 12.5098 5.13329 12.4907 5.11426C11.2839 3.8995 10.089 2.69546 8.9062 1.50213C8.79818 1.39333 8.72542 1.29511 8.6879 1.20748C8.36905 0.46303 9.10094 -0.239217 9.83165 0.0783415C9.91944 0.116663 10.0595 0.233236 10.2519 0.428059C11.8466 2.04346 13.436 3.64559 15.0204 5.23445C15.185 5.39926 15.2881 5.52334 15.3296 5.60668C15.4893 5.92705 15.4394 6.33425 15.1844 6.59111C13.5048 8.28369 11.8075 9.99448 10.0922 11.7235C9.7211 12.0973 9.13806 12.101 8.80164 11.6801C8.53267 11.3428 8.55382 10.85 8.85591 10.5449C10.0696 9.32078 11.2829 8.09851 12.4958 6.87812Z" fill="currentColor"/>
+        </svg>
+      </button>
     </div>
   </div>
 </product-highlights-slider>
@@ -337,6 +354,7 @@
     class ProductHighlightsSlider extends HTMLElement {
       constructor() {
         super();
+        this.scrollDistance = 0;
       }
 
       connectedCallback() {
@@ -347,14 +365,20 @@
 
       init() {
         this.slider = this.querySelector('.js-slider');
-
         if (!this.slider) {
-          console.error('Product Highlights Slider (init): .js-slider elemanı bulunamadı.', this);
+          console.error('Product Highlights Slider (Init): .js-Slider element not found.', this);
           return;
         }
 
         if (this.dataset.initialized) {
           return;
+        }
+
+        const firstProduct = this.slider.querySelector('.product-highlights__product-card');
+        if (firstProduct) {
+          const sliderStyles = window.getComputedStyle(this.slider);
+          const productGap = parseFloat(sliderStyles.gap) || 0;
+          this.scrollDistance = firstProduct.offsetWidth + productGap;
         }
 
         this.prevButton = this.querySelector('.js-slider-prev');
@@ -372,20 +396,18 @@
       }
 
       onPrevClick() {
-        const scrollAmount = this.slider.clientWidth;
-        this.slider.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+        this.slider.scrollBy({ left: -this.scrollDistance, behavior: 'smooth' });
       }
 
       onNextClick() {
-        const scrollAmount = this.slider.clientWidth;
-        this.slider.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+        this.slider.scrollBy({ left: this.scrollDistance, behavior: 'smooth' });
       }
 
       updateButtonVisibility() {
         if (!this.slider || !this.slider.clientWidth) return;
 
         const maxScroll = this.slider.scrollWidth - this.slider.clientWidth;
-
+        
         this.prevButton.classList.toggle('is-hidden', this.slider.scrollLeft <= 0);
         this.nextButton.classList.toggle('is-hidden', this.slider.scrollLeft >= maxScroll - 1);
       }
@@ -427,6 +449,36 @@
       "type": "url",
       "id": "link_url",
       "label": "Link URL"
+    },
+    {
+      "type": "range",
+      "id": "page_padding",
+      "label": "Page Padding",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "page_padding_top",
+      "label": "Page Padding Top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "page_padding_bottom",
+      "label": "Page Padding Bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 50
     },
     {
       "type": "color",

@@ -1,6 +1,9 @@
 {%- liquid
   assign columns_on_mobile = section.settings.columns_on_mobile
 
+  assign padding_top = section.settings.padding_top | default: 30 | append: 'px'
+  assign padding_bottom = section.settings.padding_bottom | default: 30 | append: 'px'
+
   assign image_width = 500
   if section.blocks.size == 1
     assign image_width = 900
@@ -13,12 +16,10 @@
   #multi-column-promo-{{ section.id }} {
     --promo-grid-columns: {{ section.blocks.size }};
     --promo-cols-mobile: {{ columns_on_mobile }};
+    padding-top: {{ padding_top }};
+    padding-bottom: {{ padding_bottom }}
   }
 
-  .multi-column-promo {
-    padding-top: 30px;
-    padding-bottom: 30px;
-  }
 
   .multi-column-promo__grid {
     display: grid;
@@ -28,12 +29,27 @@
 
   .multi-column-promo__item-image-wrapper {
     margin-bottom: 20px;
+    overflow: hidden;
+  }
+
+  .multi-column-promo__item-image-wrapper:hover {
+    opacity: 0.6;
+    transition: opacity 0.2s ease-in-out;
+  }
+
+  .multi-column-promo__item--clickable {
+    cursor: pointer;
   }
 
   .multi-column-promo__item-image {
     width: 100%;
     height: auto;
     display: block;
+    transition: transform 0.3s ease-in-out;
+  }
+
+  .multi-column-promo__item-image-wrapper:hover .multi-column-promo__item-image {
+    transform: scale(1.05);
   }
 
   .multi-column-promo__item-content {
@@ -45,15 +61,17 @@
     font-weight: bold;
     font-family: 'Nimbus Sans Extended', sans-serif;
     text-transform: uppercase;
+    line-height: 22px;
     letter-spacing: 0%;
-    margin: 0 0 8px 0;
+    margin: 0 0 16px 0;
   }
 
   .multi-column-promo__item-subtitle,
   .multi-column-promo__item-subtitle-link {
-    font-size: 0.8rem;
+    font-size: 16px;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: -1px;
+    line-height: 100%;
   }
 
   .multi-column-promo__item-subtitle-link {
@@ -110,13 +128,23 @@
     .multi-column-promo__item-title {
       font-size: 0.9rem;
     }
+
+    .multi-column-promo__item-subtitle-link {
+      text-decoration: underline;
+    }
   }
 </style>
 
 <div id="multi-column-promo-{{ section.id }}"  class="multi-column-promo page-width{% if section.blocks.size == 2 %} multi-column-promo--layout-two{% elsif section.blocks.size == 1 %} multi-column-promo--layout-one{% endif %}">
   <div class="multi-column-promo__grid">
     {%- for block in section.blocks -%}
-      <div class="multi-column-promo__item" {{ block.shopify_attributes }}>
+      <div 
+        class="multi-column-promo__item{% if block.settings.subtitle_link_url != blank %} multi-column-promo__item--clickable{% endif %}"
+        {% if block.settings.subtitle_link_url != blank %}
+          onclick="location.href='{{ block.settings.subtitle_link_url | escape }}'"
+        {% endif %}
+        {{ block.shopify_attributes }}
+      >
         <div class="multi-column-promo__item-image-wrapper">
           {%- if block.settings.image != blank -%}
             <img 
@@ -182,7 +210,27 @@
         { "value": "2", "label": "Two" }
       ],
       "default": "1"
-    }
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding Top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding Bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 30
+    },
   ],
   "blocks": [
     {

@@ -363,7 +363,7 @@
           "foreground_heading": "#180405",
           "foreground": "#180405",
           "primary": "#000000cf",
-          "primary_hover": "#000000",
+          "primary_hover": "#000000cf",
           "border": "#0000000f",
           "shadow": "#000000",
           "primary_button_background": "#180405",

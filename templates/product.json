@@ -482,6 +482,12 @@
               },
               "blocks": {}
             },
+            "okendo_star_rating_DnCrX7": {
+              "type": "shopify://apps/okendo/blocks/star-rating/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+              "settings": {
+                "product": "{{closest.product}}"
+              }
+            },
             "product_pfid_block": {
               "type": "custom-liquid",
               "name": "Product PFID",
@@ -497,6 +503,7 @@
             "buy_buttons_eYQEYi",
             "group_JbmQwr",
             "text_aEtTtq",
+            "okendo_star_rating_DnCrX7",
             "product_pfid_block"
           ]
         }
@@ -520,6 +527,9 @@
         "section_title": "Complete The Look",
         "link_text": "",
         "link_url": "",
+        "page_padding": 80,
+        "page_padding_top": 50,
+        "page_padding_bottom": 50,
         "background_color": "#ffffff",
         "products_per_row_mobile": "2"
       }
@@ -574,6 +584,9 @@
         "max_products": 8,
         "link_text": "",
         "link_url": "",
+        "page_padding": 80,
+        "page_padding_top": 50,
+        "page_padding_bottom": 50,
         "background_color": "#ffffff",
         "products_per_row_mobile": "2"
       }

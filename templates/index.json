@@ -122,19 +122,20 @@
       "settings": {
         "section_title": "",
         "products": [
-          "adidas-ultimate-white-polo-style-cd3337",
-          "adidas-ultimate-365-stripe-polo-style-cd3375",
-          "atm-mens-pique-ringer-crew-neck-tee",
-          "b-draddy-mens-jack-long-sleeve-polo",
-          "b-draddy-liam-polo",
-          "barbour-mens-albion-shirt",
-          "barbour-mens-alderton-tailor-shirt"
+          "guest-in-residence-mens-allday-crew-sweater",
+          "guest-in-residence-mens-allday-polo-sweater",
+          "guest-in-residence-mens-plaid-work-shirt",
+          "guest-in-residence-mens-rodeo-cardigan",
+          "guest-in-residence-mens-western-industry-jacket",
+          "aether-mens-nordic-jacket",
+          "aether-mens-launch-pullover",
+          "alex-crane-mens-alta-blazer"
         ],
         "link_text": "",
         "link_url": "shopify://collections",
         "page_padding": 80,
-        "page_padding_top": 50,
-        "page_padding_bottom": 50,
+        "page_padding_top": 60,
+        "page_padding_bottom": 20,
         "background_color": "#ffffff",
         "products_per_row_mobile": "2"
       }
@@ -187,7 +188,7 @@
       ],
       "name": "Collection List (Cards)",
       "settings": {
-        "color_scheme": "",
+        "color_scheme": "scheme-0f00f6e2-fc2f-4c7f-ab12-2eb44ea55d45",
         "text_alignment": "center",
         "section_title": "New Season Trends",
         "section_subtitle": "These are on our radar for the upcoming season!",

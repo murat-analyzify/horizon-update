@@ -548,6 +548,9 @@
       "block_order": [
         "okendo_reviews_widget_RyVgrU"
       ],
+      "custom_css": [
+        "#shopify-block-ARkExSGkwWDFIMnFJU__okendo_reviews_widget_RyVgrU{width: 100%;}"
+      ],
       "settings": {
         "content_direction": "column",
         "vertical_on_mobile": true,

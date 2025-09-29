@@ -20,7 +20,147 @@ export default class VariantPicker extends Component {
     super.connectedCallback();
 
     this.addEventListener('change', this.variantChanged.bind(this));
+    this.setupVariantHoverListeners();
   }
+
+  /**
+   * Sets up event delegation listeners for variant hover interactions
+   */
+  setupVariantHoverListeners() {
+    // Use event delegation for better performance
+    this.addEventListener('mouseenter', this.handleVariantHover.bind(this), true);
+    this.addEventListener('mouseleave', this.handleVariantLeave.bind(this), true);
+  }
+  
+  /**
+   * Unified hover handler using event delegation
+   * @param {Event} event - The hover event
+   */
+  handleVariantHover(event) {
+    const target = event.target;
+    
+    // Type guard for HTMLElement
+    if (!(target instanceof HTMLElement)) return;
+    
+    // Check if target is a relevant element
+    if (!this.isVariantElement(target)) return;
+    
+    const fieldset = target.closest('fieldset.variant-option, .variant-option--dropdowns');
+    if (!fieldset) return;
+    
+    const variantName = this.getVariantName(target);
+    if (!variantName) return;
+    
+    const swatchValue = fieldset.querySelector('.variant-option__swatch-value');
+    if (swatchValue) {
+      swatchValue.textContent = variantName;
+    }
+  }
+  
+  /**
+   * Unified leave handler using event delegation
+   * @param {Event} event - The leave event
+   */
+  handleVariantLeave(event) {
+    const target = event.target;
+    
+    // Type guard for HTMLElement
+    if (!(target instanceof HTMLElement)) return;
+    
+    if (!this.isVariantElement(target)) return;
+    
+    const fieldset = target.closest('fieldset.variant-option, .variant-option--dropdowns');
+    if (!fieldset) return;
+    
+    const swatchValue = fieldset.querySelector('.variant-option__swatch-value');
+    if (!swatchValue) return;
+    
+    // Reset to selected or default value
+    const selectedName = this.getSelectedVariantName(fieldset);
+    swatchValue.textContent = selectedName;
+  }
+  
+  /**
+   * Check if element is a variant-related element
+   * @param {HTMLElement} element - Element to check
+   * @returns {boolean}
+   */
+  isVariantElement(element) {
+    if (!element.matches) return false;
+    
+    return element.matches('input[type="radio"][data-option-value-id], .variant-option__button-label, select');
+  }
+  
+  /**
+   * Extract variant name from different element types
+   * @param {HTMLElement} element - The element to extract name from
+   * @returns {string} - The variant name
+   */
+  getVariantName(element) {
+    // Handle radio inputs
+    if (element instanceof HTMLInputElement && element.type === 'radio') {
+      return element.value;
+    }
+    
+    // Handle button labels
+    if (element.classList.contains('variant-option__button-label')) {
+      const input = element.querySelector('input[type="radio"]');
+      if (input instanceof HTMLInputElement) {
+        return input.value;
+      }
+      return element.textContent ? element.textContent.trim() : '';
+    }
+    
+    if (element instanceof HTMLSelectElement) {
+      // For select elements during hover, we should get the option being hovered over
+      // This requires different handling as select hover behavior is complex
+      const hoveredOption = element.querySelector('option:hover');
+      if (hoveredOption && hoveredOption.textContent) {
+        return hoveredOption.textContent.replace(' - Unavailable', '').trim();
+      }
+      return '';
+    }
+    
+    // Fallback
+    return element.textContent ? element.textContent.trim() : '';
+  }
+  
+  /**
+   * Get the currently selected variant name from fieldset
+   * @param {Element} fieldset - The fieldset to search in
+   * @returns {string} - The selected variant name
+   */
+  getSelectedVariantName(fieldset) {
+    // Check for selected radio input
+    const checkedInput = fieldset.querySelector('input:checked');
+    if (checkedInput instanceof HTMLInputElement) {
+      if (checkedInput.dataset.optionValueName) {
+        return checkedInput.dataset.optionValueName;
+      }
+      return checkedInput.value || '';
+    }
+    
+    // Check for selected option in select
+    const selectedOption = fieldset.querySelector('option[selected]');
+    if (selectedOption instanceof HTMLOptionElement) {
+      return selectedOption.textContent ? selectedOption.textContent.trim() : '';
+    }
+    
+    // Fallback to first available option
+    const firstInput = fieldset.querySelector('input[type="radio"]');
+    if (firstInput instanceof HTMLInputElement) {
+      return firstInput.value || '';
+    }
+    
+    const firstOption = fieldset.querySelector('option');
+    if (firstOption instanceof HTMLOptionElement) {
+      return firstOption.textContent ? firstOption.textContent.trim() : '';
+    }
+    
+    return '';
+  }
+  
+
 
   /**
    * Handles the variant change event.
@@ -215,6 +355,9 @@ export default class VariantPicker extends Component {
     }
 
     morph(this, newVariantPickerSource);
+    
+    // Re-setup hover listeners after morphing
+    this.setupVariantHoverListeners();
 
     return newProduct;
   }

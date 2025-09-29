@@ -18,7 +18,7 @@
           "type": "text",
           "name": "t:names.heading",
           "settings": {
-            "text": "<h2>Subscribe</h2>",
+            "text": "<h2>JOIN TO THE CLUB!</h2>",
             "width": "100%",
             "max_width": "normal",
             "alignment": "center",

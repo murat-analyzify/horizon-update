@@ -41,6 +41,9 @@
         ],
         "link_text": "Discover All",
         "link_url": "shopify://collections",
+        "page_padding": 80,
+        "page_padding_top": 50,
+        "page_padding_bottom": 50,
         "background_color": "#fafaf8",
         "products_per_row_mobile": "2"
       }
@@ -83,13 +86,16 @@
       ],
       "name": "Multi Column Promo",
       "settings": {
-        "columns_on_mobile": "1"
+        "columns_on_mobile": "1",
+        "padding_top": 30,
+        "padding_bottom": 30
       }
     },
     "split_banner_qr8qh9": {
       "type": "split-banner",
       "name": "Split Banner",
       "settings": {
+        "color_scheme": "scheme-0f00f6e2-fc2f-4c7f-ab12-2eb44ea55d45",
         "heading": "New For Him",
         "eyebrow": "",
         "subheading": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>",
@@ -126,6 +132,9 @@
         ],
         "link_text": "",
         "link_url": "shopify://collections",
+        "page_padding": 80,
+        "page_padding_top": 50,
+        "page_padding_bottom": 50,
         "background_color": "#ffffff",
         "products_per_row_mobile": "2"
       }
@@ -178,6 +187,7 @@
       ],
       "name": "Collection List (Cards)",
       "settings": {
+        "color_scheme": "",
         "text_alignment": "center",
         "section_title": "New Season Trends",
         "section_subtitle": "These are on our radar for the upcoming season!",
@@ -214,13 +224,16 @@
       ],
       "name": "Multi Column Promo",
       "settings": {
-        "columns_on_mobile": "1"
+        "columns_on_mobile": "1",
+        "padding_top": 30,
+        "padding_bottom": 30
       }
     },
     "split_banner_Cacpi8": {
       "type": "split-banner",
       "name": "Split Banner",
       "settings": {
+        "color_scheme": "",
         "heading": "Anna Quan",
         "eyebrow": "Brand Spotlight",
         "subheading": "<p>Elevate your skiing experience with our sophisticated Ski Collection. Discover comfort and elegance in every descent.</p>",
@@ -257,6 +270,9 @@
         ],
         "link_text": "",
         "link_url": "shopify://collections",
+        "page_padding": 80,
+        "page_padding_top": 50,
+        "page_padding_bottom": 50,
         "background_color": "#ffffff",
         "products_per_row_mobile": "2"
       }

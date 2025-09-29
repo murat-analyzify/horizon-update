@@ -18,7 +18,7 @@
           "type": "_announcement",
           "name": "t:names.announcement",
           "settings": {
-            "text": "<a href=\"/pages/free-shipping-v2\" title=\"/pages/free-shipping-v2\">Free 2-Day Shipping on Orders of $199+*</a> | <a href=\"https://www.saintbernard.com/pages/rewards-v2\" title=\"https://www.saintbernard.com/pages/rewards-v2\">Get Up To 5% Back In St. Bernard Rewards</a>",
+            "text": "<a href=\"/pages/free-shipping-v2\" title=\"/pages/free-shipping-v2\">Free 2-Day Shipping on Orders of $199+*</a> <a href=\"https://www.saintbernard.com/pages/rewards-v2\" title=\"https://www.saintbernard.com/pages/rewards-v2\">Get Up To 5% Back In St. Bernard Rewards</a>",
             "link": "",
             "font": "var(--font-body--family)",
             "font_size": "1rem",

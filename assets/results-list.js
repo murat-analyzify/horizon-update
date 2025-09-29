@@ -1,10 +1,10 @@
 import { mediaQueryLarge, requestIdleCallback, startViewTransition } from '@theme/utilities';
-import PaginatedList from '@theme/paginated-list';
+import { Component } from '@theme/component';
 
 /**
- * A custom element that renders a pagniated results list
+ * A custom element that renders a results list with pagination
  */
-export default class ResultsList extends PaginatedList {
+export default class ResultsList extends Component {
   connectedCallback() {
     super.connectedCallback();
 

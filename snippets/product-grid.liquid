@@ -158,8 +158,6 @@
         </p>
       </div>
     {% else %}
-      <span ref="viewMorePrevious"></span>
-
       {% if title %}
         <h4 class="main-collection-grid__title">{{ title }}</h4>
       {% endif %}
@@ -167,13 +165,14 @@
         class="product-grid product-grid--{{ section.id }} product-grid--{{ section.settings.layout_type }} {% if section.settings.mobile_product_card_size == 'large' %} product-grid-mobile--large{% endif %}"
         product-grid-view="default"
         ref="grid"
-        last-page="{{ paginate.pages }}"
         role="list"
         data-product-card-size="{{ section.settings.product_card_size }}"
       >
         {{ children }}
       </ul>
-      <span ref="viewMoreNext"></span>
+
+      {% comment %} Pagination {% endcomment %}
+      {% render 'pagination', paginate: paginate %}
     {% endif %}
   </div>
 </div>

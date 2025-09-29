@@ -733,8 +733,11 @@
         <h4 class="facets--filters-title">{{ 'content.filters' | t }}</h4>
       {% endif %}
 
+    
+
       <div class="products-count-wrapper">
         <span title="{{ 'content.product_count' | t }}">
+
           {{- 'content.item_count' | t: count: products_count -}}
         </span>
       </div>
@@ -881,6 +884,8 @@
                 <span title="{{ 'content.product_count' | t }}">
                   {{- 'content.item_count' | t: count: products_count -}}
                 </span>
+                
+            
               </div>
 
               {% if block.settings.enable_sorting %}

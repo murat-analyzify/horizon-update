@@ -105,28 +105,9 @@
               },
               "blocks": {
                 "text_xrnftG": {
-                  "type": "text",
+                  "type": "custom-liquid",
                   "settings": {
-                    "text": "<p>{{ closest.product.vendor }}</p>",
-                    "width": "100%",
-                    "max_width": "normal",
-                    "alignment": "left",
-                    "type_preset": "rte",
-                    "font": "var(--font-heading--family)",
-                    "font_size": "",
-                    "line_height": "normal",
-                    "letter_spacing": "normal",
-                    "case": "uppercase",
-                    "wrap": "pretty",
-                    "color": "",
-                    "background": false,
-                    "background_color": "#00000026",
-                    "corner_radius": 0,
-                    "custom_class": "vendor-title",
-                    "padding-block-start": 0,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
+                    "custom_liquid": "<div class=\"vendor-title\" style=\"text-transform: uppercase; font-family: var(--font-heading--family);\"><p>{% render 'vendor-link', product: closest.product %}</p></div>"
                   },
                   "blocks": {}
                 },

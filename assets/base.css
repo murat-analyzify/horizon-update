@@ -4202,8 +4202,7 @@ rte-formatter.spacing-style.text-block.text-block--ASEdBZ2ZSK1dvK240W__text_xrnf
 
 } 
 
-.vendor-title p {
-  height: 16px;
+.vendor-title a {
   margin-top:-4px;
   font-weight: 700;
 }
@@ -4212,6 +4211,15 @@ rte-formatter.spacing-style.text-block.text-block--ASEdBZ2ZSK1dvK240W__text_xrnf
   text-decoration: none;
   font-weight: 700;
   font-size: 16px;
+}
+
+.vendor-title a {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+.vendor-title:hover {
+  text-decoration: underline;
 }
 
 /* Mobil Sticky Filters */

@@ -71,46 +71,30 @@
 
   .variant-option__button-label {
     --variant-picker-stroke-color: var(--color-variant-border);
-
     display: flex;
+    font-size: 12px;
     flex: 0 0 auto;
-    align-items: center;
     position: relative;
-    padding: 0;
+    align-items: center;
     border: var(--style-border-width) solid var(--color-variant-border);
     border-radius: 0;
     border-width: var(--options-border-width);
-    overflow: clip;
     justify-content: center;
-    text-align: center;
-    width: 42px;
+    width: auto;
+    min-width: 42px;
     height: 42px;
-    white-space: nowrap;
     background-color: var(--color-variant-background);
     color: var(--color-variant-text);
     transition: background-color var(--animation-speed) var(--animation-easing),
       border-color var(--animation-speed) var(--animation-easing);
- 
-    /* &:hover {
-      background-color: var(--color-variant-hover-background);
-      border-color: var(--color-variant-hover-border);
-      color: var(--color-variant-hover-text);
-    }  */
-
-    @media screen and (width >= 750px) {
-      padding: 0 var(--variant-option-padding-inline);
-    }
+      padding: 0 8px;
+    
   }
 
   .variant-option--equal-width-buttons {
     --variant-min-width: max(44px, calc(var(--variant-option-padding-inline) * 2 + var(--variant-ch)));
-
     display: flex;
-    /* grid-template-columns: repeat(auto-fit, minmax(var(--variant-min-width), 1fr)); */
 
-    /* .variant-option__button-label {
-      min-width: var(--variant-min-width);
-    } */
   }
 
   .variant-option__button-label:focus-visible {

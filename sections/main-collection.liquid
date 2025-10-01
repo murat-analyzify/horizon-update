@@ -103,7 +103,7 @@
     %}
 
     {% if request.design_mode and shop.products_count == 0 %}
-      {% paginate products by 24 %}
+      {% paginate products by 72 %}
         {% capture children %}
           {% for product in products %}
             <li
@@ -124,41 +124,15 @@
           , paginate: paginate %}
       {% endpaginate %}
     {% else %}
-      {% paginate collection.products by 24 %}
+      {% paginate collection.products by 72 %}
         {% capture children %}
           {% assign global_card_index = 0 %}
+          {% assign cards_rendered = 0 %}
+          {% assign max_cards_per_page = 72 %}
+          
           {% for product in collection.products %}
-            {% comment %} Check if product should be shown based on color filter {% endcomment %}
+            {% comment %} Show all products without any filtering {% endcomment %}
             {% assign show_product = true %}
-            {% if global_color_filter_group %}
-              {% assign show_product = false %}
-              
-              {% comment %} Get the target variant for this product {% endcomment %}
-              {% assign product_target_variant = product.selected_or_first_available_variant %}
-              
-              {% comment %} Try to find matching variant by simple_color first {% endcomment %}
-              {% for check_variant in product.variants %}
-                {% if check_variant.metafields.sbs.simple_color == global_color_filter_group and check_variant.available and check_variant.inventory_quantity > 0 %}
-                  {% assign product_target_variant = check_variant %}
-                  {% break %}
-                {% endif %}
-              {% endfor %}
-              
-              {% comment %} Fallback for track_inventory = false {% endcomment %}
-              {% unless product_target_variant.metafields.sbs.simple_color == global_color_filter_group %}
-                {% for check_variant in product.variants %}
-                  {% if check_variant.metafields.sbs.simple_color == global_color_filter_group and check_variant.available %}
-                    {% assign product_target_variant = check_variant %}
-                    {% break %}
-                  {% endif %}
-                {% endfor %}
-              {% endunless %}
-              
-              {% comment %} Show product only if the target variant matches the color filter {% endcomment %}
-              {% if product_target_variant.metafields.sbs.simple_color == global_color_filter_group %}
-                {% assign show_product = true %}
-              {% endif %}
-            {% endif %}
             
             {% if show_product %}
               {% assign show_multiple_colors = false %}
@@ -168,13 +142,18 @@
                   {% break %}
                 {% endif %}
               {% endfor %}
+              
+              {% comment %} If color filter is active, disable split by color functionality {% endcomment %}
+              {% if global_color_filter_group %}
+                {% assign show_multiple_colors = false %}
+              {% endif %}
             
             {% if show_multiple_colors and product.variants.size > 1 %}
               {% comment %} Find color option and render separate cards for each color {% endcomment %}
               {% assign color_option = null %}
               {% for option in product.options_with_values %}
                 {% assign option_name_lower = option.name | downcase %}
-                {% if option_name_lower contains 'color' or option_name_lower contains 'colour' or option_name_lower contains 'renk' %}
+                {% if option_name_lower contains 'color'  %}
                   {% assign color_option = option %}
                   {% break %}
                 {% endif %}
@@ -184,7 +163,15 @@
                 {% assign processed_colors = '' %}
                 {% assign color_position = color_option.position | minus: 1 %}
                 {% for variant in product.variants %}
-                  {% if variant.available %}
+                  {% comment %} Break if we've reached the maximum cards per page {% endcomment %}
+                  {% if cards_rendered >= max_cards_per_page %}
+                    {% break %}
+                  {% endif %}
+                  
+                  {% comment %} Show all variants without stock filtering {% endcomment %}
+                  {% assign show_variant = true %}
+                  
+                  {% if show_variant %}
                     {% assign color_value = variant.options[color_position] %}
                     {% assign color_check = '|' | append: color_value | append: '|' %}
                     {% assign processed_check = '|' | append: processed_colors | append: '|' %}
@@ -203,6 +190,7 @@
                         {% # theme-check-enable %}
                       </li>
                       {% assign global_card_index = global_card_index | plus: 1 %}
+                      {% assign cards_rendered = cards_rendered | plus: 1 %}
                       {% if processed_colors == '' %}
                         {% assign processed_colors = color_value %}
                       {% else %}
@@ -212,36 +200,42 @@
                   {% endif %}
                 {% endfor %}
               {% else %}
-                {% comment %} If no color option found, show first variant only {% endcomment %}
-                {% assign first_variant = product.variants.first %}
+                {% comment %} If no color option found, show first variant only if we haven't reached limit {% endcomment %}
+                {% if cards_rendered < max_cards_per_page %}
+                  {% assign first_variant = product.variants.first %}
+                  <li
+                    id="{{ section.id }}-{{ product.id }}-{{ first_variant.id }}"
+                    class="product-grid__item product-grid__item--{{ global_card_index }}"
+                    data-page="{{ paginate.current_page }}"
+                    data-product-id="{{ product.id }}"
+                    data-variant-id="{{ first_variant.id }}"
+                    ref="cards[]"
+                  >
+                    {% # theme-check-disable %}
+                    {% render 'product-card', product: product, variant: first_variant, color_filter_group: global_color_filter_group %}
+                    {% # theme-check-enable %}
+                  </li>
+                  {% assign global_card_index = global_card_index | plus: 1 %}
+                  {% assign cards_rendered = cards_rendered | plus: 1 %}
+                {% endif %}
+              {% endif %}
+            {% else %}
+              {% comment %} Render normal product card if we haven't reached limit {% endcomment %}
+              {% if cards_rendered < max_cards_per_page %}
                 <li
-                  id="{{ section.id }}-{{ product.id }}-{{ first_variant.id }}"
+                  id="{{ section.id }}-{{ product.id }}"
                   class="product-grid__item product-grid__item--{{ global_card_index }}"
                   data-page="{{ paginate.current_page }}"
                   data-product-id="{{ product.id }}"
-                  data-variant-id="{{ first_variant.id }}"
                   ref="cards[]"
                 >
                   {% # theme-check-disable %}
-                  {% render 'product-card', product: product, variant: first_variant, color_filter_group: global_color_filter_group %}
+                  {% render 'product-card', product: product, color_filter_group: global_color_filter_group %}
                   {% # theme-check-enable %}
                 </li>
                 {% assign global_card_index = global_card_index | plus: 1 %}
+                {% assign cards_rendered = cards_rendered | plus: 1 %}
               {% endif %}
-            {% else %}
-              {% comment %} Render normal product card {% endcomment %}
-              <li
-                id="{{ section.id }}-{{ product.id }}"
-                class="product-grid__item product-grid__item--{{ global_card_index }}"
-                data-page="{{ paginate.current_page }}"
-                data-product-id="{{ product.id }}"
-                ref="cards[]"
-              >
-                {% # theme-check-disable %}
-                {% render 'product-card', product: product, color_filter_group: global_color_filter_group %}
-                {% # theme-check-enable %}
-              </li>
-              {% assign global_card_index = global_card_index | plus: 1 %}
             {% endif %}
             {% endif %}
           {% endfor %}

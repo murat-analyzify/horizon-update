@@ -316,30 +316,19 @@
         return;
       }
 
-      this.attachEventListeners();
+      // Event listeners handled globally - no need to attach/reattach
     }
 
-    attachEventListeners() {
-      const buttons = this.container.querySelectorAll(this.selectors.paginationUrl);
-      
-      buttons.forEach(button => {
-        button.addEventListener('click', (e) => {
-          e.preventDefault();
-          
-          if (this.isUpdating) return;
-          
-          const url = button.getAttribute('data-pagination-url');
-          if (url) {
-            this.navigateToPage(url);
-          }
-        });
-      });
-    }
+    // Event listeners are now handled globally via document delegation
+    // This eliminates the need for re-attaching listeners after DOM updates
 
     navigateToPage(url) {
+      // Update URL
       window.history.pushState({}, '', url);
       
-      const page = new URLSearchParams(window.location.search).get('page') || '1';
+      // Get page parameter from new URL
+      const urlObj = new URL(url, window.location.origin);
+      const page = urlObj.searchParams.get('page') || '1';
       
       this.updateSection(page);
     }
@@ -391,7 +380,10 @@
 
     buildSectionUrl(page) {
       const url = new URL(window.location);
-            url.searchParams.set('sections', this.sectionId);
+      
+      // Keep all existing parameters (including filters)
+      // Only update sections and page parameters
+      url.searchParams.set('sections', this.sectionId);
       url.searchParams.set('page', page);
       
       return url.toString();
@@ -406,7 +398,7 @@
           throw new Error('Section HTML not found in response');
         }
         
-        // Yeni HTML'i parse et
+        // Parse new HTML
         const parser = new DOMParser();
         const doc = parser.parseFromString(sectionHtml, 'text/html');
         const newSection = doc.querySelector(this.selectors.sectionContainer);
@@ -421,7 +413,9 @@
         if (newTitle) {
           document.title = newTitle.textContent;
         }
-                this.init();
+        
+        // Update container reference after new content is loaded
+        this.container = document.querySelector(this.selectors.pagination);
         
       } catch (error) {
         console.error('Error parsing section response:', error);
@@ -466,6 +460,16 @@
   const initPagination = () => {
     if (!paginationInstance) {
       paginationInstance = new PaginationHandler();
+    } else {
+      // Update container reference - DOM might have been morphed
+      paginationInstance.container = document.querySelector('[data-pagination]');
+    }
+  };
+
+  const reinitPagination = () => {
+    if (paginationInstance) {
+      // Just update container reference - global delegation handles events
+      paginationInstance.container = document.querySelector('[data-pagination]');
     }
   };
 
@@ -474,6 +478,31 @@
   } else {
     initPagination();
   }
+
+  // Restart pagination after section rerendering
+  document.addEventListener('shopify:section:load', reinitPagination);
+  
+  // Also restart pagination when filters are updated
+  document.addEventListener('filter:update', () => {
+    // Wait a bit after filter update so DOM can be updated
+    setTimeout(reinitPagination, 100);
+  });
+
+  // Global event delegation - handles all pagination clicks efficiently
+  // Not affected by DOM changes, eliminates need for re-attaching listeners
+  document.addEventListener('click', (e) => {
+    const paginationButton = e.target.closest('[data-pagination-url]');
+    if (!paginationButton || !paginationInstance) return;
+    
+    e.preventDefault();
+    
+    if (paginationInstance.isUpdating) return;
+    
+    const url = paginationButton.getAttribute('data-pagination-url');
+    if (url) {
+      paginationInstance.navigateToPage(url);
+    }
+  });
 
   window.addEventListener('popstate', () => {
     const page = new URLSearchParams(window.location.search).get('page') || '1';
@@ -486,7 +515,8 @@
   if (Shopify && Shopify.designMode) {
     document.addEventListener('shopify:section:load', (event) => {
       if (event.detail.sectionId && paginationInstance) {
-        paginationInstance.init();
+        // Just update container reference in design mode
+        paginationInstance.container = document.querySelector('[data-pagination]');
       }
     });
   }

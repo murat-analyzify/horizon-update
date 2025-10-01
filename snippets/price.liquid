@@ -59,7 +59,7 @@
     <s class="compare-at-price">{{ compare_at_price }}</s>
   {% endif %}
 
-  {%- if compare_at_price_raw and compare_at_price_raw > price_raw -%}
+  {%- if compare_at_price_raw and compare_at_price_raw > price_raw and request.page_type == 'product' -%}
     {%- assign discount_amount = compare_at_price_raw | minus: price_raw -%}
     {%- assign discount_percentage = discount_amount | times: 100.0 | divided_by: compare_at_price_raw | round -%}
     <span class="discount-badge">-{{ discount_percentage }}%</span>

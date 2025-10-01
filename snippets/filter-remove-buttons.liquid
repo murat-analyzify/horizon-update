@@ -20,8 +20,7 @@
     flex-wrap: wrap;
     gap: var(--gap-xs);
     padding: 0 var(--drawer-padding);
-    margin-block-start: var(--margin-2xs);
-    margin-block-end: var(--margin-md);
+ 
 
     @media screen and (width >= 750px) {
       --variant-picker-swatch-width: 16px;
@@ -71,6 +70,10 @@
     .svg-wrapper,
     .swatch {
       flex-shrink: 0;
+    }
+    
+    .facets-remove__pill-label {
+      margin-top: 6px;
     }
   }
 
@@ -144,14 +147,21 @@
               autofocus           
             {% endif %}         
           >           
+            {% liquid
+              assign is_color_filter = false
+              assign color_var = null
+              if filter.label contains 'Color'
+                assign is_color_filter = true
+                assign color_name = value.label | downcase | replace: ' ', '-'
+                assign color_var = '--colorfilter--' | append: color_name
+              endif
+            %}
             {% if value.swatch %}             
               {% render 'swatch', swatch: value.swatch, mode: 'pill' %}           
+            {% elsif is_color_filter %}
+              <span style="width: 12px; height: 12px; background: var({{ color_var }}); flex-shrink: 0; border-radius: 50%; border: 1px solid rgb(from var(--color-foreground) r g b / 0.2)"></span>
             {% endif %}            
-            {% if filter.type == 'boolean' or show_filter_label %}             
-              {{ filter.label | escape }}: {{ value.label | escape }}           
-            {% else %}             
-              {{ value.label | escape }}           
-            {% endif %}            
+            <span class="facets-remove__pill-label">{{ value.label | escape }}</span>            
             <span class="svg-wrapper svg-wrapper--smaller">             
               {{- 'icon-filters-close.svg' | inline_asset_content -}}           
             </span>           

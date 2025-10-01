@@ -2637,7 +2637,7 @@ button.button.quantity-plus.button-unstyled{
   align-items: center;
   gap: var(--gap-sm);
   min-width: 48px;
-  padding: 6px 12px;
+  padding: 0px 12px;
   border-radius: var(--style-border-radius-pills);
   cursor: pointer;
   background-color: var(--pills-pill-background-color);

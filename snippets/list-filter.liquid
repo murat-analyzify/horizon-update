@@ -21,6 +21,9 @@
 .facets__summary span.svg-wrapper{
   align-items:end!important;
 }
+.facets__form-wrapper .facets__filters-wrapper{
+  margin-top: 18px;
+}
   .facets .checkbox .icon-checkmark {
     transition: border-color 0.2s ease, background-color 0.2s ease;
   }
@@ -91,6 +94,10 @@
         --pill-label-border-opacity: var(--facets-low-opacity);
       }
     }
+  }
+
+  .facets__pill-label-text {
+    margin-top: 4px;
   }
 
   .facets__status-wrapper {
@@ -708,6 +715,15 @@
                   %}
                 {% else %}
                   {% if should_use_pills %}
+                    {% liquid
+                      assign is_color_filter = false
+                      assign color_var = null
+                      if filter.label contains 'Color'
+                        assign is_color_filter = true
+                        assign color_name = value.label | downcase | replace: ' ', '-'
+                        assign color_var = '--colorfilter--' | append: color_name
+                      endif
+                    %}
                     <div
                       class="facets__pill-wrapper"
                       on:keydown="#facet-inputs-component-{{ filter.param_name | escape | replace: '.', '-' }}/handleKeyDown"
@@ -735,8 +751,18 @@
                         class="facets__pill-label"
                         for="{{ input_id }}"
                         tabindex="0"
+                        {% if is_color_filter %}style="display: flex; align-items: center; gap: 6px;"{% endif %}
                       >
-                        {{- value.label }}
+                        {% if is_color_filter %}
+                          <span style="width: 12px; height: 12px; background: var({{ color_var }}); flex-shrink: 0; border-radius: 50%; border: 1px solid rgb(from var(--color-foreground) r g b / 0.2);"></span>
+                        {% endif %}
+                        {%- liquid
+                          assign display_label = value.label
+                          if filter.label contains 'Size'
+                            assign display_label = value.label
+                          endif
+                        -%}
+                        <span class="facets__pill-label-text">{{- display_label }}</span>
                         {% if is_disabled %}
                           <svg
                             aria-hidden="true"

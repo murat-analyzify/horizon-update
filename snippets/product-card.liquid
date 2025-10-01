@@ -168,6 +168,23 @@
     box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
     /* Removed all hover effects */
   }
+
+  .product-card__swatch--out-of-stock {
+    opacity: 0.4;
+    position: relative;
+  }
+
+  .product-card__swatch--out-of-stock::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 1px;
+    height: 120%;
+    background-color: rgba(18, 18, 18, 0.6);
+    transform: translate(-50%, -50%) rotate(45deg);
+    z-index: 1;
+  }
  
   /* Mobile adjustments */
   @media screen and (width < 750px) {
@@ -205,10 +222,13 @@
     assign has_mobile_quick_add = true
   endif
 
-  assign target_variant = variant | default: product.selected_or_first_available_variant
+  # Always use the first variant or the passed variant, regardless of stock status
+  # This ensures out-of-stock products still link to the product page
+  assign target_variant = variant | default: product.variants.first
   
   # If color_filter_group is provided, try to find matching variant by simple_color
   if color_filter_group and variant == null
+    # First try to find available variant with stock
     for check_variant in product.variants
       if check_variant.metafields.sbs.simple_color == color_filter_group and check_variant.available and check_variant.inventory_quantity > 0
         assign target_variant = check_variant
@@ -216,10 +236,20 @@
       endif
     endfor
     
-    # If no exact match with stock found, try without inventory_quantity check (fallback for track_inventory = false)
-    if target_variant == null or target_variant.id == blank
+    # If no exact match with stock found, try available variants without inventory check
+    if target_variant == null or target_variant.id == blank or target_variant.metafields.sbs.simple_color != color_filter_group
       for check_variant in product.variants
         if check_variant.metafields.sbs.simple_color == color_filter_group and check_variant.available
+          assign target_variant = check_variant
+          break
+        endif
+      endfor
+    endif
+    
+    # Final fallback: use any variant with matching color, even if out of stock
+    if target_variant == null or target_variant.id == blank or target_variant.metafields.sbs.simple_color != color_filter_group
+      for check_variant in product.variants
+        if check_variant.metafields.sbs.simple_color == color_filter_group
           assign target_variant = check_variant
           break
         endif
@@ -332,7 +362,6 @@
         </div>
 
 
-        {% comment %} Color Swatches for product variants {% endcomment %}
         {% if product.variants.size > 1 %}
           {% assign color_option = null %}
           {% for option in product.options_with_values %}
@@ -352,30 +381,48 @@
               {% assign active_variant_id = variant.id %}
             {% comment %} Second priority: Use color filter group if available {% endcomment %}
             {% elsif color_filter_group %}
+              {% comment %} First try to find available variant with matching color filter {% endcomment %}
               {% for variant_check in product.variants %}
                 {% if variant_check.metafields.sbs.simple_color == color_filter_group and variant_check.available %}
                   {% assign active_variant_id = variant_check.id %}
                   {% break %}
                 {% endif %}
               {% endfor %}
-            {% endif %}
-            
-            {% comment %} Fallback: Use first color's variant ID if no variant parameter, filter group, or no matching variant found {% endcomment %}
-            {% unless active_variant_id %}
-              {% assign first_color_value = color_option.values.first %}
-              {% assign first_color_position = color_option.position | minus: 1 %}
-              {% for variant_check in product.variants %}
-                {% if variant_check.options[first_color_position] == first_color_value %}
-                  {% if variant_check.available and active_variant_id == null %}
+              {% comment %} Fallback: Use any variant with matching color filter (even if out of stock) {% endcomment %}
+              {% unless active_variant_id %}
+                {% for variant_check in product.variants %}
+                  {% if variant_check.metafields.sbs.simple_color == color_filter_group %}
                     {% assign active_variant_id = variant_check.id %}
                     {% break %}
                   {% endif %}
+                {% endfor %}
+              {% endunless %}
+            {% endif %}
+            
+            {% comment %} Fallback: Use first available color's variant ID if no variant parameter, filter group, or no matching variant found {% endcomment %}
+            {% unless active_variant_id %}
+              {% assign color_position = color_option.position | minus: 1 %}
+              
+              {% comment %} First try to find first available color {% endcomment %}
+              {% for color_value in color_option.values %}
+                {% assign found_available = false %}
+                {% for variant_check in product.variants %}
+                  {% if variant_check.options[color_position] == color_value and variant_check.available %}
+                    {% assign active_variant_id = variant_check.id %}
+                    {% assign found_available = true %}
+                    {% break %}
+                  {% endif %}
+                {% endfor %}
+                {% if found_available %}
+                  {% break %}
                 {% endif %}
               {% endfor %}
-              {% comment %} Final fallback to any variant of first color {% endcomment %}
+              
+              {% comment %} Final fallback to first color if no available colors found {% endcomment %}
               {% unless active_variant_id %}
+                {% assign first_color_value = color_option.values.first %}
                 {% for variant_check in product.variants %}
-                  {% if variant_check.options[first_color_position] == first_color_value %}
+                  {% if variant_check.options[color_position] == first_color_value %}
                     {% assign active_variant_id = variant_check.id %}
                     {% break %}
                   {% endif %}
@@ -397,9 +444,14 @@
                 {% comment %} Find featured image variant and check for availability {% endcomment %}
                 {% assign featured_variant = null %}
                 {% assign available_variant_for_color = null %}
+                {% assign any_variant_for_color = null %}
                 
                 {% for variant_check in product.variants %}
                   {% if variant_check.options[color_position] == color_value %}
+                    {% comment %} Store any variant for this color {% endcomment %}
+                    {% if any_variant_for_color == null %}
+                      {% assign any_variant_for_color = variant_check %}
+                    {% endif %}
                     {% comment %} Store featured image variant {% endcomment %}
                     {% if variant_check.featured_image and featured_variant == null %}
                       {% assign featured_variant = variant_check %}
@@ -412,14 +464,24 @@
                   {% endif %}
                 {% endfor %}
                 
-                {% comment %} Use available variant if it has featured image, otherwise use featured variant {% endcomment %}
+                {% comment %} Use available variant if it has featured image, otherwise use featured variant, fallback to any variant {% endcomment %}
                 {% if available_variant_for_color and available_variant_for_color.featured_image %}
                   {% assign color_variant = available_variant_for_color %}
                 {% elsif featured_variant %}
                   {% assign color_variant = featured_variant %}
+                {% elsif any_variant_for_color %}
+                  {% assign color_variant = any_variant_for_color %}
                 {% endif %}
 
-                {% if color_variant and has_available_variant %}
+                {% comment %} Show swatch if color filter is active OR if variant has stock {% endcomment %}
+                {% assign should_show_swatch = false %}
+                {% if color_filter_group %}
+                  {% assign should_show_swatch = true %}
+                {% elsif color_variant and has_available_variant %}
+                  {% assign should_show_swatch = true %}
+                {% endif %}
+
+                {% if color_variant and should_show_swatch %}
                   {% comment %}DEBUG_VARIANT: Color={{ color_value }}, Variant_ID={{ color_variant.id }}, Price={{ color_variant.price }}, Compare={{ color_variant.compare_at_price }}, Has_Featured_Image={{ color_variant.featured_image != blank }}, Any_Size_Available={{ has_available_variant }}{% endcomment %}
                   {% comment %} Check if this is the active variant color {% endcomment %}
                   {% assign is_active_color = false %}
@@ -427,26 +489,10 @@
                   {% comment %} First priority: Check if this color variant matches the active variant ID (for split by color products) {% endcomment %}
                   {% if active_variant_id and color_variant.id == active_variant_id %}
                     {% assign is_active_color = true %}
-                  {% comment %} Second priority: Check if color filter group matches variant's simple_color and has stock {% endcomment %}
+                  {% comment %} Second priority: Check if color filter group matches variant's simple_color {% endcomment %}
                   {% elsif color_filter_group %}
-                    {% assign color_filter_has_stock = false %}
-                    {% for stock_check_variant in product.variants %}
-                      {% if stock_check_variant.metafields.sbs.simple_color == color_filter_group and stock_check_variant.available and stock_check_variant.inventory_quantity > 0 %}
-                        {% assign color_filter_has_stock = true %}
-                        {% break %}
-                      {% endif %}
-                    {% endfor %}
-                    {% comment %} Fallback for track_inventory = false {% endcomment %}
-                    {% unless color_filter_has_stock %}
-                      {% for stock_check_variant in product.variants %}
-                        {% if stock_check_variant.metafields.sbs.simple_color == color_filter_group and stock_check_variant.available %}
-                          {% assign color_filter_has_stock = true %}
-                          {% break %}
-                        {% endif %}
-                      {% endfor %}
-                    {% endunless %}
-                    
-                    {% if color_variant.metafields.sbs.simple_color == color_filter_group and color_filter_has_stock %}
+                    {% comment %} If color filter is active, show the matching color as active regardless of stock {% endcomment %}
+                    {% if color_variant.metafields.sbs.simple_color == color_filter_group %}
                       {% assign is_active_color = true %}
                     {% endif %}
                   {% comment %} Third priority: Default to first swatch if no variant parameter, filter group, or no matching filter found {% endcomment %}
@@ -454,8 +500,17 @@
                     {% assign is_active_color = true %}
                   {% endif %}
 
+                  {% comment %} Check if this color has any available variants {% endcomment %}
+                  {% assign color_has_stock = false %}
+                  {% for stock_variant in product.variants %}
+                    {% if stock_variant.options[color_position] == color_value and stock_variant.available %}
+                      {% assign color_has_stock = true %}
+                      {% break %}
+                    {% endif %}
+                  {% endfor %}
+
                   <label 
-                    class="product-card__swatch{% if is_active_color %} product-card__swatch--active{% endif %}"
+                    class="product-card__swatch{% if is_active_color %} product-card__swatch--active{% endif %}{% unless color_has_stock %} product-card__swatch--out-of-stock{% endunless %}"
                     data-media-id="{{ color_variant.featured_image.id }}"
                     data-variant-id="{{ color_variant.id }}"
                     data-image-url="{{ color_variant.featured_image | image_url: width: 500 }}"
@@ -464,7 +519,8 @@
                     data-compare-price="{{ color_variant.compare_at_price | money }}"
                     data-price-raw="{{ color_variant.price }}"
                     data-compare-price-raw="{{ color_variant.compare_at_price }}"
-                    title="{{ color_value }}"
+                    data-available="{{ color_has_stock }}"
+                    title="{{ color_value }}{% unless color_has_stock %} (Out of Stock){% endunless %}"
                     on:click="/selectVariant/{{ color_variant.featured_image.id }}"
                   >
                     <input

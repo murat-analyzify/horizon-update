@@ -37,7 +37,7 @@
             data-product-id="{{ product.id }}"
             ref="cards[]"
           >
-            {% content_for 'block', type: 'product-card', id: 'product-card', closest.product: product %}
+            {% render 'product-card', product: product %}
           </li>
           {% endif %}
         {% endfor %}

@@ -30,7 +30,10 @@
     --search-border-radius: var(--style-border-radius-popover);
     --search-border-width: var(--style-border-width);
   }
+  .search-modal .dialog-modal{
+    max-width: none;
 
+  } 
   .search-modal__button {
     display: flex;
     align-items: center;
@@ -40,7 +43,7 @@
   .search-modal__content {
     /* Approx set the top so when the content is at max height, the modal is centered */
     --modal-top-margin: calc(50dvh - var(--modal-max-height) / 2 - 2rem);
-    --modal-width: 66dvw;
+    --modal-width: 88dvw;
 
     padding: 0;
 
@@ -61,12 +64,10 @@
   .dialog-modal[open].search-modal__content {
     transform-origin: bottom center;
     animation: search-element-slide-in-bottom 300ms var(--ease-out-quad) forwards;
-    border-radius: var(--search-border-radius);
+    border-radius: 0;
     box-shadow: var(--shadow-popover);
 
-    @media screen and (width < 750px) {
-      border-radius: 0;
-    }
+
   }
 
   .dialog-modal.search-modal__content.dialog-closing {
@@ -75,6 +76,8 @@
 
   .search-modal__content[open] {
     display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .search-modal__content :is(.predictive-search-dropdown, .predictive-search-form__content-wrapper) {

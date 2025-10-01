@@ -91,6 +91,13 @@
     }
   }
 
+  /* Empty state için sabit modal boyutu */
+  .search-modal .predictive-search-form__content-wrapper:not(:has([data-search-results])) {
+    @media screen and (width >= 750px) {
+      min-height: var(--modal-max-height);
+    }
+  }
+
   /* Add new rule to apply bottom padding only when search button exists */
   .predictive-search-form__content-wrapper:has([data-search-results]):not(:has(.predictive-search-results__no-results))
     > .predictive-search-form__content {
@@ -606,6 +613,8 @@
     margin-block: var(--margin-sm) var(--margin-xs);
     width: 100%;
     text-transform: var(--title-case);
+    font-weight: 700;
+    color:black;
 
     &:first-of-type {
       margin-block-start: 0;
@@ -647,21 +656,71 @@
 
   .predictive-search-results__wrapper-products {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     padding-block-end: var(--padding-sm);
-    gap: var(--gap-md);
+    gap: var(--gap-sm);
     transition: height var(--animation-speed-medium) var(--animation-easing);
 
     @container (width >= 550px) {
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
     }
   }
 
+  
   .predictive-search-results__wrapper-products:last-child {
     padding-block-end: var(--padding-lg);
 
     @media screen and (width >= 750px) {
       padding-block-end: var(--padding-sm);
+    }
+  }
+
+  /* Smaller product cards in predictive search */
+  .predictive-search-results__wrapper-products .product-card__gallery {
+    aspect-ratio: 4/5;
+  }
+
+  .predictive-search-results__wrapper-products .product-card__info {
+    gap: 0.25rem;
+  }
+
+  .predictive-search-results__wrapper-products .product-card__vendor {
+    font-size: 0.75rem;
+  }
+
+  .predictive-search-results__wrapper-products .product-card__title {
+    font-size: 0.75rem;
+    line-height: 1.2;
+  }
+
+  .predictive-search-results__wrapper-products .product-card__price {
+    font-size: 0.875rem;
+  }
+
+  .predictive-search-results__wrapper-products .product-card__swatches {
+    margin-top: 0.25rem;
+    gap: 0.25rem;
+  }
+
+  .predictive-search-results__wrapper-products .product-card__swatch {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* Mobile responsive adjustments for smaller product cards */
+  @media screen and (width < 750px) {
+    .predictive-search-results__wrapper-products {
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--gap-xs);
+    }
+
+    .predictive-search-results__wrapper-products .product-card__gallery {
+      aspect-ratio: 3/4;
+    }
+
+    .predictive-search-results__wrapper-products .product-card__swatch {
+      width: 18px;
+      height: 18px;
     }
   }
 
@@ -692,12 +751,7 @@
 
   .predictive-search-results__card--product,
   .recently-viewed-wrapper .predictive-search-results__card--product {
-    &:hover {
-      background-color: var(--card-bg-hover);
-      border-radius: var(--product-corner-radius);
-      padding: calc(var(--padding-2xs) + 2px);
-      margin: calc((var(--padding-2xs) + 2px) * -1);
-    }
+ 
 
     &:is([aria-selected='true'].keyboard-focus, &:focus-visible, &:has(.resource-card:focus-visible)) {
       background-color: var(--card-bg-hover);

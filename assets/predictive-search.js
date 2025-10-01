@@ -31,7 +31,8 @@ class PredictiveSearchComponent extends Component {
 
   #resizeObserver = new ResizeObserver((entries) => {
     for (const entry of entries) {
-      this.style.setProperty('--predictive-search-results-height', `${entry.contentRect.height}px`);
+      const extraHeight = 100;
+      this.style.setProperty('--predictive-search-results-height', `${entry.contentRect.height + extraHeight}px`);
     }
   });
 

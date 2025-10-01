@@ -5,6 +5,7 @@
     - title: {String} The title of the carousel
     - resources: {Array} The resources to display in the carousel
     - resource_type: {String} The type of resource to display in the carousel
+    - custom_title: {String} Optional custom title for each resource card
     Usage:
     {% render 'predictive-search-resource-carousel', title: 'Collections', resources: predictive_search.resources.collections %}
 {% endcomment %}
@@ -26,7 +27,7 @@
   capture slides
     for resource in resources
       capture children
-        render 'resource-card', resource_type: resource_type, resource: resource, image_aspect_ratio: '4 / 5', collection_thumbnails: 'multiple'
+        render 'resource-card', resource_type: resource_type, resource: resource, image_aspect_ratio: '4 / 5', collection_thumbnails: 'multiple', custom_title: custom_title
       endcapture
       render 'slideshow-slide', index: forloop.index0, children: children, class: 'predictive-search-results__card'
     endfor

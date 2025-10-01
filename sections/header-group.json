@@ -119,6 +119,30 @@
     },
     "mega_menu_aaxkYp": {
       "type": "mega-menu",
+      "blocks": {
+        "banner_Y4TNwQ": {
+          "type": "banner",
+          "settings": {
+            "menu_item": "New",
+            "banner_image": "shopify://shop_images/761A1041.png",
+            "banner_url": "https://www.saintbernard.com/pages/fall-lookbook",
+            "banner_title": "The Fall Lookbook"
+          }
+        },
+        "banner_gR8ge8": {
+          "type": "banner",
+          "settings": {
+            "menu_item": "New",
+            "banner_image": "shopify://shop_images/761A9240.png",
+            "banner_url": "https://www.saintbernhttps://www.saintbernard.com/collections/mens-clothing-sweaters-pulloversard.com/pages/fall-lookbook",
+            "banner_title": "Light Layers"
+          }
+        }
+      },
+      "block_order": [
+        "banner_Y4TNwQ",
+        "banner_gR8ge8"
+      ],
       "name": "Mega Menu",
       "settings": {
         "menu": "main-menu-v2",

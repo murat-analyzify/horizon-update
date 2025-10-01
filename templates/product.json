@@ -497,7 +497,7 @@
         "limit_details_width": false,
         "gap": 48,
         "color_scheme": "",
-        "padding-block-start": 0,
+        "padding-block-start": 20,
         "padding-block-end": 32
       }
     },
@@ -530,7 +530,7 @@
         "okendo_reviews_widget_RyVgrU"
       ],
       "custom_css": [
-        "#shopify-block-ARkExSGkwWDFIMnFJU__okendo_reviews_widget_RyVgrU{width: 100%;}"
+        "#shopify-block-ARkExSGkwWDFIMnFJU__okendo_reviews_widget_RyVgrU {width: 100%;}"
       ],
       "settings": {
         "content_direction": "column",

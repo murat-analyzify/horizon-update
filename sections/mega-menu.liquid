@@ -1,0 +1,364 @@
+{% schema %}
+{
+  "name": "Mega Menu",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "t:settings.menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "select",
+      "id": "banner_position",
+      "label": "Banner position",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "right"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "banner",
+      "name": "Banner",
+      "settings": [
+        {
+          "type": "text",
+          "id": "menu_item",
+          "label": "Enter the title of the menu item. This is not case-sensitive."
+        },
+        {
+          "type": "image_picker",
+          "id": "banner_image",
+          "label": "Banner image"
+        },
+        {
+          "type": "url",
+          "id": "banner_url",
+          "label": "Banner URL"
+        },
+        {
+          "type": "text",
+          "id": "banner_title",
+          "label": "Banner Title"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Mega Menu",
+      "category": "Header"
+    }
+  ]
+}
+{% endschema %}
+
+{% stylesheet %}
+  .mega-menu {
+    width: 100%;
+    position: relative;
+    padding: 16px 16px 0px 16px;
+    background-color: #fff;
+    z-index: 99; 
+
+    @media screen and (max-width: 765px) {
+      display: none;
+    }
+  }
+
+  .mega-menu::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background-color: #ddd;
+    z-index: 1;
+  }
+
+  .mega-menu.sticky {
+    position: fixed;
+    left: 0;
+    width: 100%;
+    z-index: 99; 
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  }
+  
+  .mega-menu-placeholder {
+    display: none;
+  }
+
+  .mega-menu-placeholder.active {
+    display: block;
+  }
+
+  .mega-menu__list {
+    width: 80%;
+    max-width: 700px;
+    margin: auto;
+    display: flex !important;
+    justify-content: space-between;
+    list-style-type: none;
+    padding: 0;
+  }
+
+  .mega-menu__item {
+    border-bottom: 1px solid transparent;
+    margin-bottom: 1px;
+    line-height: 25px;
+  }
+
+  .mega-menu__dropdown {
+    position: absolute;
+    padding-top: 24px;
+    padding-bottom: 12px;
+    width: 100%;
+    top: calc(100%);
+    left: 0;
+    display: flex;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+    background: #fff;
+    z-index: 50;
+    box-shadow: rgba(33, 35, 38, 0.1) 0px 10px 10px -10px;
+  }
+  .mega-menu__dropdown-content {
+    width: 100%;
+    max-width: 85%;
+    margin: auto;
+    display: flex;
+    justify-content: space-around;
+  }
+  .mega-menu__item:hover .mega-menu__dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .mega-menu__item:hover {
+    border-bottom: 1px solid black;
+  }
+
+  .mega-menu__links {
+    /* width: 65%; */
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    min-width: 200px;
+    gap: 36px;
+  }
+
+  .mega-menu__links .column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: all 0.3s ease-in-out;
+    min-width: 150px;
+    padding-right: 75px;
+  }
+
+  .mega-menu__item:hover .mega-menu__links .column {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .mega-menu__item-title {
+    text-transform: uppercase;
+  }
+
+  .sub-menu-title {
+    text-transform: uppercase;
+  }
+
+  .sub-menu-title:hover {
+    text-decoration: underline;
+  }
+
+  .sub-sub-menu-title:hover {
+    text-decoration: underline;
+  }
+
+  .mega-menu__links .sub-menu-title {
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+
+  .mega-menu__links ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .mega-menu__banner-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    /* width: 25%; */
+  }
+
+  .mega-menu__banner-wrapper.order-first {
+    order: -1;
+    margin-right: 18px;
+  }
+
+  .mega-menu__banner-wrapper:not(.order-first) {
+    margin-left: 18px;
+  }
+
+  .mega-menu__banner {
+    flex: 1;
+    max-width: 200px;
+    /* width: 100%; */
+  }
+
+  .mega-menu__banner img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .mega-menu_banner-title {
+    margin-top: 8px;
+    font-weight: 600;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+{% endstylesheet %}
+
+<div class="mega-menu">
+  <ul class="mega-menu__list">
+    {% assign menu_handle = section.settings.menu %}
+    {% assign menu_links = linklists[menu_handle].links %}
+
+    {% for link in menu_links %}
+      <li class="mega-menu__item">
+        <a class="mega-menu__item-title" href="{{ link.url }}">{{ link.title }}</a>
+
+        {% assign has_banners = false %}
+        {% assign link_handle = link.title | handleize %}
+        {% for block in section.blocks %}
+          {% assign block_menu_item_handle = block.settings.menu_item | handleize %}
+          {% if block.type == 'banner' and block_menu_item_handle == link_handle %}
+            {% assign has_banners = true %}
+            {% break %}
+          {% endif %}
+        {% endfor %}
+
+        {% if link.links.size > 0 or has_banners %}
+          <div class="mega-menu__dropdown">
+            <div class="mega-menu__dropdown-content" {% unless has_banners %}style="justify-content: center;"{% endunless %}>
+              {% if link.links.size > 0 %}
+                <div class="mega-menu__links">
+                  {% for sublink in link.links %}
+                    <div class="column" style="transition-delay: {{ forloop.index0 | times: 0.1 }}s;">
+                      <a href="{{ sublink.url }}" class="sub-menu-title">{{ sublink.title }}</a>
+                      {% if sublink.links.size > 0 %}
+                        <ul>
+                          {% for subsublink in sublink.links %}
+                            <li>
+                              <a href="{{ subsublink.url }}" class="sub-sub-menu-title">{{ subsublink.title }}</a>
+                            </li>
+                          {% endfor %}
+                        </ul>
+                      {% endif %}
+                    </div>
+                  {% endfor %}
+                </div>
+              {% endif %}
+
+              {% if has_banners %}
+                <div
+                  class="mega-menu__banner-wrapper {% if section.settings.banner_position == 'left' %}order-first{% endif %}"
+                >
+                  {% for block in section.blocks %}
+                    {% assign link_handle = link.title | handleize %}
+                    {% assign block_menu_item_handle = block.settings.menu_item | handleize %}
+                    {% if block.type == 'banner'
+                      and block_menu_item_handle == link_handle
+                      and block.settings.banner_image
+                    %}
+                      <div class="mega-menu__banner">
+                        <a href="{{ block.settings.banner_url | default: '#' }}">
+                          <img
+                            src="{{ block.settings.banner_image | image_url: width: 600 }}"
+                            alt="{{ block.settings.banner_title | default: link.title }}"
+                            loading="lazy"
+                            width="600"
+                            height="auto"
+                          >
+                          {% if block.settings.banner_title %}
+                            <p class="mega-menu_banner-title">
+                              {{ block.settings.banner_title | prepend: 'banner - ' }}
+                            </p>
+                          {% endif %}
+                        </a>
+                      </div>
+                    {% endif %}
+                  {% endfor %}
+                </div>
+              {% endif %}
+            </div>
+          </div>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+</div>
+
+<!-- When the menu is fixed, the place to prevent the content from slipping -->
+<div class="mega-menu-placeholder"></div>
+
+{% javascript %}
+document.addEventListener('DOMContentLoaded', () => {
+  const header = document.getElementById('header-component');
+  const megaMenu = document.querySelector('.mega-menu');
+  const placeholder = document.querySelector('.mega-menu-placeholder');
+
+  if (!header || !megaMenu || !placeholder) {
+    console.error('Header, Mega Menu, or Placeholder element not found.');
+    return;
+  }
+
+  const menuHeight = megaMenu.offsetHeight;
+  placeholder.style.height = `${menuHeight}px`;
+
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      const isSticky = entry.boundingClientRect.y <= 0 && !entry.isIntersecting;
+
+      if (isSticky) {
+        megaMenu.classList.add('sticky');
+        placeholder.classList.add('active');
+        megaMenu.style.top = `${header.offsetHeight - 1}px`;
+      } else {
+        megaMenu.classList.remove('sticky');
+        placeholder.classList.remove('active');
+        megaMenu.style.top = '';
+      }
+    },
+    { threshold: 1.0, rootMargin: "-1px 0px 0px 0px" }
+  );
+
+  const headerSection = header.closest('.header-section');
+  if (headerSection) {
+    observer.observe(headerSection);
+  } else {
+    observer.observe(header);
+  }
+});
+{% endjavascript %}

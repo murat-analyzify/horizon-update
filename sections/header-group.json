@@ -116,10 +116,19 @@
         "enable_transparent_header_collection": false,
         "collection_color_scheme": "default"
       }
+    },
+    "mega_menu_aaxkYp": {
+      "type": "mega-menu",
+      "name": "Mega Menu",
+      "settings": {
+        "menu": "main-menu-v2",
+        "banner_position": "right"
+      }
     }
   },
   "order": [
     "header_announcements_zjAhnn",
-    "header_section"
+    "header_section",
+    "mega_menu_aaxkYp"
   ]
 }

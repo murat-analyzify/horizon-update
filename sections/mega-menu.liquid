@@ -62,13 +62,14 @@
     position: relative;
     padding: 16px 16px 0px 16px;
     background-color: #fff;
-    z-index: 99; 
-
-    @media screen and (max-width: 765px) {
-      display: none;
+    z-index: 99;
+    display: none;
+  }
+  @media screen and (min-width: 766px) {
+    .mega-menu {
+      display: block;
     }
   }
-
   .mega-menu::after {
     content: '';
     position: absolute;
@@ -79,23 +80,20 @@
     background-color: #ddd;
     z-index: 1;
   }
-
   .mega-menu.sticky {
     position: fixed;
     left: 0;
+    top: 50px;
     width: 100%;
-    z-index: 99; 
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    z-index: 99;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
   }
-  
   .mega-menu-placeholder {
     display: none;
   }
-
   .mega-menu-placeholder.active {
     display: block;
   }
-
   .mega-menu__list {
     width: 80%;
     max-width: 700px;
@@ -105,19 +103,15 @@
     list-style-type: none;
     padding: 0;
   }
-
   .mega-menu__item {
-    border-bottom: 1px solid transparent;
-    margin-bottom: 1px;
     line-height: 25px;
+    z-index: 100;
   }
-
   .mega-menu__dropdown {
     position: absolute;
-    padding-top: 24px;
-    padding-bottom: 12px;
+    padding: 24px 0 12px;
     width: 100%;
-    top: calc(100%);
+    top: 100%;
     left: 0;
     display: flex;
     opacity: 0;
@@ -133,20 +127,14 @@
     max-width: 85%;
     margin: auto;
     display: flex;
-    justify-content: space-around;
+    justify-content: center;
   }
   .mega-menu__item:hover .mega-menu__dropdown {
     opacity: 1;
     visibility: visible;
     transform: translateY(0);
   }
-
-  .mega-menu__item:hover {
-    border-bottom: 1px solid black;
-  }
-
   .mega-menu__links {
-    /* width: 65%; */
     display: flex;
     flex-direction: row;
     flex-wrap: nowrap;
@@ -154,7 +142,6 @@
     min-width: 200px;
     gap: 36px;
   }
-
   .mega-menu__links .column {
     display: flex;
     flex-direction: column;
@@ -166,33 +153,44 @@
     min-width: 150px;
     padding-right: 75px;
   }
-
   .mega-menu__item:hover .mega-menu__links .column {
     opacity: 1;
     transform: translateX(0);
   }
-
   .mega-menu__item-title {
-    text-transform: uppercase;
+    position: relative;
+    padding-bottom: 7px;
+  }
+  
+  .mega-menu__item-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background-color: black;
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+    z-index: 101;
+  }
+  
+  .mega-menu__item:hover .mega-menu__item-title::after {
+    transform: scaleX(1);
   }
 
+  .mega-menu__item-title,
   .sub-menu-title {
     text-transform: uppercase;
   }
-
-  .sub-menu-title:hover {
-    text-decoration: underline;
-  }
-
+  .sub-menu-title:hover,
   .sub-sub-menu-title:hover {
     text-decoration: underline;
   }
-
   .mega-menu__links .sub-menu-title {
     font-weight: 500;
     margin-bottom: 8px;
   }
-
   .mega-menu__links ul {
     list-style-type: none;
     margin: 0;
@@ -202,53 +200,272 @@
     align-items: flex-start;
     gap: 4px;
   }
-
   .mega-menu__banner-wrapper {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
-    /* width: 25%; */
   }
-
   .mega-menu__banner-wrapper.order-first {
     order: -1;
     margin-right: 18px;
   }
-
   .mega-menu__banner-wrapper:not(.order-first) {
     margin-left: 18px;
   }
-
   .mega-menu__banner {
     flex: 1;
     max-width: 200px;
-    /* width: 100%; */
   }
-
   .mega-menu__banner img {
     width: 100%;
     height: auto;
     display: block;
   }
-
   .mega-menu_banner-title {
     margin-top: 8px;
     font-weight: 600;
-    display:flex;
-    align-items:center;
-    justify-content:center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
+
+  .mobile-menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+    z-index: 1001;
+    position: relative;
+    transition: none;
+    visibility: hidden;
+  }
+
+  .mobile-menu-toggle.fixed-burger {
+    position: fixed;
+    z-index: 1003;
+    visibility: visible;
+  }
+
+  .mobile-drawer {
+    position: fixed;
+    left: 0;
+    width: 300px;
+    max-width: 85%;
+    background-color: #fff;
+    z-index: 1002;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease-in-out;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+  }
+
+  .mobile-drawer.is-open {
+    transform: translateX(0);
+  }
+
+  .mobile-drawer__header {
+    display: flex;
+    justify-content: flex-end;
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+  }
+  .mobile-drawer__close {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 24px;
+    line-height: 1;
+  }
+  .mobile-drawer__content {
+    overflow-y: auto;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .mobile-drawer-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+  }
+  .mobile-drawer-overlay.is-open {
+    display: block;
+  }
+  body.drawer-open {
+    overflow: hidden;
+  }
+
+  .mega-menu-mobile {
+    display: block;
+    background-color: #fff;
+  }
+  .mega-menu-mobile__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .mega-menu-mobile__item,
+  .mega-menu-mobile__submenu-item {
+    border-bottom: 1px solid #f2f2f2;
+  }
+  .mega-menu-mobile__item > a,
+  .mega-menu-mobile__item details > summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    text-decoration: none;
+    color: inherit;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .mega-menu-mobile__submenu {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #fff;
+    z-index: 10;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    visibility: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .mega-menu-mobile__item details[open] > .mega-menu-mobile__submenu {
+    transform: translateX(0);
+    visibility: visible;
+  }
+  .mega-menu-mobile__submenu-header {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid #ddd;
+    background-color: #f9f9f9;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+  .mega-menu-mobile__back-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    font-size: 1em;
+    font-weight: 500;
+    text-transform: uppercase;
+    padding: 0;
+  }
+  .mega-menu-mobile__back-button .icon-caret {
+    margin-right: 10px;
+    transform: rotate(90deg);
+  }
+  .icon-caret {
+    transform: rotate(-90deg);
+  }
+  .mega-menu-mobile__submenu-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .mega-menu-mobile__submenu-item > a,
+  .mega-menu-mobile__submenu-item details > summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    text-decoration: none;
+    color: inherit;
+  }
+  .mega-menu-mobile summary {
+    list-style: none;
+  }
+  .mega-menu-mobile summary::-webkit-details-marker {
+    display: none;
+  }
+
+  @media screen and (max-width: 765px) {
+    .mega-menu {
+      display: none;
+    }
+    .mobile-menu-toggle {
+      display: block;
+      width: 50px;
+    }
+    .mobile-drawer {
+      width: 80%;
+      max-width: 80%;
+      height: 100%;
+      top: 0;
+      box-shadow: none;
+    }
+    .mobile-drawer__header {
+      display: none; 
+    }
+  }
+
+  .mega-menu-mobile__submenu-content {
+    overflow-y: auto;
+    flex-grow: 1;
+  }
+
+  .mega-menu-mobile__banner-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 20px;
+    border-top: 1px solid #f2f2f2;
+  }
+
+  .mega-menu-mobile__banner img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .mega-menu-mobile__banner .mega-menu_banner-title {
+    text-align: center;
+    margin-bottom: 0;
+    margin-top: 0.8rem;
+  }
+
+  .mobile-menu-toggle .icon-close {
+    display: none;
+  }
+  .mobile-menu-toggle.is-open .icon-hamburger {
+    display: none;
+  }
+  .mobile-menu-toggle.is-open .icon-close {
+    display: block;
+  }
+  .mobile-menu-toggle.is-open {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    z-index: 1003;
+  }
+
 {% endstylesheet %}
 
+{% assign menu_handle = section.settings.menu %}
+{% assign menu_links = linklists[menu_handle].links %}
+
+<!-- Desktop Menu -->
 <div class="mega-menu">
   <ul class="mega-menu__list">
-    {% assign menu_handle = section.settings.menu %}
-    {% assign menu_links = linklists[menu_handle].links %}
-
     {% for link in menu_links %}
       <li class="mega-menu__item">
         <a class="mega-menu__item-title" href="{{ link.url }}">{{ link.title }}</a>
-
         {% assign has_banners = false %}
         {% assign link_handle = link.title | handleize %}
         {% for block in section.blocks %}
@@ -258,10 +475,14 @@
             {% break %}
           {% endif %}
         {% endfor %}
-
         {% if link.links.size > 0 or has_banners %}
           <div class="mega-menu__dropdown">
-            <div class="mega-menu__dropdown-content" {% unless has_banners %}style="justify-content: center;"{% endunless %}>
+            <div
+              class="mega-menu__dropdown-content"
+              {% unless has_banners %}
+                style="justify-content: center;"
+              {% endunless %}
+            >
               {% if link.links.size > 0 %}
                 <div class="mega-menu__links">
                   {% for sublink in link.links %}
@@ -280,11 +501,8 @@
                   {% endfor %}
                 </div>
               {% endif %}
-
               {% if has_banners %}
-                <div
-                  class="mega-menu__banner-wrapper {% if section.settings.banner_position == 'left' %}order-first{% endif %}"
-                >
+                <div class="mega-menu__banner-wrapper {% if section.settings.banner_position == 'left' %}order-first{% endif %}">
                   {% for block in section.blocks %}
                     {% assign link_handle = link.title | handleize %}
                     {% assign block_menu_item_handle = block.settings.menu_item | handleize %}
@@ -319,46 +537,330 @@
     {% endfor %}
   </ul>
 </div>
-
-<!-- When the menu is fixed, the place to prevent the content from slipping -->
 <div class="mega-menu-placeholder"></div>
 
+<!-- Mobile Menu Trigger (Burger Icon) -->
+<button class="mobile-menu-toggle" aria-label="Open menu" aria-expanded="false">
+  <span class="icon-hamburger">
+    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M4 18L20 18" stroke="#000000" stroke-width="2" stroke-linecap="round"></path> <path d="M4 12L20 12" stroke="#000000" stroke-width="2" stroke-linecap="round"></path> <path d="M4 6L20 6" stroke="#000000" stroke-width="2" stroke-linecap="round"></path> </g>
+    </svg>
+  </span>
+  <span class="icon-close">
+    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M19 5L5 19" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path> <path d="M5 5L19 19" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>
+  </span>
+</button>
+
+<!-- Mobile Drawer -->
+<div class="mobile-drawer-overlay"></div>
+<div class="mobile-drawer" role="dialog" aria-modal="true">
+  <div class="mobile-drawer__header">
+    <button class="mobile-drawer__close" aria-label="Close menu">&times;</button>
+  </div>
+  <div class="mobile-drawer__content">
+    <nav class="mega-menu-mobile">
+      <ul class="mega-menu-mobile__list">
+        {% for link in menu_links %}
+          <li class="mega-menu-mobile__item">
+            {% assign has_banners = false %}
+            {% assign link_handle = link.title | handleize %}
+            {% for block in section.blocks %}
+              {% assign block_menu_item_handle = block.settings.menu_item | handleize %}
+              {% if block.type == 'banner' and block_menu_item_handle == link_handle %}
+                {% assign has_banners = true %}
+                {% break %}
+              {% endif %}
+            {% endfor %}
+
+            {% if link.links.size > 0 or has_banners %}
+              <details>
+                <summary>
+                  <span>{{ link.title }}</span>
+                  <span class="svg-wrapper icon-caret">
+                    {{- 'icon-caret.svg' | inline_asset_content -}}
+                  </span>
+                </summary>
+                <div class="mega-menu-mobile__submenu">
+                  <div class="mega-menu-mobile__submenu-header">
+                    <button
+                      class="mega-menu-mobile__back-button"
+                      type="button"
+                    >
+                      <span class="svg-wrapper icon-caret">
+                        {{- 'icon-caret.svg' | inline_asset_content -}}
+                      </span>
+                      <span>{{ link.title }}</span>
+                    </button>
+                  </div>
+
+                  <div class="mega-menu-mobile__submenu-content">
+                    {% if link.links.size > 0 %}
+                      <ul class="mega-menu-mobile__submenu-list">
+                        <li class="mega-menu-mobile__submenu-item">
+                          <a href="/collections/{{ link.handle }}">Shop All</a>
+                        </li>
+                        {% for childlink in link.links %}
+                          <li class="mega-menu-mobile__submenu-item">
+                            {% if childlink.links.size > 0 %}
+                              <details>
+                                <summary>
+                                  <span>{{ childlink.title }}</span>
+                                  <span class="svg-wrapper icon-caret">
+                                    {{- 'icon-caret.svg' | inline_asset_content -}}
+                                  </span>
+                                </summary>
+                                <div class="mega-menu-mobile__submenu">
+                                  <div class="mega-menu-mobile__submenu-header">
+                                    <button
+                                      class="mega-menu-mobile__back-button"
+                                    >
+                                      <span class="svg-wrapper icon-caret">
+                                        {{- 'icon-caret.svg' | inline_asset_content -}}
+                                      </span>
+                                      <span>{{ childlink.title }}</span>
+                                    </button>
+                                  </div>
+                                  <ul class="mega-menu-mobile__submenu-list">
+                                    {% for grandchildlink in childlink.links %}
+                                      <li class="mega-menu-mobile__submenu-item">
+                                        <a href="{{ grandchildlink.url }}">{{ grandchildlink.title }}</a>
+                                      </li>
+                                    {% endfor %}
+                                  </ul>
+                                </div>
+                              </details>
+                            {% else %}
+                              <a href="{{ childlink.url }}">{{ childlink.title }}</a>
+                            {% endif %}
+                          </li>
+                        {% endfor %}
+                      </ul>
+                    {% endif %}
+
+                    <!-- Mobile Banners -->
+                    {% if has_banners %}
+                      <div class="mega-menu-mobile__banner-wrapper">
+                        {% for block in section.blocks %}
+                          {% assign block_menu_item_handle = block.settings.menu_item | handleize %}
+                          {% if block.type == 'banner'
+                            and block_menu_item_handle == link_handle
+                            and block.settings.banner_image
+                          %}
+                            <div class="mega-menu-mobile__banner">
+                              <a href="{{ block.settings.banner_url | default: '#' }}">
+                                <img
+                                  src="{{ block.settings.banner_image | image_url: width: 600 }}"
+                                  alt="{{ block.settings.banner_title | default: link.title }}"
+                                  loading="lazy"
+                                  width="600"
+                                  height="auto"
+                                >
+                                {% if block.settings.banner_title %}
+                                  <p class="mega-menu_banner-title">{{ block.settings.banner_title }}</p>
+                                {% endif %}
+                              </a>
+                            </div>
+                          {% endif %}
+                        {% endfor %}
+                      </div>
+                    {% endif %}
+                  </div>
+                </div>
+              </details>
+            {% else %}
+              <a href="{{ link.url }}">{{ link.title }}</a>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </nav>
+
+    <div class="menu-drawer__utility-links">
+      <ul class="menu-drawer__menu has-submenu list-menu" role="list">
+        <li>
+          <a
+            href="/account/login"
+            class="menu-drawer__utility-item  menu-drawer__menu-item list-menu__item link link--text focus-inset medium-hide large-up-hide"
+            data-uw-rm-brl="PR"
+            data-uw-original-href="/account/login"
+            >Login</a
+          >
+        </li>
+        <li>
+          <a
+            href="/products/e-gift-card"
+            class="menu-drawer__utility-item menu-drawer__menu-item list-menu__item link link--text focus-inset"
+            data-uw-rm-brl="PR"
+            data-uw-original-href="/products/e-gift-card"
+            >Gift Cards
+          </a>
+        </li>
+        <li>
+          <a
+            href="/pages/store-locations-v2"
+            class="menu-drawer__utility-item menu-drawer__menu-item list-menu__item link link--text focus-inset"
+            data-uw-rm-brl="PR"
+            data-uw-original-href="/pages/store-locations-v2"
+            >Store Locations
+          </a>
+        </li>
+        <li class="menu-drawer__utility-item--phone">
+          <a
+            href="tel:8004614450"
+            class="menu-drawer__utility-item menu-drawer__menu-item list-menu__item link link--text focus-inset"
+            aria-label="call 8004614450"
+            data-uw-rm-vglnk=""
+            uw-rm-vague-link-id="tel:8004614450$call 8004614450"
+          >
+            <svg
+              class="icon icon-phone"
+              style="margin-right: 10px;"
+              aria-hidden="true"
+              focusable="false"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              width="18"
+            >
+              <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"
+                d="M14.5 6.5c.74.14 1.47.47 2 1s.86 1.26 1 2M15 3c1.53.17 2.91.91 4 2a6.73 6.73 0 0 1 2 4m0 7.48v2.7c0 1.04-.93 1.9-1.97 1.81A15.83 15.83 0 0 1 3 4.97 1.83 1.83 0 0 1 4.8 3h2.71c.44 0 .87.15 1.2.44.95.8 1.56 3.57 1.32 4.66-.18.86-1.04 1.46-1.63 2.04a14.47 14.47 0 0 0 5.43 5.42c.59-.58 1.19-1.44 2.05-1.63 1.1-.23 3.87.38 4.68 1.33.29.34.44.77.43 1.22Z">
+              </path>
+            </svg>
+            1.800.461.4450
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
 {% javascript %}
-document.addEventListener('DOMContentLoaded', () => {
-  const header = document.getElementById('header-component');
-  const megaMenu = document.querySelector('.mega-menu');
-  const placeholder = document.querySelector('.mega-menu-placeholder');
+  document.addEventListener('DOMContentLoaded', () => {
+    const headerComponent = document.querySelector('#header-component');
+    const megaMenu = document.querySelector('.mega-menu');
+    const placeholder = document.querySelector('.mega-menu-placeholder');
+    const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
+    const mobileDrawer = document.querySelector('.mobile-drawer');
+    const mobileDrawerClose = document.querySelector('.mobile-drawer__close');
+    const overlay = document.querySelector('.mobile-drawer-overlay');
 
-  if (!header || !megaMenu || !placeholder) {
-    console.error('Header, Mega Menu, or Placeholder element not found.');
-    return;
-  }
+    // === Dynamic Height Calculate ===
+    let totalHeaderHeight = 0;
+    const headerGroupSections = document.querySelectorAll('.shopify-section-group-header-group');
+    
+    // total height loop
+    headerGroupSections.forEach(section => {
+      totalHeaderHeight += section.offsetHeight;
+    });
+    totalHeaderHeight = totalHeaderHeight - 50; // for desktop height
 
-  const menuHeight = megaMenu.offsetHeight;
-  placeholder.style.height = `${menuHeight}px`;
+    // Event listeners for back buttons in mobile mega menu
+    document.querySelectorAll('.mega-menu-mobile__back-button').forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        const details = this.closest('details');
+        if (details) {
+          details.removeAttribute('open');
+        }
+      });
+    });
 
-  const observer = new IntersectionObserver(
-    ([entry]) => {
-      const isSticky = entry.boundingClientRect.y <= 0 && !entry.isIntersecting;
+    if (megaMenu && placeholder) {
+      const menuHeight = megaMenu.offsetHeight;
+      placeholder.style.height = `${menuHeight}px`;
 
-      if (isSticky) {
-        megaMenu.classList.add('sticky');
-        placeholder.classList.add('active');
-        megaMenu.style.top = `${header.offsetHeight - 1}px`;
-      } else {
-        megaMenu.classList.remove('sticky');
-        placeholder.classList.remove('active');
-        megaMenu.style.top = '';
-      }
-    },
-    { threshold: 1.0, rootMargin: "-1px 0px 0px 0px" }
-  );
+      const handleStickyScroll = () => {
+        if (window.scrollY > totalHeaderHeight) {
+          megaMenu.classList.add('sticky');
+          placeholder.classList.add('active');
+        } else {
+          megaMenu.classList.remove('sticky');
+          placeholder.classList.remove('active');
+        }
+      };
 
-  const headerSection = header.closest('.header-section');
-  if (headerSection) {
-    observer.observe(headerSection);
-  } else {
-    observer.observe(header);
-  }
-});
+      window.addEventListener('scroll', handleStickyScroll);
+      handleStickyScroll();
+    }
+
+    // --- MOBILE DRAWER LOGIC ---
+    if (mobileMenuToggle && mobileDrawer && mobileDrawerClose && overlay) {
+      const openDrawer = () => {
+        const buttonRect = mobileMenuToggle.getBoundingClientRect();
+        const drawerTopPosition = buttonRect.bottom;
+        mobileDrawer.style.top = `${drawerTopPosition - 6}px`;
+        mobileDrawer.style.height = `calc(100vh - ${drawerTopPosition}px)`;
+
+        let overlayTopOffset = 0;
+        if (megaMenu && megaMenu.classList.contains('sticky') && headerComponent) {
+          overlayTopOffset = headerComponent.offsetHeight;
+        } else {
+          overlayTopOffset = totalHeaderHeight;
+        }
+        
+        overlay.style.top = `${overlayTopOffset}px`;
+        overlay.style.height = `calc(100vh - ${overlayTopOffset}px)`;
+        
+        mobileDrawer.classList.add('is-open');
+        overlay.classList.add('is-open');
+        document.body.classList.add('drawer-open');
+        mobileMenuToggle.classList.add('is-open');
+        mobileMenuToggle.setAttribute('aria-expanded', 'true');
+      };
+
+      const closeDrawer = () => {
+        mobileDrawer.classList.remove('is-open');
+        overlay.classList.remove('is-open');
+        document.body.classList.remove('drawer-open');
+        mobileMenuToggle.classList.remove('is-open');
+        mobileMenuToggle.setAttribute('aria-expanded', 'false');
+
+        setTimeout(() => {
+          overlay.style.top = '';
+          overlay.style.height = '';
+          mobileDrawer.style.top = '';
+          mobileDrawer.style.height = '';
+        }, 300);
+      };
+
+      mobileMenuToggle.addEventListener('click', () => {
+        if (mobileDrawer.classList.contains('is-open')) {
+          closeDrawer();
+        } else {
+          openDrawer();
+        }
+      });
+
+      mobileDrawerClose.addEventListener('click', closeDrawer);
+      overlay.addEventListener('click', closeDrawer);
+    }
+
+    const searchActionDiv = document.querySelector('.search-action.desktop\\:hidden');
+    if (searchActionDiv && mobileMenuToggle) {
+      let isUpdateScheduled = false;
+      const alignBurgerIcon = () => {
+        if (window.innerWidth <= 765) {
+          const searchActionRect = searchActionDiv.getBoundingClientRect();
+          mobileMenuToggle.classList.add('fixed-burger');
+          mobileMenuToggle.style.top = `${searchActionRect.top}px`;
+          mobileMenuToggle.style.left = `${searchActionRect.left - mobileMenuToggle.offsetWidth + 6}px`;
+        } else {
+          mobileMenuToggle.classList.remove('fixed-burger');
+          mobileMenuToggle.style.top = '';
+          mobileMenuToggle.style.left = '';
+        }
+      };
+      const requestUpdate = () => {
+        if (isUpdateScheduled) return;
+        isUpdateScheduled = true;
+        requestAnimationFrame(() => {
+          alignBurgerIcon();
+          isUpdateScheduled = false;
+        });
+      };
+      setTimeout(alignBurgerIcon, 50);
+      window.addEventListener('resize', requestUpdate);
+      window.addEventListener('scroll', requestUpdate);
+    }
+  });
 {% endjavascript %}

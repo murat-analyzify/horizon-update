@@ -47,9 +47,6 @@
     content_for 'block', type: '_header-logo', id: 'header-logo'
   endcapture
 
-  capture mobile_menu
-    content_for 'block', type: '_header-menu', id: 'header-menu', variant: 'mobile'
-  endcapture
 
   capture actions
     render 'header-actions'
@@ -179,7 +176,7 @@
 
       case row
         when 'top'
-          assign first = mobile_menu
+          assign first = ''
 
           if bottom_row_blocks.size > 0 and section.settings.divider_size == 'page-width'
             assign class = class | append: ' divider--page-width'

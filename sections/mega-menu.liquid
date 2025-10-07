@@ -86,7 +86,6 @@
     top: 50px;
     width: 100%;
     z-index: 99;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
   }
   .mega-menu-placeholder {
     display: none;
@@ -102,6 +101,7 @@
     justify-content: space-between;
     list-style-type: none;
     padding: 0;
+    
   }
   .mega-menu__item {
     line-height: 25px;
@@ -165,13 +165,13 @@
   .mega-menu__item-title::after {
     content: '';
     position: absolute;
-    bottom: 0;
+    bottom: 1px;
     left: 0;
     right: 0;
     height: 1px;
     background-color: black;
     transform: scaleX(0);
-    transition: transform 0.3s ease;
+    transition: transform 0.1s ease;
     z-index: 101;
   }
   

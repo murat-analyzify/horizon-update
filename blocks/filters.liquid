@@ -32,6 +32,18 @@
     }
   }
 
+  .facets-block-wrapper--horizontal.is-sticky {
+    @media screen and (width >= 750px) {
+      position: fixed;
+      top: 90px;
+      left: 0;
+      right: 0;
+      z-index: var(--layer-sticky);
+      background-color: var(--color-background);
+      will-change: transform;
+    }
+  }
+
   .facets-block-wrapper--vertical {
     @media screen and (width >= 750px) {
       grid-column: var(--grid-column--desktop);
@@ -727,13 +739,12 @@
     {% # These elements are always rendered in the horizontal bar that's why we apply the .facets--horizontal class %}
     <div
       class="facets facets--horizontal facets-controls-wrapper spacing-style"
-      style="{% render 'spacing-style', settings: block.settings %}"
+      {% comment %} style="{% render 'spacing-style', settings: block.settings %}" {% endcomment %}
     >
       {% if block.settings.enable_filtering %}
         <h4 class="facets--filters-title">{{ 'content.filters' | t }}</h4>
       {% endif %}
 
-    
 
       <div class="products-count-wrapper">
         <span title="{{ 'content.product_count' | t }}">
@@ -780,7 +791,6 @@
     >
       <div
         class="facets facets--{{ block.settings.filter_style }} spacing-style"
-        style="{% render 'spacing-style', settings: block.settings %}"
         aria-label="{{ 'accessibility.filters' | t }}"
       >
         <facets-form-component

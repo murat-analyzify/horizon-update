@@ -1,3 +1,36 @@
+/* ZalandoSansExpanded Font Definitions */
+@font-face {
+  font-family: 'ZalandoSansExpanded';
+  src: url('ZalandoSansExpanded-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'ZalandoSansExpanded';
+  src: url('ZalandoSansExpanded-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'ZalandoSansExpanded';
+  src: url('ZalandoSansExpanded-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'ZalandoSansExpanded';
+  src: url('ZalandoSansExpanded-ExtraBold.woff2') format('woff2');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* Reset styles inspired by https://www.joshwcomeau.com/css/custom-css-reset/ */
 * {
   box-sizing: border-box;
@@ -766,7 +799,7 @@ body,
 h1,
 .h1.h1,
 .text-block.h1 > * {
-  font-family: var(--font-h1--family);
+  font-family: 'ZalandoSansExpanded', var(--font-h1--family);
   font-style: var(--font-h1--style);
   font-weight: var(--font-h1--weight);
   font-size: var(--font-h1--size);
@@ -779,7 +812,7 @@ h1,
 h2,
 .h2.h2,
 .text-block.h2 > * {
-  font-family: var(--font-h2--family);
+  font-family: 'ZalandoSansExpanded', var(--font-h2--family);
   font-style: var(--font-h2--style);
   font-weight: var(--font-h2--weight);
   font-size: var(--font-h2--size);
@@ -793,7 +826,7 @@ h3,
 .h3,
 .h3.h3,
 .text-block.h3 > * {
-  font-family: var(--font-h3--family);
+  font-family: 'ZalandoSansExpanded', var(--font-h3--family);
   font-style: var(--font-h3--style);
   font-weight: var(--font-h3--weight);
   font-size: var(--font-h3--size);
@@ -806,7 +839,7 @@ h3,
 h4,
 .h4.h4,
 .text-block.h4 > * {
-  font-family: var(--font-h4--family);
+  font-family: 'ZalandoSansExpanded', var(--font-h4--family);
   font-style: var(--font-h4--style);
   font-weight: var(--font-h4--weight);
   font-size: var(--font-h4--size);
@@ -819,7 +852,7 @@ h4,
 h5,
 .h5.h5,
 .text-block.h5 > * {
-  font-family: var(--font-h5--family);
+  font-family: 'ZalandoSansExpanded', var(--font-h5--family);
   font-style: var(--font-h5--style);
   font-weight: var(--font-h5--weight);
   font-size: var(--font-h5--size);
@@ -2524,7 +2557,6 @@ button#BuyButtons-ProductSubmitButton-AaDR1eHUrdk8vbmM0R__add-to-cart {
 
 .section-resource-list__content h3{
   font-size: 32px!important;
-  font-family: var(--font-butler--family)!important;
 }
 
 /* Quantity selector */

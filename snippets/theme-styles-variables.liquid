@@ -17,33 +17,9 @@
 %}
 
 {% style %}
-  {%- comment -%} Custom Nimbus Sans Extended font definitions {%- endcomment -%}
-  @font-face {
-    font-family: 'Nimbus Sans Extended';
-    src: url('https://cdn.shopify.com/s/files/1/1038/6190/files/nimbus-sans-extd.woff2?v=1757410174') format('woff2');
-    font-weight: 400;
-    font-style: normal;
-    font-display: swap;
-  }
 
-  @font-face {
-    font-family: 'Nimbus Sans Extended';
-    src: url('https://cdn.shopify.com/s/files/1/1038/6190/files/nimbus-sans-extd-bold.woff2?v=1757410868') format('woff2');
-    font-weight: 700;
-    font-style: normal;
-    font-display: swap;
-  }
 
-  {%- comment -%} ButlerPro Custom Font {%- endcomment -%}
-  @font-face {
-    font-family: 'ButlerPro';
-    src: url('https://cdn.shopify.com/s/files/1/1038/6190/files/ButlerPro-Bold-Ital-Ds.otf?v=1758287573') format('woff2'),
-    font-weight: 500;
-    font-style: italic;
-    font-display: swap;
-  }
 
-  {%- comment -%} ButlerPro CSS variables for manual usage {%- endcomment -%}
 
   {{ settings.type_body_font | font_face: font_display: 'swap' }}
   {{ primary_font_bold | font_face: font_display: 'swap' }}
@@ -101,63 +77,59 @@
       TODO: Need to load all font weights
     {%- endcomment -%}
 
-    /* Font families - Updated to use Nimbus Sans Extended as default */
-    --font-body--family: 'Nimbus Sans Extended', {{ settings.type_body_font.family }}, {{ settings.type_body_font.fallback_families }};
+    /* Font families - Updated to use ZalandoSansSemiExpanded as default */
+    --font-body--family: 'ZalandoSansSemiExpanded', {{ settings.type_body_font.family }}, {{ settings.type_body_font.fallback_families }};
     --font-body--style: {{ settings.type_body_font.style }};
     --font-body--weight: {{ settings.type_body_font.weight }};
     
-    /* ButlerPro font variables for CSS usage */
-    --font-butler--family: 'ButlerPro', serif;
-    --font-butler--weight: 500;
-    --font-butler--style: italic;
-    --font-paragraph--family: 'Nimbus Sans Extended', {{ settings.type_body_font.family }}, {{ settings.type_body_font.fallback_families }};
+    --font-paragraph--family: 'ZalandoSansSemiExpanded', {{ settings.type_body_font.family }}, {{ settings.type_body_font.fallback_families }};
     --font-paragraph--style: {{ settings.type_body_font.style }};
     --font-paragraph--weight: {{ settings.type_body_font.weight }};
     --font-paragraph--size: calc({{ settings.type_size_paragraph }}px * var(--scaling-factor, 1));
     --font-paragraph--line-height: var(--type-line-height-paragraph);
     --font-paragraph--case: none;
-    --font-subheading--family: 'Nimbus Sans Extended', {{ settings.type_subheading_font.family }}, {{ settings.type_subheading_font.fallback_families }};
+    --font-subheading--family: 'ZalandoSansSemiExpanded', {{ settings.type_subheading_font.family }}, {{ settings.type_subheading_font.fallback_families }};
     --font-subheading--style: {{ settings.type_subheading_font.style }};
     --font-subheading--weight: {{ settings.type_subheading_font.weight }};
-    --font-heading--family: 'Nimbus Sans Extended', {{ settings.type_heading_font.family }}, {{ settings.type_heading_font.fallback_families }};
+    --font-heading--family: 'ZalandoSansSemiExpanded', {{ settings.type_heading_font.family }}, {{ settings.type_heading_font.fallback_families }};
     --font-heading--style: {{ settings.type_heading_font.style }};
     --font-heading--weight: {{ settings.type_heading_font.weight }};
-    --font-accent--family: 'Nimbus Sans Extended', {{ settings.type_accent_font.family }}, {{ settings.type_accent_font.fallback_families }};
+    --font-accent--family: 'ZalandoSansSemiExpanded', {{ settings.type_accent_font.family }}, {{ settings.type_accent_font.fallback_families }};
     --font-accent--style: {{ settings.type_accent_font.style }};
     --font-accent--weight: {{ settings.type_accent_font.weight }};
 
-    /* Heading font families - Updated to use Nimbus Sans Extended as default with bold weights */
-    --font-h1--family: 'Nimbus Sans Extended', {{ settings.type_heading_font.family }}, {{ settings.type_heading_font.fallback_families }};
+    /* Heading font families - H1-H5 use ZalandoSansExpanded, others use ZalandoSansSemiExpanded */
+    --font-h1--family: 'ZalandoSansExpanded', {{ settings.type_heading_font.family }}, {{ settings.type_heading_font.fallback_families }};
     --font-h1--style: {{ settings.type_heading_font.style }};
     --font-h1--weight: 700;
     --font-h1--letter-spacing: var(--type-letter-spacing-h1);
     --font-h1--case: {{ settings.type_case_h1 }};
     --font-h1-color: var(--color-foreground);
     
-    --font-h2--family: 'Nimbus Sans Extended', {{ settings.type_heading_font.family }}, {{ settings.type_heading_font.fallback_families }};
+    --font-h2--family: 'ZalandoSansExpanded', {{ settings.type_heading_font.family }}, {{ settings.type_heading_font.fallback_families }};
     --font-h2--style: {{ settings.type_heading_font.style }};
     --font-h2--weight: 700;
     --font-h2--letter-spacing: var(--type-letter-spacing-h2);
     --font-h2--case: {{ settings.type_case_h2 }};
     --font-h2-color: var(--color-foreground);
     
-    --font-h3--family: 'Nimbus Sans Extended', {{ settings.type_heading_font.family }}, {{ settings.type_heading_font.fallback_families }};
+    --font-h3--family: 'ZalandoSansExpanded', {{ settings.type_heading_font.family }}, {{ settings.type_heading_font.fallback_families }};
     --font-h3--style: {{ settings.type_heading_font.style }};
     --font-h3--weight: 700;
     --font-h3--letter-spacing: var(--type-letter-spacing-h3);
     --font-h3--case: {{ settings.type_case_h3 }};
     
-    --font-h4--family: 'Nimbus Sans Extended', {{ settings.type_heading_font.family }}, {{ settings.type_heading_font.fallback_families }};
+    --font-h4--family: 'ZalandoSansExpanded', {{ settings.type_heading_font.family }}, {{ settings.type_heading_font.fallback_families }};
     --font-h4--style: {{ settings.type_heading_font.style }};
     --font-h4--weight: 700;
     --font-h4--case: none;
     
-    --font-h5--family: 'Nimbus Sans Extended', {{ settings.type_subheading_font.family }}, {{ settings.type_subheading_font.fallback_families }};
+    --font-h5--family: 'ZalandoSansExpanded', {{ settings.type_subheading_font.family }}, {{ settings.type_subheading_font.fallback_families }};
     --font-h5--style: {{ settings.type_subheading_font.style }};
     --font-h5--weight: 700;
     --font-h5--case: none;
     
-    --font-h6--family: 'Nimbus Sans Extended', {{ settings.type_subheading_font.family }}, {{ settings.type_subheading_font.fallback_families }};
+    --font-h6--family: 'ZalandoSansSemiExpanded', {{ settings.type_subheading_font.family }}, {{ settings.type_subheading_font.fallback_families }};
     --font-h6--style: {{ settings.type_subheading_font.style }};
     --font-h6--weight: 700;
     --font-h6--case: none;

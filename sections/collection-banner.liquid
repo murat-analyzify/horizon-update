@@ -78,7 +78,6 @@
   border: none;
   padding: 0;
   transition: opacity 0.3s ease;
-  display: none;
 }
 
 .read-more-btn:hover,
@@ -86,11 +85,23 @@
   opacity: 0.8;
 }
 
-.description-toggle:checked ~ .read-more-btn {
+/* Varsayılan: butonları gizle */
+.read-more-btn,
+.read-less-btn {
   display: none;
 }
 
-.description-toggle:checked ~ .read-less-btn {
+/* Overflow varsa ve checkbox checked değilken: sadece read-more göster */
+.collection-description-wrapper.has-overflow .description-toggle:not(:checked) ~ .read-more-btn {
+  display: inline-block;
+}
+
+/* Overflow varsa ve checkbox checked iken: sadece read-less göster */
+.collection-description-wrapper.has-overflow .description-toggle:checked ~ .read-more-btn {
+  display: none;
+}
+
+.collection-description-wrapper.has-overflow .description-toggle:checked ~ .read-less-btn {
   display: inline-block;
 }
 
@@ -135,9 +146,8 @@
     if (!wrapper) return;
     
     const description = wrapper.querySelector('[data-description]');
-    const readMoreBtn = wrapper.querySelector('[data-read-more]');
     
-    if (!description || !readMoreBtn) return;
+    if (!description) return;
     
     const clone = description.cloneNode(true);
     clone.style.display = 'block';
@@ -153,7 +163,9 @@
     wrapper.removeChild(clone);
     
     if (fullHeight > clampedHeight + 5) {
-      readMoreBtn.style.display = 'inline-block';
+      wrapper.classList.add('has-overflow');
+    } else {
+      wrapper.classList.remove('has-overflow');
     }
   }
 </script>

@@ -78,15 +78,12 @@
   border: none;
   padding: 0;
   transition: opacity 0.3s ease;
+  display: none;
 }
 
 .read-more-btn:hover,
 .read-less-btn:hover {
   opacity: 0.8;
-}
-
-.read-less-btn {
-  display: none;
 }
 
 .description-toggle:checked ~ .read-more-btn {
@@ -108,13 +105,13 @@
       {% endif %}
 
       {% if section.settings.show_description and coll_description != blank %}
-        <div class="collection-description-wrapper">
+        <div class="collection-description-wrapper" data-description-wrapper>
           <input type="checkbox" id="description-toggle-{{ section.id }}" class="description-toggle">
-          <div class="collection-description">{{ coll_description }}</div>
-          <label for="description-toggle-{{ section.id }}" class="read-more-btn">
+          <div class="collection-description" data-description>{{ coll_description }}</div>
+          <label for="description-toggle-{{ section.id }}" class="read-more-btn" data-read-more>
             {{ 'content.read_more' | t | default: 'Read more' }}
           </label>
-          <label for="description-toggle-{{ section.id }}" class="read-less-btn">
+          <label for="description-toggle-{{ section.id }}" class="read-less-btn" data-read-less>
             {{ 'content.read_less' | t | default: 'Read less' }}
           </label>
         </div>
@@ -123,6 +120,43 @@
     </div>
   </div>
 </div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    checkDescriptionOverflow();
+  });
+  
+  if (Shopify && Shopify.designMode) {
+    document.addEventListener('shopify:section:load', checkDescriptionOverflow);
+  }
+  
+  function checkDescriptionOverflow() {
+    const wrapper = document.querySelector('[data-description-wrapper]');
+    if (!wrapper) return;
+    
+    const description = wrapper.querySelector('[data-description]');
+    const readMoreBtn = wrapper.querySelector('[data-read-more]');
+    
+    if (!description || !readMoreBtn) return;
+    
+    const clone = description.cloneNode(true);
+    clone.style.display = 'block';
+    clone.style.webkitLineClamp = 'unset';
+    clone.style.webkitBoxOrient = 'unset';
+    clone.style.position = 'absolute';
+    clone.style.visibility = 'hidden';
+    clone.style.width = description.offsetWidth + 'px';
+    wrapper.appendChild(clone);
+    
+    const fullHeight = clone.scrollHeight;
+    const clampedHeight = description.clientHeight;
+    wrapper.removeChild(clone);
+    
+    if (fullHeight > clampedHeight + 5) {
+      readMoreBtn.style.display = 'inline-block';
+    }
+  }
+</script>
 
 {% schema %}
 {

@@ -16,11 +16,195 @@ export default class VariantPicker extends Component {
   /** @type {AbortController | undefined} */
   #abortController;
 
+  /** @type {Map<string, string>} */
+  #htmlCache = new Map();
+  
+  /** @type {number} */
+  #MAX_CACHE_SIZE = 50;
+
+  /** @type {number | null} */
+  #hoverDebounceTimer = null;
+
   connectedCallback() {
     super.connectedCallback();
 
     this.addEventListener('change', this.variantChanged.bind(this));
     this.setupVariantHoverListeners();
+    this.#setupColorHoverPrefetch();
+  }
+
+  disconnectedCallback() {
+    super.disconnectedCallback();
+    
+    // Clean up debounce timer
+    this.#clearDebounce();
+    
+    // Clear cache to prevent memory leaks
+    this.#htmlCache.clear();
+  }
+
+  /**
+   * Sets up hover listeners for color options to prefetch on hover
+   */
+  #setupColorHoverPrefetch() {
+    // Use event delegation for better performance
+    this.addEventListener('mouseenter', (event) => {
+      const target = event.target;
+      if (!(target instanceof HTMLElement)) return;
+      
+      // Check if it's a color option element
+      if (target.matches('input[type="radio"][data-option-value-id], .variant-option__button-label')) {
+        const element = target.matches('input') ? target : target.querySelector('input[type="radio"]');
+        if (element instanceof HTMLElement && this.#isColorOption(element)) {
+          this.#debouncedPrefetch(element);
+        }
+      }
+    }, true);
+
+    // Clear debounce on mouse leave
+    this.addEventListener('mouseleave', (event) => {
+      const target = event.target;
+      if (!(target instanceof HTMLElement)) return;
+      
+      if (target.matches('input[type="radio"][data-option-value-id], .variant-option__button-label')) {
+        this.#clearDebounce();
+      }
+    }, true);
+  }
+
+  /**
+   * Debounced prefetch to avoid excessive requests when hovering quickly
+   * @param {HTMLElement} element - The element to prefetch for
+   */
+  #debouncedPrefetch(element) {
+    // Clear any existing timer
+    this.#clearDebounce();
+    
+    // Set new timer
+    this.#hoverDebounceTimer = window.setTimeout(() => {
+      this.#prefetchSingleVariant(element);
+      this.#hoverDebounceTimer = null;
+    }, 150); // 150ms debounce delay
+  }
+
+  /**
+   * Clears the debounce timer
+   */
+  #clearDebounce() {
+    if (this.#hoverDebounceTimer !== null) {
+      clearTimeout(this.#hoverDebounceTimer);
+      this.#hoverDebounceTimer = null;
+    }
+  }
+
+  /**
+   * Prefetches a single variant HTML on hover
+   * @param {HTMLElement} option - The option element
+   */
+  async #prefetchSingleVariant(option) {
+    try {
+      // Build URL with the hovered option as if it was selected
+      const url = this.#buildHoverUrl(option);
+      
+      // Skip if already cached or being fetched
+      if (!url || this.#htmlCache.has(url)) {
+        return;
+      }
+            
+      // Fetch and cache as text
+      const response = await fetch(url);
+      
+      // Check for valid response
+      if (!response.ok) {
+        console.warn(`Failed to fetch variant HTML: ${response.status} ${response.statusText}`);
+        return;
+      }
+      
+      const text = await response.text();
+      
+      // Validate response content
+      if (!text || text.trim().length === 0) {
+        console.warn('Empty response received for variant HTML');
+        return;
+      }
+      
+      // Implement LRU: remove oldest entry if cache is full
+      if (this.#htmlCache.size >= this.#MAX_CACHE_SIZE) {
+        const firstKey = this.#htmlCache.keys().next().value;
+        this.#htmlCache.delete(firstKey);
+      }
+      
+      this.#htmlCache.set(url, text);
+      
+    } catch (error) {
+      console.error('Error prefetching variant HTML on hover:', error);
+    }
+  }
+
+  /**
+   * Builds URL for hover with the hovered option replacing current selection
+   * @param {HTMLElement} hoveredOption - The hovered option element
+   * @returns {string} The URL with hovered option
+   */
+  #buildHoverUrl(hoveredOption) {
+    // Get the fieldset this option belongs to
+    const fieldset = hoveredOption.closest('fieldset');
+    if (!fieldset) return this.buildRequestUrl(hoveredOption);
+
+    // Get all currently selected options
+    const selectedOptions = Array.from(this.querySelectorAll('select option[selected], fieldset input:checked'));
+    
+    // Create array of option value IDs, replacing the one from same fieldset with hovered one
+    const optionValueIds = selectedOptions
+      .filter(option => option instanceof HTMLElement)
+      .map(option => {
+        // If this option is from the same fieldset as hovered option, use hovered option's ID
+        if (option.closest('fieldset') === fieldset) {
+          return hoveredOption.dataset.optionValueId;
+        }
+        return option.dataset.optionValueId;
+      })
+      .filter(id => id !== undefined);
+
+    // If the hovered option's fieldset has no selected option yet, add it
+    const hasFieldsetOption = selectedOptions.some(opt => opt.closest('fieldset') === fieldset);
+    if (!hasFieldsetOption && hoveredOption.dataset.optionValueId) {
+      optionValueIds.push(hoveredOption.dataset.optionValueId);
+    }
+
+    // Build URL with these option values
+    let productUrl = hoveredOption.dataset.connectedProductUrl || this.dataset.productUrl;
+    const params = [];
+
+    if (optionValueIds.length > 0) {
+      params.push(`option_values=${optionValueIds.join(',')}`);
+    }
+
+    // Handle special cases
+    if (this.closest('quick-add-component') || this.closest('swatches-variant-picker-component')) {
+      if (productUrl?.includes('?')) {
+        productUrl = productUrl.split('?')[0];
+      }
+      return `${productUrl}?section_id=section-rendering-product-card&${params.join('&')}`;
+    }
+    
+    return `${productUrl}?${params.join('&')}`;
+  }
+
+  /**
+   * Checks if an element is a color option
+   * @param {HTMLElement} element
+   * @returns {boolean}
+   */
+  #isColorOption(element) {
+    const fieldset = element.closest('fieldset.variant-option');
+    if (!fieldset) return false;
+    
+    const legend = fieldset.querySelector('.variant-option__name');
+    if (!legend) return false;
+    
+    const optionName = legend.textContent?.toLowerCase() || '';
+    return optionName.includes('color') || optionName.includes('colour') || optionName.includes('renk');
   }
 
   /**
@@ -114,10 +298,10 @@ export default class VariantPicker extends Component {
     if (element instanceof HTMLSelectElement) {
       // For select elements during hover, we should get the option being hovered over
       // This requires different handling as select hover behavior is complex
-      const hoveredOption = element.querySelector('option:hover');
-      if (hoveredOption && hoveredOption.textContent) {
-        return hoveredOption.textContent.replace(' - Unavailable', '').trim();
-      }
+    const hoveredOption = element.querySelector('option:hover');
+    if (hoveredOption?.textContent) {
+      return hoveredOption.textContent.replace(' - Unavailable', '').trim();
+    }
       return '';
     }
     
@@ -186,7 +370,35 @@ export default class VariantPicker extends Component {
     const newUrl = event.target.dataset.connectedProductUrl;
     const loadsNewProduct = isOnProductPage && !!newUrl && newUrl !== currentUrl;
 
-    this.fetchUpdatedSection(this.buildRequestUrl(event.target), loadsNewProduct);
+    // Check if we can use cached HTML for color changes
+    const requestUrl = this.buildRequestUrl(event.target);
+    const cachedHtmlText = this.#htmlCache.get(requestUrl);
+    
+    if (cachedHtmlText && isOnProductPage && this.#isColorOptionChange(event.target)) {
+      
+      // Parse cached HTML text into a fresh Document
+      const cachedHtml = new DOMParser().parseFromString(cachedHtmlText, 'text/html');
+      
+      // Use cached HTML instead of fetching
+      this.#updateWithCachedHtml(cachedHtml, loadsNewProduct);
+      
+      // Update URL
+      const url = new URL(window.location.href);
+      if (event.target.dataset.variantId) {
+        url.searchParams.set('variant', event.target.dataset.variantId);
+      } else {
+        url.searchParams.delete('variant');
+      }
+      
+      if (url.href !== window.location.href) {
+        history.replaceState({}, '', url.toString());
+      }
+      
+      return;
+    }
+
+    // Otherwise fetch as normal
+    this.fetchUpdatedSection(requestUrl, loadsNewProduct);
 
     const url = new URL(window.location.href);
 
@@ -205,6 +417,36 @@ export default class VariantPicker extends Component {
 
     if (url.href !== window.location.href) {
       history.replaceState({}, '', url.toString());
+    }
+  }
+
+  /**
+   * Updates the page with cached HTML
+   * @param {Document} cachedHtml - The cached HTML document
+   * @param {boolean} shouldMorphMain - Whether to morph the entire main content
+   */
+  #updateWithCachedHtml(cachedHtml, shouldMorphMain = false) {
+    // Defer is only useful for the initial rendering of the page. Remove it here.
+    cachedHtml.querySelector('overflow-list[defer]')?.removeAttribute('defer');
+
+    const textContent = cachedHtml.querySelector(`variant-picker script[type="application/json"]`)?.textContent;
+    if (!textContent) return;
+
+    if (shouldMorphMain) {
+      this.updateMain(cachedHtml);
+    } else {
+      const newProduct = this.updateVariantPicker(cachedHtml);
+
+      // We grab the variant object from the response and dispatch an event with it.
+      if (this.selectedOptionId) {
+        this.dispatchEvent(
+          new VariantUpdateEvent(JSON.parse(textContent), this.selectedOptionId, {
+            html: cachedHtml,
+            productId: this.dataset.productId ?? '',
+            newProduct,
+          })
+        );
+      }
     }
   }
 
@@ -313,10 +555,7 @@ export default class VariantPicker extends Component {
       })
       .catch((error) => {
         if (error.name === 'AbortError') {
-          console.log('Fetch aborted by user');
-        } else {
-          console.error(error);
-        }
+        } 
       });
   }
 
@@ -422,6 +661,15 @@ export default class VariantPicker extends Component {
 
       return optionValueId;
     });
+  }
+
+  /**
+   * Checks if the variant change is a color option change
+   * @param {HTMLElement} target - The target element
+   * @returns {boolean} True if it's a color option change
+   */
+  #isColorOptionChange(target) {
+    return this.#isColorOption(target);
   }
 }
 

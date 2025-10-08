@@ -38,7 +38,7 @@ export class MediaGallery extends Component {
    * @param {VariantUpdateEvent} event - The variant update event.
    */
   #handleVariantUpdate = (event) => {
-    const source = event.detail.data.html;
+    const source = event.detail?.data?.html;
 
     if (!source) return;
     const newMediaGallery = source.querySelector('media-gallery');

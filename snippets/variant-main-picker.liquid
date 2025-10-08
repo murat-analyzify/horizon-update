@@ -254,6 +254,11 @@
 
   .variant-option__button-label--has-swatch:hover {
     outline: none;
+    border-color: #000;
+  }
+
+  .variant-option__button-label:hover {
+    border-color: #000;
   }
 
   .facets__inputs-list--swatches-grid .variant-option__button-label--has-swatch:has(:checked) {
@@ -727,4 +732,9 @@
       </script>
     </form>
   </variant-picker>
+
+  {%- comment -%}Product data for image preloading{%- endcomment -%}
+  <script type="application/json" data-product-json>
+    {{ product_resource | json }}
+  </script>
 {% endunless %}

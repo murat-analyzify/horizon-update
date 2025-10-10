@@ -119,6 +119,15 @@
             "banner_title": "Sweater Season"
           }
         },
+        "banner_rJJmCb": {
+          "type": "banner",
+          "settings": {
+            "menu_item": "Womens",
+            "banner_image": "shopify://shop_images/761A8770_1.png",
+            "banner_url": "https://www.saintbernard.com/collections/womens-clothing-dresses",
+            "banner_title": "Womens"
+          }
+        },
         "banner_kHr4bf": {
           "type": "banner",
           "settings": {
@@ -141,6 +150,7 @@
         "banner_Y4TNwQ",
         "banner_gR8ge8",
         "banner_A8M9zm",
+        "banner_rJJmCb",
         "banner_kHr4bf",
         "banner_DxwG9w"
       ],

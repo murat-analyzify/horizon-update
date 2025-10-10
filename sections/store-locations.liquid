@@ -19,19 +19,19 @@
   }
 
   
-  .multicolumn-card {
+  .store-multicolumn-card {
     height: 100%;
     display: flex;
     flex-direction: column;
     text-align: left;
   }
-  .multicolumn-card__image-wrapper {
+  .store-multicolumn-card__image-wrapper {
     margin-bottom: 1.5rem;
   }
-  .media { position: relative; display: block; }
-  .media--adapt, .media--portrait { padding-bottom: 125%; }
-  .media--square { padding-bottom: 100%; }
-  .media img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+  .store-media { position: relative; display: block; }
+  .store-media--adapt, .store-media--portrait { padding-bottom: 125%; }
+  .store-media--square { padding-bottom: 100%; }
+  .store-media img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
 
   .store-location__item {
     display: flex;
@@ -128,11 +128,11 @@
     >
       {%- for block in section.blocks -%}
         <div class="store-locations__grid-item {% if show_mobile_slider %} slider__slide {% endif %}" {{ block.shopify_attributes }}>
-          <div class="multicolumn-card">
+          <div class="store-multicolumn-card">
             {%- if block.settings.image != blank -%}
-              <div class="multicolumn-card__image-wrapper">
+              <div class="store-multicolumn-card__image-wrapper">
                 <div
-                  class="media media--{{ section.settings.image_ratio }}"
+                  class="store-media store-media--{{ section.settings.image_ratio }}"
                   {% if section.settings.image_ratio == 'adapt' and block.settings.image.aspect_ratio != blank %}
                     style="padding-bottom: {{ 1 | divided_by: block.settings.image.aspect_ratio | times: 100 }}%;"
                   {% endif %}
@@ -148,7 +148,7 @@
               </div>
             {%- endif -%}
 
-            <div class="multicolumn-card__info">
+            <div class="store-multicolumn-card__info">
               {%- if block.settings.name != blank -%}
                 <p class="store-location__item store-location__name">{{ block.settings.name }}</p>
               {%- endif -%}

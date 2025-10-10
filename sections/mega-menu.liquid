@@ -1,167 +1,159 @@
 {% schema %}
-{
-  "name": "Mega Menu",
-  "settings": [
-    {
-      "type": "link_list",
-      "id": "menu",
-      "label": "t:settings.menu",
-      "default": "main-menu"
-    },
-    {
-      "type": "select",
-      "id": "banner_position",
-      "label": "Banner position",
-      "options": [
-        { "value": "left", "label": "Left" },
-        { "value": "right", "label": "Right" }
-      ],
-      "default": "right"
-    }
-  ],
-  "blocks": [
-    {
-      "type": "banner",
-      "name": "Banner",
-      "settings": [
-        {
-          "type": "text",
-          "id": "menu_item",
-          "label": "Enter the title of the menu item. This is not case-sensitive."
-        },
-        {
-          "type": "image_picker",
-          "id": "banner_image",
-          "label": "Banner image"
-        },
-        {
-          "type": "url",
-          "id": "banner_url",
-          "label": "Banner URL"
-        },
-        {
-          "type": "text",
-          "id": "banner_title",
-          "label": "Banner Title"
-        }
-      ]
-    }
-  ],
-  "presets": [
-    {
-      "name": "Mega Menu",
-      "category": "Header"
-    }
-  ]
-}
-{% endschema %}
-
-{% stylesheet %}
-  .mega-menu {
-    width: 100%;
-    position: relative;
-    padding: 16px 16px 0px 16px;
-    background-color: #fff;
-    z-index: 99;
-    display: none;
+  {
+    "name": "Mega Menu",
+    "class": "mega-menu-section",
+    "settings": [
+      {
+        "type": "link_list",
+        "id": "menu",
+        "label": "t:settings.menu",
+        "default": "main-menu"
+      },
+      {
+        "type": "select",
+        "id": "banner_position",
+        "label": "Banner position",
+        "options": [
+          { "value": "left", "label": "Left" },
+          { "value": "right", "label": "Right" }
+        ],
+        "default": "right"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "banner",
+        "name": "Banner",
+        "settings": [
+          {
+            "type": "text",
+            "id": "menu_item",
+            "label": "Enter the title of the menu item. This is not case-sensitive."
+          },
+          {
+            "type": "image_picker",
+            "id": "banner_image",
+            "label": "Banner image"
+          },
+          {
+            "type": "url",
+            "id": "banner_url",
+            "label": "Banner URL"
+          },
+          {
+            "type": "text",
+            "id": "banner_title",
+            "label": "Banner Title"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Mega Menu",
+        "category": "Header"
+      }
+    ]
   }
-  @media screen and (min-width: 766px) {
-    .mega-menu {
-      display: block;
-    }
-  }
-  .mega-menu::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 1px;
-    background-color: #ddd;
-    z-index: 1;
-  }
-  .mega-menu.sticky {
-    position: fixed;
-    left: 0;
-    top: 50px;
-    width: 100%;
-    z-index: 99;
-  }
-  .mega-menu-placeholder {
-    display: none;
-  }
-  .mega-menu-placeholder.active {
-    display: block;
-  }
-  .mega-menu__list {
-    width: 80%;
-    max-width: 700px;
-    margin: auto;
-    display: flex !important;
-    justify-content: space-between;
-    list-style-type: none;
-    padding: 0;
-    
-  }
-  .mega-menu__item {
-    line-height: 25px;
-    z-index: 100;
-  }
-  .mega-menu__dropdown {
-    position: absolute;
-    padding: 24px 0 12px;
-    width: 100%;
-    top: 100%;
-    left: 0;
-    display: flex;
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(-10px);
-    transition: all 0.3s ease;
-    background: #fff;
-    z-index: 50;
-    box-shadow: rgba(33, 35, 38, 0.1) 0px 10px 10px -10px;
-  }
-  .mega-menu__dropdown-content {
-    width: 100%;
-    max-width: 85%;
-    margin: auto;
-    display: flex;
-    justify-content: center;
-  }
-  .mega-menu__item:hover .mega-menu__dropdown {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
-  }
-  .mega-menu__links {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: nowrap;
-    justify-content: flex-start;
-    min-width: 200px;
-    gap: 36px;
-  }
-  .mega-menu__links .column {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: flex-start;
-    opacity: 0;
-    transform: translateX(-20px);
-    transition: all 0.3s ease-in-out;
-    min-width: 150px;
-    padding-right: 75px;
-  }
-  .mega-menu__item:hover .mega-menu__links .column {
-    opacity: 1;
-    transform: translateX(0);
-  }
-  .mega-menu__item-title {
-    position: relative;
-    padding-bottom: 5px;
-  }
+  {% endschema %}
   
+  {% stylesheet %}
+    .mega-menu-section {
+      position: sticky;
+      top: calc(var(--header-height, 52px) - 1px);
+      z-index: 98;
+    }
+    
+    .mega-menu {
+      width: 100%;
+      padding: 16px 16px 8px 16px;
+      background-color: #fff;
+      display: none;
+    }
+    @media screen and (min-width: 766px) {
+      .mega-menu {
+        display: block;
+      }
+    }
+    .mega-menu::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background-color: #ddd;
+      z-index: 1;
+    }
+    .mega-menu__list {
+      width: 80%;
+      max-width: 700px;
+      margin: auto;
+      display: flex !important;
+      justify-content: center;
+      list-style-type: none;
+      padding: 0;
+      
+    }
+    .mega-menu__item {
+      line-height: 25px;
+      z-index: 100;
+      padding: 0 20px;
+    }
+    .mega-menu__dropdown {
+      position: absolute;
+      padding: 24px 0 12px;
+      width: 100%;
+      top: 100%;
+      left: 0;
+      display: flex;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-10px);
+      transition: all 0.1s ease;
+      background: #fff;
+      z-index: 50;
+      box-shadow: rgba(33, 35, 38, 0.1) 0px 10px 10px -10px;
+    }
+    .mega-menu__dropdown-content {
+      width: 100%;
+      max-width: 85%;
+      margin: auto;
+      display: flex;
+      justify-content: center;
+    }
+    .mega-menu__item:hover .mega-menu__dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .mega-menu__links {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+      min-width: 200px;
+      gap: 36px;
+    }
+    .mega-menu__links .column {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-start;
+      opacity: 0;
+      transform: translateX(-20px);
+      transition: all 0.1s ease-in-out;
+      min-width: 150px;
+      padding-right: 75px;
+    }
+    .mega-menu__item:hover .mega-menu__links .column {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .mega-menu__item-title {
+      position: relative;
+      padding-bottom: 13px;
+    }
   .mega-menu__item-title::after {
     content: '';
     position: absolute;
@@ -255,7 +247,7 @@
     background-color: #fff;
     z-index: 1002;
     transform: translateX(-100%);
-    transition: transform 0.3s ease-in-out;
+    transition: transform 0.1s ease-in-out;
     display: flex;
     flex-direction: column;
     box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
@@ -336,7 +328,7 @@
     background-color: #fff;
     z-index: 10;
     transform: translateX(-100%);
-    transition: transform 0.3s ease;
+    transition: transform 0.1s ease;
     visibility: hidden;
     display: flex;
     flex-direction: column;
@@ -537,7 +529,6 @@
     {% endfor %}
   </ul>
 </div>
-<div class="mega-menu-placeholder"></div>
 
 <!-- Mobile Menu Trigger (Burger Icon) -->
 <button class="mobile-menu-toggle" aria-label="Open menu" aria-expanded="false">
@@ -736,9 +727,6 @@
 
 {% javascript %}
   document.addEventListener('DOMContentLoaded', () => {
-    const headerComponent = document.querySelector('#header-component');
-    const megaMenu = document.querySelector('.mega-menu');
-    const placeholder = document.querySelector('.mega-menu-placeholder');
     const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
     const mobileDrawer = document.querySelector('.mobile-drawer');
     const mobileDrawerClose = document.querySelector('.mobile-drawer__close');
@@ -765,24 +753,6 @@
       });
     });
 
-    if (megaMenu && placeholder) {
-      const menuHeight = megaMenu.offsetHeight;
-      placeholder.style.height = `${menuHeight}px`;
-
-      const handleStickyScroll = () => {
-        if (window.scrollY > totalHeaderHeight) {
-          megaMenu.classList.add('sticky');
-          placeholder.classList.add('active');
-        } else {
-          megaMenu.classList.remove('sticky');
-          placeholder.classList.remove('active');
-        }
-      };
-
-      window.addEventListener('scroll', handleStickyScroll);
-      handleStickyScroll();
-    }
-
     // --- MOBILE DRAWER LOGIC ---
     if (mobileMenuToggle && mobileDrawer && mobileDrawerClose && overlay) {
       const openDrawer = () => {
@@ -791,15 +761,8 @@
         mobileDrawer.style.top = `${drawerTopPosition - 6}px`;
         mobileDrawer.style.height = `calc(100vh - ${drawerTopPosition}px)`;
 
-        let overlayTopOffset = 0;
-        if (megaMenu && megaMenu.classList.contains('sticky') && headerComponent) {
-          overlayTopOffset = headerComponent.offsetHeight;
-        } else {
-          overlayTopOffset = totalHeaderHeight;
-        }
-        
-        overlay.style.top = `${overlayTopOffset}px`;
-        overlay.style.height = `calc(100vh - ${overlayTopOffset}px)`;
+        overlay.style.top = `${totalHeaderHeight}px`;
+        overlay.style.height = `calc(100vh - ${totalHeaderHeight}px)`;
         
         mobileDrawer.classList.add('is-open');
         overlay.classList.add('is-open');

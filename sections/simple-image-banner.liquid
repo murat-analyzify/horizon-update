@@ -38,14 +38,25 @@
   .simple-banner__block {
     width: 100%;
   }
-  .simple-banner__heading { color: rgb(var(--color-foreground)); margin: 0; }
+  .simple-banner__heading { color: var(--color-foreground-heading); margin: 0; }
   .simple-banner__heading p, .simple-banner__heading div { margin: 0; }
   .simple-banner__buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.6rem; word-break: break-word; }
   .simple-banner__button { width: 100%; }
   .simple-banner__bg-image { position: absolute; z-index: 0; top: 0; bottom: 0; left: 0; right: 0; }
   .simple-banner__bg-image img { width: 100%; height: 100%; object-fit: cover; }
-  .simple-banner__button:not(.button--primary) { background-color: transparent; }
+    .simple-banner__buttons .button--secondary {
+      background-color: var(--color-secondary-button-background) !important;
+      border: 1px solid var(--color-secondary-button-border) !important;
+      color: var(--color-secondary-button-text) !important;
+      transition: background-color 0.3s ease, color 0.3s ease;
+  }
 
+  .simple-banner__buttons .button--secondary:hover {
+    background-color: var(--color-secondary-button-hover-background) !important;
+    color: var(--color-secondary-button-hover-text) !important;
+    border: 1px solid var(--color-secondary-button-hover-border) !important;
+  }
+  
   .simple-banner__block--icon-wrapper {
     display: flex;
     width: 100%;
@@ -82,7 +93,7 @@
   }
 {%- endstyle -%}
 
-<div class="section-{{ section.id }} section-{{ section.id }}-padding{% unless section.settings.full_width %} page-width{% endunless %}">
+<div class="section-{{ section.id }} color-{{ section.settings.color_scheme }} section-{{ section.id }}-padding{% unless section.settings.full_width %} page-width{% endunless %}">
   <div id="Banner-{{ section.id }}" class="simple-banner{% if section.settings.full_width %} full-width{% endif %}">
     <div class="simple-banner__content color-inverse">
       {%- for block in section.blocks -%}
@@ -181,6 +192,12 @@
   "tag": "section",
   "class": "section section--full-width",
   "settings": [
+     {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
     { "type": "checkbox", "id": "full_width", "default": false, "label": "Full width?" },
     { "type": "image_picker", "id": "bg_image", "label": "Background image" },
     { "type": "image_picker", "id": "mobile_bg_image", "label": "Mobile background image" },

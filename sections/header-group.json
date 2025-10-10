@@ -159,8 +159,18 @@
           "type": "banner",
           "settings": {
             "menu_item": "Equipment",
+            "banner_image": "shopify://shop_images/union.jpg",
             "banner_url": "shopify://collections/equipment-snowboard-bindings",
             "banner_title": "Bindings"
+          }
+        },
+        "banner_hQ4nBw": {
+          "type": "banner",
+          "settings": {
+            "menu_item": "Equipment",
+            "banner_image": "shopify://shop_images/burton.jpg",
+            "banner_url": "shopify://collections/brand-burton",
+            "banner_title": "Burton"
           }
         }
       },
@@ -172,7 +182,8 @@
         "banner_kHr4bf",
         "banner_DxwG9w",
         "banner_YPGXFT",
-        "banner_RCrzcp"
+        "banner_RCrzcp",
+        "banner_hQ4nBw"
       ],
       "name": "Mega Menu",
       "settings": {

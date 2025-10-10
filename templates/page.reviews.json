@@ -52,41 +52,9 @@
         "padding-block-start": 0,
         "padding-block-end": 0
       }
-    },
-    "main": {
-      "type": "main-page",
-      "blocks": {
-        "heading": {
-          "type": "text",
-          "name": "Title",
-          "settings": {
-            "text": "<h1>{{ closest.page.title }}</h1>"
-          }
-        },
-        "page-content": {
-          "type": "page-content",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "heading",
-        "page-content"
-      ],
-      "settings": {
-        "padding_top": 36,
-        "padding_bottom": 36,
-        "custom_mobile_padding": false,
-        "mobile_padding_top": 20,
-        "mobile_padding_bottom": 20,
-        "subheading": "",
-        "additional_info": "",
-        "hide_page_title": false,
-        "custom_css": ""
-      }
     }
   },
   "order": [
-    "1760100584f43d5b53",
-    "main"
+    "1760100584f43d5b53"
   ]
 }

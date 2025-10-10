@@ -181,6 +181,23 @@
             "banner_url": "shopify://collections/equipment-helmets",
             "banner_title": "Helmets"
           }
+        },
+        "banner_RNYjrB": {
+          "type": "banner",
+          "settings": {
+            "menu_item": "Accessories",
+            "banner_image": "shopify://shop_images/761A3144_2.jpg",
+            "banner_url": "https://www.saintbernard.com/collections/shop?tag=fall-accessories",
+            "banner_title": "Fall Accessories"
+          }
+        },
+        "banner_XDAWVN": {
+          "type": "banner",
+          "settings": {
+            "menu_item": "",
+            "banner_url": "",
+            "banner_title": ""
+          }
         }
       },
       "block_order": [
@@ -193,7 +210,9 @@
         "banner_YPGXFT",
         "banner_RCrzcp",
         "banner_hQ4nBw",
-        "banner_xJihba"
+        "banner_xJihba",
+        "banner_RNYjrB",
+        "banner_XDAWVN"
       ],
       "name": "Mega Menu",
       "settings": {

@@ -28,10 +28,181 @@
         "heading",
         "page-content"
       ],
-      "settings": {}
+      "settings": {
+        "padding_top": 36,
+        "padding_bottom": 36,
+        "custom_mobile_padding": false,
+        "mobile_padding_top": 20,
+        "mobile_padding_bottom": 20,
+        "subheading": "",
+        "additional_info": "",
+        "hide_page_title": false,
+        "custom_css": ""
+      }
+    },
+    "multirow_fwgN3m": {
+      "type": "multirow",
+      "blocks": {
+        "row_dz3eAk": {
+          "type": "row",
+          "settings": {
+            "image": "shopify://shop_images/icon-accessibility-large.svg",
+            "caption": "",
+            "heading": "<p>Our Commitment to accessibility.</p>",
+            "text": "<p>At St. Bernard, we’re committed to accessibility, diversity and inclusion. We believe all of our guests should be able to easily shop online at saintbernard.com use our smartphone apps, and access all of our other web sites and digital offerings.</p><p>Whether you’re using assistive technologies like a screen reader, a magnifier, voice recognition software or switch technology, our mission is to make St. Bernard your preferred shopping destination in all channels by delivering outstanding value, continuous innovation and experiences.</p>",
+            "button_label": "",
+            "button_link": ""
+          }
+        },
+        "row_xXLpkj": {
+          "type": "row",
+          "settings": {
+            "image": "shopify://shop_images/icon-wcag-large.svg",
+            "caption": "",
+            "heading": "<p>How we accomplish our goals?</p>",
+            "text": "<p>We set high standards for web accessibility and constantly strive to ensure we’re in compliance with all laws and guidelines. Our team is filled with professionals who are dedicated to making all of our online experiences the best they can be.</p><ol><li><a href=\"https://www.w3.org/TR/WCAG20/\" target=\"_blank\" title=\"Web Content Accessibility Guidelines\">The Web Content Accessibility Guidelines</a> (WCAG) 2.0 Level AA are recognized and acknowledged as the international standard measure of success. We regularly test our site to ensure we meet or exceed that standard.</li><li>We’re always learning. We consistently look for improvements in performance, speed and accessibility.</li></ol>",
+            "button_label": "",
+            "button_link": ""
+          }
+        },
+        "row_gTQ3Hr": {
+          "type": "row",
+          "settings": {
+            "image": "shopify://shop_images/icon-listoftools-large.svg",
+            "caption": "",
+            "heading": "<p>Steps St. Bernard has taken to improve accessibility.</p>",
+            "text": "<p>Here are some of the items we’ve addressed to make sure our site is as easy to use as possible for all guests:</p><ol><li>Site Structure — We use appropriate headings, lists, paragraphs and other formatting features on saintbernard.com so that guests can easily use the site with assistive technology.</li><li>Full Keyboard Access — Everything we build can be accessed using a keyboard.</li><li>Site Consistency — We’re consistent in the way we build our site so that once you understand how our menus and pages work, you can count on our sites to be consistent and function the same way every time you interact with them.</li></ol>",
+            "button_label": "",
+            "button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "row_dz3eAk",
+        "row_xXLpkj",
+        "row_gTQ3Hr"
+      ],
+      "name": "Multirow",
+      "settings": {
+        "desktop_image_width": "small",
+        "heading_font_size": 40,
+        "text_style": "body",
+        "button_style": "outline",
+        "desktop_content_position": "middle",
+        "desktop_content_alignment": "left",
+        "desktop_image_placement": "alternate",
+        "color_scheme": "",
+        "container_color_scheme": "",
+        "mobile_content_alignment": "left",
+        "padding_top": 40,
+        "padding_bottom": 80
+      }
+    },
+    "multicolumn_cerPRj": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_A4dchq": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/icon-section.svg",
+            "image_display_mode": "full",
+            "force_square_images": false,
+            "enable_hover_effect": true,
+            "heading": "<strong>Section 508</strong>",
+            "text": "<p>Information and news about the accessibility standards introduced by Section 508 of the Rehabilitation Act.</p>",
+            "html_description": "",
+            "link_label": "Read more",
+            "link": "https://www.section508.gov/manage/laws-and-policies/",
+            "second_link_label": "",
+            "second_link": ""
+          }
+        },
+        "column_XPJpRX": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/icon-access.svg",
+            "image_display_mode": "full",
+            "force_square_images": false,
+            "enable_hover_effect": true,
+            "heading": "<strong>U.S. Access Board</strong>",
+            "text": "<p>Provides design guidelines for the built environment, transit vehicles, telecommunications equipment and for electronic and information technology.</p>",
+            "html_description": "",
+            "link_label": "Read more",
+            "link": "https://www.access-board.gov/",
+            "second_link_label": "",
+            "second_link": ""
+          }
+        },
+        "column_hze7Tw": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/icon-accessibility.svg",
+            "image_display_mode": "full",
+            "force_square_images": false,
+            "enable_hover_effect": true,
+            "heading": "<strong>W3C’s Web Accessibility Initiative (WAI)</strong>",
+            "text": "<p>Resources, strategies and guidelines to help make the web fully accessible to persons with disabilities.</p>",
+            "html_description": "",
+            "link_label": "Read more",
+            "link": "https://www.w3.org/WAI/ER/tools/index.html",
+            "second_link_label": "",
+            "second_link": ""
+          }
+        },
+        "column_qEbfnK": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/icon-listooftools.svg",
+            "image_display_mode": "full",
+            "force_square_images": false,
+            "enable_hover_effect": true,
+            "heading": "<strong>Web Accessibility Evaluation Tools</strong>",
+            "text": "<p>List of tools, several free for download, to help evaluate the accessibility of your site.</p>",
+            "html_description": "",
+            "link_label": "Read more",
+            "link": "https://www.w3.org/WAI/ER/tools/index.html",
+            "second_link_label": "",
+            "second_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_A4dchq",
+        "column_XPJpRX",
+        "column_hze7Tw",
+        "column_qEbfnK"
+      ],
+      "name": "Multicolumn",
+      "settings": {
+        "heading": "Learn more",
+        "heading_size": 40,
+        "content_alignment": "center",
+        "description": "",
+        "header_margin_bottom": 63,
+        "number_of_columns_on_desktop": 4,
+        "single_column_alignment": "center",
+        "single_column_max_width": 720,
+        "column_padding_size": 40,
+        "column_alignment": "center",
+        "secondary_background": "none",
+        "column_border": false,
+        "button_label": "",
+        "button_link": "",
+        "color_scheme": "",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 80,
+        "padding_bottom": 32,
+        "mobile_padding_top": 48,
+        "mobile_padding_bottom": 24,
+        "grid_gap_size": 30,
+        "show_section_divider": false
+      }
     }
   },
   "order": [
-    "main"
+    "main",
+    "multirow_fwgN3m",
+    "multicolumn_cerPRj"
   ]
 }

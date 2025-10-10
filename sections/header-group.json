@@ -194,9 +194,10 @@
         "banner_XDAWVN": {
           "type": "banner",
           "settings": {
-            "menu_item": "",
-            "banner_url": "",
-            "banner_title": ""
+            "menu_item": "Shoes",
+            "banner_image": "shopify://shop_images/761A9121.png",
+            "banner_url": "https://www.saintbernard.com/collections/shoes-womens-boots-booties",
+            "banner_title": "New Boots"
           }
         }
       },

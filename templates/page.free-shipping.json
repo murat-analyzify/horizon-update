@@ -114,9 +114,16 @@
             "text": "<p>Have questions? Call <a href=\"tel:+18004614450\">1.800.461.4450</a> or Email <a href=\"mailto:info@saintbernard.com\">info@saintbernard.com</a></p>",
             "font_size": 16,
             "text_color": "",
-            "text_alignment": "left",
+            "text_alignment": "center",
             "margin_top": 0,
             "mobile_margin_top": 16
+          }
+        },
+        "divider_NpPFaR": {
+          "type": "divider",
+          "settings": {
+            "margin_top": 8,
+            "mobile_margin_top": 12
           }
         }
       },
@@ -127,7 +134,8 @@
         "text_wyTJLd",
         "text_MCfwmw",
         "text_RFQfKT",
-        "text_edr7XM"
+        "text_edr7XM",
+        "divider_NpPFaR"
       ],
       "custom_css": [
         ".rich-text__text {margin-top: 6px;}"

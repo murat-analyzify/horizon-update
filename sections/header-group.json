@@ -145,6 +145,15 @@
             "banner_url": "https://www.saintbernard.com/collections/kids",
             "banner_title": "New for Kiddos"
           }
+        },
+        "banner_YPGXFT": {
+          "type": "banner",
+          "settings": {
+            "menu_item": "Shoes",
+            "banner_image": "shopify://shop_images/mens_shoes_1.png",
+            "banner_url": "https://www.saintbernard.com/collections/shoes-mens",
+            "banner_title": "Men's Shoes"
+          }
         }
       },
       "block_order": [
@@ -153,7 +162,8 @@
         "banner_A8M9zm",
         "banner_rJJmCb",
         "banner_kHr4bf",
-        "banner_DxwG9w"
+        "banner_DxwG9w",
+        "banner_YPGXFT"
       ],
       "name": "Mega Menu",
       "settings": {

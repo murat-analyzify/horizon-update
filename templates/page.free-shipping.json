@@ -517,10 +517,10 @@
         "color_scheme": "",
         "columns_mobile": "1",
         "swipe_on_mobile": false,
-        "padding_top": 80,
-        "padding_bottom": 32,
-        "mobile_padding_top": 48,
-        "mobile_padding_bottom": 24,
+        "padding_top": 32,
+        "padding_bottom": 16,
+        "mobile_padding_top": 16,
+        "mobile_padding_bottom": 16,
         "grid_gap_size": 30,
         "show_section_divider": false
       }
@@ -528,14 +528,21 @@
     "rich_text_mJfxb4": {
       "type": "rich-text",
       "blocks": {
+        "divider_k6FDkx": {
+          "type": "divider",
+          "settings": {
+            "margin_top": 32,
+            "mobile_margin_top": 32
+          }
+        },
         "heading_RdWfXB": {
           "type": "heading",
           "settings": {
             "heading": "Mail All Returns To:",
             "font_size": 36,
             "heading_alignment": "center",
-            "margin_top": 0,
-            "mobile_margin_top": 0
+            "margin_top": 32,
+            "mobile_margin_top": 16
           }
         },
         "text_he9rpH": {
@@ -569,6 +576,7 @@
         }
       },
       "block_order": [
+        "divider_k6FDkx",
         "heading_RdWfXB",
         "text_he9rpH",
         "text_RHEkji",
@@ -579,8 +587,8 @@
         "desktop_content_position": "center",
         "content_alignment": "center",
         "color_scheme": "",
-        "padding_top": 56,
-        "padding_bottom": 80
+        "padding_top": 16,
+        "padding_bottom": 16
       }
     },
     "collapsible_content_YrEKc7": {

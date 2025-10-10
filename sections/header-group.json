@@ -172,6 +172,15 @@
             "banner_url": "shopify://collections/brand-burton",
             "banner_title": "Burton"
           }
+        },
+        "banner_xJihba": {
+          "type": "banner",
+          "settings": {
+            "menu_item": "Equipment",
+            "banner_image": "shopify://shop_images/smith_a4a7461e-a638-4133-b675-5ce7d5826fac.jpg",
+            "banner_url": "shopify://collections/equipment-helmets",
+            "banner_title": "Helmets"
+          }
         }
       },
       "block_order": [
@@ -183,7 +192,8 @@
         "banner_DxwG9w",
         "banner_YPGXFT",
         "banner_RCrzcp",
-        "banner_hQ4nBw"
+        "banner_hQ4nBw",
+        "banner_xJihba"
       ],
       "name": "Mega Menu",
       "settings": {

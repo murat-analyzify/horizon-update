@@ -154,6 +154,14 @@
             "banner_url": "https://www.saintbernard.com/collections/shoes-mens",
             "banner_title": "Men's Shoes"
           }
+        },
+        "banner_RCrzcp": {
+          "type": "banner",
+          "settings": {
+            "menu_item": "Equipment",
+            "banner_url": "shopify://collections/equipment-snowboard-bindings",
+            "banner_title": "Bindings"
+          }
         }
       },
       "block_order": [
@@ -163,7 +171,8 @@
         "banner_rJJmCb",
         "banner_kHr4bf",
         "banner_DxwG9w",
-        "banner_YPGXFT"
+        "banner_YPGXFT",
+        "banner_RCrzcp"
       ],
       "name": "Mega Menu",
       "settings": {

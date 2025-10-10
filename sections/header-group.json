@@ -199,6 +199,15 @@
             "banner_url": "https://www.saintbernard.com/collections/shoes-womens-boots-booties",
             "banner_title": "New Boots"
           }
+        },
+        "banner_rfizDA": {
+          "type": "banner",
+          "settings": {
+            "menu_item": "Mens",
+            "banner_image": "shopify://shop_images/761A1058.png",
+            "banner_url": "https://www.saintbernard.com/collections/shop?tag=layering-essentials",
+            "banner_title": "Layering Essentials"
+          }
         }
       },
       "block_order": [
@@ -213,7 +222,8 @@
         "banner_hQ4nBw",
         "banner_xJihba",
         "banner_RNYjrB",
-        "banner_XDAWVN"
+        "banner_XDAWVN",
+        "banner_rfizDA"
       ],
       "name": "Mega Menu",
       "settings": {

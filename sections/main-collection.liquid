@@ -46,6 +46,17 @@
   padding-inline-end: max(var(--padding-xs), var(--padding-inline-end));
 }
 }
+
+/* Facets Horizontal Sticky CSS */
+.facets-block-wrapper--horizontal {
+  @media screen and (width >= 750px) {
+    position: sticky;
+    top: calc(var(--header-height, 52px) + var(--mega-menu-height, 0px) - 10px);
+    z-index: 1;
+    background-color: var(--color-background);
+    transition: box-shadow 0.2s ease;
+  }
+}
 {% endstylesheet %}
 {% liquid
   # Onboarding: When no products are available, we show placeholder items

@@ -109,23 +109,9 @@ class FacetsFormComponent extends Component {
     const viewTransition = !this.closest('dialog');
 
     if (viewTransition) {
-      startViewTransition(() => sectionRenderer.renderSection(this.sectionId), ['product-grid']).then(() => {
-        // Reinitialize sticky behavior after section update
-        // @ts-ignore
-        if (window.stickyManager) {
-          // @ts-ignore
-          setTimeout(() => window.stickyManager.reinit(), 50);
-        }
-      });
+      startViewTransition(() => sectionRenderer.renderSection(this.sectionId), ['product-grid']);
     } else {
-      sectionRenderer.renderSection(this.sectionId).then(() => {
-        // Reinitialize sticky behavior after section update
-        // @ts-ignore
-        if (window.stickyManager) {
-          // @ts-ignore
-          setTimeout(() => window.stickyManager.reinit(), 50);
-        }
-      });
+      sectionRenderer.renderSection(this.sectionId);
     }
   }
 
@@ -450,8 +436,21 @@ class FacetRemoveComponent extends Component {
       event.preventDefault();
     }
 
-    const url = this.dataset.url;
+    let url = this.dataset.url;
     if (!url) return;
+
+    // Clear all butonuysa ve category parametresi varsa, onu koru
+    const isClearAll = this.querySelector('.facets__clear-all-link') !== null;
+    if (isClearAll) {
+      const currentUrl = new URL(window.location.href);
+      const hierarchyParam = currentUrl.searchParams.get('filter.p.m.custom.hierarchy_paths');
+      
+      if (hierarchyParam) {
+        const targetUrl = new URL(url, window.location.origin);
+        targetUrl.searchParams.set('filter.p.m.custom.hierarchy_paths', hierarchyParam);
+        url = targetUrl.toString();
+      }
+    }
 
     const facetsForm = form ? document.getElementById(form) : this.closest('facets-form-component');
 
@@ -761,171 +760,10 @@ if (!customElements.get('facet-status-component')) {
 }
 
 /**
- * Sticky behavior management for horizontal facets
- */
-class HorizontalFacetsStickyManager {
-  constructor() {
-    this.isSticky = false;
-    this.originalOffsetTop = null;
-    this.elementHeight = null;
-    this.ticking = false;
-    this.element = null;
-    this.placeholder = null;
-    this.scrollHandler = null;
-    this.resizeHandler = null;
-  }
-
-  init() {
-    this.element = document.querySelector('.facets-block-wrapper--horizontal');
-    
-    if (this.element) {
-      // Reset state
-      this.element.classList.remove('is-sticky');
-      this.isSticky = false;
-      this.originalOffsetTop = null;
-      this.elementHeight = null;
-      
-      // Get initial measurements
-      this.measureElement();
-      
-      // Setup scroll listener
-      this.setupScrollListener();
-      
-      // Initial check
-      this.checkStickyState();
-    }
-  }
-
-  measureElement() {
-    if (this.element) {
-      // Get element's original position and height
-      // @ts-ignore
-      this.originalOffsetTop = this.element.offsetTop;
-      // @ts-ignore
-      this.elementHeight = this.element.offsetHeight;
-    }
-  }
-
-  setupScrollListener() {
-    /** @type {number} */
-    let scrollTimeout;
-    this.scrollHandler = () => {
-      clearTimeout(scrollTimeout);
-      scrollTimeout = setTimeout(() => {
-        this.checkStickyState();
-      }, 16); // ~60fps
-    };
-
-    this.resizeHandler = () => {
-      this.measureElement();
-      this.checkStickyState();
-    };
-
-    window.addEventListener('scroll', this.scrollHandler, { passive: true });
-    window.addEventListener('resize', this.resizeHandler);
-  }
-
-  checkStickyState() {
-    if (!this.element || this.originalOffsetTop === null) return;
-  
-    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-    const stickyOffset = -232; 
-    const shouldBeSticky = scrollTop >= (this.originalOffsetTop - stickyOffset);
-  
-    if (shouldBeSticky && !this.isSticky) {
-      this.element.classList.add('is-sticky');
-      this.element.classList.add('section');
-      const section = this.element.closest('.shopify-section');
-      if (section) {
-        section.classList.add('facets-sticky-active');
-      }
-      this.isSticky = true;
-      this.createPlaceholder();
-    } else if (!shouldBeSticky && this.isSticky) {
-      this.element.classList.remove('is-sticky');
-      this.element.classList.remove('section');
-      // Section'dan class'ı kaldır
-      const section = this.element.closest('.shopify-section');
-      if (section) {
-        section.classList.remove('facets-sticky-active');
-      }
-      this.isSticky = false;
-      this.removePlaceholder();
-    }
-  }
-
-  createPlaceholder() {
-    if (this.placeholder || !this.element) return;
-    
-    this.placeholder = document.createElement('div');
-    this.placeholder.style.height = this.elementHeight + 'px';
-    this.placeholder.style.width = '100%';
-    this.placeholder.style.pointerEvents = 'none';
-    this.placeholder.classList.add('sticky-placeholder');
-    
-    this.element.parentNode?.insertBefore(this.placeholder, this.element.nextSibling);
-  }
-
-  removePlaceholder() {
-    if (this.placeholder?.parentNode) {
-      this.placeholder.parentNode.removeChild(this.placeholder);
-      this.placeholder = null;
-    }
-  }
-
-  destroy() {
-    // Remove event listeners
-    if (this.scrollHandler) {
-      window.removeEventListener('scroll', this.scrollHandler);
-    }
-    if (this.resizeHandler) {
-      window.removeEventListener('resize', this.resizeHandler);
-    }
-    this.reset();
-  }
-
-  reset() {
-    this.isSticky = false;
-    this.originalOffsetTop = null;
-    this.elementHeight = null;
-    this.ticking = false;
-    this.scrollHandler = null;
-    this.resizeHandler = null;
-    this.removePlaceholder();
-    if (this.element) {
-      this.element.classList.remove('is-sticky');
-      const section = this.element.closest('.shopify-section');
-      if (section) {
-        section.classList.remove('facets-sticky-active');
-      }
-    }
-  }
-
-  reinit() {
-    this.reset();
-    // Small delay to ensure DOM is updated
-    setTimeout(() => {
-      this.init();
-    }, 5);
-  }
-}
-
-// Global instance
-const stickyManager = new HorizontalFacetsStickyManager();
-// @ts-ignore
-window.stickyManager = stickyManager;
-
-/**
  * Handles horizontal filter click events to prevent default and open vertical drawer
  * Only applies to actual filter panels, not sorting or other controls
  */
-// Initialize when page is fully loaded
 window.addEventListener('load', () => {
-  // Initialize sticky behavior after layout is complete
-  setTimeout(() => {
-    stickyManager.init();
-  }, 20);
-
   // Prevent horizontal filters from opening their dropdown panels
   document.addEventListener('click', (event) => {
     if (!(event.target instanceof HTMLElement)) return;
@@ -951,14 +789,6 @@ window.addEventListener('load', () => {
         verticalDrawer.showDialog();
       }
     }
-  });
-
-  // Backup: Listen for section updates to reinitialize sticky behavior
-  document.addEventListener('filter-update', () => {
-    // Small delay to ensure DOM is updated
-    setTimeout(() => {
-      stickyManager.reinit();
-    }, 150);
   });
 });
 

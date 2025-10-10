@@ -184,7 +184,9 @@
             {{ 'products.product.pickup_availability.ship_or_pickup_select_subheading' | t }}
             <span class="pickup-tooltip__icon">
               {% render 'icon-tooltip' %}
-              <p class="pickup-tooltip__text">{{ 'products.product.pickup_availability.pickup_tooltip' | t }}</p>
+            </span>
+            <span class="pickup-tooltip-wrapper">
+              <span class="pickup-tooltip__text">{{ 'products.product.pickup_availability.pickup_tooltip' | t }}</span>
             </span>
           </label>
         </p>

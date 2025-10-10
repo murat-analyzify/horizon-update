@@ -3,9 +3,9 @@
   assign description_metafield = collection.metafields.custom.coll_description 
 
   if header_metafield != blank
-    assign coll_header = header_metafield | upcase
+    assign coll_header = header_metafield 
   else
-    assign coll_header = collection.title | upcase
+    assign coll_header = collection.title 
   endif
 
   if description_metafield != blank
@@ -33,6 +33,7 @@
   line-height: 31px;
   font-weight: 700;
   margin-bottom: 16px;
+  text-transform: capitalize;
     
     @media screen and (max-width: 750px) {
         font-size: 22px;

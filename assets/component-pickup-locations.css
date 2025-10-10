@@ -63,36 +63,55 @@
     pointer-events: none;
   }
   
-  .pickup-tooltip__icon {
+  .pickup-tooltip-wrapper {
+    position: relative;
     display: inline-block;
-    margin-left: 0.5rem;
+    vertical-align: middle;
+    width: 100%;
+    text-align: center;
+  }
+
+  .pickup-tooltip__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: help;
+    margin-left: 4px;
     vertical-align: middle;
   }
-  
+
   .pickup-tooltip__icon svg {
     width: 16px;
     height: 16px;
     display: block;
   }
-  .pickup-tooltip__icon {
-  position: relative; /* tooltip konumlandırma için gerekli */
-  display: inline-block;
-}
-/* Default renk */
-.pickup-tooltip__text {
-  color: #180405;
-  display: none;
-  opacity: 0;
-  max-height: 0;      /* yükseklik sıfır */
-  overflow: hidden;   /* taşanı gizle */
-  transition: opacity 0.3s ease, max-height 0.3s ease;
-}
+
+  .pickup-tooltip__text {
+    display: block;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    background-color: #483e3f;
+    color: #fff;
+    padding: 0 12px;
+    margin-top: 0;
+    font-size: 12px;
+    line-height: 16px;
+    transition: max-height 0.3s ease, opacity 0.3s ease, padding 0.3s ease, margin-top 0.3s ease;
+  }
+
+  .pickup-tooltip__icon:hover ~ .pickup-tooltip-wrapper .pickup-tooltip__text {
+    max-height: 200px;
+    opacity: 1;
+    padding: 8px 12px;
+    margin-top: 8px;
+  }
+
 
 @media (max-width: 768px) {
   .pickup-locations {
    margin-top:28px;
   }
 }
-
 
 

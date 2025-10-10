@@ -270,7 +270,6 @@
       --variant-picker-swatch-height: 26px;
     }
 
-    font-size: var(--font-h4--size);
     display: flex;
     justify-content: space-between;
 
@@ -298,10 +297,10 @@
   }
 
   .facets__summary .icon-caret {
-    height: var(--icon-size-xs);
+    height: 100%;
     width: var(--icon-size-xs);
     color: rgb(from var(--color-foreground) r g b / var(--icon-opacity));
-    margin-block: var(--margin-2xs);
+   margin:0;
     transition: color var(--animation-speed) var(--animation-easing);
   }
 
@@ -544,6 +543,7 @@
     @media screen and (width >= 750px) {
       margin-inline-end: var(--margin-2xs);
     }
+    margin:0;
   }
 
   /* Products count */

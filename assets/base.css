@@ -2425,7 +2425,7 @@ deferred-media[class] :is(.deferred-media__poster-button img, .deferred-media__p
 
   @media screen and (width >= 750px) {
     --checkbox-size: 16px;
-    --checkbox-border-radius: 5px;
+    --checkbox-border-radius: 0;
     --checkbox-label-padding: 6px;
   }
 
@@ -3059,7 +3059,7 @@ fly-to-cart {
   padding: 0 6px;
   background-color: rgb(from var(--color-foreground) r g b / 10%);
   color: var(--color-foreground);
-  align-items: baseline;
+  align-items: center;
   justify-content: center;
 }
 

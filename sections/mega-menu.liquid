@@ -62,6 +62,12 @@
       position: sticky;
       top: calc(var(--header-height, 52px) - 1px);
       z-index: 98;
+      --mega-menu-height: 57px;
+    }
+    
+    /* Set mega menu height as CSS variable for other components */
+    body:has(.mega-menu-section) {
+      --mega-menu-height: 57px;
     }
     
     .mega-menu {
@@ -362,9 +368,7 @@
     margin-right: 10px;
     transform: rotate(90deg);
   }
-  .icon-caret {
-    transform: rotate(-90deg);
-  }
+
   .mega-menu-mobile__submenu-list {
     list-style: none;
     padding: 0;

@@ -11,27 +11,178 @@
   "sections": {
     "main": {
       "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 36,
+        "padding_bottom": 36,
+        "custom_mobile_padding": false,
+        "mobile_padding_top": 20,
+        "mobile_padding_bottom": 20,
+        "subheading": "",
+        "additional_info": "",
+        "hide_page_title": false,
+        "custom_css": ""
+      }
+    },
+    "slideshow_rzY6Rt": {
+      "type": "slideshow",
       "blocks": {
-        "heading": {
-          "type": "text",
-          "name": "Title",
+        "slide_NJrYaf": {
+          "type": "_slide",
           "settings": {
-            "text": "<h1>{{ closest.page.title }}</h1>"
-          }
-        },
-        "page-content": {
-          "type": "page-content",
-          "settings": {}
+            "media_type_1": "image",
+            "image_1": "shopify://shop_images/page-about-us-banner.jpg",
+            "content_direction": "column",
+            "vertical_on_mobile": true,
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "center",
+            "align_baseline": false,
+            "horizontal_alignment_flex_direction_column": "center",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 12,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "toggle_overlay": true,
+            "overlay_color": "#00000085",
+            "overlay_style": "solid",
+            "gradient_direction": "to top",
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "group_NWtDNJ": {
+              "type": "group",
+              "settings": {
+                "link": "",
+                "open_in_new_tab": false,
+                "content_direction": "column",
+                "vertical_on_mobile": true,
+                "horizontal_alignment": "flex-start",
+                "vertical_alignment": "center",
+                "align_baseline": false,
+                "horizontal_alignment_flex_direction_column": "center",
+                "vertical_alignment_flex_direction_column": "center",
+                "gap": 12,
+                "width": "custom",
+                "custom_width": 50,
+                "width_mobile": "custom",
+                "custom_width_mobile": 85,
+                "height": "fit",
+                "custom_height": 100,
+                "inherit_color_scheme": false,
+                "color_scheme": "scheme-6",
+                "background_media": "none",
+                "video_position": "cover",
+                "background_image_position": "cover",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "toggle_overlay": false,
+                "overlay_color": "#00000026",
+                "overlay_style": "solid",
+                "gradient_direction": "to top",
+                "padding-block-start": 48,
+                "padding-block-end": 48,
+                "padding-inline-start": 48,
+                "padding-inline-end": 48
+              },
+              "blocks": {
+                "text_RdTfPk": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>{{ closest.page.title }}</p>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "center",
+                    "type_preset": "custom",
+                    "font": "var(--font-heading--family)",
+                    "font_size": "3.5rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "color": "var(--color-foreground)",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "custom_class": "",
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_RdTfPk"
+              ]
+            }
+          },
+          "block_order": [
+            "group_NWtDNJ"
+          ]
         }
       },
       "block_order": [
-        "heading",
-        "page-content"
+        "slide_NJrYaf"
       ],
-      "settings": {}
+      "name": "t:names.slideshow",
+      "settings": {
+        "icons_style": "arrows_large",
+        "slideshow_controls_style": "dots",
+        "color_scheme": "",
+        "autoplay": false,
+        "autoplay_speed": 4,
+        "section_width": "full-width",
+        "slide_height": "medium",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
+    "store_locations_G6TW97": {
+      "type": "store-locations",
+      "blocks": {
+        "location_VfkEdY": {
+          "type": "location",
+          "repeater": "{{ page.metafields.custom.stores.value }}",
+          "settings": {
+            "image": "{{ block.repeater.image.value }}",
+            "name": "{{ block.repeater.name.value }}",
+            "city": "{{ block.repeater.city.value }}",
+            "state": "{{ block.repeater.state.value }}",
+            "address": "{{ block.repeater.address.value }}",
+            "phone": "{{ block.repeater.phone.value }}",
+            "opening_hours": "<p>{{ block.repeater.opening_hours | metafield_tag }}</p>",
+            "directions": "{{ block.repeater.directions.value }}"
+          }
+        }
+      },
+      "block_order": [
+        "location_VfkEdY"
+      ],
+      "name": "Store locations",
+      "settings": {
+        "color_scheme": "",
+        "heading": "<p>St. Bernard Store Locations</p>",
+        "heading_size": 32,
+        "heading_alignment": "text-center",
+        "image_ratio": "adapt",
+        "columns_desktop": 4,
+        "columns_mobile": "1",
+        "enable_swipe": true,
+        "pagination_style": "none",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
     }
   },
   "order": [
-    "main"
+    "main",
+    "slideshow_rzY6Rt",
+    "store_locations_G6TW97"
   ]
 }

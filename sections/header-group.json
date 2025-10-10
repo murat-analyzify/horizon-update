@@ -119,6 +119,15 @@
             "banner_title": "Sweater Season"
           }
         },
+        "banner_kHr4bf": {
+          "type": "banner",
+          "settings": {
+            "menu_item": "Mens",
+            "banner_image": "shopify://shop_images/761A9285.png",
+            "banner_url": "https://www.saintbernard.com/collections/womens-clothing-sweaters",
+            "banner_title": "Sweaters for Him"
+          }
+        },
         "banner_DxwG9w": {
           "type": "banner",
           "settings": {
@@ -132,6 +141,7 @@
         "banner_Y4TNwQ",
         "banner_gR8ge8",
         "banner_A8M9zm",
+        "banner_kHr4bf",
         "banner_DxwG9w"
       ],
       "name": "Mega Menu",

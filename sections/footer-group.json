@@ -446,37 +446,16 @@
             "padding-inline-end": 0
           },
           "blocks": {
-            "menu_8tdDdM": {
-              "type": "menu",
-              "name": "t:names.menu",
-              "settings": {
-                "menu": "footer-company-info-v2",
-                "heading": "",
-                "menu_spacing": 0,
-                "show_as_accordion": true,
-                "accordion_icon": "plus",
-                "accordion_dividers": true,
-                "inherit_color_scheme": true,
-                "color_scheme": "",
-                "heading_preset": "h3",
-                "link_preset": "paragraph",
-                "padding-block-start": 9,
-                "padding-block-end": 9,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
             "company_info_44mYBT": {
               "type": "company-info",
               "settings": {
                 "company_title": "Company Info",
                 "show_store_locations": true,
                 "store_locations_text": "Store Locations",
-                "store_locations_link": "",
+                "store_locations_link": "shopify://pages/store-locations-v2",
                 "show_snow_shops": true,
                 "snow_shops_text": "Snow Shops",
-                "snow_shops_link": "",
+                "snow_shops_link": "shopify://pages/snow-shops-v2",
                 "contact_email": "info@saintbernard.com",
                 "contact_phone": "1 800.461.4450",
                 "phone_hours": "Mon-Fri: 9am-5pm cst",
@@ -487,7 +466,6 @@
             }
           },
           "block_order": [
-            "menu_8tdDdM",
             "company_info_44mYBT"
           ]
         }

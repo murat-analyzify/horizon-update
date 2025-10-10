@@ -140,9 +140,10 @@
         "banner_DxwG9w": {
           "type": "banner",
           "settings": {
-            "menu_item": "",
-            "banner_url": "",
-            "banner_title": ""
+            "menu_item": "Kids",
+            "banner_image": "shopify://shop_images/KidsThumbnail_1.png",
+            "banner_url": "https://www.saintbernard.com/collections/kids",
+            "banner_title": "New for Kiddos"
           }
         }
       },

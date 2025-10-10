@@ -60,8 +60,8 @@
             "font_size": 16,
             "text_uppercase": true,
             "caption_alignment": "center",
-            "margin_top": 12,
-            "mobile_margin_top": 8
+            "margin_top": 0,
+            "mobile_margin_top": 0
           }
         },
         "text_XJdbtc": {
@@ -82,7 +82,7 @@
             "font_size": 16,
             "text_color": "",
             "text_alignment": "left",
-            "margin_top": 24,
+            "margin_top": 0,
             "mobile_margin_top": 16
           }
         },
@@ -93,7 +93,7 @@
             "font_size": 16,
             "text_color": "",
             "text_alignment": "left",
-            "margin_top": 24,
+            "margin_top": 0,
             "mobile_margin_top": 16
           }
         },
@@ -104,7 +104,7 @@
             "font_size": 16,
             "text_color": "",
             "text_alignment": "left",
-            "margin_top": 24,
+            "margin_top": 0,
             "mobile_margin_top": 16
           }
         },
@@ -115,7 +115,7 @@
             "font_size": 16,
             "text_color": "",
             "text_alignment": "left",
-            "margin_top": 24,
+            "margin_top": 0,
             "mobile_margin_top": 16
           }
         }
@@ -134,8 +134,8 @@
         "desktop_content_position": "center",
         "content_alignment": "center",
         "color_scheme": "",
-        "padding_top": 56,
-        "padding_bottom": 80
+        "padding_top": 20,
+        "padding_bottom": 40
       }
     },
     "multicolumn_qKRCk9": {
@@ -198,7 +198,7 @@
         "heading_size": 32,
         "content_alignment": "center",
         "description": "",
-        "header_margin_bottom": 60,
+        "header_margin_bottom": 30,
         "number_of_columns_on_desktop": 3,
         "single_column_alignment": "center",
         "single_column_max_width": 720,
@@ -211,7 +211,7 @@
         "color_scheme": "",
         "columns_mobile": "1",
         "swipe_on_mobile": false,
-        "padding_top": 80,
+        "padding_top": 20,
         "padding_bottom": 32,
         "mobile_padding_top": 48,
         "mobile_padding_bottom": 24,

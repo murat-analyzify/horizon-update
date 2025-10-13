@@ -39,9 +39,11 @@
       ],
       "name": "Simple image banner",
       "settings": {
+        "color_scheme": "",
         "full_width": false,
         "bg_image": "shopify://shop_images/image_44_2.png",
         "mobile_bg_image": "shopify://shop_images/image_45_1.png",
+        "overlay_color": "#000000",
         "image_overlay_opacity": 65,
         "banner_height": 65,
         "padding_top": 0,
@@ -96,13 +98,21 @@
             "margin_top": 12,
             "mobile_margin_top": 8
           }
+        },
+        "divider_wVn7bm": {
+          "type": "divider",
+          "settings": {
+            "margin_top": 24,
+            "mobile_margin_top": 16
+          }
         }
       },
       "block_order": [
         "heading_PJypnt",
         "text_KFpFNN",
         "text_prMMRA",
-        "caption_C4ECWk"
+        "caption_C4ECWk",
+        "divider_wVn7bm"
       ],
       "name": "Rich text",
       "settings": {
@@ -110,7 +120,7 @@
         "content_alignment": "center",
         "color_scheme": "",
         "padding_top": 56,
-        "padding_bottom": 80
+        "padding_bottom": 20
       }
     },
     "coupon_f7qLW7": {
@@ -129,10 +139,10 @@
         "has_container": true,
         "desktop_content_position": "center",
         "content_alignment": "center",
-        "padding_top": 80,
+        "padding_top": 40,
         "padding_bottom": 0,
         "mobile_padding_top": 48,
-        "mobile_padding_bottom": 0,
+        "mobile_padding_bottom": 40,
         "show_section_divider": false
       }
     },
@@ -140,9 +150,11 @@
       "type": "simple-image-banner",
       "name": "Simple image banner",
       "settings": {
+        "color_scheme": "",
         "full_width": true,
         "bg_image": "shopify://shop_images/image_51.png",
         "mobile_bg_image": "shopify://shop_images/image_48.png",
+        "overlay_color": "#000000",
         "image_overlay_opacity": 0,
         "banner_height": 50,
         "padding_top": 0,

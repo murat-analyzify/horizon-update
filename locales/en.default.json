@@ -349,6 +349,19 @@
       }
     }
 
+  },
+  "recipient": {
+    "form": {
+      "checkbox": "I want to send this as a gift",
+      "email_label": "Send to a friend *",
+      "email_label_optional": "Recipient email (optional)",
+      "email": "Enter the recipient's email",
+      "name_label": "Recipient name (optional)",
+      "name": "Name",
+      "message_label": "Custom message",
+      "message": "Your Message",
+      "max_characters": "{{ max_chars }} characters max"
+    }
   }
   }
 

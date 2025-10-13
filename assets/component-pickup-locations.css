@@ -112,6 +112,12 @@
   .pickup-locations {
    margin-top:28px;
   }
+  .cart-page .pickup-locations {
+    width: 100%;
+  }
 }
 
-
+.cart-items__variants{
+  display: flex;
+  flex-direction: column;
+}

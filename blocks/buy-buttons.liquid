@@ -215,8 +215,27 @@
   class="buy-buttons-block buy-buttons-block--{{ block.id }}"
   {{ block.shopify_attributes }}
 >
-  {%- if product != blank -%}
-    {%- assign product_form_id = 'BuyButtons-ProductForm-' | append: block.id -%}
+{%- if product != blank -%}
+    {%- liquid
+      assign gift_card_recipient_feature_active = false
+     
+      
+      if product.gift_card? or product.handle == 'e-gift-card'
+          assign gift_card_recipient_feature_active = true
+      endif
+
+      assign show_dynamic_checkout = false
+      if block.settings.show_dynamic_checkout and gift_card_recipient_feature_active == false
+        assign show_dynamic_checkout = true
+      endif
+
+      unless product.gift_card? or product.handle == 'e-gift-card'
+        assign novalidate = 'novalidate'
+      else
+        assign novalidate = false
+      endunless
+    -%}
+  {%- assign product_form_id = 'BuyButtons-ProductForm-' | append: block.id -%}
     <product-form-component
       data-section-id="{{ section.id }}"
       data-product-id="{{ product.id }}"
@@ -238,6 +257,9 @@
           ref="variantId"
           value="{{ product.selected_or_first_available_variant.id }}"
         >
+        {%- if gift_card_recipient_feature_active -%}
+          {% render 'custom-gift-card-recipient-form' %}
+        {%- endif -%}
         <div
           class="product-form-buttons spacing-style{% if block.settings.stacking %} product-form-buttons--stacked{% endif %}"
           style="{% render 'spacing-style', settings: block.settings %} margin:24px 0;"
@@ -267,18 +289,6 @@
         </div>
       {%- endform -%}
     </product-form-component>
-  {%- else -%}
-    <div class="product-form-buttons">
-      <button
-        type="submit"
-        name="add"
-        class="button"
-        disabled
-      >
-        {{ 'blocks.sold_out' | t }}
-      </button>
-    </div>
-  {%- endif -%}
 </span>
 
 {% if block.settings.show_pickup_availability %}
@@ -384,6 +394,7 @@
     {% endif %}
   </local-pickup>
 {% endif %}
+{%- endif -%}
 
 {% schema %}
 {

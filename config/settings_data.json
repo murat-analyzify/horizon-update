@@ -88,7 +88,7 @@
         "settings": {
           "background": "#ffffff",
           "foreground_heading": "#ffffff",
-          "foreground": "#ffffff",
+          "foreground": "#000000",
           "primary": "#000000cf",
           "primary_hover": "#000000",
           "border": "#0000000f",

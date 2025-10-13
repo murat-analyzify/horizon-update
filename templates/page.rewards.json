@@ -28,10 +28,89 @@
         "heading",
         "page-content"
       ],
-      "settings": {}
+      "disabled": true,
+      "settings": {
+        "padding_top": 36,
+        "padding_bottom": 36,
+        "custom_mobile_padding": false,
+        "mobile_padding_top": 20,
+        "mobile_padding_bottom": 20,
+        "subheading": "",
+        "additional_info": "",
+        "hide_page_title": false,
+        "custom_css": ""
+      }
+    },
+    "simple_image_banner_heEgTi": {
+      "type": "simple-image-banner",
+      "blocks": {
+        "icon_nRHNyR": {
+          "type": "icon",
+          "settings": {
+            "icon": "shopify://shop_images/Layer_1_1.png",
+            "icon_width": 75,
+            "icon_alignment": "center",
+            "padding_top": 0,
+            "padding_bottom": 16
+          }
+        },
+        "heading_wYJdQp": {
+          "type": "heading",
+          "settings": {
+            "heading": "Get 5 % Back On Purchases",
+            "heading_mobile": "",
+            "heading_size": 48,
+            "padding_top": 0,
+            "padding_bottom": 16
+          }
+        },
+        "text_nNHTcG": {
+          "type": "text",
+          "settings": {
+            "text": "<p>2.5 % Back On Discounted Items*</p>",
+            "text_style": "body",
+            "padding_top": 0,
+            "padding_bottom": 16
+          }
+        },
+        "buttons_EHafjQ": {
+          "type": "buttons",
+          "settings": {
+            "button_label_1": "Login",
+            "button_link_1": "/account/login",
+            "button_new_window_1": false,
+            "button_style_secondary_1": false,
+            "button_label_2": "Setup Account",
+            "button_link_2": "/account/register",
+            "button_style_secondary_2": true,
+            "padding_top": 0,
+            "padding_bottom": 0
+          }
+        }
+      },
+      "block_order": [
+        "icon_nRHNyR",
+        "heading_wYJdQp",
+        "text_nNHTcG",
+        "buttons_EHafjQ"
+      ],
+      "name": "Simple image banner",
+      "settings": {
+        "color_scheme": "scheme-6",
+        "full_width": true,
+        "bg_image": "shopify://shop_images/banner-rewards.png",
+        "image_overlay_opacity": 45,
+        "banner_height": 50,
+        "padding_top": 36,
+        "padding_bottom": 36,
+        "mobile_padding_top": 36,
+        "mobile_padding_bottom": 36,
+        "show_section_divider": false
+      }
     }
   },
   "order": [
-    "main"
+    "main",
+    "simple_image_banner_heEgTi"
   ]
 }

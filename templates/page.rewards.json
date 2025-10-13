@@ -107,10 +107,310 @@
         "mobile_padding_bottom": 0,
         "show_section_divider": false
       }
+    },
+    "rich_text_BWk6gK": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_MRLUPm": {
+          "type": "heading",
+          "settings": {
+            "heading": "ST. BERNARD Rewards",
+            "font_size": 36,
+            "heading_alignment": "center",
+            "margin_top": 0,
+            "mobile_margin_top": 0
+          }
+        },
+        "caption_wNn7Cz": {
+          "type": "caption",
+          "settings": {
+            "caption": "Earn St. Bernard Rewards on every purchase. The more you shop, the more you earn. Rewards can be used toward any future purchases online or in-stores.",
+            "font_size": 18,
+            "text_uppercase": false,
+            "caption_alignment": "center",
+            "margin_top": 12,
+            "mobile_margin_top": 8
+          }
+        },
+        "caption_KTby8G": {
+          "type": "caption",
+          "settings": {
+            "caption": "*\"Discounted items\" includes items on sale or discounted via coupon code or the use of St. Bernard Rewards. St. Bernard Rewards Expire 365 Days After The Date On Which They Are Issued. 5% Back Is Not Valid On The Purchase Of Gift Cards. Some Exclusions May Apply. Shipping Fees Excluded. Reward Balance Will Be Available Once You Reach $5 In Rewards. Rewards are not redeemable for a cash value.",
+            "font_size": 14,
+            "text_uppercase": false,
+            "caption_alignment": "center",
+            "margin_top": 12,
+            "mobile_margin_top": 8
+          }
+        },
+        "text_CbjX6f": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Have questions? Call <a href=\"tel:1.800.461.4450 \" title=\"tel:1.800.461.4450 \">1.800.461.4450 </a>or Email <a href=\"mailto:info@saintbernard.com\" title=\"mailto:info@saintbernard.com\">info@saintbernard.com</a></p>",
+            "font_size": 18,
+            "text_color": "",
+            "text_alignment": "center",
+            "margin_top": 0,
+            "mobile_margin_top": 0
+          }
+        }
+      },
+      "block_order": [
+        "heading_MRLUPm",
+        "caption_wNn7Cz",
+        "caption_KTby8G",
+        "text_CbjX6f"
+      ],
+      "name": "Rich text",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "numbered_list_wX7zFH": {
+      "type": "numbered-list",
+      "blocks": {
+        "text_XzJxXi": {
+          "type": "text",
+          "settings": {
+            "description": "<p>Shop for <strong>anything</strong> on saintbernard.com or at any of our <a href=\"/pages/store-locations-v2\" title=\"Store Locations\">store</a> locations.</p>",
+            "font_size": 18,
+            "use_secondary_color": false,
+            "secondary_text": ""
+          }
+        },
+        "text_cAt3Ec": {
+          "type": "text",
+          "settings": {
+            "description": "<p>All rewards are tied to an email address. As long as you give your email address, you’ll earn 5% of your total purchase in St. Bernard Reward Dollars.</p>",
+            "font_size": 18,
+            "use_secondary_color": false,
+            "secondary_text": "<p>Shipping Fees Excluded. Some Exclusions Apply. 2.5% Back On Discounted Items. \"Discounted items\" includes items on sale or discounted via coupon code or the use of St. Bernard Rewards.</p>"
+          }
+        },
+        "text_xjyDMt": {
+          "type": "text",
+          "settings": {
+            "description": "<p><strong>EARN 5% BACK </strong>in St. Bernard Reward Dollars as soon as your order ships.</p>",
+            "font_size": 18,
+            "use_secondary_color": false,
+            "secondary_text": "<p>2.5% Back On Discounted Items. Discounted items\" includes items on sale or discounted via coupon code or the use of St. Bernard Rewards.</p>"
+          }
+        },
+        "text_DrMhHR": {
+          "type": "text",
+          "settings": {
+            "description": "<p>Apply your St. Bernard Reward Dollars towards your next purchase online  or in-stores.</p>",
+            "font_size": 18,
+            "use_secondary_color": false,
+            "secondary_text": ""
+          }
+        }
+      },
+      "block_order": [
+        "text_XzJxXi",
+        "text_cAt3Ec",
+        "text_xjyDMt",
+        "text_DrMhHR"
+      ],
+      "name": "Numbered List",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "left",
+        "make_section_full_width": false,
+        "items_gap": 20,
+        "color_scheme": "",
+        "heading": "How Does It Work",
+        "heading_font_size": 48,
+        "heading_margin_bottom": 40,
+        "mobile_heading_margin_bottom": 30,
+        "heading_alignment": "center",
+        "padding_top": 80,
+        "padding_bottom": 80,
+        "mobile_padding_top": 48,
+        "mobile_padding_bottom": 48,
+        "show_section_divider": true
+      }
+    },
+    "collapsible_content_hJc4Cr": {
+      "type": "collapsible-content",
+      "blocks": {
+        "collapsible_row_iXYM6W": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How Do I Check My Balance?",
+            "row_content": "<p>In stores, our sales associates can lookup your balance. Create an online account with your email address and your reward balance will be displayed on the customer account page <a href=\"/account/login\" target=\"_blank\" title=\"/account/login\">login or setup account</a>.</p>"
+          }
+        },
+        "collapsible_row_bBfJVn": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How Do I Enroll?",
+            "row_content": "<p>Just make sure you give us your email in the stores. As long as your purchase is associated with an email address, you will earn rewards. All online purchases will automatically earn rewards. You will receive a welcome email shortly after your order ships.</p>"
+          }
+        },
+        "collapsible_row_ntJ3Fb": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How Do I Use My Rewards?",
+            "row_content": "<p>In the stores, we’ll remind you if you have a reward balance. You can also see your balance on the bottom of your printed receipt. For online purchases, you must <a href=\"/account/register\" target=\"_blank\"><span style=\"text-decoration:underline\">set up a customer account</span></a> Once you have set up an account you will see a unique reward card number on the customer account page. Use that code in the discount code / gift card field at checkout.</p><p><em>( Rewards are not redeemable for a cash value. )</em></p>"
+          }
+        }
+      },
+      "block_order": [
+        "collapsible_row_iXYM6W",
+        "collapsible_row_bBfJVn",
+        "collapsible_row_ntJ3Fb"
+      ],
+      "name": "Collapsible content",
+      "settings": {
+        "caption": "",
+        "heading": "Rewards FAQ",
+        "heading_size": 36,
+        "heading_alignment": "center",
+        "layout": "none",
+        "color_scheme": "",
+        "container_color_scheme": "",
+        "open_first_collapsible_row": true,
+        "padding_top": 80,
+        "padding_bottom": 80,
+        "custom_mobile_padding": false,
+        "mobile_padding_top": 48,
+        "mobile_padding_bottom": 48,
+        "show_section_divider": false
+      }
+    },
+    "rich_text_LQqg6F": {
+      "type": "rich-text",
+      "blocks": {
+        "text_rNrWVy": {
+          "type": "text",
+          "settings": {
+            "text": "<p>STORE LOCATIONS</p>",
+            "font_size": 16,
+            "text_color": "",
+            "text_alignment": "center",
+            "margin_top": 24,
+            "mobile_margin_top": 16
+          }
+        }
+      },
+      "block_order": [
+        "text_rNrWVy"
+      ],
+      "name": "Rich text",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "",
+        "padding_top": 56,
+        "padding_bottom": 0
+      }
+    },
+    "store_locations_hR44e4": {
+      "type": "store-locations",
+      "blocks": {
+        "location_cfxnHn": {
+          "type": "location",
+          "repeater": "{{ page.metafields.custom.stores.value }}",
+          "settings": {
+            "image": "{{ block.repeater.image.value }}",
+            "name": "{{ block.repeater.name.value }}",
+            "city": "{{ block.repeater.city.value }}",
+            "state": "{{ block.repeater.state.value }}",
+            "address": "{{ block.repeater.address.value }}",
+            "phone": "{{ block.repeater.phone.value }}",
+            "opening_hours": "<p>{{ block.repeater.opening_hours | metafield_tag }}</p>",
+            "directions": "{{ block.repeater.directions.value }}"
+          }
+        }
+      },
+      "block_order": [
+        "location_cfxnHn"
+      ],
+      "name": "Store locations",
+      "settings": {
+        "color_scheme": "",
+        "heading": "<p>Use Your Rewards In-Stores</p>",
+        "heading_size": 32,
+        "heading_alignment": "text-center",
+        "image_ratio": "adapt",
+        "columns_desktop": 4,
+        "columns_mobile": "1",
+        "enable_swipe": true,
+        "pagination_style": "none",
+        "padding_top": 0,
+        "padding_bottom": 64
+      }
+    },
+    "collapsible_content_t3prmw": {
+      "type": "collapsible-content",
+      "blocks": {
+        "collapsible_row_UPgrYN": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "St. Bernard Rewards on Gift Cards",
+            "row_content": "<p>You don't get earn St. Bernard Rewards when you buy a gift card, but you do get St. Bernard Rewards when you spend a gift card. Sorry gift givers. You're welcome gift receivers.</p>"
+          }
+        },
+        "collapsible_row_4z4h63": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Product Returns and St. Bernard Rewards",
+            "row_content": "<p>If you return an item, we deduct the St. Bernard Rewards earned on that item from your balance. If you used the St. Bernard Rewards and your balance is less than deduction, then your refund is reduced by the difference.</p>"
+          }
+        },
+        "collapsible_row_Y9f4Dw": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Program Abuse",
+            "row_content": "<p>The intent of the program is to provide our loyal customers with a way to buy great gear for less. St. Bernard reserves the right to remove any user from the program and zero out their St. Bernard Rewards balance if St. Bernard determines that the user is abusing the program by buying for resale, attempting to game the program or any other reason at St. Bernard's sole discretion.</p>"
+          }
+        },
+        "collapsible_row_kzzE8z": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Opting into St. Bernard Rewards",
+            "row_content": "<p>All information collected and used to facilitate the St. Bernard Rewards program is directly related to the program's ability to provide value to the customer. No information will be shared with any third-party. We respect your privacy.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "collapsible_row_UPgrYN",
+        "collapsible_row_4z4h63",
+        "collapsible_row_Y9f4Dw",
+        "collapsible_row_kzzE8z"
+      ],
+      "name": "Collapsible content",
+      "settings": {
+        "caption": "",
+        "heading": "ST. BERNARD Rewards Terms and Conditions",
+        "heading_size": 36,
+        "heading_alignment": "center",
+        "layout": "none",
+        "color_scheme": "",
+        "container_color_scheme": "",
+        "open_first_collapsible_row": true,
+        "padding_top": 80,
+        "padding_bottom": 80,
+        "custom_mobile_padding": false,
+        "mobile_padding_top": 48,
+        "mobile_padding_bottom": 48,
+        "show_section_divider": false
+      }
     }
   },
   "order": [
     "main",
-    "simple_image_banner_heEgTi"
+    "simple_image_banner_heEgTi",
+    "rich_text_BWk6gK",
+    "numbered_list_wX7zFH",
+    "collapsible_content_hJc4Cr",
+    "rich_text_LQqg6F",
+    "store_locations_hR44e4",
+    "collapsible_content_t3prmw"
   ]
 }

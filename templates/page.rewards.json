@@ -154,21 +154,29 @@
             "margin_top": 0,
             "mobile_margin_top": 0
           }
+        },
+        "divider_nVBTkq": {
+          "type": "divider",
+          "settings": {
+            "margin_top": 24,
+            "mobile_margin_top": 16
+          }
         }
       },
       "block_order": [
         "heading_MRLUPm",
         "caption_wNn7Cz",
         "caption_KTby8G",
-        "text_CbjX6f"
+        "text_CbjX6f",
+        "divider_nVBTkq"
       ],
       "name": "Rich text",
       "settings": {
         "desktop_content_position": "center",
         "content_alignment": "center",
         "color_scheme": "",
-        "padding_top": 80,
-        "padding_bottom": 80
+        "padding_top": 40,
+        "padding_bottom": 40
       }
     },
     "numbered_list_wX7zFH": {
@@ -225,12 +233,12 @@
         "items_gap": 20,
         "color_scheme": "",
         "heading": "How Does It Work",
-        "heading_font_size": 48,
+        "heading_font_size": 36,
         "heading_margin_bottom": 40,
         "mobile_heading_margin_bottom": 30,
         "heading_alignment": "center",
-        "padding_top": 80,
-        "padding_bottom": 80,
+        "padding_top": 20,
+        "padding_bottom": 40,
         "mobile_padding_top": 48,
         "mobile_padding_bottom": 48,
         "show_section_divider": true
@@ -276,12 +284,12 @@
         "color_scheme": "",
         "container_color_scheme": "",
         "open_first_collapsible_row": true,
-        "padding_top": 80,
-        "padding_bottom": 80,
+        "padding_top": 0,
+        "padding_bottom": 0,
         "custom_mobile_padding": false,
         "mobile_padding_top": 48,
         "mobile_padding_bottom": 48,
-        "show_section_divider": false
+        "show_section_divider": true
       }
     },
     "rich_text_LQqg6F": {

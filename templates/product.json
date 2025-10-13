@@ -578,7 +578,7 @@
         "link_url": "",
         "page_padding": 40,
         "page_padding_top": 20,
-        "page_padding_bottom": 50,
+        "page_padding_bottom": 20,
         "background_color": "#FFFFFF",
         "products_per_row_mobile": "2"
       }

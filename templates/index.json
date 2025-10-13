@@ -234,7 +234,7 @@
       "type": "split-banner",
       "name": "Split Banner",
       "settings": {
-        "color_scheme": "",
+        "color_scheme": "scheme-1",
         "heading": "Anna Quan",
         "eyebrow": "Brand Spotlight",
         "subheading": "<p>Elevate your skiing experience with our sophisticated Ski Collection. Discover comfort and elegance in every descent.</p>",

@@ -96,9 +96,11 @@
       ],
       "name": "Simple image banner",
       "settings": {
+        "color_scheme": "scheme-1",
         "full_width": true,
         "bg_image": "shopify://shop_images/page-careers-banner-desktop.jpg",
         "mobile_bg_image": "shopify://shop_images/page-careers-banner.jpg",
+        "overlay_color": "#000000",
         "image_overlay_opacity": 45,
         "banner_height": 80,
         "padding_top": 0,

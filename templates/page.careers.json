@@ -94,6 +94,9 @@
         "text_Qc4hkU",
         "buttons_ypYEnm"
       ],
+      "custom_css": [
+        "p{color: #ffffff}"
+      ],
       "name": "Simple image banner",
       "settings": {
         "color_scheme": "scheme-1",

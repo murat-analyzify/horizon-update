@@ -101,10 +101,10 @@
         "bg_image": "shopify://shop_images/banner-rewards.png",
         "image_overlay_opacity": 45,
         "banner_height": 50,
-        "padding_top": 36,
-        "padding_bottom": 36,
-        "mobile_padding_top": 36,
-        "mobile_padding_bottom": 36,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "mobile_padding_top": 0,
+        "mobile_padding_bottom": 0,
         "show_section_divider": false
       }
     }

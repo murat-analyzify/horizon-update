@@ -561,10 +561,25 @@
         "max_products": 8,
         "link_text": "",
         "link_url": "",
-        "page_padding": 80,
+        "page_padding": 40,
         "page_padding_top": 50,
         "page_padding_bottom": 50,
         "background_color": "#ffffff",
+        "products_per_row_mobile": "2"
+      }
+    },
+    "recently_viewed_cgXcAr": {
+      "type": "recently-viewed",
+      "name": "Recently Viewed Products",
+      "settings": {
+        "section_title": "Recently Viewed",
+        "max_products": 12,
+        "link_text": "",
+        "link_url": "",
+        "page_padding": 39,
+        "page_padding_top": 50,
+        "page_padding_bottom": 50,
+        "background_color": "#FFFFFF",
         "products_per_row_mobile": "2"
       }
     }
@@ -573,6 +588,7 @@
     "main",
     "complete_the_look_PJzdLy",
     "17589639830169e509",
-    "customer_also_bought_WjgCAw"
+    "customer_also_bought_WjgCAw",
+    "recently_viewed_cgXcAr"
   ]
 }

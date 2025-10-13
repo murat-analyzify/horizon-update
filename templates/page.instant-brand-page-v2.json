@@ -28,10 +28,33 @@
         "heading",
         "page-content"
       ],
-      "settings": {}
+      "settings": {
+        "padding_top": 36,
+        "padding_bottom": 36,
+        "custom_mobile_padding": false,
+        "mobile_padding_top": 20,
+        "mobile_padding_bottom": 20,
+        "subheading": "",
+        "additional_info": "",
+        "hide_page_title": false,
+        "custom_css": ""
+      }
+    },
+    "our_brands_eymkMn": {
+      "type": "our-brands",
+      "name": "Our Brands",
+      "settings": {
+        "padding_top": 36,
+        "padding_bottom": 36,
+        "custom_mobile_padding": false,
+        "mobile_padding_top": 20,
+        "mobile_padding_bottom": 20,
+        "color_scheme": ""
+      }
     }
   },
   "order": [
-    "main"
+    "main",
+    "our_brands_eymkMn"
   ]
 }

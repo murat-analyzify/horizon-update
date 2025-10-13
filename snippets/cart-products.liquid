@@ -389,6 +389,12 @@
     max-width: 100%;
     font-size: var(--cart-font-size--sm);
   }
+  span.cart-items__variant-value {
+    display: block;
+    max-width: 100%;
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
   /* Cart page variant styles */
   .cart-page .cart-items__variants {
     margin-top: 8px;
@@ -423,12 +429,12 @@
       min-width: auto;
     }
     .cart-page .cart-items__variant-value {
-      width: 50%;
-      text-align: right;
-    }
-    .cart-page .cart-items__variant-value.long-content {
       width: 100%;
       text-align: left;
+      color: #666;
+      word-break: break-word;
+      overflow-wrap: break-word;
+      display: block;
       margin-top: 4px;
     }
   }
@@ -806,7 +812,7 @@
                           {% assign property_name = formatted_name | strip %}
                           <div class="cart-items__variant">
                             <span class="cart-items__variant-label">{{ property_name }}:</span>
-                            <span class="cart-items__variant-value{% if property.last.size > 20 %} long-content{% endif %}">{{ property.last }}</span>
+                            <span class="cart-items__variant-value">{{ property.last }}</span>
                           </div>
                         {% endunless %}
                       {%- endfor -%}

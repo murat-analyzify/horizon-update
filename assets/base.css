@@ -2303,7 +2303,6 @@ deferred-media[class] :is(.deferred-media__poster-button img, .deferred-media__p
 .field__input {
   flex-grow: 1;
   text-align: left;
-  border-radius: var(--style-border-radius-inputs);
   transition: box-shadow var(--animation-speed) ease, background-color var(--animation-speed) ease;
   padding: var(--input-padding);
   box-shadow: var(--input-box-shadow);
@@ -2323,9 +2322,6 @@ deferred-media[class] :is(.deferred-media__poster-button img, .deferred-media__p
   background-color: var(--color-input-hover-background);
 }
 
-.field__input--button-radius {
-  border-radius: var(--style-border-radius-buttons-primary);
-}
 
 .field__input--button-padding {
   padding-inline: var(--padding-3xl);

@@ -22,7 +22,6 @@
 .field__input {
   padding: 12px;
   border: 1px solid #ddd;
-  border-radius: 4px;
   font-size: 16px;
   transition: border-color 0.2s ease;
   width: 100%;
@@ -37,7 +36,6 @@
 input[type="date"] {
   padding: 11px;
   border: 1px solid #ddd;
-  border-radius: 4px;
   font-size: 16px;
   transition: border-color 0.2s ease;
   height: 38px;

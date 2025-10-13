@@ -1702,7 +1702,7 @@
         "max": 40,
         "step": 1,
         "unit": "px",
-        "default": 40
+        "default": 0
       }
     ]
   },

@@ -31,6 +31,39 @@
   font-display: swap;
 }
 
+/* ButlerPro Font Definitions */
+@font-face {
+  font-family: 'ButlerPro';
+  src: url('https://cdn.shopify.com/s/files/1/1038/6190/files/ButlerPro-Roman-Ital.woff2?v=1760441887') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'ButlerPro';
+  src: url('https://cdn.shopify.com/s/files/1/1038/6190/files/ButlerPro-Medium-Ital.woff2?v=1760440959') format('woff2');
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'ButlerPro';
+  src: url('https://cdn.shopify.com/s/files/1/1038/6190/files/ButlerPro-SemiBold-Ital.woff2?v=1760441767') format('woff2');
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'ButlerPro';
+  src: url('https://cdn.shopify.com/s/files/1/1038/6190/files/ButlerPro-Bold-Ital.woff2?v=1760441855') format('woff2');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
 /* Reset styles inspired by https://www.joshwcomeau.com/css/custom-css-reset/ */
 * {
   box-sizing: border-box;

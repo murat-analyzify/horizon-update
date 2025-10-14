@@ -41,6 +41,12 @@ export class AddToCartComponent extends Component {
    * @param {MouseEvent & {target: HTMLElement}} event - The click event.
    */
   handleClick(event) {
+    // Check form validity before animating (for gift cards with required email)
+    const form = this.closest('product-form-component')?.querySelector('form');
+    if (form && !form.checkValidity()) {
+      return;
+    }
+
     this.animateAddToCart();
 
     // if (!event.target.closest('.quick-add-modal')) this.#animateFlyToCart();
@@ -151,6 +157,12 @@ class ProductFormComponent extends Component {
     const form = this.querySelector('form');
     
     if (!form) throw new Error('Product form element missing');
+
+    // Check form validity before proceeding (for gift cards with required email)
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
 
     const formData = new FormData(form);
 

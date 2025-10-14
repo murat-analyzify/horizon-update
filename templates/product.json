@@ -107,7 +107,7 @@
                 "text_xrnftG": {
                   "type": "custom-liquid",
                   "settings": {
-                    "custom_liquid": "<div class=\"vendor-title\" style=\"text-transform: uppercase; font-family: var(--font-heading--family);\"><p>{% render 'vendor-link', product: closest.product %}</p></div>"
+                    "custom_liquid": "<div class=\"vendor-title\" style=\"text-transform: uppercase;\"><p>{% render 'vendor-link', product: closest.product %}</p></div>"
                   },
                   "blocks": {}
                 },

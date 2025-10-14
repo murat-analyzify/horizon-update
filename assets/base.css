@@ -4231,6 +4231,7 @@ rte-formatter.spacing-style.text-block.text-block--ASEdBZ2ZSK1dvK240W__text_xrnf
 } 
 
 .vendor-title a {
+  font-family: 'ZalandoSansExpanded', var(--font-h1--family);
   margin-top:-4px;
   font-weight: 700;
 }
@@ -4239,6 +4240,9 @@ rte-formatter.spacing-style.text-block.text-block--ASEdBZ2ZSK1dvK240W__text_xrnf
   text-decoration: none;
   font-weight: 700;
   font-size: 16px;
+}
+.vendor-title-text p{
+  font-family: 'ZalandoSansExpanded', var(--font-h1--family);
 }
 
 .vendor-title a {
@@ -4315,4 +4319,7 @@ margin-top: 12px;
   line-height: var(--leading-tight);
   color:rgb(205, 32, 39);
   margin-top: 0.3rem;
+}
+.product-details .price {
+  font-weight: 700;
 }

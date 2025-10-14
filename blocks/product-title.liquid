@@ -3,7 +3,7 @@
 {% if block.settings.product == blank and request.design_mode %}
   {% assign text = 'placeholders.product_title' | t %}
   {% assign product_title = '<p>' | append: text | append: '</p>' %}
-  {% render 'text', fallback_text: product_title, block: block %}
+  {% render 'text', fallback_text: product_title, block: block, class: 'vendor-title-text' %}
 {% elsif block.settings.product != blank %}
   {% liquid
     assign clean_title = block.settings.product.title
@@ -21,7 +21,7 @@
     endif
   %}
   {% assign product_title = '<p>' | append: clean_title | append: '</p>' %}
-  {% render 'text', fallback_text: product_title, block: block %}
+  {% render 'text', fallback_text: product_title, block: block, class: 'vendor-title-text' %}
 {% endif %}
 
 {% schema %}

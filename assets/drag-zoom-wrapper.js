@@ -2,7 +2,7 @@ import { clamp, preventDefault, isMobileBreakpoint } from './utilities.js';
 
 const MIN_ZOOM = 1;
 const MAX_ZOOM = 5;
-const DEFAULT_ZOOM = 1.5;
+const DEFAULT_ZOOM = 1
 
 export class DragZoomWrapper extends HTMLElement {
   #controller = new AbortController();

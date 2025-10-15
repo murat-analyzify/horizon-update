@@ -97,7 +97,7 @@
   style="--ratio: {{ media.aspect_ratio }}"
 >
   {% liquid
-    assign high_res_url = media.preview_image | image_url: width: 3840
+    assign high_res_url = media.preview_image | image_url: width: 1440
   %}
   {{
     media.preview_image

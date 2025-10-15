@@ -4276,6 +4276,7 @@ rte-formatter.spacing-style.text-block.text-block--ASEdBZ2ZSK1dvK240W__text_xrnf
 }
 .vendor-title-text p{
   font-family: 'ZalandoSansExpanded', var(--font-h1--family);
+  color:#473D3E!important;
 }
 
 .vendor-title a {

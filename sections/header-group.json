@@ -47,6 +47,7 @@
       "blocks": {
         "header-logo": {
           "type": "_header-logo",
+          "disabled": true,
           "static": true,
           "settings": {
             "hide_logo_on_home_page": false,
@@ -60,6 +61,7 @@
           "blocks": {}
         }
       },
+      "disabled": true,
       "settings": {
         "logo_position": "center",
         "menu_position": "center",
@@ -92,6 +94,16 @@
     "mega_menu_aaxkYp": {
       "type": "mega-menu",
       "blocks": {
+        "brands_PjbCCn": {
+          "type": "brands",
+          "settings": {
+            "menu_title": "brands",
+            "brands_menu": "brands-dev",
+            "brands_page_url": "shopify://pages/our-brands",
+            "heading": "brands",
+            "columns": 5
+          }
+        },
         "banner_Y4TNwQ": {
           "type": "banner",
           "settings": {
@@ -211,6 +223,7 @@
         }
       },
       "block_order": [
+        "brands_PjbCCn",
         "banner_Y4TNwQ",
         "banner_gR8ge8",
         "banner_A8M9zm",
@@ -227,8 +240,20 @@
       ],
       "name": "Mega Menu",
       "settings": {
+        "logo_position": "center",
+        "logo_height_desktop": 30,
+        "logo_height_mobile": 30,
+        "logo_padding_top": 0,
+        "logo_padding_bottom": 0,
+        "logo_padding_left": 0,
+        "logo_padding_right": 0,
+        "hide_logo_on_home_page": false,
+        "enable_transparent_header": false,
         "menu": "main-menu-v2",
-        "banner_position": "right"
+        "banner_position": "right",
+        "gift_card_url": "shopify://products/e-gift-card",
+        "store_locations_url": "shopify://pages/store-locations-v2",
+        "phone_number": "1.800.461.4450"
       }
     }
   },

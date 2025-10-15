@@ -1,0 +1,65 @@
+{%- liquid
+  assign order = order | split: ','
+  assign left = ''
+  assign center = ''
+  assign right = ''
+
+  for item in order
+    assign column_key = item | append: '_position'
+    assign item_column = settings[column_key] | default: 'center'
+
+    case item
+      when 'utility_icons'
+        assign item_column = 'left'
+      when 'actions'
+        assign item_column = 'right'
+      when 'mobile_menu_toggle'
+         assign item_column = 'left'
+      when 'search'
+        if mobile == true
+            assign item_column = 'left'
+        else
+            assign item_column = 'right'
+        endif
+    endcase
+    
+    case item_column
+      when 'left'
+        assign left = left | append: item | append: ' '
+      when 'center'
+        assign center = center | append: item | append: ' '
+      else
+        assign right = right | append: item | append: ' '
+    endcase
+  endfor
+
+  assign columns = 'left,center,right' | split: ','
+-%}
+
+<div class="{{ container_class }}">
+  {%- for column in columns -%}
+    {%- capture items_for_column -%}
+      {% case column %}
+        {% when 'left' %}{{ left }}
+        {% when 'center' %}{{ center }}
+        {% else %}{{ right }}
+      {% endcase %}
+    {%- endcapture -%}
+
+    {%- assign items_array = items_for_column | strip | split: ' ' | compact -%}
+
+    {%- if items_array.size > 0 -%}
+      <div class="header__column header__column--{{ column }}">
+        {%- for key in items_array -%}
+          {%- case key -%}
+            {% when 'logo' %}{{ logo }}
+            {% when 'utility_icons' %}{{ utility_icons }}
+            {% when 'actions' %}{{ actions }}
+            {% when 'search' %}{{ search }}
+            {% when 'mobile_menu_toggle' %}{{ mobile_menu_toggle }}
+          {%- endcase -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  {%- endfor -%}
+</div>

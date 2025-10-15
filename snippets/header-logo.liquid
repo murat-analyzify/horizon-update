@@ -1,0 +1,90 @@
+{%- liquid
+  assign use_inverse_logo = false
+  if enable_transparent_header_home and template.name == 'index' and home_color_scheme == 'inverse'
+    assign use_inverse_logo = true
+  endif
+
+  if use_inverse_logo and settings.logo_inverse != blank
+      assign inverse_logo = settings.logo_inverse
+  else
+      assign inverse_logo = settings.logo
+  endif
+-%}
+
+<a
+  {% if hide_logo_on_home_page and template.name == 'index' %}
+    data-hidden-on-home-page
+  {% endif %}
+  href="{{ routes.root_url }}"
+  class="header-logo"
+  style="
+    --padding-top: {{ padding_top | default: 0 }}px;
+    --padding-bottom: {{ padding_bottom | default: 0 }}px;
+    --padding-left: {{ padding_left | default: 0 }}px;
+    --padding-right: {{ padding_right | default: 0 }}px;
+  "
+>
+  <span class="header-logo__original">
+    {%- if settings.logo != blank -%}
+      <img
+        src="{{ settings.logo | image_url: width: 400 }}"
+        alt="{{ settings.logo.alt | default: shop.name | escape }}"
+        class="header-logo__image"
+        style="--header-logo-height-mobile: {{ custom_height_mobile | default: 20 }}px; --header-logo-height-desktop: {{ custom_height | default: 20 }}px;"
+        width="{{ settings.logo.width }}"
+        height="{{ settings.logo.height }}"
+        loading="lazy"
+      >
+    {%- else -%}
+      <span class="h2">{{ shop.name }}</span>
+    {%- endif -%}
+  </span>
+
+  {% if use_inverse_logo %}
+    <span class="header-logo__inverse">
+        {%- if inverse_logo != blank -%}
+             <img
+                src="{{ inverse_logo | image_url: width: 400 }}"
+                alt="{{ inverse_logo.alt | default: shop.name | escape }}"
+                class="header-logo__image"
+                style="--header-logo-height-mobile: {{ custom_height_mobile | default: 20 }}px; --header-logo-height-desktop: {{ custom_height | default: 20 }}px;"
+                width="{{ inverse_logo.width }}"
+                height="{{ inverse_logo.height }}"
+                loading="lazy"
+              >
+        {%- else -%}
+            <span class="h2">{{ shop.name }}</span>
+        {%- endif -%}
+    </span>
+  {% endif %}
+</a>
+
+{%- style -%}
+  .header-logo {
+    display: flex;
+    padding-block: var(--padding-top) var(--padding-bottom);
+    padding-inline: var(--padding-left) var(--padding-right);
+    color: var(--color-foreground);
+    text-decoration: none;
+  }
+  .header-logo__image {
+    height: var(--header-logo-height-mobile);
+    object-fit: contain;
+  }
+  @media screen and (min-width: 766px) {
+    .header-logo__image {
+      height: var(--header-logo-height-desktop);
+    }
+  }
+
+  /* Inverse logo logic */
+  .header[data-transparent="true"] .header-logo__original {
+    display: none;
+  }
+  .header[data-transparent="true"] .header-logo__inverse {
+    display: block;
+  }
+  .header-logo__inverse {
+    display: none;
+  }
+{%- endstyle -%}

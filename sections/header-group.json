@@ -241,7 +241,7 @@
       "name": "Mega Menu",
       "settings": {
         "logo_position": "center",
-        "logo_height_desktop": 30,
+        "logo_height_desktop": 20,
         "logo_height_mobile": 30,
         "logo_padding_top": 0,
         "logo_padding_bottom": 0,

@@ -113,7 +113,14 @@
 
                 {% assign brands_menu = linklists[brand_block.settings.brands_menu] %}
                 {% if brands_menu.links.size > 0 %}
-                  <div class="mega-menu__links">
+                  {%- assign has_grandchild_links_brands = false -%}
+                  {%- for brand_link in brands_menu.links -%}
+                    {%- if brand_link.links.size > 0 -%}
+                      {%- assign has_grandchild_links_brands = true -%}
+                      {%- break -%}
+                    {%- endif -%}
+                  {%- endfor -%}
+                  <div class="mega-menu__links{% if has_grandchild_links_brands %} mega-menu__links--with-submenus{% endif %}">
                     {% for brand_link in brands_menu.links %}
                       <div class="column" style="transition-delay: {{ forloop.index0 | times: 0.1 }}s;">
                         <a href="{{ brand_link.url }}" class="sub-menu-title">{{ brand_link.title }}</a>
@@ -133,7 +140,14 @@
 
               {% else %}
                 {% if link.links.size > 0 %}
-                  <div class="mega-menu__links">
+                  {%- assign has_grandchild_links = false -%}
+                  {%- for sublink in link.links -%}
+                    {%- if sublink.links.size > 0 -%}
+                      {%- assign has_grandchild_links = true -%}
+                      {%- break -%}
+                    {%- endif -%}
+                  {%- endfor -%}
+                  <div class="mega-menu__links{% if has_grandchild_links %} mega-menu__links--with-submenus{% endif %}">
                     {% for sublink in link.links %}
                       <div class="column" style="transition-delay: {{ forloop.index0 | times: 0.1 }}s;">
                         <a href="{{ sublink.url }}" class="sub-menu-title">{{ sublink.title }}</a>
@@ -684,7 +698,7 @@
     gap: 36px;
   }
 
-  .mega-menu__links:not(:has(ul)) {
+  .mega-menu__links:not(.mega-menu__links--with-submenus) {
     gap: 100px;
   }
 
@@ -835,6 +849,10 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    position: relative;
+    }
+  .mobile-drawer__content.is-submenu-open {
+      overflow-y: hidden;
   }
   .mobile-drawer-overlay {
     display: none;
@@ -888,6 +906,7 @@
     visibility: hidden;
     display: flex;
     flex-direction: column;
+    overflow-y: auto;
   }
 
   .mega-menu-mobile__item details[open] > .mega-menu-mobile__submenu {
@@ -911,6 +930,7 @@
     z-index: 1;
   }
   .mega-menu-mobile__back-button {
+    color: black;
     background: none;
     border: none;
     cursor: pointer;
@@ -990,6 +1010,18 @@
     const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
     const mobileDrawer = document.querySelector('.mobile-drawer');
     const overlay = document.querySelector('.mobile-drawer-overlay');
+    const mobileDrawerContent = document.querySelector('.mobile-drawer__content');
+    const allDetails = document.querySelectorAll('.mega-menu-mobile__item details');
+
+    const handleSubmenuToggle = () => {
+        const anySubmenuOpen = Array.from(allDetails).some(detail => detail.hasAttribute('open'));
+
+        if (anySubmenuOpen) {
+            mobileDrawerContent.classList.add('is-submenu-open');
+        } else {
+            mobileDrawerContent.classList.remove('is-submenu-open');
+        }
+    };
 
     document.querySelectorAll('.mega-menu-mobile__back-button').forEach((btn) => {
       btn.addEventListener('click', function (e) {
@@ -1002,6 +1034,7 @@
             details.classList.remove('closing');
           }, 200);
         }
+        setTimeout(handleSubmenuToggle, 250);
       });
     });
 
@@ -1037,5 +1070,9 @@
 
       overlay.addEventListener('click', closeDrawer);
     }
+    // safari submenu position bug fix
+    allDetails.forEach(detail => {
+        detail.addEventListener('toggle', handleSubmenuToggle);
+    });
   });
 {% endjavascript %}

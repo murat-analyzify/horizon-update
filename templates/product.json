@@ -520,7 +520,8 @@
         "okendo_reviews_widget_RyVgrU"
       ],
       "custom_css": [
-        "#shopify-block-ARkExSGkwWDFIMnFJU__okendo_reviews_widget_RyVgrU {width: 100%;}"
+        "#shopify-block-ARkExSGkwWDFIMnFJU__okendo_reviews_widget_RyVgrU {width: 100%;}",
+        ".shopify-block.shopify-app-block {width: 100%;}"
       ],
       "settings": {
         "content_direction": "column",

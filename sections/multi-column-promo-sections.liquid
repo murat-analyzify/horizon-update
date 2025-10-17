@@ -24,11 +24,11 @@
   .multi-column-promo__grid {
     display: grid;
     grid-template-columns: repeat(var(--promo-grid-columns), 1fr);
-    gap: 30px;
+    gap: 16px;
   }
 
   .multi-column-promo__item-image-wrapper {
-    margin-bottom: 20px;
+    margin-bottom: 24px;
     overflow: hidden;
   }
 
@@ -57,17 +57,18 @@
   }
 
   .multi-column-promo__item-title {
-    font-size: 22px;
-    font-weight: bold;
+    color: #180405;
+    font-size: 16px;
+    font-weight: 700;
     text-transform: uppercase;
     line-height: 22px;
     letter-spacing: 0%;
-    margin: 0 0 16px 0;
+    margin: 0 0 8px 0;
   }
 
   .multi-column-promo__item-subtitle,
   .multi-column-promo__item-subtitle-link {
-    font-size: 16px;
+    font-size: 14px;
     text-transform: uppercase;
     letter-spacing: -1px;
     line-height: 100%;
@@ -121,15 +122,19 @@
   @media (max-width: 768px) {
     .multi-column-promo__grid {
       grid-template-columns: repeat(var(--promo-cols-mobile), 1fr);
-      gap: 20px;
+      gap: 32px;
     }
 
     .multi-column-promo__item-title {
-      font-size: 0.9rem;
+      font-size: 16px;
     }
 
     .multi-column-promo__item-subtitle-link {
       text-decoration: underline;
+    }
+
+    .multi-column-promo__item-image-wrapper{
+      margin-bottom: 16px;
     }
   }
 </style>

@@ -9,7 +9,7 @@
 
   assign block_count = section.blocks.size
 
-  assign mobile_grid_item_width = 100 | divided_by: columns_on_mobile_collection
+  assign mobile_grid_item_width = 95 | divided_by: columns_on_mobile_collection
 -%}
 
 <style>
@@ -33,13 +33,14 @@
      text-transform: uppercase;
      font-weight: 700;
      line-height: 100%;
-     font-size: 2.5rem;
+     font-size: 32px;
      letter-spacing: 0%;
-     margin: 0 0 10px 0;
+     margin: 0 0 8px 0;
      color: var(--color-foreground-heading);
    }
 
    .collection-list-card__subtitle {
+    font-family: 'ButlerPro';
      font-size: 16px;
      font-weight: 400;
      line-height: 150%;
@@ -54,7 +55,7 @@
 
    .collection-list-card__item-content {
      text-align: center;
-     margin-top: 20px;
+     margin-top: 24px;
    }
 
    .collection-list-card__item-image {
@@ -64,16 +65,16 @@
    }
 
    .collection-list-card__item-title {
-     font-size: 1.25rem;
+     font-size: 16px;
      text-transform: uppercase;
-     letter-spacing: -1%;
+     letter-spacing: 0%;
      line-height: 120%;
      font-weight: 700;
      margin: 0 0 8px 0;
    }
 
    .collection-list-card__item-link {
-     font-size: 1rem;
+     font-size: 14px;
      color: inherit;
      text-decoration: underline;
      text-transform: uppercase;
@@ -91,8 +92,11 @@
        margin-top: 20px;
    }
 
-   .collection-list-card__footer a.button {
+   .collection-list_button {
        margin-left: auto;
+       border: none;
+       text-transform: uppercase;
+       font-size: 14px;
        margin-right: auto;
    }
 
@@ -100,6 +104,7 @@
   @media (max-width: 768px) {
      .collection-list-card__slider-wrapper {
          margin: 0 -15px;
+         padding-left: 16px;
      }
 
      .collection-list-card__grid {
@@ -110,7 +115,7 @@
        scroll-snap-type: x mandatory;
        scrollbar-width: none;
        -ms-overflow-style: none;
-       gap: 15px;
+       gap: 8px;
        padding: 0 15px;
        grid-auto-columns: calc(var(--cl-mobile-grid-item-width) - 15px + (15px / var(--cl-cols-mobile)));
      }
@@ -123,10 +128,12 @@
        scroll-snap-align: start;
      }
 
-     .collection-list-card__title { font-size: 1.375rem; }
-     .collection-list-card__subtitle { font-size: 0.875rem; line-height: 150%; }
-     .collection-list-card__item-title { font-size: 0.85rem; }
-     .collection-list-card__item-link { font-size: 0.75rem; }
+     .collection-list-card__title { font-size: 20px; line-height: 120%; }
+     .collection-list-card__subtitle { font-size: 14px; line-height: 150%; }
+     .collection-list-card__item-title { font-size: 16px; line-height: 120%; }
+     .collection-list-card__item-link { font-size: 14px; line-height: 120%; letter-spacing: 0%; }
+     .collection-list-card__header { margin-bottom: 24px; }
+     .collection-list-card__item-content { margin-top: 16px; }
   }
 </style>
 
@@ -190,7 +197,7 @@
     {%- if link_text != blank and link_url != blank -%}
       <div class="page-width">
         <div class="collection-list-card__footer">
-          <a href="{{ link_url }}" class="button">{{ link_text }}</a>
+          <a href="{{ link_url }}" class="button collection-list_button">{{ link_text }}</a>
         </div>
       </div>
     {%- endif -%}

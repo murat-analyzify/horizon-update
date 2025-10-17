@@ -213,40 +213,44 @@
   }
   .split-banner--layout-image_image .split-banner__subheading {
     font-weight: 400;
-    font-size: 16px;
+    font-size: 14px;
     line-height: 130%;
     margin: 0;
   }
   .split-banner--layout-image_image .split-banner__subheading p {
+    line-height: 120%;
+    font-size: 14px;
     margin: 0;
   }
   .split-banner--layout-image_image .split-banner__button {
-    font-size: 16px;
+    font-size: 14px;
   }
   .split-banner__heading {
     font-size: 2.5rem;
-    margin-bottom: 1rem;
+    margin-bottom: 8px;
+    line-height: 120%;
     margin-top: 0;
     color: var(--color-foreground-heading);
   }
   .split-banner__subheading {
-    font-size: 1rem;
-    margin-bottom: 2rem;
+    font-size: 14px;
+    margin-bottom: 24px;
   }
   .split-banner__button {
     display: inline-block;
     padding: 12px 24px;
     text-decoration: none;
-    border: 1px solid;
+    text-transform: uppercase;
   }
 
   .split-banner__eyebrow {
-    font-weight: 400;
+    font-family: 'ButlerPro';
+    font-weight: 500;
     font-size: 16px;
     margin-bottom: 2px;
-    line-height: 150%;
+    line-height: 130%;
     letter-spacing: -1%;
-    margin: 2px 0px;
+    margin: 8px 0px;
     color: var(--color-foreground-heading);
   }
 
@@ -288,19 +292,21 @@
     .split-banner--layout-image_text.split-banner--text-align-center .split-banner__text-content { align-items: center; text-align: center; }
     .split-banner--layout-image_text.split-banner--text-align-right .split-banner__text-content { align-items: flex-end; text-align: right; }
     .split-banner--layout-image_text .split-banner__eyebrow {
-      font-size: 14px;
+      font-size: 16px;
       margin-bottom: 2px;
+      line-height: 120%;
+      letter-spacing: -1%;
     }
     .split-banner--layout-image_text .split-banner__heading {
-      font-size: 28px;
-      line-height: 1.2;
+      font-size: 24px;
+      line-height: 120%;
       margin-bottom: 0;
-      margin-bottom: 16px;
+      margin-bottom: 8px;
     }
     .split-banner--layout-image_text .split-banner__subheading {
-      font-size: 16px;
-      line-height: 1.5;
-      margin-bottom: 0;
+      font-size: 14px;
+      line-height: 120%;
+      margin-bottom: 16px;
     }
     .split-banner--layout-image_text .split-banner__subheading p {
       margin: 0;
@@ -328,6 +334,7 @@
     .split-banner--layout-image_image {
       min-height: 600px;
     }
+    .split-banner__button { width: 100%; }
     .split-banner--layout-image_image .split-banner__text-content {
       align-items: center;
       text-align: center;
@@ -345,7 +352,7 @@
     }
     
     .split-banner__text-content-inner .split-banner__subheading {
-      font-size: 16px;
+      font-size: 14px;
       line-height: 130%;
       font-weight: 400;
     }
@@ -373,7 +380,7 @@
           <div class="split-banner__subheading">{{ subheading }}</div>
         {%- endif -%}
         {%- if button_text != blank and button_url != blank -%}
-          <a href="{{ button_url }}" class="button split-banner__button"><p>{{ button_text }}</p></a>
+          <a href="{{ button_url }}" class="button split-banner__button">{{ button_text }}</a>
         {%- endif -%}
       </div>
     </div>
@@ -454,7 +461,7 @@
           {%- endif -%}
         </div>
         {%- if button_text != blank and button_url != blank -%}
-          <a href="{{ button_url }}" type="button" class="button split-banner__button"><p>{{ button_text }}</p></a>
+          <a href="{{ button_url }}" class="button split-banner__button">{{ button_text }}</a>
         {%- endif -%}
       </div>
     </div>

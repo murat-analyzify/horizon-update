@@ -1532,6 +1532,33 @@ media-gallery {
   width: 100%;
 }
 
+/* Hide all images except the first one until filtering is complete */
+/* Hide gallery until filtering is complete to prevent layout shift */
+media-gallery:not(.filtered) {
+  opacity: 0;
+  pointer-events: none;
+}
+
+media-gallery.filtered {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+media-gallery:not(.filtered) .product-media-container:not(:first-child) {
+  display: none;
+}
+
+
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 :where(media-gallery, .product-grid__item) {
   .media-gallery__grid {
     grid-template-columns: 1fr;
@@ -1548,7 +1575,8 @@ media-gallery {
 :not(.dialog-zoomed-gallery) > .product-media-container {
   display: flex;
   aspect-ratio: var(--gallery-aspect-ratio, var(--media-preview-ratio));
-  max-height: var(--constrained-height);
+  max-height: 550px;
+  justify-self: center;
 
   /* Relative position needed for video and 3d models */
   position: relative;
@@ -1583,16 +1611,6 @@ media-gallery:where(.media-gallery--grid) .media-gallery__grid {
     --constrained-min-height: 500px;
   }
 
-  .media-gallery--two-column .media-gallery__grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .media-gallery--large-first-image .product-media-container:first-child,
-  .media-gallery--two-column .product-media-container:only-child {
-    /* First child spans 2 columns */
-    grid-column: span 2;
-  }
-
   /* Display grid view as a carousel on mobile, grid on desktop */
   media-gallery:is(.media-gallery--grid) slideshow-component {
     display: none;
@@ -1600,6 +1618,31 @@ media-gallery:where(.media-gallery--grid) .media-gallery__grid {
 
   media-gallery:where(.media-gallery--grid) .media-gallery__grid {
     display: grid;
+  }
+}
+
+@media screen and (width >= 996px) {
+  .media-gallery--two-column .media-gallery__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Force single column when only one media is visible after filtering */
+  .media-gallery--two-column.media-gallery--single-media .media-gallery__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .media-gallery--large-first-image .product-media-container:first-child,
+  .media-gallery--two-column .product-media-container:only-child {
+    /* First child spans 2 columns */
+    grid-column: span 2;
+    max-height: 550px;
+    justify-self: center;
+    
+  }
+
+  /* Single visible media should span only 1 column */
+  .media-gallery--single-media .product-media-container:not([aria-hidden="true"]) {
+    grid-column: span 1;
   }
 }
 
@@ -3581,7 +3624,7 @@ slideshow-controls:has(.slideshow-controls__dots) {
   }
 }
 
-/* Counter'ı resim altında ortala */
+/* Center counter in the middle of the slideshow */
 slideshow-controls:not([controls-on-media])[pagination-position='center']:has(.slideshow-controls__counter) {
   justify-content: center;
   padding-top: var(--padding-md);

@@ -22,101 +22,108 @@ export default class VariantPicker extends Component {
   /** @type {number} */
   #MAX_CACHE_SIZE = 50;
 
-  /** @type {number | null} */
-  #hoverDebounceTimer = null;
-
   connectedCallback() {
     super.connectedCallback();
 
     this.addEventListener('change', this.variantChanged.bind(this));
     this.setupVariantHoverListeners();
-    this.#setupColorHoverPrefetch();
+    
+    // Auto-prefetch all color variants after page load
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(() => {
+        this.#prefetchAllColorVariants();
+      }, { timeout: 100 });
+    } else {
+      // Safari fallback
+      setTimeout(() => {
+        this.#prefetchAllColorVariants();
+      }, 100);
+    }
   }
 
   disconnectedCallback() {
     super.disconnectedCallback();
-    
-    // Clean up debounce timer
-    this.#clearDebounce();
     
     // Clear cache to prevent memory leaks
     this.#htmlCache.clear();
   }
 
   /**
-   * Sets up hover listeners for color options to prefetch on hover
+   * Caches the current page HTML to avoid refetching when returning to initial variant
    */
-  #setupColorHoverPrefetch() {
-    // Use event delegation for better performance
-    this.addEventListener('mouseenter', (event) => {
-      const target = event.target;
-      if (!(target instanceof HTMLElement)) return;
-      
-      // Check if it's a color option element
-      if (target.matches('input[type="radio"][data-option-value-id], .variant-option__button-label')) {
-        const element = target.matches('input') ? target : target.querySelector('input[type="radio"]');
-        if (element instanceof HTMLElement && this.#isColorOption(element)) {
-          this.#debouncedPrefetch(element);
-        }
-      }
-    }, true);
+  #cacheCurrentPage() {
+    // Get all currently checked options (all variant dimensions: color, size, etc.)
+    const allCheckedOptions = Array.from(this.querySelectorAll('input:checked[data-option-value-id]'));
 
-    // Clear debounce on mouse leave
-    this.addEventListener('mouseleave', (event) => {
-      const target = event.target;
-      if (!(target instanceof HTMLElement)) return;
-      
-      if (target.matches('input[type="radio"][data-option-value-id], .variant-option__button-label')) {
-        this.#clearDebounce();
-      }
-    }, true);
-  }
-
-  /**
-   * Debounced prefetch to avoid excessive requests when hovering quickly
-   * @param {HTMLElement} element - The element to prefetch for
-   */
-  #debouncedPrefetch(element) {
-    // Clear any existing timer
-    this.#clearDebounce();
+    // Build URL using all selected options
+    const optionValueIds = allCheckedOptions
+      .filter(option => option instanceof HTMLElement)
+      .map(option => option.dataset.optionValueId)
+      .filter(id => id !== undefined);
     
-    // Set new timer
-    this.#hoverDebounceTimer = window.setTimeout(() => {
-      this.#prefetchSingleVariant(element);
-      this.#hoverDebounceTimer = null;
-    }, 150); // 150ms debounce delay
-  }
-
-  /**
-   * Clears the debounce timer
-   */
-  #clearDebounce() {
-    if (this.#hoverDebounceTimer !== null) {
-      clearTimeout(this.#hoverDebounceTimer);
-      this.#hoverDebounceTimer = null;
+    if (optionValueIds.length === 0) return;
+    
+    // Build URL manually to match what buildRequestUrl will produce
+    const productUrl = this.dataset.productUrl;
+    const url = `${productUrl}?option_values=${optionValueIds.join(',')}`;
+    
+    // Cache only the main element to reduce memory footprint
+    const mainElement = document.querySelector('main');
+    if (!mainElement) return;
+    
+    // Create minimal HTML structure with just the main content
+    const currentHtml = `<!DOCTYPE html><html><head><title>cached</title></head><body>${mainElement.outerHTML}</body></html>`;
+    
+    // Check cache size before adding
+    if (this.#htmlCache.size >= this.#MAX_CACHE_SIZE) {
+      const firstKey = this.#htmlCache.keys().next().value;
+      this.#htmlCache.delete(firstKey);
     }
+    
+    this.#htmlCache.set(url, currentHtml);
+
   }
 
   /**
-   * Prefetches a single variant HTML on hover
+   * Automatically prefetches all color variants on page load
+   */
+  #prefetchAllColorVariants() {    
+    // First, cache the current page HTML
+    this.#cacheCurrentPage();
+    
+    // Then prefetch all other color variants
+    const allInputs = this.querySelectorAll('input[type="radio"][data-option-value-id]');
+    
+    allInputs.forEach(option => {
+      if (!(option instanceof HTMLInputElement)) return;
+      if (option.checked) return; // Skip currently selected
+      if (!this.#isColorOption(option)) return;
+      
+      this.#prefetchSingleVariant(option);
+    });
+
+  }
+
+  /**
+   * Prefetches a single variant HTML
    * @param {HTMLElement} option - The option element
    */
   async #prefetchSingleVariant(option) {
     try {
-      // Build URL with the hovered option as if it was selected
+      // Build URL with the option as if it was selected
       const url = this.#buildHoverUrl(option);
       
       // Skip if already cached or being fetched
       if (!url || this.#htmlCache.has(url)) {
         return;
       }
+      
             
       // Fetch and cache as text
       const response = await fetch(url);
       
       // Check for valid response
       if (!response.ok) {
-        console.warn(`Failed to fetch variant HTML: ${response.status} ${response.statusText}`);
         return;
       }
       
@@ -124,9 +131,19 @@ export default class VariantPicker extends Component {
       
       // Validate response content
       if (!text || text.trim().length === 0) {
-        console.warn('Empty response received for variant HTML');
         return;
       }
+      
+      // Parse response and extract only the main element to reduce memory usage
+      const parsedDoc = new DOMParser().parseFromString(text, 'text/html');
+      const mainElement = parsedDoc.querySelector('main');
+      
+      if (!mainElement) {
+        return;
+      }
+      
+      // Create minimal HTML structure with just the main content
+      const minimalHtml = `<!DOCTYPE html><html><head><title>cached</title></head><body>${mainElement.outerHTML}</body></html>`;
       
       // Implement LRU: remove oldest entry if cache is full
       if (this.#htmlCache.size >= this.#MAX_CACHE_SIZE) {
@@ -134,46 +151,45 @@ export default class VariantPicker extends Component {
         this.#htmlCache.delete(firstKey);
       }
       
-      this.#htmlCache.set(url, text);
+      this.#htmlCache.set(url, minimalHtml);
       
     } catch (error) {
-      console.error('Error prefetching variant HTML on hover:', error);
     }
   }
 
   /**
-   * Builds URL for hover with the hovered option replacing current selection
-   * @param {HTMLElement} hoveredOption - The hovered option element
-   * @returns {string} The URL with hovered option
+   * Builds URL for a variant option by replacing current selection
+   * @param {HTMLElement} option - The variant option element
+   * @returns {string} The URL with the specified option
    */
-  #buildHoverUrl(hoveredOption) {
+  #buildHoverUrl(option) {
     // Get the fieldset this option belongs to
-    const fieldset = hoveredOption.closest('fieldset');
-    if (!fieldset) return this.buildRequestUrl(hoveredOption);
+    const fieldset = option.closest('fieldset');
+    if (!fieldset) return this.buildRequestUrl(option);
 
     // Get all currently selected options
     const selectedOptions = Array.from(this.querySelectorAll('select option[selected], fieldset input:checked'));
     
-    // Create array of option value IDs, replacing the one from same fieldset with hovered one
+    // Create array of option value IDs, replacing the one from same fieldset with target option
     const optionValueIds = selectedOptions
-      .filter(option => option instanceof HTMLElement)
-      .map(option => {
-        // If this option is from the same fieldset as hovered option, use hovered option's ID
-        if (option.closest('fieldset') === fieldset) {
-          return hoveredOption.dataset.optionValueId;
+      .filter(opt => opt instanceof HTMLElement)
+      .map(opt => {
+        // If this option is from the same fieldset as target option, use target option's ID
+        if (opt.closest('fieldset') === fieldset) {
+          return option.dataset.optionValueId;
         }
-        return option.dataset.optionValueId;
+        return opt.dataset.optionValueId;
       })
       .filter(id => id !== undefined);
 
-    // If the hovered option's fieldset has no selected option yet, add it
+    // If the target option's fieldset has no selected option yet, add it
     const hasFieldsetOption = selectedOptions.some(opt => opt.closest('fieldset') === fieldset);
-    if (!hasFieldsetOption && hoveredOption.dataset.optionValueId) {
-      optionValueIds.push(hoveredOption.dataset.optionValueId);
+    if (!hasFieldsetOption && option.dataset.optionValueId) {
+      optionValueIds.push(option.dataset.optionValueId);
     }
 
     // Build URL with these option values
-    let productUrl = hoveredOption.dataset.connectedProductUrl || this.dataset.productUrl;
+    let productUrl = option.dataset.connectedProductUrl || this.dataset.productUrl;
     const params = [];
 
     if (optionValueIds.length > 0) {
@@ -373,6 +389,7 @@ export default class VariantPicker extends Component {
     // Check if we can use cached HTML for color changes
     const requestUrl = this.buildRequestUrl(event.target);
     const cachedHtmlText = this.#htmlCache.get(requestUrl);
+    
     
     if (cachedHtmlText && isOnProductPage && this.#isColorOptionChange(event.target)) {
       

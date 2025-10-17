@@ -339,6 +339,26 @@
         }
       });
     });
+
+    // Check for URL hash (#zzB format)
+    const hash = window.location.hash;
+    if (hash && hash.startsWith('#zz') && hash.length > 3) {
+      const letter = hash.substring(3).toUpperCase();
+      const targetId = letter === '#' ? '#brand-group-special' : `#brand-group-${letter}`;
+      
+      setTimeout(function() {
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+          const offset = 100;
+          const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - offset;
+          
+          window.scrollTo({
+            top: targetPosition,
+            behavior: 'smooth'
+          });
+        }
+      }, 500);
+    }
   });
 </script>
 

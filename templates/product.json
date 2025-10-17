@@ -166,17 +166,14 @@
                   },
                   "blocks": {}
                 },
-                "product_sale_info_L3yhdD": {
-                  "type": "product-sale-info",
-                  "name": "Product Sale Info",
+                "saint_bernard_powerups_rewards_fDyKBz": {
+                  "type": "shopify://apps/saint-bernard-powerups/blocks/rewards/0199de87-7baa-7e95-ab08-f393d95f8244",
                   "settings": {
-                    "product": "{{ closest.product }}",
-                    "padding-block-start": 0,
-                    "padding-block-end": 8,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
-                  },
-                  "blocks": {}
+                    "rewards_multiplier_regular": 50,
+                    "rewards_multiplier_sale": 25,
+                    "final_sale_min": 30,
+                    "final_sale_max": 50
+                  }
                 }
               },
               "block_order": [
@@ -184,7 +181,7 @@
                 "product_title_UdnYpY",
                 "okendo_star_rating_FYyGfL",
                 "price_tVjtKg",
-                "product_sale_info_L3yhdD"
+                "saint_bernard_powerups_rewards_fDyKBz"
               ]
             },
             "variant_picker_R3rGDr": {

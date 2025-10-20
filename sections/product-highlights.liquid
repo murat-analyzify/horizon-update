@@ -4,9 +4,13 @@
   assign link_text = section.settings.link_text
   assign link_url = section.settings.link_url
   assign bg_color = section.settings.background_color
+  assign link_color = section.settings.link_color
+  assign link_hover_color = section.settings.link_hover_color
   assign page_padding = section.settings.page_padding | default: 80 | append: 'px'
   assign page_padding_top = section.settings.page_padding_top | default: 50 | append: 'px'
   assign page_padding_bottom = section.settings.page_padding_bottom | default: 50 | append: 'px'
+  assign page_padding_mobile_top = section.settings.page_padding_mobile_top | default: 50 | append: 'px'
+  assign page_padding_mobile_bottom = section.settings.page_padding_mobile_bottom | default: 50 | append: 'px'
 
   assign products_per_row_mobile = section.settings.products_per_row_mobile
   assign mobile_grid_item_width = 100 | divided_by: products_per_row_mobile
@@ -49,12 +53,7 @@
   .product-highlights__link {
     text-decoration: underline;
     font-size: 14px;
-    color: #180405;
-  }
-
-  .product-highlights__link:hover {
-    color: #9b0910;
-    text-decoration: none;
+    color: {{ link_color }}!important;
   }
 
   .product-highlights__slider-wrapper {
@@ -101,13 +100,6 @@
     filter: drop-shadow(8px 8px 30px rgba(0, 0, 0, 0.2));
   }
 
-  .product-highlights__slider-arrow:hover {
-    opacity: 1;
-    background-color: #e8e6e6;
-    transform: scale(1.15);
-  }
-
-
   .product-highlights__slider-arrow--prev {
     left: calc(var(--page-padding) - 21px);
   }
@@ -149,10 +141,6 @@
     transition: transform 0.3s ease;
   }
 
-  .product-highlights__product-card a:hover .product-highlights__product-card-image-wrapper {
-    transform: scale(1.05);
-  }
-
   .product-highlights__product-card-image {
     width: 100%;
     height: 100%;
@@ -166,10 +154,6 @@
     top: 0;
     left: 0;
     opacity: 0;
-  }
-
-  .product-highlights__product-card a:hover .product-highlights__product-card-image--secondary {
-    opacity: 1;
   }
 
   .product-highlights__product-card-vendor {
@@ -188,10 +172,34 @@
     font-weight: 400;
     text-align: center;
   }
+  @media (min-width: 769px) {
+    .product-highlights__link:hover {
+      text-decoration: none;
+      color: {{ link_hover_color }}!important;
+    }
+
+    .product-highlights__slider-arrow:hover {
+      opacity: 1;
+      background-color: #e8e6e6;
+      transform: scale(1.15);
+    }
+    
+    .product-highlights__product-card a:hover .product-highlights__product-card-image-wrapper {
+      transform: scale(1.05);
+    }
+
+    .product-highlights__product-card a:hover .product-highlights__product-card-image--secondary {
+      opacity: 1;
+    }
+  }
 
   @media (max-width: 768px) {
-     #ProductHighlights-{{ section.id }} .page-width {
-        padding: 0 15px;
+  #ProductHighlights-{{ section.id }} .product-highlights {
+    padding-top: {{ page_padding_mobile_top }};
+    padding-bottom: {{ page_padding_mobile_bottom }};
+  }
+    #ProductHighlights-{{ section.id }} .page-width {
+      padding: 0 15px;
     }
 
     .product-highlights__header {
@@ -205,7 +213,7 @@
       font-size: 1.8rem;
     }
 
-     .product-highlights__link {
+    .product-highlights__link {
       font-size: 14px;
       text-decoration: underline;
       text-underline-offset: 3px;
@@ -428,9 +436,25 @@
       "default": "Discover All"
     },
     {
+      "type": "color",
+      "id": "link_color",
+      "label": "Link Color",
+      "default": "#180405"
+    },
+    {
+      "type": "color",
+      "id": "link_hover_color",
+      "label": "Link Hover Color",
+      "default": "#9b0910"
+    },
+    {
       "type": "url",
       "id": "link_url",
       "label": "Link URL"
+    },
+    {
+      "type": "header",
+      "content": "Padding Settings"
     },
     {
       "type": "range",
@@ -445,7 +469,7 @@
     {
       "type": "range",
       "id": "page_padding_top",
-      "label": "Page Padding Top",
+      "label": "Desktop Padding Top",
       "min": 0,
       "max": 100,
       "step": 1,
@@ -455,7 +479,27 @@
     {
       "type": "range",
       "id": "page_padding_bottom",
-      "label": "Page Padding Bottom",
+      "label": "Desktop Padding Bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 50
+    },
+        {
+      "type": "range",
+      "id": "page_padding_mobile_top",
+      "label": "Mobile Padding Top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "page_padding_mobile_bottom",
+      "label": "Mobile Padding Bottom",
       "min": 0,
       "max": 100,
       "step": 1,

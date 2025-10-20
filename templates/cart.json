@@ -72,16 +72,34 @@
         "max_products": 8,
         "link_text": "",
         "link_url": "",
+        "show_variant_picker": true,
         "page_padding": 80,
         "page_padding_top": 50,
         "page_padding_bottom": 50,
+        "background_color": "#ffffff",
+        "products_per_row_mobile": "2"
+      }
+    },
+    "recently_viewed_Q8P3fE": {
+      "type": "recently-viewed",
+      "name": "Recently Viewed Products",
+      "settings": {
+        "section_title": "You may Also Like",
+        "max_products": 8,
+        "link_text": "",
+        "link_url": "",
+        "page_padding": 40,
+        "page_padding_top": 50,
+        "page_padding_bottom": 50,
         "background_color": "#FFFFFF",
+        "show_variant_picker": true,
         "products_per_row_mobile": "2"
       }
     }
   },
   "order": [
     "cart-section",
-    "customer_also_bought_3y3fFV"
+    "customer_also_bought_3y3fFV",
+    "recently_viewed_Q8P3fE"
   ]
 }

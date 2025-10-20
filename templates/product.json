@@ -98,7 +98,7 @@
                 "overlay_color": "#00000026",
                 "overlay_style": "solid",
                 "gradient_direction": "to top",
-                "padding-block-start": 0,
+                "padding-block-start": 48,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
                 "padding-inline-end": 0
@@ -488,7 +488,9 @@
         "gap": 48,
         "color_scheme": "",
         "padding-block-start": 20,
-        "padding-block-end": 32
+        "padding-block-end": 32,
+        "mobile-padding-block-start": 20,
+        "mobile-padding-block-end": 32
       }
     },
     "complete_the_look_PJzdLy": {

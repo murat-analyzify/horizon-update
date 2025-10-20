@@ -10,38 +10,42 @@
       disable_scaling {boolean}: Disable scaling. Default: false
 {%- endcomment -%}
 {%- liquid
+  assign prefixes = ',mobile-' | split: ','
   assign properties = 'padding,margin' | split: ','
   assign directions = 'block,inline' | split: ','
   assign edges = ',start,end' | split: ','
   assign min = scale_min | default: 20
 -%}
 {%- capture variables -%}
-  {%- for property in properties -%}
-    {%- for direction in directions -%}
-      {%- for edge in edges -%}
-        {%-liquid
-          assign name = property | append: '-' | append: direction
+  {%- for prefix in prefixes -%}
+    {%- for property in properties -%}
+      {%- for direction in directions -%}
+        {%- for edge in edges -%}
+          {%- liquid
+            assign base_name = property | append: '-' | append: direction
 
-          if edge != blank
-            assign name = name | append: '-' | append: edge
-          endif
+            if edge != blank
+              assign base_name = base_name | append: '-' | append: edge
+            endif
 
-          assign setting_id = name
+            assign name = prefix | append: base_name
+            assign setting_id = name
 
-          if suffix != blank
-            assign setting_id = setting_id | append: '-' | append: suffix
-          endif
+            if suffix != blank
+              assign setting_id = setting_id | append: '-' | append: suffix
+            endif
 
-          assign value = settings[setting_id]
-         -%}
+            assign value = settings[setting_id]
+          -%}
 
-        {%- if value != blank -%}
-          {%- if disable_scaling != true and value > min -%}
-            --{{ name }}: max({{ min }}px, calc(var(--spacing-scale) * {{ value }}px));
-          {%- else -%}
-            --{{ name }}: {{ value }}px;
+          {%- if value != blank -%}
+            {%- if disable_scaling != true and value > min -%}
+              --{{ name }}: max({{ min }}px, calc(var(--spacing-scale) * {{ value }}px));
+            {%- else -%}
+              --{{ name }}: {{ value }}px;
+            {%- endif -%}
           {%- endif -%}
-        {%- endif -%}
+        {%- endfor -%}
       {%- endfor -%}
     {%- endfor -%}
   {%- endfor -%}

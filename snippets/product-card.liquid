@@ -25,28 +25,6 @@
     transition: opacity 0.3s ease, transform 0.3s ease;
   }
 
-  .product-card__gallery:hover .quick-add {
-    opacity: 1;
-    transform: scale(1);
-  }
-
-  @media screen and (width >= 750px) {
-    .product-card__gallery .quick-add {
-      opacity: 0;
-    }
-    
-    .product-card__gallery:hover .quick-add {
-      opacity: 1;
-    }
-  }
-
-  @media screen and (width < 750px) {
-    .product-card__gallery .quick-add {
-      opacity: 1;
-      transform: scale(1);
-    }
-  }
-
   .product-card__image {
     width: 100%;
     height: 100%;
@@ -55,21 +33,41 @@
     position: absolute;
     top: 0;
     left: 0;
-    transition: opacity 0.3s ease-in-out;
+    transition: opacity 0.3s ease-in-out, transform 0.4s ease-in-out;
+    transform: scale(1);
   }
   
   .product-card__image--hover {
     opacity: 0;
     z-index: 2;
   }
-
-  .product-card__gallery:hover .product-card__image--hover {
-    opacity: 1;
-  }
   
   .product-card__gallery .quick-add {
     z-index: 3;
     position: relative;
+  }
+
+  @media screen and (min-width: 750px) {
+    .product-card__gallery:hover .quick-add {
+      opacity: 1;
+      transform: scale(1);
+    }
+    
+    .product-card__gallery:hover .product-card__image--hover {
+      opacity: 1;
+      transform: scale(1.1);
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .product-card__gallery .quick-add {
+      opacity: 1;
+      transform: scale(1);
+    }
+    
+    .product-card__gallery:hover .product-card__image--hover {
+      opacity: 0;
+    }
   }
 
   .product-card__placeholder {
@@ -187,7 +185,7 @@
   }
  
   /* Mobile adjustments */
-  @media screen and (width < 750px) {
+  @media screen and (max-width: 749px) {
     .product-card__swatches {
       margin-top: 0.625rem;
       gap: 0.375rem;
@@ -310,13 +308,25 @@
     {% if children and children != blank %}
       {{ children }}
     {% else %}
-            <div class="product-card__gallery">
+      <div class="product-card__gallery">
         {%- assign first_image = target_variant.featured_image | default: product.featured_image -%}
         
+        {%- assign hover_image = first_image -%}
+        {%- if product.images.size > 1 -%}
+          {%- for image in product.images -%}
+            {%- if image.id == first_image.id -%}
+              {%- assign next_image_index = forloop.index -%}
+              {%- if product.images[next_image_index] -%}
+                {%- assign hover_image = product.images[next_image_index] -%}
+              {%- endif -%}
+              {%- break -%}
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
+
         {% if first_image != blank %}
           {{ first_image | image_url: width: 500 | image_tag: loading: 'lazy', alt: product.title, class: 'product-card__image' }}
 
-          {% assign hover_image = product.images[1] | default: first_image %}
           {{ hover_image | image_url: width: 500 | image_tag: loading: 'lazy', alt: product.title, class: 'product-card__image product-card__image--hover' }}
         {% else %}
           <div class="product-card__placeholder">
@@ -509,11 +519,26 @@
                     {% endif %}
                   {% endfor %}
 
+                  {%- assign swatch_featured_image = color_variant.featured_image -%}
+                  {%- assign swatch_hover_image = swatch_featured_image -%}
+                  {%- if product.images.size > 1 and swatch_featured_image -%}
+                    {%- for image in product.images -%}
+                      {%- if image.id == swatch_featured_image.id -%}
+                        {%- assign next_image_index = forloop.index -%}
+                        {%- if product.images[next_image_index] -%}
+                          {%- assign swatch_hover_image = product.images[next_image_index] -%}
+                        {%- endif -%}
+                        {%- break -%}
+                      {%- endif -%}
+                    {%- endfor -%}
+                  {%- endif -%}
+
                   <label 
                     class="product-card__swatch{% if is_active_color %} product-card__swatch--active{% endif %}{% unless color_has_stock %} product-card__swatch--out-of-stock{% endunless %}"
                     data-media-id="{{ color_variant.featured_image.id }}"
                     data-variant-id="{{ color_variant.id }}"
                     data-image-url="{{ color_variant.featured_image | image_url: width: 500 }}"
+                    data-hover-image-url="{{ swatch_hover_image | image_url: width: 500 }}"
                     data-color="{{ color_value | escape }}"
                     data-price="{{ color_variant.price | money }}"
                     data-compare-price="{{ color_variant.compare_at_price | money }}"

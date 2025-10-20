@@ -18,227 +18,55 @@
     --mobile-grid-item-width: {{ mobile_grid_item_width }}%;
     --page-padding: {{ page_padding }};
   }
-
-  #CustomerAlsoBought-{{ section.id }} .customer-also-bought {
+  #CustomerAlsoBought-{{ section.id }}:not([data-products-loaded]) {
+    display: none;
+  }
+  #CustomerAlsoBought-{{ section.id }} .customer-also-bought-container {
     padding-top: {{ page_padding_top }};
     padding-bottom: {{ page_padding_bottom }};
   }
-
   #CustomerAlsoBought-{{ section.id }} .page-width {
     padding: 0 var(--page-padding);
   }
+  .customer-also-bought__header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+  .customer-also-bought__title { font-family: 'ButlerPro'; font-style: normal; font-weight: 500; font-size: 32px; line-height: 100%; margin: 0; color: #000000; }
+  .customer-also-bought__link { text-decoration: none; display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 18px; letter-spacing: 0.015em; color: #000000; }
+  .customer-also-bought__link svg { width: 24px; height: 14px; margin-bottom: 5px; transition: transform 0.3s ease; }
+  .customer-also-bought__link:hover svg { transform: translateX(5px); }
+  .customer-also-bought__slider-wrapper { position: relative; margin-left: {{ page_padding }}; }
+  .customer-also-bought__grid { display: grid; grid-auto-flow: column; grid-auto-columns: 250px; list-style-type: none; gap: 16px; overflow-x: auto; scroll-behavior: smooth; -ms-overflow-style: none; scrollbar-width: none; padding-bottom: 20px; padding-left: 0; padding-right: var(--page-padding); margin: 0; }
+  .customer-also-bought__grid::-webkit-scrollbar { display: none; }
+  .customer-also-bought__product-card-item { width: 250px; }
+  .customer-also-bought__slider-arrow { position: absolute; top: 30%; transform: translateY(-50%); width: 42px; height: 42px; border-radius: 100%; background-color: #FAFAF8; opacity: 0.9; border: 1px solid rgba(0,0,0,0.05); cursor: pointer; z-index: 2; box-shadow: 8px 8px 30px rgba(0, 0, 0, 0.1); display: flex; align-items: center; justify-content: center; transition: opacity 0.2s ease-in-out, background-color 0.2s ease-in-out, transform 0.3s ease; filter: drop-shadow(8px 8px 30px rgba(0, 0, 0, 0.2)); }
+  .customer-also-bought__slider-arrow:hover { opacity: 1; background-color: #e8e6e6; transform: translateY(-50%) scale(1.15); }
+  .customer-also-bought__slider-arrow--prev { left: calc(var(--page-padding) - 21px); }
+  .customer-also-bought__slider-arrow--next { right: var(--page-padding); }
+  .customer-also-bought__slider-arrow svg { width: 15.42px; height: 12px; color: #483E3F; }
+  .customer-also-bought__slider-arrow.is-hidden { display: none; }
 
-  .customer-also-bought__header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 24px;
-  }
-
-  .customer-also-bought__title {
-    font-family: 'ButlerPro';
-    font-style: normal;
-    font-weight: 500;
-    font-size: 32px;
-    line-height: 100%;
-    margin-bottom: 0;
-    margin-top: 0;
-    color: #000000;
-  }
-
-  .customer-also-bought__link {
-    text-decoration: none;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-weight: 700;
-    font-size: 18px;
-    letter-spacing: 0.015em;
-    color: #000000;
-  }
-
-  .customer-also-bought__link svg {
-    width: 24px;
-    height: 14px;
-    margin-bottom: 5px;
-    transition: transform 0.3s ease;
-  }
-
-  .customer-also-bought__link:hover svg {
-    transform: translateX(5px);
-  }
-
-  .customer-also-bought__slider-wrapper {
-    position: relative;
-    margin-left: {{ page_padding }};
-  }
-
-  .customer-also-bought__grid {
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: 250px;
-    list-style-type: none;
-    gap: 20px;
-    overflow-x: auto;
-    scroll-behavior: smooth;
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-    padding-bottom: 20px;
-    padding-left: 0;
-    padding-right: var(--page-padding);
-  }
-
-  .customer-also-bought__grid::-webkit-scrollbar {
-    display: none;
-  }
-
-  .customer-also-bought__slider-arrow {
-    position: absolute;
-    top: 30%;
-    width: 42px;
-    height: 42px;
-    border-radius: 100%;
-    background-color: #FAFAF8;
-    opacity: 0.9;
-    border: 1px solid rgba(0,0,0,0.05);
-    cursor: pointer;
-    z-index: 2;
-    box-shadow: 8px 8px 30px rgba(0, 0, 0, 0.1);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: opacity 0.2s ease-in-out, background-color 0.2s ease-in-out, transform 0.3s ease;
-    filter: drop-shadow(8px 8px 30px rgba(0, 0, 0, 0.2));
-  }
-
-  .customer-also-bought__slider-arrow:hover {
-    opacity: 1;
-    background-color: #e8e6e6;
-    transform: scale(1.15);
-  }
-
-  .customer-also-bought__slider-arrow--prev {
-    left: calc(var(--page-padding) - 21px);
-  }
-
-  .customer-also-bought__slider-arrow--next {
-    right: var(--page-padding);
-  }
-
-  .customer-also-bought__slider-arrow svg {
-    width: 15.42px;
-    height: 12px;
-    color: #483E3F;
-  }
-
-  .customer-also-bought__slider-arrow.is-hidden {
-    display: none;
-  }
-
-  .customer-also-bought__product-card a {
-    text-decoration: none;
-    color: inherit;
-    display: block;
-    width: 100%;
-    cursor: pointer;
-  }
-
-  .customer-also-bought__product-card-info {
-    width: 100%;
-    height: auto;
-  }
-
-  .customer-also-bought__product-card-image-wrapper {
-    background-color: #f5f5f5;
-    width: 100%;
-    margin-bottom: 15px;
-    aspect-ratio: 250 / 333;
-    overflow: hidden;
-    position: relative;
-    transition: transform 0.3s ease;
-  }
-
-  .customer-also-bought__product-card a:hover .customer-also-bought__product-card-image-wrapper {
-    transform: scale(1.05);
-  }
-
-  .customer-also-bought__product-card-image {
-    width: 100%;
-    height: 100%;
-    display: block;
-    object-fit: cover;
-  }
-
-  .customer-also-bought__product-card-vendor {
-    font-size: 14px;
-    font-weight: bold;
-    text-align: center;
-  }
-
-  .customer-also-bought__product-card-title {
-    font-size: 14px;
-    text-align: center;
-  }
-
-  .customer-also-bought__product-card-price {
-    font-size: 14px;
-    font-weight: 400;
-    text-align: center;
+  .product-card__gallery .product-card__image--hover {
+    content: var(--hover-image-url);
   }
 
   @media (max-width: 768px) {
-    #CustomerAlsoBought-{{ section.id }} .page-width {
-      padding: 0 15px;
-    }
-
-    .customer-also-bought__header {
-      flex-direction: column;
-      align-items: flex-start;
-      margin-bottom: 20px;
-      gap: 4px;
-    }
-
-    .customer-also-bought__title {
-      font-size: 1.8rem;
-    }
-
-    .customer-also-bought__link {
-      font-size: 14px;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    .customer-also-bought__link svg {
-      display: none;
-    }
-
-    .customer-also-bought__slider-wrapper {
-      margin: 0;
-    }
-
-    .customer-also-bought__grid {
-      grid-auto-columns: calc(var(--mobile-grid-item-width) - 15px + (15px / var(--products-per-row-mobile)));
-      scroll-snap-type: x mandatory;
-      gap: 15px;
-      padding-left: 15px;
-      padding-right: 15px;
-    }
-
-    .customer-also-bought__product-card {
-      scroll-snap-align: start;
-    }
-
-    .customer-also-bought__slider-arrow {
-      display: none;
-    }
+    #CustomerAlsoBought-{{ section.id }} .page-width { padding: 0 15px; }
+    .customer-also-bought__header { flex-direction: column; align-items: flex-start; margin-bottom: 20px; gap: 4px; }
+    .customer-also-bought__title { font-size: 22px; }
+    .customer-also-bought__link { font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+    .customer-also-bought__link svg { display: none; }
+    .customer-also-bought__slider-wrapper { margin: 0; }
+    .customer-also-bought__grid { grid-auto-columns: calc(var(--mobile-grid-item-width) - 15px + (15px / var(--products-per-row-mobile))); scroll-snap-type: x mandatory; gap: 15px; padding-left: 15px; padding-right: 15px; }
+    .customer-also-bought__product-card-item { scroll-snap-align: start; width: 100%; }
+    .customer-also-bought__slider-arrow { display: none; }
   }
 </style>
 
 <customer-also-bought-slider
   id="CustomerAlsoBought-{{ section.id }}"
+  style="background-color: {{ bg_color }};"
   data-section-id="{{ section.id }}"
   data-product-id="{{ product.id }}">
-  <div class="customer-also-bought" style="background-color: {{ bg_color }}; display: none;">
+  <div class="customer-also-bought-container">
     <div class="page-width">
       {% if section_title != blank or link_text != blank %}
         <div class="customer-also-bought__header">
@@ -248,9 +76,7 @@
           {% if link_text != blank and link_url != blank %}
             <a href="{{ link_url }}" class="customer-also-bought__link">
               <span>{{ link_text | escape }}</span>
-              <svg width="24" height="14" viewBox="0 0 24 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M20.056 8.02073C20.0738 8.00261 20.07 7.99354 20.0447 7.99354C8.8638 7.99385 12.1814 7.99385 0.99707 7.99354C0.598165 7.99354 0.218007 7.75026 0.0741014 7.37948C-0.13918 6.82823 0.120508 6.22495 0.691445 6.04448C0.795507 6.01167 1.08285 5.99526 1.08285 5.99526C1.08285 5.99526 8.79677 5.99714 20.0358 5.99714C20.0677 5.99714 20.0724 5.98604 20.0499 5.96386C18.6324 4.54729 17.229 3.14323 15.8396 1.75167C15.7127 1.62479 15.6272 1.51026 15.5832 1.40807C15.2086 0.539949 16.0683 -0.278957 16.9266 0.0913558C17.0297 0.136043 17.1943 0.271981 17.4202 0.499169C19.2933 2.38292 21.1603 4.2512 23.0213 6.10401C23.2147 6.2962 23.3358 6.44089 23.3846 6.53807C23.5721 6.91167 23.5135 7.38651 23.2139 7.68604C21.2411 9.65979 19.2474 11.6548 17.2327 13.671C16.7968 14.107 16.1119 14.1112 15.7168 13.6204C15.4008 13.2271 15.4257 12.6524 15.7805 12.2967C17.2061 10.8692 18.6313 9.44386 20.056 8.02073Z" fill="#180405"/>
-              </svg>
+              <svg width="24" height="14" viewBox="0 0 24 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20.056 8.02073C20.0738 8.00261 20.07 7.99354 20.0447 7.99354C8.8638 7.99385 12.1814 7.99385 0.99707 7.99354C0.598165 7.99354 0.218007 7.75026 0.0741014 7.37948C-0.13918 6.82823 0.120508 6.22495 0.691445 6.04448C0.795507 6.01167 1.08285 5.99526 1.08285 5.99526C1.08285 5.99526 8.79677 5.99714 20.0358 5.99714C20.0677 5.99714 20.0724 5.98604 20.0499 5.96386C18.6324 4.54729 17.229 3.14323 15.8396 1.75167C15.7127 1.62479 15.6272 1.51026 15.5832 1.40807C15.2086 0.539949 16.0683 -0.278957 16.9266 0.0913558C17.0297 0.136043 17.1943 0.271981 17.4202 0.499169C19.2933 2.38292 21.1603 4.2512 23.0213 6.10401C23.2147 6.2962 23.3358 6.44089 23.3846 6.53807C23.5721 6.91167 23.5135 7.38651 23.2139 7.68604C21.2411 9.65979 19.2474 11.6548 17.2327 13.671C16.7968 14.107 16.1119 14.1112 15.7168 13.6204C15.4008 13.2271 15.4257 12.6524 15.7805 12.2967C17.2061 10.8692 18.6313 9.44386 20.056 8.02073Z" fill="#180405"/></svg>
             </a>
           {% endif %}
         </div>
@@ -258,31 +84,9 @@
     </div>
 
     <div class="customer-also-bought__slider-wrapper">
-      <ul class="customer-also-bought__grid js-slider" role="list">
-        <!-- Products will be dynamically injected here by JavaScript -->
-      </ul>
-
-      <button
-        class="customer-also-bought__slider-arrow customer-also-bought__slider-arrow--prev js-slider-prev is-hidden"
-        aria-label="Previous">
-        <svg
-          transform="scale(-1 1)"
-          width="16"
-          height="12"
-          viewBox="0 0 16 12"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg">
-          <path d="M12.4958 6.87812C12.511 6.86258 12.5078 6.85481 12.4863 6.85481C2.96734 6.85507 10.3707 6.85507 0.848845 6.85481C0.509235 6.85481 0.185587 6.64618 0.0630715 6.32822C-0.118506 5.8555 0.10258 5.33816 0.58865 5.1834C0.677243 5.15526 0.921875 5.1412 0.921875 5.1412C0.921875 5.1412 2.91028 5.1428 12.4787 5.1428C12.5058 5.1428 12.5098 5.13329 12.4907 5.11426C11.2839 3.8995 10.089 2.69546 8.9062 1.50213C8.79818 1.39333 8.72542 1.29511 8.6879 1.20748C8.36905 0.46303 9.10094 -0.239217 9.83165 0.0783415C9.91944 0.116663 10.0595 0.233236 10.2519 0.428059C11.8466 2.04346 13.436 3.64559 15.0204 5.23445C15.185 5.39926 15.2881 5.52334 15.3296 5.60668C15.4893 5.92705 15.4394 6.33425 15.1844 6.59111C13.5048 8.28369 11.8075 9.99448 10.0922 11.7235C9.7211 12.0973 9.13806 12.101 8.80164 11.6801C8.53267 11.3428 8.55382 10.85 8.85591 10.5449C10.0696 9.32078 11.2829 8.09851 12.4958 6.87812Z" fill="currentColor"/>
-        </svg>
-      </button>
-
-      <button
-        class="customer-also-bought__slider-arrow customer-also-bought__slider-arrow--next js-slider-next"
-        aria-label="Next">
-        <svg width="16" height="12" viewBox="0 0 16 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M12.4958 6.87812C12.511 6.86258 12.5078 6.85481 12.4863 6.85481C2.96734 6.85507 10.3707 6.85507 0.848845 6.85481C0.509235 6.85481 0.185587 6.64618 0.0630715 6.32822C-0.118506 5.8555 0.10258 5.33816 0.58865 5.1834C0.677243 5.15526 0.921875 5.1412 0.921875 5.1412C0.921875 5.1412 2.91028 5.1428 12.4787 5.1428C12.5058 5.1428 12.5098 5.13329 12.4907 5.11426C11.2839 3.8995 10.089 2.69546 8.9062 1.50213C8.79818 1.39333 8.72542 1.29511 8.6879 1.20748C8.36905 0.46303 9.10094 -0.239217 9.83165 0.0783415C9.91944 0.116663 10.0595 0.233236 10.2519 0.428059C11.8466 2.04346 13.436 3.64559 15.0204 5.23445C15.185 5.39926 15.2881 5.52334 15.3296 5.60668C15.4893 5.92705 15.4394 6.33425 15.1844 6.59111C13.5048 8.28369 11.8075 9.99448 10.0922 11.7235C9.7211 12.0973 9.13806 12.101 8.80164 11.6801C8.53267 11.3428 8.55382 10.85 8.85591 10.5449C10.0696 9.32078 11.2829 8.09851 12.4958 6.87812Z" fill="currentColor"/>
-        </svg>
-      </button>
+      <ul class="customer-also-bought__grid js-slider" role="list"></ul>
+      <button class="customer-also-bought__slider-arrow customer-also-bought__slider-arrow--prev js-slider-prev is-hidden" aria-label="Previous"><svg transform="scale(-1 1)" width="16" height="12" viewBox="0 0 16 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12.4958 6.87812C12.511 6.86258 12.5078 6.85481 12.4863 6.85481C2.96734 6.85507 10.3707 6.85507 0.848845 6.85481C0.509235 6.85481 0.185587 6.64618 0.0630715 6.32822C-0.118506 5.8555 0.10258 5.33816 0.58865 5.1834C0.677243 5.15526 0.921875 5.1412 0.921875 5.1412C0.921875 5.1412 2.91028 5.1428 12.4787 5.1428C12.5058 5.1428 12.5098 5.13329 12.4907 5.11426C11.2839 3.8995 10.089 2.69546 8.9062 1.50213C8.79818 1.39333 8.72542 1.29511 8.6879 1.20748C8.36905 0.46303 9.10094 -0.239217 9.83165 0.0783415C9.91944 0.116663 10.0595 0.233236 10.2519 0.428059C11.8466 2.04346 13.436 3.64559 15.0204 5.23445C15.185 5.39926 15.2881 5.52334 15.3296 5.60668C15.4893 5.92705 15.4394 6.33425 15.1844 6.59111C13.5048 8.28369 11.8075 9.99448 10.0922 11.7235C9.7211 12.0973 9.13806 12.101 8.80164 11.6801C8.53267 11.3428 8.55382 10.85 8.85591 10.5449C10.0696 9.32078 11.2829 8.09851 12.4958 6.87812Z" fill="currentColor"/></svg></button>
+      <button class="customer-also-bought__slider-arrow customer-also-bought__slider-arrow--next js-slider-next" aria-label="Next"><svg width="16" height="12" viewBox="0 0 16 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12.4958 6.87812C12.511 6.86258 12.5078 6.85481 12.4863 6.85481C2.96734 6.85507 10.3707 6.85507 0.848845 6.85481C0.509235 6.85481 0.185587 6.64618 0.0630715 6.32822C-0.118506 5.8555 0.10258 5.33816 0.58865 5.1834C0.677243 5.15526 0.921875 5.1412 0.921875 5.1412C0.921875 5.1412 2.91028 5.1428 12.4787 5.1428C12.5058 5.1428 12.5098 5.13329 12.4907 5.11426C11.2839 3.8995 10.089 2.69546 8.9062 1.50213C8.79818 1.39333 8.72542 1.29511 8.6879 1.20748C8.36905 0.46303 9.10094 -0.239217 9.83165 0.0783415C9.91944 0.116663 10.0595 0.233236 10.2519 0.428059C11.8466 2.04346 13.436 3.64559 15.0204 5.23445C15.185 5.39926 15.2881 5.52334 15.3296 5.60668C15.4893 5.92705 15.4394 6.33425 15.1844 6.59111C13.5048 8.28369 11.8075 9.99448 10.0922 11.7235C9.7211 12.0973 9.13806 12.101 8.80164 11.6801C8.53267 11.3428 8.55382 10.85 8.85591 10.5449C10.0696 9.32078 11.2829 8.09851 12.4958 6.87812Z" fill="currentColor"/></svg></button>
     </div>
   </div>
 </customer-also-bought-slider>
@@ -292,12 +96,13 @@
     class CustomerAlsoBoughtSlider extends HTMLElement {
       constructor() {
         super();
-        this.container = this.querySelector('.customer-also-bought');
+        this.grid = this.querySelector('.js-slider');
         this.scrollDistance = 0;
       }
 
       connectedCallback() {
         this.fetchRecommendations();
+        this.addSwatchListeners();
       }
 
       fetchRecommendations() {
@@ -314,11 +119,8 @@
           .then(data => {
             if (data.products && data.products.length > 0) {
               this.renderProducts(data.products);
-              this.container.style.display = 'block';
-              // Initialize the slider after products are rendered
+              this.setAttribute('data-products-loaded', 'true');
               this.initSlider();
-            } else {
-              this.style.display = 'none';
             }
           })
           .catch(error => {
@@ -328,42 +130,123 @@
       }
 
       renderProducts(products) {
-        const grid = this.querySelector('.js-slider');
         let productsHtml = '';
-        
         products.forEach(product => {
           const price = new Intl.NumberFormat(Shopify.locale, { style: 'currency', currency: Shopify.currency.active }).format(product.price / 100);
+          let compareAtPriceHtml = '';
+          if (product.compare_at_price && product.compare_at_price > product.price) {
+            const compareAtPrice = new Intl.NumberFormat(Shopify.locale, { style: 'currency', currency: Shopify.currency.active }).format(product.compare_at_price / 100);
+            compareAtPriceHtml = `<s>${compareAtPrice}</s>`;
+          }
+
+          const initialHoverImage = product.images && product.images.length > 1 ? product.images[1] : product.featured_image;
+
+          let swatchesHtml = '';
+          const colorOption = product.options.find(option => ['color', 'colour', 'renk'].includes(option.name.toLowerCase()));
+          
+          if (colorOption && product.variants.length > 1) {
+            let colorSwatches = '';
+            const uniqueColors = {};
+            product.variants.forEach(variant => {
+              const colorValue = variant.options[colorOption.position - 1];
+              if (colorValue && !uniqueColors[colorValue]) {
+                uniqueColors[colorValue] = variant;
+              }
+            });
+
+            Object.values(uniqueColors).slice(0, 5).forEach((variant, index) => {
+              const isActive = index === 0 ? 'product-card__swatch--active' : '';
+              const isOutOfStock = !variant.available ? 'product-card__swatch--out-of-stock' : '';
+              const mainImageUrl = variant.featured_image ? variant.featured_image.src : product.featured_image;
+              
+              let hoverImageUrlForSwatch = mainImageUrl;
+              const mainMediaObject = product.media.find(m => m.src === mainImageUrl);
+
+              if (mainMediaObject) {
+                const mainImagePosition = mainMediaObject.position;
+                const nextMedia = product.media.find(m => m.position === mainImagePosition + 1);
+                if (nextMedia && nextMedia.media_type === 'image') {
+                  hoverImageUrlForSwatch = nextMedia.src;
+                }
+              }
+
+              colorSwatches += `
+                <label 
+                  class="product-card__swatch ${isActive} ${isOutOfStock}"
+                  data-main-image-url="${mainImageUrl}"
+                  data-hover-image-url="${hoverImageUrlForSwatch}"
+                  title="${variant.options[colorOption.position - 1]}">
+                  <span class="swatch" style="background-image: url(${mainImageUrl});"></span>
+                </label>
+              `;
+            });
+            
+            if (colorSwatches) {
+              swatchesHtml = `<div class="product-card__swatches">${colorSwatches}</div>`;
+            }
+          }
+
           productsHtml += `
-            <li class="customer-also-bought__product-card">
-              <a href="${product.url}">
-                <div class="customer-also-bought__product-card-image-wrapper">
-                  <img
-                    class="customer-also-bought__product-card-image"
-                    src="${product.featured_image}"
-                    alt="${product.title.replace(/"/g, '&quot;')}"
-                    loading="lazy"
-                  >
-                </div>
-                <div class="customer-also-bought__product-card-info">
-                  <div class="customer-also-bought__product-card-vendor">${product.vendor}</div>
-                  <div class="customer-also-bought__product-card-title">${product.title}</div>
-                  <div class="customer-also-bought__product-card-price">${price}</div>
-                </div>
-              </a>
+            <li class="customer-also-bought__product-card-item">
+              <product-card class="product-card" data-product-variants-size="${product.variants.length}">
+                <a href="${product.url}" class="layout-panel-flex layout-panel-flex--column product-card__link product-grid__link spacing-style border-style gap-style" style="--product-card-gap: 16px;">
+                  <div class="product-card__gallery">
+                    <img src="${product.featured_image}" alt="${product.title.replace(/"/g, '&quot;')}" loading="lazy" class="product-card__image">
+                    <img src="${initialHoverImage}" alt="" loading="lazy" class="product-card__image product-card__image--hover" aria-hidden="true">
+                  </div>
+                  <div class="product-card__info">
+                    ${product.vendor ? `<div class="product-card__vendor">${product.vendor.toUpperCase()}</div>` : ''}
+                    <h3 class="product-card__title">${product.title}</h3>
+                    <div class="product-card__price text-block paragraph">
+                      <div ref="priceContainer" style="display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;">
+                        ${compareAtPriceHtml}
+                        <span>${price}</span>
+                      </div>
+                    </div>
+                    ${swatchesHtml}
+                  </div>
+                </a>
+              </product-card>
             </li>
           `;
         });
+        this.grid.innerHTML = productsHtml;
+      }
+      
+      addSwatchListeners() {
+        this.grid.addEventListener('click', (event) => {
+          const swatch = event.target.closest('.product-card__swatch');
+          if (!swatch) return;
 
-        grid.innerHTML = productsHtml;
+          event.preventDefault();
+          event.stopPropagation();
+          
+          const mainImageUrl = swatch.dataset.mainImageUrl;
+          const hoverImageUrl = swatch.dataset.hoverImageUrl;
+          
+          const card = swatch.closest('.product-card');
+          const mainImageEl = card.querySelector('.product-card__image:not(.product-card__image--hover)');
+          const hoverImageEl = card.querySelector('.product-card__image--hover');
+
+          if (mainImageEl.src !== mainImageUrl) {
+            mainImageEl.src = mainImageUrl;
+          }
+          if (hoverImageEl.src !== hoverImageUrl) {
+            hoverImageEl.src = hoverImageUrl;
+          }
+
+          const swatchesContainer = swatch.parentElement;
+          swatchesContainer.querySelectorAll('.product-card__swatch').forEach(s => s.classList.remove('product-card__swatch--active'));
+          swatch.classList.add('product-card__swatch--active');
+        });
       }
 
       initSlider() {
         if (this.dataset.initialized) return;
 
         this.slider = this.querySelector('.js-slider');
-        if (!this.slider) return;
-
-        const firstProduct = this.slider.querySelector('.customer-also-bought__product-card');
+        if (!this.slider || !this.slider.firstElementChild) return;
+        const firstProduct = this.slider.querySelector('.customer-also-bought__product-card-item');
         if (firstProduct) {
           const sliderStyles = window.getComputedStyle(this.slider);
           const productGap = parseFloat(sliderStyles.gap) || 0;
@@ -372,29 +255,19 @@
 
         this.prevButton = this.querySelector('.js-slider-prev');
         this.nextButton = this.querySelector('.js-slider-next');
-
         this.prevButton.addEventListener('click', this.onPrevClick.bind(this));
         this.nextButton.addEventListener('click', this.onNextClick.bind(this));
         this.slider.addEventListener('scroll', this.updateButtonVisibility.bind(this));
-
-        new ResizeObserver(() => this.updateButtonVisibility()).observe(this.slider);
-        requestAnimationFrame(() => this.updateButtonVisibility());
-        
+        new ResizeObserver(() => this.initSlider()).observe(this.slider);
+        requestAnimationFrame(() => this.updateButtonVisibility.bind(this));
         this.dataset.initialized = 'true';
       }
       
-      onPrevClick() {
-        this.slider.scrollBy({ left: -this.scrollDistance, behavior: 'smooth' });
-      }
-
-      onNextClick() {
-        this.slider.scrollBy({ left: this.scrollDistance, behavior: 'smooth' });
-      }
-
+      onPrevClick() { this.slider.scrollBy({ left: -this.scrollDistance, behavior: 'smooth' }); }
+      onNextClick() { this.slider.scrollBy({ left: this.scrollDistance, behavior: 'smooth' }); }
       updateButtonVisibility() {
         if (!this.slider || !this.slider.clientWidth) return;
         const maxScroll = this.slider.scrollWidth - this.slider.clientWidth;
-        
         this.prevButton.classList.toggle('is-hidden', this.slider.scrollLeft <= 0);
         this.nextButton.classList.toggle('is-hidden', this.slider.scrollLeft >= maxScroll - 1);
       }

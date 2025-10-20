@@ -45,6 +45,7 @@
   }
 
   .complete-the-look__title {
+    font-family: 'ButlerPro';
     font-style: normal;
     font-weight: 500;
     font-size: 32px;
@@ -86,7 +87,7 @@
     grid-auto-flow: column;
     grid-auto-columns: 250px;
     list-style-type: none;
-    gap: 20px;
+    gap: 16px;
     overflow-x: auto;
     scroll-behavior: smooth;
     -ms-overflow-style: none;
@@ -94,6 +95,7 @@
     padding-bottom: 20px;
     padding-left: 0;
     padding-right: var(--page-padding);
+    margin: 0;
   }
 
 
@@ -145,69 +147,6 @@
     display: none;
   }
 
-  .complete-the-look__product-card a {
-    text-decoration: none;
-    color: inherit;
-    display: block;
-    width: 100%;
-    cursor: pointer;
-  }
-
-  .complete-the-look__product-card-info{
-    width: 100%;
-    height: auto;
-  }
-
-  .complete-the-look__product-card-image-wrapper {
-    background-color: #f5f5f5;
-    width: 100%;
-    margin-bottom: 15px;
-    aspect-ratio: 250 / 333;
-    overflow: hidden;
-    position: relative;
-    transition: transform 0.3s ease;
-  }
-
-  .complete-the-look__product-card a:hover .complete-the-look__product-card-image-wrapper {
-    transform: scale(1.05);
-  }
-
-  .complete-the-look__product-card-image {
-    width: 100%;
-    height: 100%;
-    display: block;
-    object-fit: cover;
-    transition: opacity 0.3s ease;
-  }
-
-  .complete-the-look__product-card-image--secondary {
-    position: absolute;
-    top: 0;
-    left: 0;
-    opacity: 0;
-  }
-
-  .complete-the-look__product-card a:hover .complete-the-look__product-card-image--secondary {
-    opacity: 1;
-  }
-
-  .complete-the-look__product-card-vendor {
-    font-size: 14px;
-    font-weight: bold;
-    text-align: center;
-  }
-
-  .complete-the-look__product-card-title {
-    font-size: 14px;
-    text-align: center;
-  }
-
-  .complete-the-look__product-card-price {
-    font-size: 14px;
-    font-weight: 400;
-    text-align: center;
-  }
-
   @media (max-width: 768px) {
      #CompleteTheLook-{{ section.id }} .page-width {
         padding: 0 15px;
@@ -221,7 +160,7 @@
     }
 
     .complete-the-look__title {
-      font-size: 1.8rem;
+      font-size: 22px;
     }
 
      .complete-the-look__link {
@@ -284,37 +223,7 @@
             {%- assign product_item = all_products[handle] -%}
             {%- if product_item and product_item != empty -%}
               <li class="complete-the-look__product-card">
-                <a href="{{ product_item.url }}">
-                  <div class="complete-the-look__product-card-image-wrapper">
-                    {%- if product_item.featured_image -%}
-                      <img
-                        class="complete-the-look__product-card-image complete-the-look__product-card-image--primary"
-                        src="{{ product_item.featured_image | image_url: width: 400 }}"
-                        alt="{{ product_item.featured_image.alt | escape }}"
-                        width="400"
-                        height="{{ 400 | divided_by: product_item.featured_image.aspect_ratio | round }}"
-                        loading="lazy"
-                      >
-                    {%- else -%}
-                      {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
-                    {%- endif -%}
-                    {%- if product_item.images[1] != blank -%}
-                      <img
-                        class="complete-the-look__product-card-image complete-the-look__product-card-image--secondary"
-                        src="{{ product_item.images[1] | image_url: width: 400 }}"
-                        alt="{{ product_item.images[1].alt | escape }}"
-                        width="400"
-                        height="{{ 400 | divided_by: product_item.images[1].aspect_ratio | round }}"
-                        loading="lazy"
-                      >
-                    {%- endif -%}
-                  </div>
-                  <div class="complete-the-look__product-card-info">
-                    <div class="complete-the-look__product-card-vendor">{{ product_item.vendor }}</div>
-                    <div class="complete-the-look__product-card-title">{{ product_item.title }}</div>
-                    <div class="complete-the-look__product-card-price">{{ product_item.price | money }}</div>
-                  </div>
-                </a>
+                {%- render 'product-card', product: product_item -%}
               </li>
             {%- endif -%}
           {%- endfor -%}

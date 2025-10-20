@@ -2249,10 +2249,17 @@ deferred-media[class] :is(.deferred-media__poster-button img, .deferred-media__p
 
 .spacing-style,
 .inherit-spacing {
-  padding-block: calc(var(--padding-block-start) + var(--section-top-offset, 0px)) var(--padding-block-end);
+  padding-block: calc(var(--mobile-padding-block-start, var(--padding-block-start)) + var(--section-top-offset, 0px)) var(--mobile-padding-block-end, var(--padding-block-end));
   padding-inline: var(--padding-inline-start) var(--padding-inline-end);
   margin-block: var(--margin-block-start) var(--margin-block-end);
   margin-inline: var(--margin-inline-start) var(--margin-inline-end);
+}
+
+@media screen and (width >= 750px) {
+  .spacing-style,
+  .inherit-spacing {
+    padding-block: calc(var(--padding-block-start) + var(--section-top-offset, 0px)) var(--padding-block-end);
+  }
 }
 
 /* Size style */

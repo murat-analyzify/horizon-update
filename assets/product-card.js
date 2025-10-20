@@ -377,9 +377,10 @@ class ProductCard extends Component {
     }
     
     const swatchContainer = this.querySelector('.product-card__swatches');
-    let mainImage = /** @type {HTMLImageElement | null} */ (this.querySelector('.product-card__image'));
+    let mainImage = /** @type {HTMLImageElement | null} */ (this.querySelector('.product-card__image:not(.product-card__image--hover)'));
+    const hoverImage = /** @type {HTMLImageElement | null} */ (this.querySelector('.product-card__image--hover'));
     
-    // Try alternative selectors if first one doesn't work
+    // Try alternative selectors if first one doesn't work for mainImage
     if (!mainImage) {
       mainImage = /** @type {HTMLImageElement | null} */ (this.querySelector('img'));
     }
@@ -404,11 +405,25 @@ class ProductCard extends Component {
     
     // Get image URL and color from swatch data
     const newImageUrl = selectedSwatch.dataset.imageUrl;
+    const newHoverImageUrl = selectedSwatch.dataset.hoverImageUrl;
     const colorName = selectedSwatch.dataset.color;
     
     // Update main image with smooth transition
     if (newImageUrl) {
       this.#updateImageSmooth(mainImage, newImageUrl, colorName || '');
+    }
+
+    if (hoverImage && newHoverImageUrl) {
+      if (hoverImage.src !== newHoverImageUrl) {
+        hoverImage.src = newHoverImageUrl;
+        if (hoverImage.srcset) {
+          hoverImage.srcset = '';
+        }
+        if (colorName) {
+          const baseAlt = hoverImage.alt.split(' - ')[0];
+          hoverImage.alt = `${baseAlt} - ${colorName}`;
+        }
+      }
     }
 
     // Update color display in product info if exists

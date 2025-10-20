@@ -118,59 +118,17 @@
     display: none;
   }
 
-  .product-highlights__product-card a {
-    text-decoration: none;
-    color: inherit;
-    display: block;
-    width: 100%;
-    cursor: pointer;
-  }
+  @media (min-width: 769px) {
+    .product-highlights__link:hover {
+      text-decoration: none;
+      color: {{ link_hover_color }}!important;
+    }
 
-  .product-highlights__product-card-info{
-    width: 100%;
-    height: auto;
-  }
-
-  .product-highlights__product-card-image-wrapper {
-    background-color: #f5f5f5;
-    width: 100%;
-    margin-bottom: 15px;
-    aspect-ratio: 250 / 333;
-    overflow: hidden;
-    position: relative;
-    transition: transform 0.3s ease;
-  }
-
-  .product-highlights__product-card-image {
-    width: 100%;
-    height: 100%;
-    display: block;
-    object-fit: cover;
-    transition: opacity 0.3s ease;
-  }
-
-  .product-highlights__product-card-image--secondary {
-    position: absolute;
-    top: 0;
-    left: 0;
-    opacity: 0;
-  }
-
-  .product-highlights__product-card-vendor {
-    font-size: 14px;
-    font-weight: bold;
-    text-align: center;
-  }
-
-  .product-highlights__product-card-title {
-    font-size: 14px;
-    text-align: center;
-  }
-
-  .product-highlights__product-card-price {
-    font-size: 14px;
-    font-weight: 400;
-    text-align: center;
+    .product-highlights__slider-arrow:hover {
+      opacity: 1;
+      background-color: #e8e6e6;
+      transform: scale(1.15);
+    }
   }
   @media (min-width: 769px) {
     .product-highlights__link:hover {
@@ -265,47 +223,12 @@
       <ul class="product-highlights__grid js-slider" role="list">
         {% for product in products %}
           <li class="product-highlights__product-card">
-            <a href="{{ product.url }}">
-              <div class="product-highlights__product-card-image-wrapper">
-                {%- if product.featured_image -%}
-                  <img
-                    class="product-highlights__product-card-image product-highlights__product-card-image--primary"
-                    src="{{ product.featured_image | image_url: width: 400 }}"
-                    alt="{{ product.featured_image.alt | escape }}"
-                    width="400"
-                    height="{{ 400 | divided_by: product.featured_image.aspect_ratio | round }}"
-                    loading="lazy"
-                  >
-                {%- endif -%}
-                {%- if product.images[1] != blank -%}
-                  <img
-                    class="product-highlights__product-card-image product-highlights__product-card-image--secondary"
-                    src="{{ product.images[1] | image_url: width: 400 }}"
-                    alt="{{ product.images[1].alt | escape }}"
-                    width="400"
-                    height="{{ 400 | divided_by: product.images[1].aspect_ratio | round }}"
-                    loading="lazy"
-                  >
-                {%- endif -%}
-              </div>
-              <div class="product-highlights__product-card-info">
-                <div class="product-highlights__product-card-vendor">{{ product.vendor }}</div>
-                <div class="product-highlights__product-card-title">{{ product.title }}</div>
-                <div class="product-highlights__product-card-price">{{ product.price | money }}</div>
-              </div>
-            </a>
+            {% render 'product-card', product: product %}
           </li>
         {% else %}
           {% for i in (1..5) %}
             <li class="product-highlights__product-card">
-              <div class="product-highlights__product-card-image-wrapper">
-                {{ 'product-' | append: i | placeholder_svg_tag: 'placeholder-svg' }}
-              </div>
-              <div class="product-highlights__product-card-info">
-                <div class="product-highlights__product-card-vendor">Brand</div>
-                <div class="product-highlights__product-card-title">Product Title</div>
-                <div class="product-highlights__product-card-price">$99.00</div>
-              </div>
+              {% render 'product-card' %}
             </li>
           {% endfor %}
         {% endfor %}

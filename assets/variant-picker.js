@@ -22,27 +22,47 @@ export default class VariantPicker extends Component {
   /** @type {number} */
   #MAX_CACHE_SIZE = 50;
 
+  /** @type {boolean} */
+  #listenersAttached = false;
+
+  /** @type {((event: Event) => void) | null} */
+  #boundHoverHandler = null;
+
+  /** @type {((event: Event) => void) | null} */
+  #boundLeaveHandler = null;
+
   connectedCallback() {
     super.connectedCallback();
 
     this.addEventListener('change', this.variantChanged.bind(this));
     this.setupVariantHoverListeners();
     
-    // Auto-prefetch all color variants after page load
+    // Cache current page and prefetch available color variants for current size
     if ('requestIdleCallback' in window) {
       requestIdleCallback(() => {
-        this.#prefetchAllColorVariants();
+        this.#cacheCurrentPage();
+        this.#prefetchAvailableColorVariants();
       }, { timeout: 100 });
     } else {
       // Safari fallback
       setTimeout(() => {
-        this.#prefetchAllColorVariants();
+        this.#cacheCurrentPage();
+        this.#prefetchAvailableColorVariants();
       }, 100);
     }
   }
 
   disconnectedCallback() {
     super.disconnectedCallback();
+    
+    // Remove event listeners to prevent memory leaks
+    if (this.#listenersAttached && this.#boundHoverHandler && this.#boundLeaveHandler) {
+      this.removeEventListener('mouseenter', this.#boundHoverHandler, true);
+      this.removeEventListener('mouseleave', this.#boundLeaveHandler, true);
+      this.#listenersAttached = false;
+      this.#boundHoverHandler = null;
+      this.#boundLeaveHandler = null;
+    }
     
     // Clear cache to prevent memory leaks
     this.#htmlCache.clear();
@@ -71,8 +91,8 @@ export default class VariantPicker extends Component {
     const mainElement = document.querySelector('main');
     if (!mainElement) return;
     
-    // Create minimal HTML structure with just the main content
-    const currentHtml = `<!DOCTYPE html><html><head><title>cached</title></head><body>${mainElement.outerHTML}</body></html>`;
+    // Store only the main element without wrapper (DOMParser will auto-wrap)
+    const currentHtml = mainElement.outerHTML;
     
     // Check cache size before adding
     if (this.#htmlCache.size >= this.#MAX_CACHE_SIZE) {
@@ -85,23 +105,77 @@ export default class VariantPicker extends Component {
   }
 
   /**
-   * Automatically prefetches all color variants on page load
+   * Prefetches color variants after a size change
    */
-  #prefetchAllColorVariants() {    
-    // First, cache the current page HTML
-    this.#cacheCurrentPage();
-    
-    // Then prefetch all other color variants
-    const allInputs = this.querySelectorAll('input[type="radio"][data-option-value-id]');
-    
-    allInputs.forEach(option => {
-      if (!(option instanceof HTMLInputElement)) return;
-      if (option.checked) return; // Skip currently selected
-      if (!this.#isColorOption(option)) return;
-      
-      this.#prefetchSingleVariant(option);
-    });
+  #prefetchAfterSizeChange() {
+    // Use requestIdleCallback to avoid blocking UI updates
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(() => {
+        this.#cacheCurrentPage();
+        this.#prefetchAvailableColorVariants();
+      }, { timeout: 50 });
+    } else {
+      // Safari fallback
+      setTimeout(() => {
+        this.#cacheCurrentPage();
+        this.#prefetchAvailableColorVariants();
+      }, 50);
+    }
+  }
 
+  /**
+   * Prefetches only available color variants for current size
+   */
+  #prefetchAvailableColorVariants() {
+    const allInputs = this.querySelectorAll('input[type="radio"][data-option-value-id]');
+    /** @type {{name: string, id: string | undefined, fieldset: string} | null} */
+    let currentlySelected = null;
+    
+    allInputs.forEach((option, index) => {
+      if (!(option instanceof HTMLInputElement)) return;
+      
+      const fieldset = option.closest('fieldset.variant-option');
+      const fieldsetName = fieldset?.querySelector('.variant-option__name')?.textContent?.trim() || 'Unknown';
+      const isColor = this.#isColorOption(option);
+      
+      // Track currently selected color
+      if (option.checked && isColor) {
+        currentlySelected = {
+          name: option.value,
+          id: option.dataset.optionValueId,
+          fieldset: fieldsetName
+        };
+      }
+      
+      if (option.checked) return; // Skip currently selected
+      
+      if (!isColor) return;
+      
+      // Check if the color is visible on page (not hidden by Liquid)
+      const label = option.closest('label');
+      const isHidden = label && (
+        label.classList.contains('variant-option__button-label--hidden') ||
+        label.style.display === 'none'
+      );
+      
+      if (isHidden) {
+        // Don't prefetch hidden colors (no stock across all sizes OR no image)
+        return;
+      }
+      
+      // Check if this color is the same as currently selected color
+      const isSameColorAsSelected = currentlySelected && option.value === currentlySelected.name;
+      
+      if (isSameColorAsSelected) {
+        return; // Skip prefetch - same color image already on page
+      }
+      
+      // Prefetch regardless of availability (as long as it's visible on page)
+      const url = this.#buildHoverUrl(option);
+      if (url && !this.#htmlCache.has(url)) {
+        this.#prefetchSingleVariant(option);
+      }
+    });
   }
 
   /**
@@ -142,8 +216,8 @@ export default class VariantPicker extends Component {
         return;
       }
       
-      // Create minimal HTML structure with just the main content
-      const minimalHtml = `<!DOCTYPE html><html><head><title>cached</title></head><body>${mainElement.outerHTML}</body></html>`;
+      // Store only the main element without wrapper (DOMParser will auto-wrap)
+      const minimalHtml = mainElement.outerHTML;
       
       // Implement LRU: remove oldest entry if cache is full
       if (this.#htmlCache.size >= this.#MAX_CACHE_SIZE) {
@@ -227,9 +301,21 @@ export default class VariantPicker extends Component {
    * Sets up event delegation listeners for variant hover interactions
    */
   setupVariantHoverListeners() {
+    // Prevent duplicate listeners
+    if (this.#listenersAttached) return;
+
+    // Store bound handlers so they can be removed if needed
+    const hoverHandler = this.handleVariantHover.bind(this);
+    const leaveHandler = this.handleVariantLeave.bind(this);
+    
+    this.#boundHoverHandler = hoverHandler;
+    this.#boundLeaveHandler = leaveHandler;
+
     // Use event delegation for better performance
-    this.addEventListener('mouseenter', this.handleVariantHover.bind(this), true);
-    this.addEventListener('mouseleave', this.handleVariantLeave.bind(this), true);
+    this.addEventListener('mouseenter', hoverHandler, true);
+    this.addEventListener('mouseleave', leaveHandler, true);
+
+    this.#listenersAttached = true;
   }
   
   /**
@@ -389,15 +475,15 @@ export default class VariantPicker extends Component {
     // Check if we can use cached HTML for color changes
     const requestUrl = this.buildRequestUrl(event.target);
     const cachedHtmlText = this.#htmlCache.get(requestUrl);
+    const isColorChange = this.#isColorOptionChange(event.target);
     
-    
-    if (cachedHtmlText && isOnProductPage && this.#isColorOptionChange(event.target)) {
+    if (cachedHtmlText && isOnProductPage && isColorChange) {
       
       // Parse cached HTML text into a fresh Document
       const cachedHtml = new DOMParser().parseFromString(cachedHtmlText, 'text/html');
       
       // Use cached HTML instead of fetching
-      this.#updateWithCachedHtml(cachedHtml, loadsNewProduct);
+      this.#updateWithCachedHtml(cachedHtml, loadsNewProduct, isColorChange);
       
       // Update URL
       const url = new URL(window.location.href);
@@ -415,7 +501,7 @@ export default class VariantPicker extends Component {
     }
 
     // Otherwise fetch as normal
-    this.fetchUpdatedSection(requestUrl, loadsNewProduct);
+    this.fetchUpdatedSection(requestUrl, loadsNewProduct, isColorChange);
 
     const url = new URL(window.location.href);
 
@@ -441,8 +527,9 @@ export default class VariantPicker extends Component {
    * Updates the page with cached HTML
    * @param {Document} cachedHtml - The cached HTML document
    * @param {boolean} shouldMorphMain - Whether to morph the entire main content
+   * @param {boolean} isColorChange - Whether this is a color option change
    */
-  #updateWithCachedHtml(cachedHtml, shouldMorphMain = false) {
+  #updateWithCachedHtml(cachedHtml, shouldMorphMain = false, isColorChange = false) {
     // Defer is only useful for the initial rendering of the page. Remove it here.
     cachedHtml.querySelector('overflow-list[defer]')?.removeAttribute('defer');
 
@@ -464,6 +551,11 @@ export default class VariantPicker extends Component {
           })
         );
       }
+    }
+
+    // Prefetch after size changes (not color changes - those use cache)
+    if (!isColorChange) {
+      this.#prefetchAfterSizeChange();
     }
   }
 
@@ -536,8 +628,9 @@ export default class VariantPicker extends Component {
    * Fetches the updated section.
    * @param {string} requestUrl - The request URL.
    * @param {boolean} shouldMorphMain - If the entire main content should be morphed. By default, only the variant picker is morphed.
+   * @param {boolean} isColorChange - Whether this is a color option change
    */
-  fetchUpdatedSection(requestUrl, shouldMorphMain = false) {
+  fetchUpdatedSection(requestUrl, shouldMorphMain = false, isColorChange = false) {
     // We use this to abort the previous fetch request if it's still pending.
     this.#abortController?.abort();
     this.#abortController = new AbortController();
@@ -568,6 +661,11 @@ export default class VariantPicker extends Component {
               })
             );
           }
+        }
+
+        // Prefetch after size changes (not color changes - those use cache)
+        if (!isColorChange) {
+          this.#prefetchAfterSizeChange();
         }
       })
       .catch((error) => {
@@ -611,9 +709,6 @@ export default class VariantPicker extends Component {
     }
 
     morph(this, newVariantPickerSource);
-    
-    // Re-setup hover listeners after morphing
-    this.setupVariantHoverListeners();
 
     return newProduct;
   }

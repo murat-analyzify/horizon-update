@@ -31,6 +31,39 @@
   font-display: swap;
 }
 
+/* ZalandoSansSemiExpanded Font Definitions */
+@font-face {
+  font-family: 'ZalandoSansSemiExpanded';
+  src: url('ZalandoSansSemiExpanded-Light.woff2') format('woff2');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'ZalandoSansSemiExpanded';
+  src: url('ZalandoSansSemiExpanded-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'ZalandoSansSemiExpanded';
+  src: url('ZalandoSansSemiExpanded-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'ZalandoSansSemiExpanded';
+  src: url('ZalandoSansSemiExpanded-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* ButlerPro Font Definitions */
 @font-face {
   font-family: 'ButlerPro';
@@ -1575,7 +1608,6 @@ media-gallery:not(.filtered) .product-media-container:not(:first-child) {
 :not(.dialog-zoomed-gallery) > .product-media-container {
   display: flex;
   aspect-ratio: var(--gallery-aspect-ratio, var(--media-preview-ratio));
-  max-height: 550px;
   justify-self: center;
 
   /* Relative position needed for video and 3d models */

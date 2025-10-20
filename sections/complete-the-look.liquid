@@ -9,6 +9,8 @@
 
   assign products_per_row_mobile = section.settings.products_per_row_mobile
   assign mobile_grid_item_width = 100 | divided_by: products_per_row_mobile
+  
+  assign show_variant_picker = section.settings.show_variant_picker
 
   comment
     'GET PRODUCTS FROM METAFIELD AND LIMIT TO 10'
@@ -223,7 +225,7 @@
             {%- assign product_item = all_products[handle] -%}
             {%- if product_item and product_item != empty -%}
               <li class="complete-the-look__product-card">
-                {%- render 'product-card', product: product_item -%}
+                {%- render 'product-card', product: product_item, show_variants: show_variant_picker -%}
               </li>
             {%- endif -%}
           {%- endfor -%}
@@ -400,6 +402,12 @@
     {
       "type": "header",
       "content": "Layout Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_variant_picker",
+      "label": "Show / Hide Variant Picker",
+      "default": true
     },
     {
       "type": "radio",

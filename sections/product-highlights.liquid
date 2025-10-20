@@ -14,6 +14,7 @@
 
   assign products_per_row_mobile = section.settings.products_per_row_mobile
   assign mobile_grid_item_width = 100 | divided_by: products_per_row_mobile
+  assign show_variant_picker = section.settings.show_variant_picker
 -%}
 
 <style>
@@ -223,12 +224,12 @@
       <ul class="product-highlights__grid js-slider" role="list">
         {% for product in products %}
           <li class="product-highlights__product-card">
-            {% render 'product-card', product: product %}
+            {% render 'product-card', product: product, show_variants: show_variant_picker %}
           </li>
         {% else %}
           {% for i in (1..5) %}
             <li class="product-highlights__product-card">
-              {% render 'product-card' %}
+              {% render 'product-card', show_variants: show_variant_picker %}
             </li>
           {% endfor %}
         {% endfor %}
@@ -268,44 +269,70 @@
       constructor() {
         super();
         this.scrollDistance = 0;
+        this.slider = null;
+        this.prevButton = null;
+        this.nextButton = null;
       }
 
       connectedCallback() {
-        setTimeout(() => {
-          this.init();
-        }, 0);
+        const observer = new IntersectionObserver((entries, observer) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              this.init();
+              observer.unobserve(this);
+            }
+          });
+        }, { threshold: 0.1 });
+
+        observer.observe(this);
       }
 
       init() {
+        if (this.dataset.initialized === 'true') {
+          return;
+        }
+
         this.slider = this.querySelector('.js-slider');
+        
         if (!this.slider) {
-          console.error('Product Highlights Slider (Init): .js-Slider element not found.', this);
           return;
-        }
-
-        if (this.dataset.initialized) {
-          return;
-        }
-
-        const firstProduct = this.slider.querySelector('.product-highlights__product-card');
-        if (firstProduct) {
-          const sliderStyles = window.getComputedStyle(this.slider);
-          const productGap = parseFloat(sliderStyles.gap) || 0;
-          this.scrollDistance = firstProduct.offsetWidth + productGap;
         }
 
         this.prevButton = this.querySelector('.js-slider-prev');
         this.nextButton = this.querySelector('.js-slider-next');
 
+        if (!this.prevButton || !this.nextButton) {
+          return;
+        }
+
         this.prevButton.addEventListener('click', this.onPrevClick.bind(this));
         this.nextButton.addEventListener('click', this.onNextClick.bind(this));
         this.slider.addEventListener('scroll', this.updateButtonVisibility.bind(this));
-
-        new ResizeObserver(() => this.updateButtonVisibility()).observe(this.slider);
-
-        requestAnimationFrame(() => this.updateButtonVisibility());
+        
+        new ResizeObserver(() => {
+          this.calculateScrollDistance();
+          this.updateButtonVisibility();
+        }).observe(this.slider);
+        
+        this.calculateScrollDistance();
+        this.updateButtonVisibility();
 
         this.dataset.initialized = 'true';
+      }
+      
+      calculateScrollDistance() {
+        const firstProduct = this.slider.querySelector('.product-highlights__product-card');
+        if (!firstProduct) {
+          return;
+        }
+
+        const sliderStyles = window.getComputedStyle(this.slider);
+        const productGap = parseFloat(sliderStyles.gap) || 0;
+        const newScrollDistance = firstProduct.offsetWidth + productGap;
+
+        if (newScrollDistance > 0) {
+           this.scrollDistance = newScrollDistance;
+        }
       }
 
       onPrevClick() {
@@ -318,6 +345,14 @@
 
       updateButtonVisibility() {
         if (!this.slider || !this.slider.clientWidth) return;
+
+        const isScrollable = this.slider.scrollWidth > this.slider.clientWidth;
+        
+        if (!isScrollable) {
+          this.prevButton.classList.add('is-hidden');
+          this.nextButton.classList.add('is-hidden');
+          return;
+        }
 
         const maxScroll = this.slider.scrollWidth - this.slider.clientWidth;
         
@@ -374,6 +409,12 @@
       "type": "url",
       "id": "link_url",
       "label": "Link URL"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_variant_picker",
+      "label": "Show / Hide Variant Picker",
+      "default": true
     },
     {
       "type": "header",

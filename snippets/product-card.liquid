@@ -6,6 +6,7 @@
   @param {object} product - The product object
   @param {object} children - The children of the product card
   @param {number} [product_card_gap] - The gap between the product card children (overrides block settings)
+  @param {boolean} [show_variants] - Whether to show the variant picker
 {% enddoc %}
 
 {% stylesheet %}
@@ -371,8 +372,14 @@
           {% endif %}
         </div>
 
+        {%- liquid
+          assign should_show_variants = false
+          if product.variants.size > 1 and show_variants != false
+            assign should_show_variants = true
+          endif
+        -%}
 
-        {% if product.variants.size > 1 %}
+        {% if should_show_variants %}
           {% assign color_option = null %}
           {% for option in product.options_with_values %}
             {% assign option_name_lower = option.name | downcase %}

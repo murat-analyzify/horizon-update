@@ -10,6 +10,8 @@
 
   assign products_per_row_mobile = section.settings.products_per_row_mobile
   assign mobile_grid_item_width = 100 | divided_by: products_per_row_mobile
+  
+  assign show_variant_picker = section.settings.show_variant_picker
 -%}
 
 <style>
@@ -65,7 +67,8 @@
   id="CustomerAlsoBought-{{ section.id }}"
   style="background-color: {{ bg_color }};"
   data-section-id="{{ section.id }}"
-  data-product-id="{{ product.id }}">
+  data-product-id="{{ product.id }}"
+  data-show-variants="{{ show_variant_picker }}">
   <div class="customer-also-bought-container">
     <div class="page-width">
       {% if section_title != blank or link_text != blank %}
@@ -131,6 +134,8 @@
 
       renderProducts(products) {
         let productsHtml = '';
+        const showVariants = this.dataset.showVariants === 'true';
+
         products.forEach(product => {
           const price = new Intl.NumberFormat(Shopify.locale, { style: 'currency', currency: Shopify.currency.active }).format(product.price / 100);
           let compareAtPriceHtml = '';
@@ -203,7 +208,7 @@
                         <span>${price}</span>
                       </div>
                     </div>
-                    ${swatchesHtml}
+                    ${showVariants ? swatchesHtml : ''}
                   </div>
                 </a>
               </product-card>
@@ -319,6 +324,12 @@
         "type": "url",
         "id": "link_url",
         "label": "Link URL"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_variant_picker",
+        "label": "Show / Hide Variant Picker",
+        "default": true
       },
       {
         "type": "range",

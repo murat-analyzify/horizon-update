@@ -48,6 +48,7 @@
   id="RecentlyViewed-{{ section.id }}"
   data-max-products="{{ max_products }}"
   data-search-url="{{ routes.search_url }}"
+  data-show-variants="{{ section.settings.show_variant_picker }}"
 >
   <div class="recently-viewed" style="background-color: {{ bg_color }}; display: none;">
     <div class="page-width">
@@ -77,6 +78,7 @@
         this.grid = this.querySelector('.js-slider');
         this.maxProducts = parseInt(this.dataset.maxProducts, 10);
         this.searchUrl = this.dataset.searchUrl;
+        this.showVariants = this.dataset.showVariants === 'true';
         this.storageKey = 'viewedProducts';
       }
 
@@ -102,12 +104,7 @@
           .then(response => response.text())
           .then(html => {
             const tempDoc = new DOMParser().parseFromString(html, 'text/html');
-
-            const GOLDEN_SELECTOR = '.product-card';
-            
-            const productNodes = tempDoc.querySelectorAll(GOLDEN_SELECTOR);
-
-            console.log(`[Recently Viewed] Attempting to find products with selector: "${GOLDEN_SELECTOR}". Found: ${productNodes.length} nodes.`);
+            const productNodes = tempDoc.querySelectorAll('.product-card');
 
             if (productNodes && productNodes.length > 0) {
               this.renderProducts(Array.from(productNodes), queryIds);
@@ -134,6 +131,11 @@
           const listItem = document.createElement('li');
           listItem.appendChild(node.cloneNode(true));
           this.grid.appendChild(listItem);
+        });
+        
+        const displayStyle = this.showVariants ? 'flex' : 'none';
+        this.grid.querySelectorAll('.product-card__swatches').forEach(swatches => {
+          swatches.style.display = displayStyle;
         });
 
         this.container.style.display = 'block';
@@ -194,6 +196,12 @@
       { "type": "range", "id": "page_padding_bottom", "label": "Page Padding Bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 50 },
       { "type": "color", "id": "background_color", "label": "Background Color", "default": "#FFFFFF" },
       { "type": "header", "content": "Layout Settings" },
+      {
+        "type": "checkbox",
+        "id": "show_variant_picker",
+        "label": "Show / Hide Variant Picker",
+        "default": true
+      },
       { "type": "radio", "id": "products_per_row_mobile", "label": "Products per row (mobile)", "options": [ { "value": "1", "label": "One" }, { "value": "2", "label": "Two" } ], "default": "2" }
     ],
     "presets": [ { "name": "Recently Viewed Products" } ]

@@ -489,7 +489,7 @@
         "color_scheme": "",
         "padding-block-start": 20,
         "padding-block-end": 32,
-        "mobile-padding-block-start": 20,
+        "mobile-padding-block-start": 0,
         "mobile-padding-block-end": 32
       }
     },
@@ -504,6 +504,7 @@
         "page_padding_top": 50,
         "page_padding_bottom": 50,
         "background_color": "#ffffff",
+        "show_variant_picker": true,
         "products_per_row_mobile": "2"
       }
     },
@@ -561,6 +562,7 @@
         "max_products": 8,
         "link_text": "",
         "link_url": "",
+        "show_variant_picker": true,
         "page_padding": 40,
         "page_padding_top": 20,
         "page_padding_bottom": 20,
@@ -580,6 +582,7 @@
         "page_padding_top": 20,
         "page_padding_bottom": 20,
         "background_color": "#ffffff",
+        "show_variant_picker": true,
         "products_per_row_mobile": "2"
       }
     }

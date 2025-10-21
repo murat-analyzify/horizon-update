@@ -39,6 +39,7 @@
     spacing-style
     size-style
     {% if settings.inherit_color_scheme == false %} color-{{ settings.color_scheme }}{% endif %}
+    {% if settings.custom_class != blank %}{{ settings.custom_class }}{% endif %}
     {{ class }}
   "
   style="

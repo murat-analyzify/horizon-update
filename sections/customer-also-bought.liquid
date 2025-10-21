@@ -7,6 +7,7 @@
   assign page_padding = section.settings.page_padding | default: 80 | append: 'px'
   assign page_padding_top = section.settings.page_padding_top | default: 50 | append: 'px'
   assign page_padding_bottom = section.settings.page_padding_bottom | default: 50 | append: 'px'
+  assign page_padding_left = section.settings.page_padding_left | default: 40 | append: 'px'
 
   assign products_per_row_mobile = section.settings.products_per_row_mobile
   assign mobile_grid_item_width = 100 | divided_by: products_per_row_mobile
@@ -51,12 +52,12 @@
   }
 
   @media (max-width: 768px) {
-    #CustomerAlsoBought-{{ section.id }} .page-width { padding: 0 15px; }
-    .customer-also-bought__header { flex-direction: column; align-items: flex-start; margin-bottom: 20px; gap: 4px; }
+    #CustomerAlsoBought-{{ section.id }} .page-width { padding: 0 {{ page_padding_left }} }
+    .customer-also-bought__header { flex-direction: column; align-items: flex-start; margin-bottom: {{ page_padding_left }}; gap: 4px; }
     .customer-also-bought__title { font-size: 22px; }
     .customer-also-bought__link { font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
     .customer-also-bought__link svg { display: none; }
-    .customer-also-bought__slider-wrapper { margin: 0; }
+    .customer-also-bought__slider-wrapper { margin: 0 0 0 {{ page_padding_left }}; }
     .customer-also-bought__grid { grid-auto-columns: calc(var(--mobile-grid-item-width) - 15px + (15px / var(--products-per-row-mobile))); scroll-snap-type: x mandatory; gap: 15px; padding-left: 15px; padding-right: 15px; }
     .customer-also-bought__product-card-item { scroll-snap-align: start; width: 100%; }
     .customer-also-bought__slider-arrow { display: none; }
@@ -105,7 +106,6 @@
 
       connectedCallback() {
         this.fetchRecommendations();
-        this.addSwatchListeners();
       }
 
       fetchRecommendations() {
@@ -141,7 +141,7 @@
           let compareAtPriceHtml = '';
           if (product.compare_at_price && product.compare_at_price > product.price) {
             const compareAtPrice = new Intl.NumberFormat(Shopify.locale, { style: 'currency', currency: Shopify.currency.active }).format(product.compare_at_price / 100);
-            compareAtPriceHtml = `<s>${compareAtPrice}</s>`;
+            compareAtPriceHtml = `<s class="compare-at-price">${compareAtPrice}</s>`;
           }
 
           const initialHoverImage = product.images && product.images.length > 1 ? product.images[1] : product.featured_image;
@@ -165,23 +165,34 @@
               const mainImageUrl = variant.featured_image ? variant.featured_image.src : product.featured_image;
               
               let hoverImageUrlForSwatch = mainImageUrl;
-              const mainMediaObject = product.media.find(m => m.src === mainImageUrl);
-
+              const mainMediaObject = product.media.find(m => m.id === variant.featured_media?.id);
               if (mainMediaObject) {
-                const mainImagePosition = mainMediaObject.position;
-                const nextMedia = product.media.find(m => m.position === mainImagePosition + 1);
-                if (nextMedia && nextMedia.media_type === 'image') {
-                  hoverImageUrlForSwatch = nextMedia.src;
-                }
+                  const mainImagePosition = mainMediaObject.position;
+                  const nextMedia = product.media.find(m => m.position === mainImagePosition + 1 && m.media_type === 'image');
+                  if (nextMedia) {
+                      hoverImageUrlForSwatch = nextMedia.src;
+                  }
               }
+
+              const variantPrice = new Intl.NumberFormat(Shopify.locale, { style: 'currency', currency: Shopify.currency.active }).format(variant.price / 100);
+              const variantCompareAtPrice = variant.compare_at_price ? new Intl.NumberFormat(Shopify.locale, { style: 'currency', currency: Shopify.currency.active }).format(variant.compare_at_price / 100) : '';
 
               colorSwatches += `
                 <label 
                   class="product-card__swatch ${isActive} ${isOutOfStock}"
-                  data-main-image-url="${mainImageUrl}"
+                  data-variant-id="${variant.id}"
+                  data-media-id="${variant.featured_media?.id}"
+                  data-image-url="${mainImageUrl}"
                   data-hover-image-url="${hoverImageUrlForSwatch}"
-                  title="${variant.options[colorOption.position - 1]}">
-                  <span class="swatch" style="background-image: url(${mainImageUrl});"></span>
+                  data-color="${variant.options[colorOption.position - 1]}"
+                  data-price="${variantPrice}"
+                  data-compare-price="${variantCompareAtPrice}"
+                  data-price-raw="${variant.price}"
+                  data-compare-price-raw="${variant.compare_at_price}"
+                  title="${variant.options[colorOption.position - 1]}"
+                  onclick="this.closest('product-card').selectVariant('${variant.featured_media?.id}', event)">
+                  <input type="radio" name="product-color-swatch-{{ product.id }}-{{ section.id }}" value="${variant.id}" ${index === 0 ? 'checked' : ''} class="visually-hidden">
+                  <span class="swatch" style="background-color: ${variant.options[colorOption.position - 1]}; background-image: url(${mainImageUrl});"></span>
                 </label>
               `;
             });
@@ -194,7 +205,7 @@
           productsHtml += `
             <li class="customer-also-bought__product-card-item">
               <product-card class="product-card" data-product-variants-size="${product.variants.length}">
-                <a href="${product.url}" class="layout-panel-flex layout-panel-flex--column product-card__link product-grid__link spacing-style border-style gap-style" style="--product-card-gap: 16px;">
+                <a href="${product.url}" ref="productCardLink" class="layout-panel-flex layout-panel-flex--column product-card__link product-grid__link spacing-style border-style gap-style" style="--product-card-gap: 16px;">
                   <div class="product-card__gallery">
                     <img src="${product.featured_image}" alt="${product.title.replace(/"/g, '&quot;')}" loading="lazy" class="product-card__image">
                     <img src="${initialHoverImage}" alt="" loading="lazy" class="product-card__image product-card__image--hover" aria-hidden="true">
@@ -205,7 +216,7 @@
                     <div class="product-card__price text-block paragraph">
                       <div ref="priceContainer" style="display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;">
                         ${compareAtPriceHtml}
-                        <span>${price}</span>
+                        <span class="price">${price}</span>
                       </div>
                     </div>
                     ${showVariants ? swatchesHtml : ''}
@@ -216,34 +227,6 @@
           `;
         });
         this.grid.innerHTML = productsHtml;
-      }
-      
-      addSwatchListeners() {
-        this.grid.addEventListener('click', (event) => {
-          const swatch = event.target.closest('.product-card__swatch');
-          if (!swatch) return;
-
-          event.preventDefault();
-          event.stopPropagation();
-          
-          const mainImageUrl = swatch.dataset.mainImageUrl;
-          const hoverImageUrl = swatch.dataset.hoverImageUrl;
-          
-          const card = swatch.closest('.product-card');
-          const mainImageEl = card.querySelector('.product-card__image:not(.product-card__image--hover)');
-          const hoverImageEl = card.querySelector('.product-card__image--hover');
-
-          if (mainImageEl.src !== mainImageUrl) {
-            mainImageEl.src = mainImageUrl;
-          }
-          if (hoverImageEl.src !== hoverImageUrl) {
-            hoverImageEl.src = hoverImageUrl;
-          }
-
-          const swatchesContainer = swatch.parentElement;
-          swatchesContainer.querySelectorAll('.product-card__swatch').forEach(s => s.classList.remove('product-card__swatch--active'));
-          swatch.classList.add('product-card__swatch--active');
-        });
       }
 
       initSlider() {
@@ -360,6 +343,16 @@
         "step": 1,
         "unit": "px",
         "default": 50
+      },
+      {
+        "type": "range",
+        "id": "page_padding_left",
+        "label": "Page Padding Left (mobile)",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "default": 40
       },
       {
         "type": "color",

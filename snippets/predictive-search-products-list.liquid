@@ -27,13 +27,13 @@
         ref="recentlyViewedTitle[]"
       >
         {{ title }}
-        <button
+        {% comment %} <button
           class="predictive-search-results__clear button button-unstyled"
           type="button"
           on:click="/clearRecentlyViewedProducts"
         >
           {{ 'actions.clear' | t }}
-        </button>
+        </button> {% endcomment %}
       </span>
       <ul
         class="predictive-search-results__list predictive-search-results__wrapper-products list-unstyled"

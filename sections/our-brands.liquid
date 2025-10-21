@@ -1,6 +1,9 @@
 {% liquid
   # Get all brands from Shopify vendors (automatic, 1451 brands)
   
+  # Get excluded brands list from metafield
+  assign excluded_brands = shop.metafields.instant-brand-page.brand-list-settings.value.excluded_brand_list
+  
   # Get sorted vendors
   assign sorted_vendors = shop.vendors | sort_natural
   
@@ -9,12 +12,32 @@
   
   for vendor in sorted_vendors
     if vendor != blank
-      if all_brands != ''
-        assign all_brands = all_brands | append: '~~~'
+      # Skip if first character is '&'
+      assign first_char = vendor | slice: 0
+      if first_char == '&'
+        continue
       endif
-      assign vendor_handle = vendor | handle
-      assign brand_url = '/collections/brand-' | append: vendor_handle
-      assign all_brands = all_brands | append: vendor | append: '::' | append: brand_url
+      
+      # Check if vendor is in excluded list
+      assign is_excluded = false
+      if excluded_brands
+        for excluded_brand in excluded_brands
+          if excluded_brand == vendor
+            assign is_excluded = true
+            break
+          endif
+        endfor
+      endif
+      
+      # Only add if not excluded
+      unless is_excluded
+        if all_brands != ''
+          assign all_brands = all_brands | append: '~~~'
+        endif
+        assign vendor_handle = vendor | handle
+        assign brand_url = '/collections/brand-' | append: vendor_handle
+        assign all_brands = all_brands | append: vendor | append: '::' | append: brand_url
+      endunless
     endif
   endfor
   
@@ -234,20 +257,12 @@
             <li>
               <a href="#brand-group-special" class="brands-nav__letter">#</a>
             </li>
-          {% else %}
-            <li>
-              <span class="brands-nav__letter inactive">#</span>
-            </li>
           {% endif %}
           
           {% for letter in alphabet %}
             {% if active_letters contains letter %}
               <li>
                 <a href="#brand-group-{{ letter }}" class="brands-nav__letter">{{ letter }}</a>
-              </li>
-            {% else %}
-              <li>
-                <span class="brands-nav__letter inactive">{{ letter }}</span>
               </li>
             {% endif %}
           {% endfor %}

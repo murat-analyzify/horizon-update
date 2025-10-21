@@ -60,7 +60,7 @@
             "border_opacity": 100,
             "border_radius": 0,
             "padding-block-start": 0,
-            "padding-block-end": 24,
+            "padding-block-end": 43,
             "padding-inline-start": 0,
             "padding-inline-end": 0
           },
@@ -490,7 +490,7 @@
         "padding-block-start": 20,
         "padding-block-end": 32,
         "mobile-padding-block-start": 0,
-        "mobile-padding-block-end": 32
+        "mobile-padding-block-end": 0
       }
     },
     "complete_the_look_PJzdLy": {

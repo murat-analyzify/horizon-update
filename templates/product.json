@@ -187,6 +187,7 @@
             },
             "saint_bernard_powerups_sale_discount_xjHjqR": {
               "type": "shopify://apps/saint-bernard-powerups/blocks/sale-discount/0199de87-7baa-7e95-ab08-f393d95f8244",
+              "disabled": true,
               "settings": {
                 "collection_handle_keyword": "extra20",
                 "variant_sale": false,

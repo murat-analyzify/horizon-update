@@ -6,6 +6,7 @@
   assign page_padding = section.settings.page_padding | default: 80 | append: 'px'
   assign page_padding_top = section.settings.page_padding_top | default: 50 | append: 'px'
   assign page_padding_bottom = section.settings.page_padding_bottom | default: 50 | append: 'px'
+  assign page_padding_left = section.settings.page_padding_left | default: 40 | append: 'px'
 
   assign products_per_row_mobile = section.settings.products_per_row_mobile
   assign mobile_grid_item_width = 100 | divided_by: products_per_row_mobile
@@ -151,7 +152,7 @@
 
   @media (max-width: 768px) {
      #CompleteTheLook-{{ section.id }} .page-width {
-        padding: 0 15px;
+        padding: 0 {{ page_padding_left }};
     }
 
     .complete-the-look__header {
@@ -176,15 +177,15 @@
     }
 
     .complete-the-look__slider-wrapper {
-      margin: 0;
+      margin: 0 0 0 {{ page_padding_left }};
     }
 
     .complete-the-look__grid {
       grid-auto-columns: calc(var(--mobile-grid-item-width) - 15px + (15px / var(--products-per-row-mobile)));
       scroll-snap-type: x mandatory;
       gap: 15px;
-      padding-left: 15px;
-      padding-right: 15px;
+      padding-left: 0;
+      padding-right: {{ page_padding_left }};
     }
 
     .complete-the-look__product-card {
@@ -392,6 +393,16 @@
       "step": 1,
       "unit": "px",
       "default": 50
+    },
+    {
+      "type": "range",
+      "id": "page_padding_left",
+      "label": "Page Padding Left (mobile)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 40
     },
     {
       "type": "color",

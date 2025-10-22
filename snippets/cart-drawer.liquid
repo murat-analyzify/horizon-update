@@ -100,13 +100,6 @@
   {% if settings.auto_open_cart_drawer %}
   auto-open
   {% endif %}>
-  <button
-    class="button header-actions__action button-unstyled"
-    on:click="/open"
-    aria-label="{{ 'accessibility.open_cart_drawer' | t }}">
-    {% render 'cart-icon-component' %}
-  </button>
-
   <dialog
     ref="dialog"
     class="cart-drawer__dialog dialog-modal dialog-drawer color-{{ settings.drawer_color_scheme }}{% if cart.empty? %} cart-drawer--empty{%endif%}"

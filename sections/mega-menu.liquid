@@ -36,30 +36,33 @@
 {%- endcapture -%}
 <header-component id="header-component"  sticky="always" data-scroll-direction="none" data-skip-node-update class="header  header--compact">
 <div class="header-wrapper">
-  <header class="header header--desktop">
-    {% render 'header-layout',
-      container_class: 'header__container',
-      order: 'utility_icons,logo,search,actions',
-      settings: section.settings,
-      logo: logo,
-      utility_icons: utility_icons,
-      search: search,
-      actions: actions
-    %}
-  </header>
-  <header class="header header--mobile">
-    {% render 'header-layout',
-      container_class: 'header__container',
-      order: 'mobile_menu_toggle,search,logo,actions',
-      settings: section.settings,
-      logo: logo,
-      search: search,
-      mobile_menu_toggle: mobile_menu_toggle,
-      actions: actions,
-      mobile: true
-    %}
+  <header class="header">
+    <div class="{{ 'header__container' }}">
+      {%- comment -%} Left Column {%- endcomment -%}
+      <div class="header__column header__column--left">
+        <span class="header__item header__item--mobile-only">{{ mobile_menu_toggle }}</span>
+        <span class="header__item header__item--desktop-only">{{ utility_icons }}</span>
+        <span class="header__item header__item--mobile-only">{{ search }}</span>
+      </div>
+      
+      {%- comment -%} Center Column {%- endcomment -%}
+      <div class="header__column header__column--center">
+        {{ logo }}
+      </div>
+      
+      {%- comment -%} Right Column {%- endcomment -%}
+      <div class="header__column header__column--right">
+        <span class="header__item header__item--desktop-only">{{ search }}</span>
+        {{ actions }}
+      </div>
+    </div>
   </header>
 </div>
+
+{%- comment -%} Cart drawer rendered once for both desktop and mobile {%- endcomment -%}
+{% if settings.cart_type == 'drawer' and template.name != 'cart' %}
+  {% render 'cart-drawer' %}
+{% endif %}
 
 {% assign menu_handle = section.settings.menu %}
 {% assign menu_links = linklists[menu_handle].links %}
@@ -584,6 +587,10 @@
   .header__column--right {
     justify-content: flex-end;
   }
+  .header__item {
+    display: flex;
+    align-items: center;
+  }
   .header__logo img {
     display: block;
   }
@@ -593,32 +600,45 @@
     align-items: center;
     gap: 15px;
   }
-  .header-utility__icon-phone {
+   .header-utility__icon-phone {
     display: flex;
     align-items: center;
     gap: 8px;
   }
 
-  .header--mobile {
+  /* Responsive visibility controls */
+  .header__item--mobile-only {
     display: none;
   }
+  
+  .header__item--desktop-only {
+    display: flex;
+  }
+  
   @media (max-width: 990px) {
-    .header--desktop {
-      display: none;
-    }
-    .header--mobile {
-      display: block;
+    .header {
       border-bottom: 0.1rem solid #12121214;
     }
-  }
+    
+    .header__item--mobile-only {
+      display: flex;
+    }
+    
+    .header__item--desktop-only {
+      display: none;
+    }
+  } 
 
   /* ----- MEGA MENU STYLES ----- */
   .mega-menu-section {
     position: sticky;
     top: 0;
-    z-index: 1000;
+    z-index: 10;
     background-color: #fff;
   }
+  
+ 
+  
   .mega-menu {
     position: relative;
     width: 100%;
@@ -674,6 +694,7 @@
     opacity: 0;
     visibility: hidden;
     transform: translateY(-8px);
+    pointer-events: none;
 
     transition: opacity 0.08s ease, transform 0.08s ease, visibility 0.08s ease;
   }
@@ -683,6 +704,7 @@
     opacity: 1;
     visibility: visible;
     transform: translateY(0);
+    pointer-events: auto;
   }
 
   .mega-menu__dropdown-content {
@@ -690,6 +712,7 @@
     grid-template-columns: auto auto auto;
     align-items: flex-start;
     gap: 30px;
+    pointer-events: auto;
   }
 
   .mega-menu__links {
@@ -1009,12 +1032,14 @@
 {% endstylesheet %}
 
 {% javascript %}
-  document.addEventListener('DOMContentLoaded', () => {
+  document.addEventListener('DOMContentLoaded', () => {    
     const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
     const mobileDrawer = document.querySelector('.mobile-drawer');
     const overlay = document.querySelector('.mobile-drawer-overlay');
     const mobileDrawerContent = document.querySelector('.mobile-drawer__content');
     const allDetails = document.querySelectorAll('.mega-menu-mobile__item details');
+    
+    
 
     const handleSubmenuToggle = () => {
         const anySubmenuOpen = Array.from(allDetails).some(detail => detail.hasAttribute('open'));
@@ -1043,7 +1068,7 @@
 
     if (mobileMenuToggle && mobileDrawer && overlay) {
       const openDrawer = () => {
-        const header = document.querySelector('.header--mobile');
+        const header = document.querySelector('.header');
         if (!header) return;
         const headerRect = header.getBoundingClientRect();
         const headerBottom = headerRect.bottom;
@@ -1051,7 +1076,6 @@
         mobileDrawer.style.height = `calc(100vh - ${headerBottom}px)`;
         overlay.style.top = `${headerBottom}px`;
         overlay.style.height = `calc(100vh - ${headerBottom}px)`;
-
         mobileDrawer.classList.add('is-open');
         overlay.classList.add('is-open');
         document.body.classList.add('drawer-open');

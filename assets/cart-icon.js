@@ -101,3 +101,43 @@ class CartIcon extends Component {
 if (!customElements.get('cart-icon')) {
   customElements.define('cart-icon', CartIcon);
 }
+
+/**
+ * Header actions component that handles cart drawer toggle
+ */
+class HeaderActionsComponent extends HTMLElement {
+  connectedCallback() {
+    // Only setup if cart drawer exists
+    if (document.querySelector('cart-drawer-component')) {
+      this.#setupCartDrawerToggle();
+    }
+  }
+
+  #setupCartDrawerToggle() {
+    const cartButton = /** @type {HTMLElement & { _cartDrawerHandler?: (e: Event) => void }} */ (
+      this.querySelector('.js-cart-drawer-toggle')
+    );
+    if (!cartButton) return;
+
+    // Use event handler stored on element to prevent duplicates
+    if (cartButton._cartDrawerHandler) return;
+
+    /** @param {Event} e */
+    const handler = (e) => {
+      e.preventDefault();
+      const cartDrawer = /** @type {HTMLElement & { open: () => void }} */ (
+        document.querySelector('cart-drawer-component')
+      );
+      if (cartDrawer) {
+        cartDrawer.open();
+      }
+    };
+
+    cartButton._cartDrawerHandler = handler;
+    cartButton.addEventListener('click', handler);
+  }
+}
+
+if (!customElements.get('header-actions')) {
+  customElements.define('header-actions', HeaderActionsComponent);
+}

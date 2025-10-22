@@ -52,6 +52,7 @@
   .facets:not(.facets--drawer) .facets-remove--mobile-and-vertical {
     @media screen and (width >= 750px) {
       padding: 0;
+      height: auto;
     }
   }
 
@@ -59,6 +60,10 @@
     @media screen and (width >= 750px) {
       display: none;
     }
+  }
+
+  .facets--drawer .facets-remove.facets-remove--mobile-and-vertical {
+    margin: 16px 0;
   }
 
   .facets-remove:not(:has(facet-remove-component)) {
@@ -77,6 +82,8 @@
   .facets--horizontal .facets-remove {
     @media screen and (width >= 750px) {
       display: flex;
+      align-items: center;
+      height: var(--minimum-touch-target);
     }
   }
 {% endstylesheet %}

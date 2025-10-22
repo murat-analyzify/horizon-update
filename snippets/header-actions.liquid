@@ -115,6 +115,9 @@
     --cart-primary-font-style: var(--font-body--style);
     --cart-primary-font-weight: var(--font-body--weight);
   }
+  .cart-page .cart-items__wrapper {
+    padding-right: 12px;
+  }
 
   .cart-drawer__summary .cart-note {
     @media screen and (width >= 750px) {
@@ -282,8 +285,13 @@ height:8px;
     {% render 'account-drawer' %}
   {% endif %}
 
+  {% comment %} Cart icon - drawer itself rendered once at section level {% endcomment %}
   {% if settings.cart_type == 'drawer' and template.name != 'cart' %}
-    {% render 'cart-drawer' %}
+    <button
+      class="button header-actions__action button-unstyled action__cart js-cart-drawer-toggle"
+      aria-label="{{ 'accessibility.open_cart_drawer' | t }}">
+      {% render 'cart-icon-component' %}
+    </button>
   {% else %}
     <a
       href="{{ routes.cart_url }}"

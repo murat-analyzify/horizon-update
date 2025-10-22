@@ -2535,7 +2535,7 @@ deferred-media[class] :is(.deferred-media__poster-button img, .deferred-media__p
   align-items: center;
 
   @media screen and (width >= 750px) {
-    --checkbox-size: 16px;
+    --checkbox-size: 20px;
     --checkbox-border-radius: 0;
     --checkbox-label-padding: 6px;
   }
@@ -2598,7 +2598,6 @@ deferred-media[class] :is(.deferred-media__poster-button img, .deferred-media__p
   width: var(--checkbox-size);
   flex-shrink: 0;
   border: var(--checkbox-border);
-  border-radius: var(--checkbox-border-radius);
   background-color: var(--color-background);
 }
 
@@ -2773,25 +2772,20 @@ button.button.quantity-plus.button-unstyled{
 
 .pills__pill {
   --pills-pill-background-color: rgb(from var(--color-foreground) r g b / 5%);
-
   color: var(--color-foreground);
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: var(--gap-sm);
   min-width: 48px;
-  padding: 0px 12px;
-  border-radius: var(--style-border-radius-pills);
+  padding: 4px 12px;
+  border-radius: var(--style-border-radius-lg);
   cursor: pointer;
   background-color: var(--pills-pill-background-color);
   transition: background-color var(--animation-speed) var(--animation-easing);
 
   &:hover {
     --pills-pill-background-color: rgb(from var(--color-foreground) r g b / 8%);
-  }
-
-  @media screen and (width < 750px) {
-    padding: var(--padding-xs) var(--padding-md);
   }
 }
 
@@ -4371,42 +4365,12 @@ rte-formatter.spacing-style.text-block.text-block--ASEdBZ2ZSK1dvK240W__text_xrnf
 }
 
 /* Mobil Sticky Filters */
-.facets-toggle--sticky {
-  transition: box-shadow 0.2s ease;
-}
-
-.facets-toggle--sticky-preparing {
-  /* Hazırlık aşamasında transition yok */
-  transition: none !important;
-}
-
-.sticky-filters-mobile-placeholder {
-  visibility: hidden !important;
-  pointer-events: none !important;
-  box-sizing: border-box !important;
-  flex-shrink: 0 !important;
-}
-
-.filters-mobile-sticky-active {
-  /* Mobil sticky aktif olduğunda body'ye eklenen sınıf */
-  position: relative;
-}
-
-@media (min-width: 750px) {
-  .facets-toggle--sticky,
-  .facets-toggle--sticky-preparing,
-  .sticky-filters-mobile-placeholder {
-    /* Desktop'ta mobil sticky sistemini devre dışı bırak */
-    position: static !important;
-    top: auto !important;
-    left: auto !important;
-    width: auto !important;
-    z-index: auto !important;
-    margin: auto !important;
-    background-color: transparent !important;
-    box-shadow: none !important;
-    visibility: visible !important;
-    pointer-events: auto !important;
+@media (max-width: 749px) {
+  .facets-toggle {
+    position: sticky;
+    top: calc(var(--header-height) + -2px);
+    z-index: 8;
+    background-color: var(--color-background);
   }
 }
 

@@ -98,7 +98,7 @@
     --facets-input-label-color: rgb(from var(--color-input-text) r g b / 60%);
     --facets-clear-all-min-width: 120px;
     --facets-see-results-min-width: 55%;
-    --facets-mobile-gap: 22px;
+    --facets-mobile-gap: 16px;
     --facets-low-opacity: 10%;
     --facets-hover-opacity: 75%;
 
@@ -240,6 +240,7 @@
     @media screen and (width >= 750px) {
       flex-flow: row nowrap;
       height: auto;
+      align-items: flex-start;
     }
   }
 
@@ -254,8 +255,8 @@
       max-width: 60%;
       display: flex;
       flex-wrap: wrap;
-      column-gap: var(--gap-xl);
       margin-inline-end: 0;
+      align-items: center;
     }
   }
 
@@ -277,6 +278,9 @@
       --icon-opacity: 1;
     }
   }
+  .facets--drawer .facets__filters-wrapper{
+    border-top: 1px solid var(--color-border);
+  }
 
   .facets__filters-wrapper:hover .facets__summary,
   .facets__filters-wrapper:has(.facets__panel[open]) .facets__summary {
@@ -293,8 +297,9 @@
       font-size: var(--font-paragraph--size);
       justify-content: flex-start;
       height: var(--minimum-touch-target);
-      padding: 32px 16px;
+      padding: 0 16px;
       align-items: center;
+      gap: var(--gap-2xs);
     }
   }
 
@@ -489,7 +494,7 @@
     }
   }
 
-  :is(.facets--drawer, .facets--vertical) .facets__item::before,
+  :is(.facets--drawer, .facets--vertical) .facets__item:not(:first-child)::before,
   .sorting-filter::before {
     content: '';
     display: block;
@@ -559,7 +564,7 @@
       margin-left: auto;
       flex-shrink: 0;
       align-items: center;
-      height: 100%;
+      height: var(--minimum-touch-target);
     }
   }
 
@@ -576,6 +581,7 @@
     padding-inline-start: var(--drawer-padding);
     padding-inline-end: var(--padding-2xs);
     z-index: var(--facets-sticky-z-index);
+    border-bottom: 1px solid var(--color-border);
   }
 
   :is(.facets--horizontal, .facets--vertical) .facets__title-wrapper {
@@ -638,8 +644,6 @@
   .facets--horizontal .facets__panel .facets__status:has(:not(:empty)) {
     @media screen and (width >= 750px) {
       display: flex;
-      margin-inline-start: var(--margin-xs);
-      margin-inline-end: var(--margin-xs);
     }
   }
 

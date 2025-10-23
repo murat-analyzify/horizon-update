@@ -67,9 +67,24 @@
 /* ButlerPro Font Definitions */
 @font-face {
   font-family: 'ButlerPro';
+  src: url('https://cdn.shopify.com/s/files/1/1038/6190/files/ButlerPro-Roman.woff2?v=1761140566') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'ButlerPro';
   src: url('https://cdn.shopify.com/s/files/1/1038/6190/files/ButlerPro-Roman-Ital.woff2?v=1760441887') format('woff2');
   font-weight: 400;
   font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'ButlerPro';
+  src: url('https://cdn.shopify.com/s/files/1/1038/6190/files/ButlerPro-Medium.woff2?v=1761140626') format('woff2');
+  font-weight: 500;
+  font-style: normal;
   font-display: swap;
 }
 
@@ -83,9 +98,23 @@
 
 @font-face {
   font-family: 'ButlerPro';
+  src: url('https://cdn.shopify.com/s/files/1/1038/6190/files/ButlerPro-SemiBold.woff2?v=1761140728') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'ButlerPro';
   src: url('https://cdn.shopify.com/s/files/1/1038/6190/files/ButlerPro-SemiBold-Ital.woff2?v=1760441767') format('woff2');
   font-weight: 600;
   font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'ButlerPro';
+  src: url('https://cdn.shopify.com/s/files/1/1038/6190/files/ButlerPro-Bold.woff2?v=1761140789') format('woff2');
+  font-weight: 700;
+  font-style: normal;
   font-display: swap;
 }
 

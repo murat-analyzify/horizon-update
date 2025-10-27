@@ -304,8 +304,15 @@
       endif
     endfor
     
-    # Eğer color bazlı filtreleme sonucu hiç media bulunamadıysa, boş array kalsın
-    # Böylece eşleşmeyen medyalar görünmez
+    # FALLBACK: If no media is found based on the color-based filtering,
+    #only display the variant’s thumbnail image.
+    if sorted_media.size == 0
+      if selected_variant_media
+        assign sorted_media = sorted_media | concat: selected_product.media | where: 'id', selected_variant_media.id
+      elsif selected_product.featured_media
+        assign sorted_media = sorted_media | concat: selected_product.media | where: 'id', selected_product.featured_media.id
+      endif
+    endif
   else
     # Color varyantı yoksa orijinal mantığı kullan
     if selected_variant_media
@@ -375,32 +382,52 @@
     Look at slideshow.liquid for additional classes and data attributes to support autoplay, fixed heights, full width
   {%- endcomment -%}
   {% capture slides %}
-    {% for media in sorted_media %}
+    {% if sorted_media.size == 0 %}
       {% capture children %}
-        {%- render 'product-media', media: media -%}
+        <div class="product-media" style="--ratio: 1">
+          {{ 'product-1' | placeholder_svg_tag: 'product-media__image placeholder-svg' }}
+        </div>
       {% endcapture %}
       {% capture class %}
-        product-media-container product-media-container--{{ media.media_type }}{% if block.settings.constrain_to_viewport %} constrain-height{% endif %}{% if block.settings.aspect_ratio != 'adapt' %} media-fit{% endif %}{% if block.settings.zoom %} product-media-container--zoomable{% endif %}
+        product-media-container product-media-container--image{% if block.settings.constrain_to_viewport %} constrain-height{% endif %}{% if block.settings.aspect_ratio != 'adapt' %} media-fit{% endif %}
       {% endcapture %}
-      {% if block.settings.aspect_ratio == 'adapt' %}
-        {% capture style %}
-          --media-preview-ratio: {{ media.preview_image.aspect_ratio | default: 1.0 }};
-        {% endcapture %}
-      {% endif %}
-      {% if block.settings.zoom and media.media_type == 'model' %}
-        {%- capture attributes -%}"{% if settings.transition_to_main_product and forloop.first %} data-view-transition-type="product-image-transition"{% endif %}{% endcapture -%}
-      {% elsif block.settings.zoom %}
-        {%- capture attributes -%}on:click="#zoom-dialog-{{ block.id }}/open/{{ forloop.index0 }}"{% if settings.transition_to_main_product and forloop.first %} data-view-transition-type="product-image-transition"{% endif %}{% endcapture -%}
-      {% endif %}
-
+      {% capture style %}
+        --media-preview-ratio: 1.0;
+      {% endcapture %}
       {% render 'slideshow-slide',
-        index: forloop.index,
+        index: 1,
         children: children,
         class: class,
-        style: style,
-        attributes: attributes,
+        style: style
       %}
-    {% endfor %}
+    {% else %}
+      {% for media in sorted_media %}
+        {% capture children %}
+          {%- render 'product-media', media: media -%}
+        {% endcapture %}
+        {% capture class %}
+          product-media-container product-media-container--{{ media.media_type }}{% if block.settings.constrain_to_viewport %} constrain-height{% endif %}{% if block.settings.aspect_ratio != 'adapt' %} media-fit{% endif %}{% if block.settings.zoom %} product-media-container--zoomable{% endif %}
+        {% endcapture %}
+        {% if block.settings.aspect_ratio == 'adapt' %}
+          {% capture style %}
+            --media-preview-ratio: {{ media.preview_image.aspect_ratio | default: 1.0 }};
+          {% endcapture %}
+        {% endif %}
+        {% if block.settings.zoom and media.media_type == 'model' %}
+          {%- capture attributes -%}"{% if settings.transition_to_main_product and forloop.first %} data-view-transition-type="product-image-transition"{% endif %}{% endcapture -%}
+        {% elsif block.settings.zoom %}
+          {%- capture attributes -%}on:click="#zoom-dialog-{{ block.id }}/open/{{ forloop.index0 }}"{% if settings.transition_to_main_product and forloop.first %} data-view-transition-type="product-image-transition"{% endif %}{% endcapture -%}
+        {% endif %}
+
+        {% render 'slideshow-slide',
+          index: forloop.index,
+          children: children,
+          class: class,
+          style: style,
+          attributes: attributes,
+        %}
+      {% endfor %}
+    {% endif %}
   {% endcapture %}
 
   {% if sorted_media.size > 1 %}
@@ -438,11 +465,18 @@
     {% endcapture %}
   {% endif %}
 
+  {% liquid
+    assign slide_count = sorted_media.size
+    if sorted_media.size == 0
+      assign slide_count = 1
+    endif
+  %}
+  
   {% render 'slideshow',
     ref: 'slideshow',
     class: slideshow_class,
     slides: slides,
-    slide_count: sorted_media.size,
+    slide_count: slide_count,
     slideshow_arrows: slideshow_arrows,
     arrows_position: icons_position,
     controls: controls
@@ -453,36 +487,54 @@
       class="media-gallery__grid list-unstyled"
       data-testid="media-gallery-grid"
     >
-      {% for media in sorted_media %}
+      {% if sorted_media.size == 0 %}
         <li
           ref="media[]"
           class="
             product-media-container
-            product-media-container--{{ media.media_type }}
+            product-media-container--image
             {%- if block.settings.constrain_to_viewport %} constrain-height{% endif %}
             {%- if block.settings.aspect_ratio != 'adapt' %} media-fit{% endif %}
           "
-          style="{% if block.settings.aspect_ratio == 'adapt' %} --media-preview-ratio: {{ media.preview_image.aspect_ratio | default: 1.0 }};{% endif %}"
-          {% if settings.transition_to_main_product and forloop.first %}
-            data-view-transition-type="product-image-transition"
-          {% endif %}
+          style="--media-preview-ratio: 1.0;"
+          data-view-transition-type="product-image-transition"
         >
-          {%- if block.settings.zoom and media.media_type == 'image' -%}
-            <button
-              type="button"
-              class="button button-unstyled product-media-container__zoom-button"
-              aria-label="{{ 'actions.zoom' | t }}"
-              on:click="/zoom/{{ forloop.index0 }}"
-            >
-              <span class="visually-hidden">{{ 'actions.open_image_in_full_screen' | t }}</span>
-            </button>
-          {%- endif -%}
-          {%- comment -%}
-            TODO aria-hidden should only be applied if we are on a mobile view for Grid, or always for a carousel
-          {%- endcomment -%}
-          {%- render 'product-media', media: media -%}
+          <div class="product-media" style="--ratio: 1">
+            {{ 'product-1' | placeholder_svg_tag: 'product-media__image placeholder-svg' }}
+          </div>
         </li>
-      {% endfor %}
+      {% else %}
+        {% for media in sorted_media %}
+          <li
+            ref="media[]"
+            class="
+              product-media-container
+              product-media-container--{{ media.media_type }}
+              {%- if block.settings.constrain_to_viewport %} constrain-height{% endif %}
+              {%- if block.settings.aspect_ratio != 'adapt' %} media-fit{% endif %}
+            "
+            style="{% if block.settings.aspect_ratio == 'adapt' %} --media-preview-ratio: {{ media.preview_image.aspect_ratio | default: 1.0 }};{% endif %}"
+            {% if settings.transition_to_main_product and forloop.first %}
+              data-view-transition-type="product-image-transition"
+            {% endif %}
+          >
+            {%- if block.settings.zoom and media.media_type == 'image' -%}
+              <button
+                type="button"
+                class="button button-unstyled product-media-container__zoom-button"
+                aria-label="{{ 'actions.zoom' | t }}"
+                on:click="/zoom/{{ forloop.index0 }}"
+              >
+                <span class="visually-hidden">{{ 'actions.open_image_in_full_screen' | t }}</span>
+              </button>
+            {%- endif -%}
+            {%- comment -%}
+              TODO aria-hidden should only be applied if we are on a mobile view for Grid, or always for a carousel
+            {%- endcomment -%}
+            {%- render 'product-media', media: media -%}
+          </li>
+        {% endfor %}
+      {% endif %}
     </ul>
   {% endif %}
 

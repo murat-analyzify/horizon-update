@@ -567,14 +567,26 @@
   .header {
     background-color: #fff;
   }
+ 
   .header__container {
     display: flex;
     justify-content: space-between;
     align-items: center;
     max-width: 1600px;
     margin: 0 auto;
-    padding: 0px 16px 0px 16px;
+    padding: 0 5rem;
   }
+  @media (max-width: 996px) {
+    .header__container {
+      padding: 0 3rem;
+    }
+  }
+  @media (max-width: 468px) {
+    .header__container {
+      padding: 0 0.5rem;
+    }
+  }
+ 
   .header__column {
     display: flex;
     align-items: center;

@@ -19,7 +19,7 @@
    font-size: 12px;
    font-weight: var(--font-body-weight);
    line-height: var(--leading-relaxed);
-   height: 36px;
+   height: 30px;
  }
 
  .pickup-locations .caption:has(.pickup-tooltip__icon:hover) {
@@ -109,7 +109,7 @@
     max-height: 200px;
     opacity: 1;
     padding: 8px 12px;
-    margin-top: 8px;
+    margin: 8px 0;
     transition: max-height 0.2s ease, opacity 0.2s ease, padding 0.2s ease, margin-top 0.2s ease;
   }
 

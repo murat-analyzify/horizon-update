@@ -470,6 +470,7 @@ p:empty {
   }
 }
 
+
 .page-width-wide {
   /* NOTE: This results in a page width of 2400px because of how we set up margins with grid */
   --page-content-width: var(--wide-page-width);
@@ -498,11 +499,12 @@ p:empty {
    full-width background image even if the section content is constrained by the page width. Do not try
    to rewrite this to max-width: --page-width; margin: 0 auto;, it doesn't work. (ask me how I know…) */
 .section {
-  --full-page-grid-central-column-width: min(
-    var(--page-width) - var(--page-margin) * 2,
-    calc(100% - var(--page-margin) * 2)
-  );
-  --full-page-grid-margin: minmax(var(--page-margin), 1fr);
+    --full-page-grid-central-column-width: min(
+      var(--page-width) - var(--page-margin) * 2,
+      calc(100% - var(--page-margin) * 2)
+    );
+    --full-page-grid-margin: minmax(var(--page-margin), 1fr);
+  
   --full-page-grid-with-margins: var(--full-page-grid-margin) var(--full-page-grid-central-column-width)
     var(--full-page-grid-margin);
 
@@ -525,6 +527,12 @@ p:empty {
   display: grid;
   grid-template-columns: var(--full-page-grid-with-margins);
   min-height: var(--section-min-height, 'auto');
+}
+.product-information.section.section--page-width.spacing-style.color-scheme-1.relative{
+
+  --full-page-grid-central-column-width:100%;
+  --full-page-grid-margin:0;
+  --full-page-grid-with-margins:0 100% 0;
 }
 
 /* Place all direct children in the center column by default */
@@ -1698,8 +1706,17 @@ media-gallery:where(.media-gallery--grid) .media-gallery__grid {
     grid-column: span 2;
     max-height: 550px;
     justify-self: center;
-    
   }
+  .media-gallery--single-media .product-media-container:not([aria-hidden=true]) {
+    max-height:550px;
+  }
+  @media screen and (width >= 1700px) {
+    .media-gallery--large-first-image .product-media-container:first-child,
+    .media-gallery--two-column .product-media-container:only-child {
+      max-height: 700px;
+    }
+    
+  } 
 
   /* Single visible media should span only 1 column */
   .media-gallery--single-media .product-media-container:not([aria-hidden="true"]) {
@@ -4309,7 +4326,6 @@ rte-formatter.spacing-style.text-block.text-block--ATmw5MDdpcTUxUmxqd__text_JK9E
 }
 .product-details.sticky-content--desktop .group-block-content.layout-panel-flex.layout-panel-flex--column.mobile-column{
   gap:8px!important;
-  margin-top: -4px;
 }
 .product-price.text-block.text-block--align-left.custom-typography.custom-font-size.custom-color.text-left.custom.spacing-style{
 padding-top: 4px;

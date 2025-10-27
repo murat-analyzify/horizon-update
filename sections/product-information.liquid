@@ -11,7 +11,11 @@
     grid-template-columns: subgrid;
     grid-column: 1 / -1;
   }
-
+  @media (min-width: 996px) {
+    .product-information__grid {
+      padding-inline: 5rem;
+    }
+  }
   /* Default column positions */
   .product-details {
     order: 1;
@@ -32,13 +36,29 @@
       grid-column: 2 / 3;
     }
   }
+@media (max-width: 996px) {
+  .product-information__grid {
+    padding-inline: 3rem;
+  }
+}
+@media (max-width: 468px) {
+  .product-information__grid {
+    padding-inline:0;
+  }
+}
+@media (max-width: 749px) {
+.product-details.sticky-content--desktop .group-block-content.layout-panel-flex.layout-panel-flex--column {
+  padding: 0.5rem;
+}
+}
 
   /* Desktop styles */
   @media screen and (width >= 750px) {
     .product-information__grid {
       grid-column: 2;
-      padding-inline: calc(var(--gap, 0) / 1.2);
     }
+
+
 
     /* Position when there is no media */
     .product-information__grid.product-information--media-none,

@@ -5,6 +5,7 @@
   assign category_filter = collection.filters | where: 'param_name', cat_key | first
 -%}
 
+
 {%- if category_filter -%}
   {%- liquid
     assign active_value = category_filter.values | where: 'active', true | first
@@ -21,7 +22,10 @@
 
   {%- if base_prefix == blank and active_label == blank and collection.handle != blank -%}
     {%- assign h = collection.handle | replace: 'no-index-', '' -%}
+    {%- comment -%} Brand sayfaları için brand- prefix'ini de kaldır {%- endcomment -%}
+    {%- assign h = h | replace: 'brand-', '' -%}
     {%- assign matched_label = '' -%}
+
 
     {%- for v in category_filter.values -%}
       {%- assign segs = v.label | split: '/' -%}
@@ -34,6 +38,7 @@
           {%- assign slug_flat = slug_flat | append: '-' | append: seg_slug -%}
         {%- endif -%}
       {%- endfor -%}
+
 
       {%- if slug_flat == h -%}
         {%- assign matched_label = v.label -%}
@@ -58,6 +63,7 @@
     {%- assign active_parts = active_label | split: '/' -%}
     {%- assign parent_prefix = active_label -%}
   {%- endif -%}
+
 
   <div
     class="htree"
@@ -104,12 +110,13 @@
       {%- endcomment -%}
 
       {%- if base_prefix == blank and parent_prefix == blank -%}
-        {%- assign processed_roots = '' | split: ',' -%}
+        {%- assign processed_roots = ',' -%}
         {%- for value in category_filter.values -%}
           {%- assign parts = value.label | split: '/' -%}
           {%- assign root_name = parts.first -%}
-          {%- unless processed_roots contains root_name -%}
-            {%- assign processed_roots = processed_roots | push: root_name -%}
+          {%- assign root_check = ',' | append: root_name | append: ',' -%}
+          {%- unless processed_roots contains root_check -%}
+            {%- assign processed_roots = processed_roots | append: root_name | append: ',' -%}
 
             {%- assign root_count = 0 -%}
             {%- for v in category_filter.values -%}
@@ -156,7 +163,7 @@
         {%- assign anchor_depth = anchor_prefix | split: '/' | size -%}
         {%- assign want_depth = anchor_depth | plus: 1 -%}
 
-        {%- assign processed_paths = '' | split: ',' -%}
+        {%- assign processed_paths = ',' -%}
 
         {%- for value in category_filter.values -%}
           {%- assign parts = value.label | split: '/' -%}
@@ -167,8 +174,9 @@
           {%- if value.label == anchor_prefix -%}{%- continue -%}{%- endif -%}
           {%- unless value.label contains probe -%}{%- continue -%}{%- endunless -%}
 
-          {%- unless processed_paths contains value.label -%}
-            {%- assign processed_paths = processed_paths | push: value.label -%}
+          {%- assign path_check = ',' | append: value.label | append: ',' -%}
+          {%- unless processed_paths contains path_check -%}
+            {%- assign processed_paths = processed_paths | append: value.label | append: ',' -%}
             {%- assign name = parts | last -%}
 
             {%- assign has_children = false -%}
@@ -229,6 +237,11 @@
     </style>
 
     <script>
+      // Brand sayfası kontrolü - tek yerden
+      function isBrandPage() {
+        return window.location.pathname.includes('/collections/brand-');
+      }
+      
       // URL bazlı breadcrumb navigasyonu (üst dizinlere çıkma - URL değişimi ile)
       function htreeNavigate(button) {
         const filterValue = button.dataset.filterValue;
@@ -238,6 +251,7 @@
         // Mevcut URL parametrelerini al
         const currentUrl = new URL(window.location);
         const searchParams = new URLSearchParams(currentUrl.search);
+        const currentPath = currentUrl.pathname;
         
         if (!filterValue) {
           // Ana collections sayfasına git ama diğer filtreleri koru
@@ -252,6 +266,25 @@
           return;
         }
         
+        // Brand sayfasında isek, aynı brand sayfasında kal, sadece category filtresini güncelle
+        if (isBrandPage()) {
+          const newUrl = new URL(currentPath, window.location.origin);
+          
+          // Mevcut filtreleri koru (hierarchy hariç)
+          for (const [key, value] of searchParams.entries()) {
+            if (key !== catKey) {
+              newUrl.searchParams.append(key, value);
+            }
+          }
+          
+          // Yeni hierarchy değerini ekle
+          newUrl.searchParams.set(catKey, filterValue);
+          
+          window.location.href = newUrl.toString();
+          return;
+        }
+        
+        // Normal category sayfaları için eski mantık
         // womans/clothings -> womans-clothings şeklinde çevir
         const urlHandle = filterValue
           .toLowerCase()

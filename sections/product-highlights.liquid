@@ -68,6 +68,13 @@
     margin-left: {{ page_padding }};
   }
 
+  .product-highlights__slider-wrapper.no-slider {
+    margin-left: 0;
+    padding: 0 var(--page-padding);
+    display: flex;
+    justify-content: center;
+  }
+
   .product-highlights__grid {
     display: grid;
     grid-auto-flow: column;
@@ -81,6 +88,12 @@
     padding-bottom: 20px;
     padding-left: 0;
     padding-right: var(--page-padding);
+  }
+
+  .product-highlights__slider-wrapper.no-slider .product-highlights__grid {
+    padding-left: 0;
+    padding-right: 0;
+    width: fit-content;
   }
 
 
@@ -340,12 +353,20 @@
       updateButtonVisibility() {
         if (!this.slider || !this.slider.clientWidth) return;
 
+        const sliderWrapper = this.querySelector('.product-highlights__slider-wrapper');
         const isScrollable = this.slider.scrollWidth > this.slider.clientWidth;
         
         if (!isScrollable) {
           this.prevButton.classList.add('is-hidden');
           this.nextButton.classList.add('is-hidden');
+          if (sliderWrapper) {
+            sliderWrapper.classList.add('no-slider');
+          }
           return;
+        }
+
+        if (sliderWrapper) {
+          sliderWrapper.classList.remove('no-slider');
         }
 
         const maxScroll = this.slider.scrollWidth - this.slider.clientWidth;

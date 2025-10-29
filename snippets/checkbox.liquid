@@ -12,6 +12,23 @@
   - labelRef (optional): @string - label ref for use with component framework
   - autofocus: (optional) @boolean - whether the input should be autofocused
 {% endcomment %}
+
+{%- comment -%}
+  Only capitalize labels for color filters (each word's first letter).
+  For all other filters, use the original label as-is.
+{%- endcomment -%}
+{% if name contains 'filter.p.m.custom.color_filter_group' %}
+  {% capture capitalized_label %}
+    {% assign _words = label | downcase | split: ' ' %}
+    {% for _w in _words %}
+      {{ _w | capitalize }}{% unless forloop.last %} {% endunless %}
+    {% endfor %}
+  {% endcapture %}
+  {% assign capitalized_label = capitalized_label | strip %}
+{% else %}
+  {% assign capitalized_label = label %}
+{% endif %}
+
 <div
   class="checkbox"
   {{ events }}
@@ -22,7 +39,7 @@
     value="{{ value }}"
     id="{{ id }}"
     class="checkbox__input"
-    data-label="{{ label }}"
+    data-label="{{ capitalized_label }}"
     {% if checked %}
       checked
     {% endif %}
@@ -53,6 +70,8 @@
     {% if color_swatch != blank %}
       <div style="width: 20px; height: 20px; background: var({{ color_swatch }}); margin-right: 6px; flex-shrink: 0; "></div>
     {% endif %}
-    <span class="checkbox__label-text" {% if color_swatch != blank %}style="font-weight: var(--checkbox-checked-font-weight, normal); color: var(--checkbox-checked-color, inherit);"{% endif %}>{{- label -}}</span>
+    <span class="checkbox__label-text" {% if color_swatch != blank %}style="font-weight: var(--checkbox-checked-font-weight, normal); color: var(--checkbox-checked-color, inherit);"{% endif %}>
+      {{- capitalized_label -}}
+    </span>
   </label>
 </div>

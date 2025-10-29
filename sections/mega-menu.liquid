@@ -1041,6 +1041,10 @@
   .mega-menu__brands-heading {
   text-transform: uppercase;
   }
+  .mega-menu__item:last-of-type .mega-menu__item-title {
+  color:#C92028;
+}
+
 {% endstylesheet %}
 
 {% javascript %}
@@ -1050,8 +1054,6 @@
     const overlay = document.querySelector('.mobile-drawer-overlay');
     const mobileDrawerContent = document.querySelector('.mobile-drawer__content');
     const allDetails = document.querySelectorAll('.mega-menu-mobile__item details');
-    
-    
 
     const handleSubmenuToggle = () => {
         const anySubmenuOpen = Array.from(allDetails).some(detail => detail.hasAttribute('open'));

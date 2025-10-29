@@ -41,7 +41,6 @@
     }
 
     .dialog-zoomed-gallery .product-media-container {
-      flex: 0 0 calc(100% - 16px);
       scroll-snap-align: start;
       position: relative;
       display: flex;
@@ -84,7 +83,7 @@
       display: flex;
       aspect-ratio: auto;
       height: 100%;
-      width: 100%;
+      width: 100vw;
       overflow: scroll;
       scrollbar-width: none;
       justify-content: center;
@@ -103,8 +102,7 @@
       width: auto;
       height: auto;
       margin: auto;
-      transform: scale(var(--drag-zoom-scale))
-        translate(var(--drag-zoom-translate-x, 0), var(--drag-zoom-translate-y, 0));
+      transform:scale(var(--drag-zoom-scale)) translate(var(--drag-zoom-translate-x, 0), var(--drag-zoom-translate-y, 0));
     }
 
     .media-gallery--hint {

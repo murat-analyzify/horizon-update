@@ -46,7 +46,18 @@ export class DialogComponent extends Component {
 
     if (dialog.open) return;
 
-    dialog.showModal();
+    // Use show() instead of showModal() for search modal to avoid top layer issues
+    // Other dialogs will use showModal() for proper modal behavior
+    const useShow = this.hasAttribute('data-use-show');
+    if (useShow) {
+      dialog.show();
+      // Add active class to component and body for styling when using show()
+      this.classList.add('dialog-active');
+      document.body.classList.add(`${this.id}-active`);
+    } else {
+      dialog.showModal();
+    }
+    
     this.dispatchEvent(new DialogOpenEvent());
 
     // Wait until the next tick to add the event listeners to avoid race condition
@@ -76,6 +87,10 @@ export class DialogComponent extends Component {
 
     dialog.close();
     dialog.classList.remove('dialog-closing');
+    
+    // Remove active class when dialog closes
+    this.classList.remove('dialog-active');
+    document.body.classList.remove(`${this.id}-active`);
 
     this.dispatchEvent(new DialogCloseEvent());
   };

@@ -36,6 +36,7 @@ export default class VariantPicker extends Component {
 
     this.addEventListener('change', this.variantChanged.bind(this));
     this.setupVariantHoverListeners();
+    this.#initializeColorNames();
     
     // Cache current page and prefetch available color variants for current size
     if ('requestIdleCallback' in window) {
@@ -298,6 +299,46 @@ export default class VariantPicker extends Component {
   }
 
   /**
+   * Capitalizes color name if the fieldset is a color option
+   * @param {string} name - The variant name
+   * @param {Element} fieldset - The fieldset element
+   * @returns {string} - Capitalized name if color option, otherwise original name
+   */
+  #capitalizeColorName(name, fieldset) {
+    // Check if this is a color option
+    const legend = fieldset.querySelector('.variant-option__name');
+    if (!legend) return name;
+    
+    const optionName = legend.textContent?.toLowerCase() || '';
+    const isColorOption = optionName.includes('color') || optionName.includes('colour') || optionName.includes('renk');
+    
+    if (!isColorOption) return name;
+    
+    // Capitalize first letter and after special characters (space, /, &, -, etc.)
+    return name.toLowerCase().replace(/(^|[\s\-\/&])\w/g, (match) => match.toUpperCase());
+  }
+
+  /**
+   * Initializes color names on page load
+   */
+  #initializeColorNames() {
+    // Find all fieldsets with swatch values
+    const fieldsets = this.querySelectorAll('fieldset.variant-option, .variant-option--dropdowns');
+    
+    fieldsets.forEach(fieldset => {
+      const swatchValue = fieldset.querySelector('.variant-option__swatch-value');
+      if (!swatchValue) return;
+      
+      // Get the currently selected variant name
+      const selectedName = this.getSelectedVariantName(fieldset);
+      if (!selectedName) return;
+      
+      // Apply capitalization
+      swatchValue.textContent = this.#capitalizeColorName(selectedName, fieldset);
+    });
+  }
+
+  /**
    * Sets up event delegation listeners for variant hover interactions
    */
   setupVariantHoverListeners() {
@@ -339,7 +380,7 @@ export default class VariantPicker extends Component {
     
     const swatchValue = fieldset.querySelector('.variant-option__swatch-value');
     if (swatchValue) {
-      swatchValue.textContent = variantName;
+      swatchValue.textContent = this.#capitalizeColorName(variantName, fieldset);
     }
   }
   
@@ -363,7 +404,7 @@ export default class VariantPicker extends Component {
     
     // Reset to selected or default value
     const selectedName = this.getSelectedVariantName(fieldset);
-    swatchValue.textContent = selectedName;
+    swatchValue.textContent = this.#capitalizeColorName(selectedName, fieldset);
   }
   
   /**
@@ -553,6 +594,9 @@ export default class VariantPicker extends Component {
       }
     }
 
+    // Reinitialize color names after morph
+    this.#initializeColorNames();
+
     // Prefetch after size changes (not color changes - those use cache)
     if (!isColorChange) {
       this.#prefetchAfterSizeChange();
@@ -662,6 +706,9 @@ export default class VariantPicker extends Component {
             );
           }
         }
+
+        // Reinitialize color names after morph
+        this.#initializeColorNames();
 
         // Prefetch after size changes (not color changes - those use cache)
         if (!isColorChange) {

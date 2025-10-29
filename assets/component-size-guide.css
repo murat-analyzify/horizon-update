@@ -52,6 +52,7 @@
   padding: 0;
   font-size: inherit;
   transition: color 0.2s ease;
+  font-family: var(--font-family);
 }
 
 .size-guide button.link:hover {

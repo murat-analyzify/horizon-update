@@ -447,7 +447,7 @@
           "primary_button_background": "#ffffff",
           "primary_button_text": "#180405",
           "primary_button_border": "#000000",
-          "primary_button_hover_background": "#e1d4d4",
+          "primary_button_hover_background": "#ffeae8",
           "primary_button_hover_text": "#000000",
           "primary_button_hover_border": "#000000",
           "secondary_button_background": "#000000",

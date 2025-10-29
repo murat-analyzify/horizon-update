@@ -158,81 +158,24 @@
         "products_per_row_mobile": "2"
       }
     },
-    "collection_list_card_jC3NgC": {
-      "type": "collection-list-card",
-      "blocks": {
-        "collection_card_yfWUGX": {
-          "type": "collection_card",
-          "settings": {
-            "image": "shopify://shop_images/new_season1.jpg",
-            "title": "TAILORED FOR NOW",
-            "link_text": "Shop Pants",
-            "link_url": "shopify://collections"
-          }
-        },
-        "collection_card_VCgdRD": {
-          "type": "collection_card",
-          "settings": {
-            "image": "shopify://shop_images/new_season2.jpg",
-            "title": "FLATTERING FLATS",
-            "link_text": "Shop LOAFERS",
-            "link_url": "shopify://collections"
-          }
-        },
-        "collection_card_jCQ8CL": {
-          "type": "collection_card",
-          "settings": {
-            "image": "shopify://shop_images/new_season3.jpg",
-            "title": "FINISHING TOUCHES",
-            "link_text": "Shop Accessories",
-            "link_url": "shopify://collections"
-          }
-        },
-        "collection_card_rDc7Aj": {
-          "type": "collection_card",
-          "settings": {
-            "image": "shopify://shop_images/new_season4.jpg",
-            "title": "TRANSITION WARDROBE",
-            "link_text": "Shop NEW TOPS",
-            "link_url": "shopify://collections"
-          }
-        }
-      },
-      "block_order": [
-        "collection_card_yfWUGX",
-        "collection_card_VCgdRD",
-        "collection_card_jCQ8CL",
-        "collection_card_rDc7Aj"
-      ],
-      "name": "Collection List (Cards)",
-      "settings": {
-        "color_scheme": "scheme-0f00f6e2-fc2f-4c7f-ab12-2eb44ea55d45",
-        "text_alignment": "center",
-        "section_title": "New Season Trends",
-        "section_subtitle": "These are on our radar for the upcoming season!",
-        "columns_on_mobile_collection": "1",
-        "link_text": "",
-        "link_url": ""
-      }
-    },
     "multi_column_promo_sections_BLdCtw": {
       "type": "multi-column-promo-sections",
       "blocks": {
         "image_card_EMhXYB": {
           "type": "image_card",
           "settings": {
-            "image": "shopify://shop_images/2-column-banner-1.jpg",
-            "title": "Fall Layers",
-            "subtitle": "Shop The Looks",
+            "image": "shopify://shop_images/761A9997_1_1.png",
+            "title": "New For Her",
+            "subtitle": "Shop Now",
             "subtitle_link_url": "shopify://collections"
           }
         },
         "image_card_pKPetQ": {
           "type": "image_card",
           "settings": {
-            "image": "shopify://shop_images/2-column-banner-2.jpg",
-            "title": "Dress Refresh",
-            "subtitle": "Shop The Looks",
+            "image": "shopify://shop_images/761A0080_2.png",
+            "title": "New For Him",
+            "subtitle": "Shop Now",
             "subtitle_link_url": "shopify://collections"
           }
         }
@@ -246,6 +189,53 @@
         "columns_on_mobile": "1",
         "padding_top": 30,
         "padding_bottom": 30
+      }
+    },
+    "collection_list_card_jC3NgC": {
+      "type": "collection-list-card",
+      "blocks": {
+        "collection_card_yfWUGX": {
+          "type": "collection_card",
+          "settings": {
+            "image": "shopify://shop_images/2631STBCountry2_84716233-221f-4d88-82c2-d3675b40e843.png",
+            "title": "Outerwear For all",
+            "link_text": "Shop The Edit",
+            "link_url": "shopify://collections"
+          }
+        },
+        "collection_card_VCgdRD": {
+          "type": "collection_card",
+          "settings": {
+            "image": "shopify://shop_images/5478STBCountry2_1.png",
+            "title": "Game Day",
+            "link_text": "Shop The Edit",
+            "link_url": "shopify://collections"
+          }
+        },
+        "collection_card_jCQ8CL": {
+          "type": "collection_card",
+          "settings": {
+            "image": "shopify://shop_images/4295STBCountry2_1_1.png",
+            "title": "Wearable Art",
+            "link_text": "Shop The Edit",
+            "link_url": "shopify://collections"
+          }
+        }
+      },
+      "block_order": [
+        "collection_card_yfWUGX",
+        "collection_card_VCgdRD",
+        "collection_card_jCQ8CL"
+      ],
+      "name": "Collection List (Cards)",
+      "settings": {
+        "color_scheme": "scheme-0f00f6e2-fc2f-4c7f-ab12-2eb44ea55d45",
+        "text_alignment": "center",
+        "section_title": "New Season Trends",
+        "section_subtitle": "These are on our radar for the upcoming season!",
+        "columns_on_mobile_collection": "1",
+        "link_text": "",
+        "link_url": ""
       }
     },
     "split_banner_Cacpi8": {
@@ -309,8 +299,8 @@
     "split_banner_qr8qh9",
     "hero_banner_qeBM9G",
     "product_highlights_BCAVgd",
-    "collection_list_card_jC3NgC",
     "multi_column_promo_sections_BLdCtw",
+    "collection_list_card_jC3NgC",
     "split_banner_Cacpi8",
     "product_highlights_KVxCf6"
   ]

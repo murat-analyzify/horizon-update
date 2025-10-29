@@ -44,7 +44,7 @@
 }
 
 .size-guide button.link {
-  color: rgb(var(--color-secondary-2));
+  color: #5D5758;
   text-decoration: underline;
   cursor: pointer;
   background: none;

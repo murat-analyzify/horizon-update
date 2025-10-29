@@ -56,27 +56,27 @@
         "image_card_mBbfCV": {
           "type": "image_card",
           "settings": {
-            "image": "shopify://shop_images/multi-column-promo-1.jpg",
-            "title": "Date night edit",
-            "subtitle": "Shop The Looks",
+            "image": "shopify://shop_images/SkiCampaign_888_1.jpg",
+            "title": "SKI FOR HER",
+            "subtitle": "Shop Now",
             "subtitle_link_url": "shopify://collections"
           }
         },
         "image_card_PjVKEV": {
           "type": "image_card",
           "settings": {
-            "image": "shopify://shop_images/multi-column-promo-2.jpg",
-            "title": "Back to the city",
-            "subtitle": "Shop The Looks",
+            "image": "shopify://shop_images/SkiCampaign_1361_1.png",
+            "title": "SKI FOR HIM",
+            "subtitle": "Shop Now",
             "subtitle_link_url": "shopify://collections"
           }
         },
         "image_card_dMCxra": {
           "type": "image_card",
           "settings": {
-            "image": "shopify://shop_images/multi-column-promo-3.jpg",
-            "title": "Weekend Wardrobe",
-            "subtitle": "Shop The Looks",
+            "image": "shopify://shop_images/SkiCampaign_1622_1.jpg",
+            "title": "Ski For Kids",
+            "subtitle": "Shop Now",
             "subtitle_link_url": "shopify://collections"
           }
         }

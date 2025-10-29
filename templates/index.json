@@ -13,13 +13,13 @@
       "type": "hero-banner",
       "name": "Hero Banner",
       "settings": {
-        "background_image": "shopify://shop_images/hero-banner.jpg",
+        "background_image": "shopify://shop_images/SkiCampaign_2331_1_71ad0a07-017e-4b7a-a131-080c3d3c0356.jpg",
         "text_position": "bottom_left",
         "text_alignment": "left",
-        "color_scheme": "scheme-0f00f6e2-fc2f-4c7f-ab12-2eb44ea55d45",
+        "color_scheme": "scheme-29b537e4-7cca-4424-a65b-16f8c67d1027",
         "mobile_display_mode": "separate",
-        "heading": "FALL IS BACK",
-        "text": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.onec arcu nulla, consectetur eu convallis a, feugiat facilisis mi.</p>",
+        "heading": "ST.B SKI ‘25",
+        "text": "<p>It’s time to gear up.</p>",
         "button_label": "SHOP THE COLLECTION",
         "button_link": ""
       }

@@ -7,7 +7,9 @@
   id="search-modal"
   class="search-modal"
   {{ block.shopify_attributes }}
+
 >
+  <div ref="backdrop" class="search-modal__backdrop"></div>
   <dialog
     ref="dialog"
     on:click="/closeDialogOnClickOutside"
@@ -40,36 +42,61 @@
     justify-content: center;
   }
 
+
+  /* Custom backdrop */
+  .search-modal__backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 200ms ease-out;
+    z-index: 9;
+  }
+
+  .search-modal__backdrop.backdrop-visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .search-modal__backdrop.backdrop-closing {
+    opacity: 0;
+  }
+
   .search-modal__content {
     /* Approx set the top so when the content is at max height, the modal is centered */
-    --modal-top-margin: calc(50dvh - var(--modal-max-height) / 2 - 2rem);
-    --modal-width: 88dvw;
+    --modal-top-margin:var(--header-height);
 
     padding: 0;
+    position: fixed;
+    z-index: 1000;
 
     @media screen and (width >= 750px) {
       width: var(--modal-width);
       margin-block-start: var(--modal-top-margin);
       overflow: hidden;
     }
+    @media screen and (width < 990px) {
+      --modal-top-margin:var(--header-group-height);
+    }
   }
 
-  /* Hide the default dialog backdrop on small screens */
-  @media screen and (width < 750px) {
-    .search-modal__content::backdrop {
-      display: none;
-    }
+  /* Hide the default dialog backdrop if it still appears */
+  .search-modal__content::backdrop {
+    display: none;
   }
 
   .dialog-modal[open].search-modal__content {
     transform-origin: bottom center;
     animation: search-element-slide-in-bottom 300ms var(--ease-out-quad) forwards;
     border-radius: 0;
-    box-shadow: var(--shadow-popover);
+    top:-1px;
 
 
   }
-
+  #search-modal .dialog-modal {
+    box-shadow:none;
+  } 
   .dialog-modal.search-modal__content.dialog-closing {
     animation: search-element-slide-out-bottom 200ms var(--ease-out-quad) forwards;
   }

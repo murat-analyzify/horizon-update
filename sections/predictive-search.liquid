@@ -10,17 +10,21 @@
     align-items: center;
     background-color: var(--color-background);
     z-index: var(--layer-heightened);
+    height: 100%;
   }
 
   .predictive-search-dropdown {
     display: flex;
     flex-direction: column;
     position: relative;
-    top: 0;
     left: 0;
     right: 0;
     z-index: var(--layer-base);
+    height: 100%;
+
   }
+
+
 
   :not(:is(dialog)) > predictive-search-component {
     @media screen and (width >= 750px) {
@@ -60,8 +64,14 @@
 
   .predictive-search-form {
     position: relative;
-    width: 100%;
+    width: 80%;
     align-self: flex-start;
+    margin: 0 auto;
+  }
+  @media screen and (width <= 1000px) {
+    .predictive-search-form {
+      width: 100%;
+    }
   }
 
   .predictive-search-form__content-wrapper {
@@ -73,7 +83,6 @@
     display: flex;
     flex-direction: column;
     border-radius: 0 0 var(--search-border-radius) var(--search-border-radius);
-    box-shadow: var(--shadow-popover);
     transition: box-shadow var(--animation-speed) var(--animation-easing);
     clip-path: inset(0 -100px -100px -100px);
     transform: translateZ(0);
@@ -453,6 +462,7 @@
   .predictive-search__close-modal-button:hover {
     --button-color: var(--color-foreground);
     --button-background-color: transparent;
+    transform: scale(1.1);
   }
 
   .predictive-search__close-modal-button {
@@ -467,6 +477,7 @@
     margin-inline-start: var(--margin-sm);
     padding: 0;
     box-shadow: none;
+    transition: transform 200ms ease-in-out;
 
     &:active {
       transform: scale(0.8);

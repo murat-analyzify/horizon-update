@@ -51,21 +51,25 @@
           {% for _id in order_ids limit: limit  %}
             {% assign int_id = _id | times: 1 %}
             {% assign product = products | find: 'id', int_id %}
-            <li
-              class="predictive-search-results__card predictive-search-results__card--product"
-              ref="recentlyViewedItems[]"
-            >
-              {% render 'product-card', product: product %}
-            </li>
+            {% if product and product.available %}
+              <li
+                class="predictive-search-results__card predictive-search-results__card--product"
+                ref="recentlyViewedItems[]"
+              >
+                {% render 'product-card', product: product %}
+              </li>
+            {% endif %}
           {% endfor %}
         {% else %}
           {% for product in products limit: limit %}
-            <li
-              class="predictive-search-results__card predictive-search-results__card--product"
-              ref="recentlyViewedItems[]"
-            >
-              {% render 'product-card', product: product %}
-            </li>
+            {% if product and product.available %}
+              <li
+                class="predictive-search-results__card predictive-search-results__card--product"
+                ref="recentlyViewedItems[]"
+              >
+                {% render 'product-card', product: product %}
+              </li>
+            {% endif %}
           {% endfor %}
         {% endif %}
       </ul>
@@ -87,21 +91,25 @@
         {% for _id in order_ids %}
           {% assign int_id = _id | times: 1 %}
           {% assign product = products | find: 'id', int_id %}
-          <li
-            class="predictive-search-results__card predictive-search-results__card--product"
-            ref="resultsItems[]"
-          >
-            {% render 'product-card', product: product %}
-          </li>
+          {% if product and product.available %}
+            <li
+              class="predictive-search-results__card predictive-search-results__card--product"
+              ref="resultsItems[]"
+            >
+              {% render 'product-card', product: product %}
+            </li>
+          {% endif %}
         {% endfor %}
       {% else %}
         {% for product in products limit: limit %}
-          <li
-            class="predictive-search-results__card predictive-search-results__card--product"
-            ref="resultsItems[]"
-          >
-            {% render 'product-card', product: product %}
-          </li>
+          {% if product and product.available %}
+            <li
+              class="predictive-search-results__card predictive-search-results__card--product"
+              ref="resultsItems[]"
+            >
+              {% render 'product-card', product: product %}
+            </li>
+          {% endif %}
         {% endfor %}
       {% endif %}
     </ul>

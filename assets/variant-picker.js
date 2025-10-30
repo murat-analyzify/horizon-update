@@ -757,7 +757,27 @@ export default class VariantPicker extends Component {
 
     morph(this, newVariantPickerSource);
 
+    // Update product-details to refresh app blocks
+    this.#updateProductDetails(newHtml);
+
     return newProduct;
+  }
+
+  /**
+   * Updates the product details section including app blocks
+   * @param {Document} newHtml - The new HTML document
+   */
+  #updateProductDetails(newHtml) {
+    // Find the current product details element
+    const currentProductDetails = document.querySelector('[data-testid="product-information-details"]');
+    if (!currentProductDetails) return;
+
+    // Find the new product details element from the fetched HTML
+    const newProductDetails = newHtml.querySelector('[data-testid="product-information-details"]');
+    if (!newProductDetails) return;
+
+    // Morph the product details to update app blocks
+    morph(currentProductDetails, newProductDetails);
   }
 
   /**

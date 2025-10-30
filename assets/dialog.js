@@ -5,12 +5,19 @@ import { debounce, isClickedOutside, onAnimationEnd } from '@theme/utilities';
  * A custom element that manages a dialog.
  *
  * @typedef {object} Refs
- * @property {HTMLDialogElement} dialog – The dialog element.
+ * @property {HTMLDialogElement} dialog - The dialog element.
+ * @property {HTMLElement} [backdrop] - Optional custom backdrop element.
  *
  * @extends Component<Refs>
  */
 export class DialogComponent extends Component {
   requiredRefs = ['dialog'];
+
+  /**
+   * Optional observer for icon toggle functionality
+   * @type {MutationObserver | null}
+   */
+  _iconToggleObserver = null;
 
   connectedCallback() {
     super.connectedCallback();
@@ -24,6 +31,12 @@ export class DialogComponent extends Component {
     super.disconnectedCallback();
     if (this.minWidth || this.maxWidth) {
       window.removeEventListener('resize', this.#handleResize);
+    }
+    
+    // Cleanup icon toggle observer if exists
+    if (this._iconToggleObserver) {
+      this._iconToggleObserver.disconnect();
+      this._iconToggleObserver = null;
     }
   }
 
@@ -42,18 +55,14 @@ export class DialogComponent extends Component {
    * Shows the dialog.
    */
   showDialog() {
-    const { dialog } = this.refs;
+    const { dialog, backdrop } = this.refs;
 
     if (dialog.open) return;
 
-    // Use show() instead of showModal() for search modal to avoid top layer issues
-    // Other dialogs will use showModal() for proper modal behavior
-    const useShow = this.hasAttribute('data-use-show');
-    if (useShow) {
+    // Use show() instead of showModal() if custom backdrop exists
+    if (backdrop) {
       dialog.show();
-      // Add active class to component and body for styling when using show()
-      this.classList.add('dialog-active');
-      document.body.classList.add(`${this.id}-active`);
+      backdrop.classList.add('backdrop-visible');
     } else {
       dialog.showModal();
     }
@@ -65,6 +74,10 @@ export class DialogComponent extends Component {
     setTimeout(() => {
       this.addEventListener('click', this.#handleClick);
       this.addEventListener('keydown', this.#handleKeyDown);
+      
+      if (backdrop) {
+        backdrop.addEventListener('click', this.#handleBackdropClick);
+      }
     });
   }
 
@@ -72,12 +85,17 @@ export class DialogComponent extends Component {
    * Closes the dialog.
    */
   closeDialog = async () => {
-    const { dialog } = this.refs;
+    const { dialog, backdrop } = this.refs;
 
     if (!dialog.open) return;
 
     this.removeEventListener('click', this.#handleClick);
     this.removeEventListener('keydown', this.#handleKeyDown);
+    
+    if (backdrop) {
+      backdrop.removeEventListener('click', this.#handleBackdropClick);
+      backdrop.classList.add('backdrop-closing');
+    }
 
     dialog.classList.add('dialog-closing');
 
@@ -88,10 +106,10 @@ export class DialogComponent extends Component {
     dialog.close();
     dialog.classList.remove('dialog-closing');
     
-    // Remove active class when dialog closes
-    this.classList.remove('dialog-active');
-    document.body.classList.remove(`${this.id}-active`);
-
+    if (backdrop) {
+      backdrop.classList.remove('backdrop-visible', 'backdrop-closing');
+    }
+    
     this.dispatchEvent(new DialogCloseEvent());
   };
 
@@ -118,6 +136,16 @@ export class DialogComponent extends Component {
       this.closeDialog();
     }
   }
+
+  /**
+   * Closes the dialog when the user clicks on the backdrop.
+   *
+   * @param {MouseEvent} event - The mouse event.
+   */
+  #handleBackdropClick = (event) => {
+    event.preventDefault();
+    this.closeDialog();
+  };
 
   /**
    * Closes the dialog when the user presses the escape key.

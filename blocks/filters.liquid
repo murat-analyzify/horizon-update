@@ -177,6 +177,11 @@
     right: auto;
     transition: transform var(--animation-speed) var(--animation-easing);
   }
+  @media screen and (width <=425px) {
+    .facets--drawer.filter-drawer {
+      width: 100%;
+    }
+  }
 
   .facets--drawer.filter-drawer[open] {
     transform: translateX(0);

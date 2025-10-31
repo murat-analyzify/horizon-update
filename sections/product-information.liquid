@@ -196,15 +196,10 @@
   endif
 
   assign product_has_media = true
-  if section.settings.product.media.size == 0
-    assign product_has_media = false
-  endif
 
   assign product_grid_class = 'product-information__grid'
 
-  if product_has_media == false
-    assign product_grid_class = product_grid_class | append: ' product-information--media-none'
-  elsif section.settings.desktop_media_position == 'right'
+  if section.settings.desktop_media_position == 'right'
     assign product_grid_class = product_grid_class | append: ' product-information--media-right'
   else
     assign product_grid_class = product_grid_class | append: ' product-information--media-left'
@@ -235,7 +230,7 @@
   class="product-information section section--{{ content_width }} spacing-style color-{{ section.settings.color_scheme }} relative"
   style="{% render 'spacing-style', settings: section.settings %} --gap: {{ section.settings.gap }}px;"
 >
-  {% if section.settings.desktop_media_position == 'left' and product_has_media %}
+  {% if section.settings.desktop_media_position == 'left' %}
     {% assign product_href = '#ProductInformation-' | append: section.id %}
     {% render 'skip-to-content-link', href: product_href, text: 'accessibility.skip_to_product_info' %}
   {% endif %}
@@ -266,7 +261,7 @@
     {% endcapture %}
 
     {% for block in render_order_array %}
-      {% if block == 'media' and product_has_media %}
+      {% if block == 'media' %}
         {{ media }}
       {% elsif block == 'product-details' %}
         {{ details }}

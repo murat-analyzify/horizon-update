@@ -125,7 +125,7 @@
                   {%- endfor -%}
                   <div class="mega-menu__links{% if has_grandchild_links_brands %} mega-menu__links--with-submenus{% endif %}">
                     {% for brand_link in brands_menu.links %}
-                      <div class="column" style="transition-delay: {{ forloop.index0 | times: 0.1 }}s;">
+                      <div class="column" >
                         <a href="{{ brand_link.url }}" class="sub-menu-title">{{ brand_link.title }}</a>
                         {% if brand_link.links.size > 0 %}
                           <ul>
@@ -152,7 +152,7 @@
                   {%- endfor -%}
                   <div class="mega-menu__links{% if has_grandchild_links %} mega-menu__links--with-submenus{% endif %}">
                     {% for sublink in link.links %}
-                      <div class="column" style="transition-delay: {{ forloop.index0 | times: 0.1 }}s;">
+                      <div class="column" >
                         <a href="{{ sublink.url }}" class="sub-menu-title">{{ sublink.title }}</a>
                         {% if sublink.links.size > 0 %}
                           <ul>
@@ -707,8 +707,6 @@
     visibility: hidden;
     transform: translateY(-8px);
     pointer-events: none;
-
-    transition: opacity 0.08s ease, transform 0.08s ease, visibility 0.08s ease;
   }
 
   .mega-menu__item:hover .mega-menu__dropdown {
@@ -750,8 +748,6 @@
     justify-content: flex-start;
     opacity: 0;
     transform: translateX(-15px);
-
-    transition: all 0.08s ease-in-out;
   }
 
   .mega-menu__banner {
@@ -776,7 +772,6 @@
     height: 1px;
     background-color: black;
     transform: scaleX(0);
-    transition: transform 0.08s ease;
     z-index: 101;
   }
   .mega-menu__item:hover .mega-menu__item-title::after {

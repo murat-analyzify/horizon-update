@@ -70,14 +70,20 @@
     padding: 0;
     position: fixed;
     z-index: 1000;
+    overflow: hidden;
 
     @media screen and (width >= 750px) {
       width: var(--modal-width);
       margin-block-start: var(--modal-top-margin);
-      overflow: hidden;
     }
     @media screen and (width < 990px) {
       --modal-top-margin:var(--header-group-height);
+    }
+    
+    /* Mobil için overflow ayarları */
+    @media screen and (width < 750px) {
+      max-height: 100vh;
+      max-height: 100dvh;
     }
   }
 

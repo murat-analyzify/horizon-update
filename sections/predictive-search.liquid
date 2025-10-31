@@ -11,6 +11,13 @@
     background-color: var(--color-background);
     z-index: var(--layer-heightened);
     height: 100%;
+    
+    /* Mobil dialog içinde scroll ayarları */
+    @media screen and (width < 750px) {
+      dialog & {
+        overflow: hidden;
+      }
+    }
   }
 
   .predictive-search-dropdown {
@@ -73,6 +80,14 @@
       width: 100%;
     }
   }
+  
+  @media screen and (width < 750px) {
+    dialog .predictive-search-form {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+  }
 
   .predictive-search-form__content-wrapper {
     position: absolute;
@@ -92,6 +107,13 @@
 
     @media screen and (width < 750px) {
       border-radius: 0;
+      
+      dialog & {
+        position: relative;
+        top: 0;
+        flex: 1;
+        min-height: 0;
+      }
     }
 
     @media screen and (width >= 750px) {
@@ -142,6 +164,7 @@
     padding-block: var(--padding-lg);
     container-type: inline-size;
     color: var(--color-foreground);
+    -webkit-overflow-scrolling: touch;
   }
 
   .predictive-search-results__inner > * {
@@ -344,6 +367,7 @@
     max-height: 50dvh;
     overflow-y: auto;
     background-color: var(--color-background);
+    -webkit-overflow-scrolling: touch;
 
     /* Firefox */
     scrollbar-width: none;
@@ -574,6 +598,8 @@
       .predictive-search-form__content {
         /* The parent has overflow auto, we want to prevent a double scrollbar during animation */
         max-height: 100%;
+        flex: 1;
+        min-height: 0;
       }
 
       .predictive-search-form__content-wrapper {

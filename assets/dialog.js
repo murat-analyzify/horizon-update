@@ -205,8 +205,10 @@ document.addEventListener(
 
         if (open) {
           document.documentElement.setAttribute('scroll-lock', '');
+          document.body.setAttribute('scroll-lock', '');
         } else {
           document.documentElement.removeAttribute('scroll-lock');
+          document.body.removeAttribute('scroll-lock');
         }
       }
     }

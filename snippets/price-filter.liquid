@@ -5,6 +5,7 @@
   - filter {filter}: The filter to render
   - filter_style {string}: The filter style (horizontal or vertical)
   - autofocus {boolean}: Whether to autofocus the filter
+  - sectionId {string}: The section ID
 {% endcomment %}
 
 {% stylesheet %}
@@ -90,14 +91,10 @@
     data-disable-animation-on-desktop="true"
     data-close-with-escape="true"
   {% endif %}
-
-  open-by-default-on-mobile
-  {% if filter_style == 'vertical' %}
-    open
-    open-by-default-on-desktop
-  {% endif %}
+  data-filter-param-name="{{ filter.param_name | escape | replace: '.', '-' }}"
 >
   <details
+    id="Facet-Details-{{ sectionId }}-{{ filter.param_name | escape | replace: '.', '-' }}"
     class="facets__panel"
     {% if filter_style == 'horizontal' %}
       data-auto-close-details="desktop"

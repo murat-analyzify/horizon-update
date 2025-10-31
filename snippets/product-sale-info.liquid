@@ -40,10 +40,8 @@
 {% endif %}
 
 {% if product_variant.available %}
-{% unless request.page_type == 'cart' %}
-    <div class="sale-info">{{ saleTermsText }}</div>
-    {%- if saleTermsAttribute != blank -%}{{ saleTermsAttribute }}{%- endif -%}
-  {% endunless %} 
+  <div class="sale-info">{{ saleTermsText }}</div>
+  {%- if saleTermsAttribute != blank and request.page_type != 'cart' -%}{{ saleTermsAttribute }}{%- endif -%}
 
   {%- unless product_variant.product.gift_card? or product_variant.product.handle == 'e-gift-card' -%}
     {% unless hide_rewards %}

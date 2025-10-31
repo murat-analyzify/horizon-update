@@ -782,14 +782,72 @@ window.addEventListener('load', () => {
       // Close the details if it's open
       details.open = false;
       
+      // Get the accordion-custom element to find the filter param name
+      const accordionCustom = details.closest('accordion-custom');
+      const filterParamName = accordionCustom?.getAttribute('data-filter-param-name');
+      
       // Open the vertical filters drawer instead
       const verticalDrawer = document.getElementById('vertical-filters-drawer');
       if (verticalDrawer && 'showDialog' in verticalDrawer) {
         // @ts-ignore
         verticalDrawer.showDialog();
+        
+        // After drawer opens, open the corresponding filter details and scroll to it
+        if (filterParamName) {
+          // Use requestAnimationFrame to wait for the drawer to be fully rendered
+          requestAnimationFrame(() => {
+            // Find the matching filter in the drawer using the param name
+            const drawerAccordion = verticalDrawer.querySelector(`accordion-custom[data-filter-param-name="${filterParamName}"]`);
+            if (drawerAccordion) {
+              const drawerDetails = drawerAccordion.querySelector('details');
+              if (drawerDetails) {
+                drawerDetails.open = true;
+                
+                // Scroll to the filter after another frame to ensure the details is opened
+                requestAnimationFrame(() => {
+                  drawerDetails.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
+              }
+            }
+          });
+        }
       }
     }
   });
+
+  // Close all filter accordions when drawer is closed
+  const verticalDrawer = document.getElementById('vertical-filters-drawer');
+  if (verticalDrawer) {
+    const drawerDialog = verticalDrawer.querySelector('dialog');
+    if (drawerDialog) {
+      drawerDialog.addEventListener('close', () => {
+        // Find all open filter details in the drawer and close them
+        const openDetails = drawerDialog.querySelectorAll('.facets__panel[open]');
+        openDetails.forEach((details) => {
+          if (details instanceof HTMLDetailsElement) {
+            details.open = false;
+          }
+        });
+      });
+    }
+  }
+
+  // Also close all filter accordions in the regular filters drawer
+  const filtersDrawer = document.getElementById('filters-drawer');
+  if (filtersDrawer) {
+    const drawerDialog = filtersDrawer.querySelector('dialog');
+    if (drawerDialog) {
+      drawerDialog.addEventListener('close', () => {
+        // Find all open filter details in the drawer and close them
+        const openDetails = drawerDialog.querySelectorAll('.facets__panel[open]');
+        openDetails.forEach((details) => {
+          if (details instanceof HTMLDetailsElement) {
+            details.open = false;
+          }
+        });
+      });
+    }
+  }
 });
 
 /**

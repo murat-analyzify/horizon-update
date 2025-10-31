@@ -838,7 +838,7 @@
                       assign should_render_clear = false
                     endif
 
-                    render 'price-filter', filter: filter, filter_style: block.settings.filter_style, should_render_clear: should_render_clear
+                    render 'price-filter', filter: filter, filter_style: block.settings.filter_style, should_render_clear: should_render_clear, sectionId: section.id
                   -%}
                 {% else %}
                   {% liquid
@@ -1067,7 +1067,7 @@
                         assign is_active = true
                       endif
 
-                      render 'price-filter', filter: filter, filter_style: 'vertical', should_render_clear: false, autofocus: should_autofocus
+                      render 'price-filter', filter: filter, filter_style: 'vertical', should_render_clear: false, autofocus: should_autofocus, sectionId: section.id
                     -%}
                   {% else %}
                     {% liquid
@@ -1190,7 +1190,7 @@
                         assign vertical_is_active = true
                       endif
 
-                      render 'price-filter', filter: filter, filter_style: 'vertical', should_render_clear: false, autofocus: should_autofocus
+                      render 'price-filter', filter: filter, filter_style: 'vertical', should_render_clear: false, autofocus: should_autofocus, sectionId: section.id
                     -%}
                   {% else %}
                     {% liquid

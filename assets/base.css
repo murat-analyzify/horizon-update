@@ -141,8 +141,9 @@ body {
 }
 
 :root {
-  --hover-lift-amount: 4px;
-  --hover-scale-amount: 1.03;
+
+  --hover-lift-amount: 0px;
+  --hover-scale-amount: 1;
   --hover-subtle-zoom-amount: 1.015;
   --hover-shadow-color: var(--color-shadow);
   --hover-transition-duration: 0.25s;
@@ -196,8 +197,10 @@ html {
   scroll-behavior: smooth;
 }
 
-html[scroll-lock] {
-  overflow: hidden;
+html[scroll-lock],
+html[scroll-lock] body {
+  overflow: hidden !important;
+  touch-action: none;
 }
 
 img,
@@ -870,13 +873,13 @@ placeholder-image[data-type='product'] > img {
 /** Placeholder background for the placeholder image, the dimensions are the same as the product images */
 placeholder-image[data-type='product']:not(:has(> img)) {
   aspect-ratio: var(--ratio);
-  height: 350px;
+  width: 100%;
+  min-height: 350px;
 }
 
 placeholder-image > img {
   object-fit: cover;
   aspect-ratio: var(--ratio);
-  height: 100%;
 }
 
 /* Base text and heading styles */
@@ -1085,13 +1088,18 @@ summary::-webkit-details-marker {
 .product-grid__link.product-grid__link {
   display: flex;
   flex-flow: column nowrap;
-  gap: var(--product-card-gap);
+  gap:8px;
   align-items: var(--product-card-alignment);
   text-decoration: none;
   color: var(--color, var(--color-foreground));
   padding-block: var(--padding-block-start) var(--padding-block-end);
   padding-inline: var(--padding-inline-start) var(--padding-inline-end);
   overflow: hidden;
+}
+@media screen and (width >= 750px) {
+  .product-grid__link.product-grid__link {
+    gap:16px;
+  }
 }
 
 [product-grid-view='zoom-out'] .product-grid__link {
@@ -1704,7 +1712,7 @@ media-gallery:where(.media-gallery--grid) .media-gallery__grid {
   .media-gallery--two-column .product-media-container:only-child {
     /* First child spans 2 columns */
     grid-column: span 2;
-    max-height: 550px;
+   height: 550px;
     justify-self: center;
   }
   .media-gallery--single-media .product-media-container:not([aria-hidden=true]) {
@@ -1713,7 +1721,7 @@ media-gallery:where(.media-gallery--grid) .media-gallery__grid {
   @media screen and (width >= 1700px) {
     .media-gallery--large-first-image .product-media-container:first-child,
     .media-gallery--two-column .product-media-container:only-child {
-      max-height: 700px;
+      height: 700px;
     }
     
   } 
@@ -4324,15 +4332,18 @@ rte-formatter.spacing-style.text-block.text-block--ATmw5MDdpcTUxUmxqd__text_JK9E
   font-size: 18px;
   line-height: 120%!important;
 }
-.product-details.sticky-content--desktop .group-block-content.layout-panel-flex.layout-panel-flex--column.mobile-column{
-  gap:8px!important;
-}
+
 .product-price.text-block.text-block--align-left.custom-typography.custom-font-size.custom-color.text-left.custom.spacing-style{
 padding-top: 4px;
 }
-.product-details.sticky-content--desktop .group-block-content.layout-panel-flex.layout-panel-flex--column{
-  gap:10px!important;
+.group-block-content.layout-panel-flex.layout-panel-flex--column.mobile-column{
+  gap:8px!important;
 }
+.price-block{
+  margin-top: 8px;
+  margin-bottom: 8px;
+}
+
 /* .spacing-style.text-block.text-block--ASEdBZ2ZSK1dvK240W__text_xrnftG.h4.text-block--align-left p{
   font-size: 16px;
 } */
@@ -4394,10 +4405,17 @@ rte-formatter.spacing-style.text-block.text-block--ASEdBZ2ZSK1dvK240W__text_xrnf
   text-decoration: none;
   font-weight: 700;
   font-size: 16px;
+  line-height: 1;
 }
 .vendor-title-text p{
-  font-family: 'ZalandoSansExpanded', var(--font-h1--family);
   color:#473D3E!important;
+}
+
+.vendor-title-text,
+.vendor-title-text > *,
+.text-block.vendor-title-text,
+.text-block.vendor-title-text > * {
+  line-height: 1 !important;
 }
 
 .vendor-title a {
@@ -4447,4 +4465,16 @@ margin-top: 12px;
 }
 .product-details .price {
   font-weight: 700;
+}
+.rewards__product{
+  color:#5D5758!important;
+  line-height:1.25;
+}
+.rewards__cart{
+  color:#cd2027;
+  line-height: 1.25;
+}
+
+.okeReviews.oke-sr {
+  margin-bottom: 16px;
 }

@@ -197,10 +197,8 @@ html {
   scroll-behavior: smooth;
 }
 
-html[scroll-lock],
-html[scroll-lock] body {
-  overflow: hidden !important;
-  touch-action: none;
+html[scroll-lock] {
+  overflow: hidden ;
 }
 
 img,

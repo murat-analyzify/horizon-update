@@ -2658,6 +2658,10 @@ deferred-media[class] :is(.deferred-media__poster-button img, .deferred-media__p
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  color:#222222;
+}
+.checkbox__count{
+  color:#666666;
 }
 
 .checkbox .icon-checkmark path {

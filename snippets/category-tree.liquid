@@ -77,7 +77,9 @@
           {%- endif -%}
 
           {%- unless forloop.first -%}
-            <span class="sep">›</span>
+            <span class="svg-wrapper icon-caret icon-caret--forward sep">
+              {{- 'icon-caret.svg' | inline_asset_content -}}
+            </span>
           {%- endunless -%}
 
           {%- if forloop.last -%}
@@ -149,13 +151,17 @@
                 style="display: none;"
                 ref="facetInputs[]"
               >
-              <span class="htree__name">{{ root_name }}</span>
-              <span class="htree__meta">
+              <span class="htree__name">
+                {{ root_name }}
                 {%- if root_count > 0 -%}
-                  <span class="htree__count">{{ root_count }}</span>
+                  <span class="htree__count">({{ root_count }})</span>
                 {%- endif -%}
+              </span>
+              <span class="htree__meta">
                 {%- if has_children -%}
-                  <span class="htree__chev">›</span>
+                  <span class="svg-wrapper icon-caret icon-caret--forward htree__chev">
+                    {{- 'icon-caret.svg' | inline_asset_content -}}
+                  </span>
                 {%- endif -%}
               </span>
             </label>
@@ -222,13 +228,17 @@
                 style="display: none;"
                 ref="facetInputs[]"
               >
-              <span class="htree__name">{{ name }}</span>
-              <span class="htree__meta">
+              <span class="htree__name">
+                {{ name }}
                 {%- if item_count > 0 -%}
-                  <span class="htree__count">{{ item_count }}</span>
+                  <span class="htree__count">({{ item_count }})</span>
                 {%- endif -%}
+              </span>
+              <span class="htree__meta">
                 {%- if has_children -%}
-                  <span class="htree__chev">›</span>
+                  <span class="svg-wrapper icon-caret icon-caret--forward htree__chev">
+                    {{- 'icon-caret.svg' | inline_asset_content -}}
+                  </span>
                 {%- endif -%}
               </span>
             </label>
@@ -248,6 +258,8 @@
         margin-bottom: .5rem; 
         font-size: 14px;
         contain: layout style;
+        display: flex;
+        align-items: center;
       }
       
       .htree__breadcrumb .htree__crumb { 
@@ -268,6 +280,16 @@
       .htree__breadcrumb .sep { 
         margin: 0 4px; 
         color: #999;
+        width: 12px;
+        height: 12px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      
+      .htree__breadcrumb .sep svg {
+        width: 100%;
+        height: 100%;
       }
       
       .htree__current { 
@@ -306,12 +328,22 @@
       }
       
       .htree__count { 
-        font-size: 12px; 
+        font-size: 14px; 
         color: #666;
       }
       
       .htree__chev { 
-        font-weight: 600;
+        width: 14px;
+        height: 14px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #666;
+      }
+      
+      .htree__chev svg {
+        width: 100%;
+        height: 100%;
       }
     </style>
 

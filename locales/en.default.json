@@ -107,7 +107,7 @@
       "placeholder": "Email address",
       "success": "Thanks for subscribing!"
     },
-    "filter": "Filter",
+    "filter": "FILTERS",
     "load_video": "Load video: {{ description }}",
     "sold_out": "Sold out",
     "unit_price": {

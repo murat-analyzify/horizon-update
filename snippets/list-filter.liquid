@@ -18,6 +18,9 @@
   .facets__filters-wrapper .facets__label {
   font-size: 14px;
 }
+.filter-drawer .facets__filters-wrapper .facets__label {
+  font-weight: 600;
+}
 .facets__summary span.svg-wrapper{
   align-items:center!important;
 }
@@ -396,13 +399,7 @@
     data-close-with-escape="true"
   {% endif %}
   open-by-default-on-mobile
-  {% if filter_style == 'vertical' %}
-    open
-    open-by-default-on-desktop
-  {% endif %}
 
-
-  
   data-filter-param-name="{{ filter.param_name | escape | replace: '.', '-' }}"
 >
   <details
@@ -491,15 +488,41 @@
           assign render_show_more = false
           assign should_use_pills = true
 
-          for value in filter.values
-            if value.label.size > 3
-              assign should_use_pills = false
-              break
-            endif
-          endfor
+          comment
+            Size filtresi her zaman checkbox formatında olsun
+          endcomment
+          if filter.label contains 'Size'
+            assign should_use_pills = false
+          else
+            for value in filter.values
+              if value.label.size > 3
+                assign should_use_pills = false
+                break
+              endif
+            endfor
+          endif
 
           if filter.type == 'boolean'
             assign should_use_pills = false
+          endif
+
+          comment
+            Sort color filter values by count (highest to lowest)
+          endcomment
+          assign sorted_values = blank
+          if filter.label contains 'Color'
+            assign color_items = ''
+            for value in filter.values
+              assign padded_count = value.count | prepend: '0000000000' | slice: -10, 10
+              assign item_data = padded_count | append: '|||VALUE|||' | append: forloop.index0
+              if color_items == blank
+                assign color_items = item_data
+              else
+                assign color_items = color_items | append: ':::' | append: item_data
+              endif
+            endfor
+            assign sorted_items = color_items | split: ':::' | sort | reverse
+            assign sorted_values = filter.values
           endif
         %}
 
@@ -544,14 +567,18 @@
             {% endif %}
             name="{{ filter.label }}"
           >
-            {%- for value in filter.values -%}
-              {% liquid
-                assign input_id = 'Filter-' | append: filter.param_name | escape | append: '-' | append: forloop.index | replace: '.', '-' | append: '-' | append: filter_style | append: '-' | append: in_drawer
-                assign is_disabled = false
-                if value.count == 0 and value.active == false
-                  assign is_disabled = true
-                endif
-              %}
+            {%- if filter.label contains 'Color' and sorted_items.size > 0 -%}
+              {%- for sorted_item in sorted_items -%}
+                {%- assign item_index_str = sorted_item | split: '|||VALUE|||' | last -%}
+                {%- assign item_index = item_index_str | times: 1 -%}
+                {%- assign value = filter.values[item_index] -%}
+                {% liquid
+                  assign input_id = 'Filter-' | append: filter.param_name | escape | append: '-' | append: forloop.index | replace: '.', '-' | append: '-' | append: filter_style | append: '-' | append: in_drawer
+                  assign is_disabled = false
+                  if value.count == 0 and value.active == false
+                    assign is_disabled = true
+                  endif
+                %}
               <li
                 data-skip-node-update="true"
                 class="facets__inputs-list-item"
@@ -604,7 +631,7 @@
                       for="{{ input_id }}"
                       tabindex="-1"
                     >
-                      {{- value.label }}
+                      {{- value.label }}{% if value.count != blank %} ({{ value.count }}){% endif %}
                     </label>
                   </fieldset>
                 {% elsif is_swatch %}
@@ -657,7 +684,7 @@
                         for="{{ input_id }}"
                         tabindex="-1"
                       >
-                        {{- value.label }}
+                        {{- value.label }}{% if value.count != blank %} ({{ value.count }}){% endif %}
                       </label>
                     </label>
                   </fieldset>
@@ -676,7 +703,8 @@
                     inputRef: 'facetInputs[]',
                     events: 'on:pointerenter="/prefetchPage" on:pointerleave="/cancelPrefetchPage"',
                     autofocus: autofocus,
-                    color_swatch: color_var
+                    color_swatch: color_var,
+                    count: value.count
                   %}
                 {% else %}
                   {% if should_use_pills %}
@@ -727,7 +755,7 @@
                             assign display_label = value.label
                           endif
                         -%}
-                        <span class="facets__pill-label-text">{{- display_label }}</span>
+                        <span class="facets__pill-label-text">{{- display_label }}{% if value.count != blank %} ({{ value.count }}){% endif %}</span>
                         {% if is_disabled %}
                           <svg
                             aria-hidden="true"
@@ -751,12 +779,230 @@
                       disabled: is_disabled,
                       inputRef: 'facetInputs[]',
                       events: 'on:pointerenter="/prefetchPage" on:pointerleave="/cancelPrefetchPage"',
-                      autofocus: autofocus
+                      autofocus: autofocus,
+                      count: value.count
                     %}
                   {% endif %}
                 {% endif %}
               </li>
-            {%- endfor -%}
+              {%- endfor -%}
+            {%- else -%}
+              {%- for value in filter.values -%}
+                {% liquid
+                  assign input_id = 'Filter-' | append: filter.param_name | escape | append: '-' | append: forloop.index | replace: '.', '-' | append: '-' | append: filter_style | append: '-' | append: in_drawer
+                  assign is_disabled = false
+                  if value.count == 0 and value.active == false
+                    assign is_disabled = true
+                  endif
+                %}
+              <li
+                data-skip-node-update="true"
+                class="facets__inputs-list-item"
+              >
+                {% if value.active %}
+                  {% assign has_active_values = true %}
+                {% endif %}
+                {% if is_image %}
+                  <fieldset
+                    class="variant-option variant-option--buttons variant-option--images"
+                    aria-label="{{ value.label }}"
+                    on:keydown="#facet-inputs-component-{{ filter.param_name | escape | replace: '.', '-' }}/handleKeyDown"
+                  >
+                    <div class="facets__image-wrapper">
+                      {% if value.image %}
+                        {{ value.image | image_url: width: 300 | image_tag: alt: value.alt }}
+                      {% endif %}
+                      {% if is_disabled %}
+                        <svg
+                          aria-hidden="true"
+                          width="100%"
+                          height="100%"
+                          viewBox="0 0 100 100"
+                          preserveAspectRatio="none"
+                        >
+                          <line x1="100" y1="0" x2="0" y2="100" vector-effect="non-scaling-stroke" />
+                        </svg>
+                      {% endif %}
+                    </div>
+                    <input
+                      tabindex="0"
+                      type="checkbox"
+                      name="{{ value.param_name }}"
+                      value="{{ value.value }}"
+                      aria-label="{{ value.label }}"
+                      id="{{ input_id }}"
+                      {% if value.active %}
+                        checked
+                      {% endif %}
+                      {% if is_disabled %}
+                        disabled
+                      {% endif %}
+                      {% if autofocus %}
+                        autofocus
+                      {% endif %}
+                      ref="facetInputs[]"
+                    >
+                    <label
+                      class="facets__image-label"
+                      for="{{ input_id }}"
+                      tabindex="-1"
+                    >
+                      {{- value.label }}{% if value.count != blank %} ({{ value.count }}){% endif %}
+                    </label>
+                  </fieldset>
+                {% elsif is_swatch %}
+                  <fieldset
+                    class="variant-option variant-option--buttons variant-option--swatches {% if is_disabled %}variant-option--swatches-disabled{% endif %}"
+                    aria-label="{{ value.label }}"
+                    on:keydown="#facet-inputs-component-{{ filter.param_name | escape | replace: '.', '-' }}/handleKeyDown"
+                  >
+                    <label
+                      class="variant-option__button-label variant-option__button-label--has-swatch"
+                      on:pointerenter="/prefetchPage"
+                      on:pointerleave="/cancelPrefetchPage"
+                    >
+                      <div
+                        class="variant-option__swatch-wrapper"
+                      >
+                        <input
+                          tabindex="0"
+                          type="checkbox"
+                          name="{{ value.param_name }}"
+                          value="{{ value.value }}"
+                          aria-label="{{ value.label }}"
+                          id="{{ input_id }}"
+                          {% if value.active %}
+                            checked
+                          {% endif %}
+                          {% if is_disabled %}
+                            disabled
+                          {% endif %}
+                          {% if autofocus %}
+                            autofocus
+                          {% endif %}
+                          ref="facetInputs[]"
+                        >
+                        {% render 'swatch', swatch: value.swatch, mode: 'filter' %}
+                        {% if is_disabled %}
+                          <svg
+                            aria-hidden="true"
+                            width="100%"
+                            height="100%"
+                            viewBox="0 0 100 100"
+                            preserveAspectRatio="none"
+                          >
+                            <line x1="100" y1="0" x2="0" y2="100" vector-effect="non-scaling-stroke" />
+                          </svg>
+                        {% endif %}
+                      </div>
+                      <label
+                        class="{% if show_swatch_label %}facets__swatch-label{% else %}hidden{% endif %}"
+                        for="{{ input_id }}"
+                        tabindex="-1"
+                      >
+                        {{- value.label }}{% if value.count != blank %} ({{ value.count }}){% endif %}
+                      </label>
+                    </label>
+                  </fieldset>
+                {% elsif filter.label contains 'Color' %}
+                  {% liquid
+                    assign color_name = value.label | downcase | replace: ' ', '-'
+                    assign color_var = '--colorfilter--' | append: color_name
+                  %}
+                  {% render 'checkbox',
+                    name: value.param_name,
+                    value: value.value,
+                    label: value.label,
+                    checked: value.active,
+                    id: input_id,
+                    disabled: is_disabled,
+                    inputRef: 'facetInputs[]',
+                    events: 'on:pointerenter="/prefetchPage" on:pointerleave="/cancelPrefetchPage"',
+                    autofocus: autofocus,
+                    color_swatch: color_var,
+                    count: value.count
+                  %}
+                {% else %}
+                  {% if should_use_pills %}
+                    {% liquid
+                      assign is_color_filter = false
+                      assign color_var = null
+                      if filter.label contains 'Color'
+                        assign is_color_filter = true
+                        assign color_name = value.label | downcase | replace: ' ', '-'
+                        assign color_var = '--colorfilter--' | append: color_name
+                      endif
+                    %}
+                    <div
+                      class="facets__pill-wrapper"
+                      on:keydown="#facet-inputs-component-{{ filter.param_name | escape | replace: '.', '-' }}/handleKeyDown"
+                    >
+                      <input
+                        type="checkbox"
+                        name="{{ value.param_name }}"
+                        value="{{ value.value }}"
+                        id="{{ input_id }}"
+                        class="facets__pill-input"
+                        data-label="{{ value.label }}"
+                        {% if value.active %}
+                          checked
+                        {% endif %}
+                        {% if is_disabled %}
+                          disabled
+                        {% endif %}
+                        {% if autofocus %}
+                          autofocus
+                        {% endif %}
+                        ref="facetInputs[]"
+                        tabindex="-1"
+                      >
+                      <label
+                        class="facets__pill-label"
+                        for="{{ input_id }}"
+                        tabindex="0"
+                        {% if is_color_filter %}style="display: flex; align-items: center; gap: 6px;"{% endif %}
+                      >
+                        {% if is_color_filter %}
+                          <span style="width: 12px; height: 12px; background: var({{ color_var }}); flex-shrink: 0; border-radius: 50%; border: 1px solid rgb(from var(--color-foreground) r g b / 0.2);"></span>
+                        {% endif %}
+                        {%- liquid
+                          assign display_label = value.label
+                          if filter.label contains 'Size'
+                            assign display_label = value.label
+                          endif
+                        -%}
+                        <span class="facets__pill-label-text">{{- display_label }}{% if value.count != blank %} ({{ value.count }}){% endif %}</span>
+                        {% if is_disabled %}
+                          <svg
+                            aria-hidden="true"
+                            width="100%"
+                            height="100%"
+                            viewBox="0 0 100 100"
+                            preserveAspectRatio="none"
+                          >
+                            <line x1="100" y1="0" x2="0" y2="100" vector-effect="non-scaling-stroke" />
+                          </svg>
+                        {% endif %}
+                      </label>
+                    </div>
+                  {% else %}
+                    {% render 'checkbox',
+                      name: value.param_name,
+                      value: value.value,
+                      label: value.label,
+                      checked: value.active,
+                      id: input_id,
+                      disabled: is_disabled,
+                      inputRef: 'facetInputs[]',
+                      events: 'on:pointerenter="/prefetchPage" on:pointerleave="/cancelPrefetchPage"',
+                      autofocus: autofocus,
+                      count: value.count
+                    %}
+                  {% endif %}
+                {% endif %}
+              </li>
+              {%- endfor -%}
+            {%- endif -%}
           </ul>
         </div>
       {% endif %}

@@ -1,10 +1,9 @@
-{%- comment -%} snippets/hierarchy-tree.liquid {%- endcomment -%}
+{%- comment -%} snippets/hierarchy-tree.liquid - Optimized {%- endcomment -%}
 
 {%- liquid
   assign cat_key = 'filter.p.m.custom.hierarchy_paths'
   assign category_filter = collection.filters | where: 'param_name', cat_key | first
 -%}
-
 
 {%- if category_filter -%}
   {%- liquid
@@ -12,7 +11,6 @@
     assign active_label = active_value.label | default: ''
   -%}
 
-  {%- comment -%} Koleksiyonun temsil ettiği "base" dizini bul (metafield > yedek metafield > handle) {%- endcomment -%}
   {%- assign collection_hierarchy = collection.metafields.custom.hierarchy_paths.value | default: collection.metafields.hierarchy.path.value | default: '' -%}
   {%- assign base_prefix = '' -%}
 
@@ -22,10 +20,8 @@
 
   {%- if base_prefix == blank and active_label == blank and collection.handle != blank -%}
     {%- assign h = collection.handle | replace: 'no-index-', '' -%}
-    {%- comment -%} Brand sayfaları için brand- prefix'ini de kaldır {%- endcomment -%}
     {%- assign h = h | replace: 'brand-', '' -%}
     {%- assign matched_label = '' -%}
-
 
     {%- for v in category_filter.values -%}
       {%- assign segs = v.label | split: '/' -%}
@@ -39,7 +35,6 @@
         {%- endif -%}
       {%- endfor -%}
 
-
       {%- if slug_flat == h -%}
         {%- assign matched_label = v.label -%}
         {%- break -%}
@@ -51,19 +46,16 @@
     {%- endif -%}
   {%- endif -%}
 
-  {%- comment -%} active_label boşsa base'i aktif gibi kabul et {%- endcomment -%}
   {%- if active_label == blank and base_prefix != blank -%}
     {%- assign active_label = base_prefix -%}
   {%- endif -%}
 
-  {%- comment -%} Derinlik ve ebeveyn prefiksleri {%- endcomment -%}
   {%- if active_label == blank -%}
     {%- assign parent_prefix = '' -%}
   {%- else -%}
     {%- assign active_parts = active_label | split: '/' -%}
     {%- assign parent_prefix = active_label -%}
   {%- endif -%}
-
 
   <div
     class="htree"
@@ -94,8 +86,7 @@
             <button 
               class="htree__crumb" 
               type="button"
-              data-filter-value="{{ parts_for_filter }}"
-              onclick="htreeNavigate(this)">
+              data-filter-value="{{ parts_for_filter }}">
               {{ part }}
             </button>
           {%- endif -%}
@@ -104,12 +95,9 @@
     {%- endif -%}
 
     <ul class="htree__list">
-      {%- comment -%}
-        Liste: base_prefix yoksa ilk seviyeyi göster.
-        base_prefix veya parent_prefix varsa, sadece bir alt seviye göster.
-      {%- endcomment -%}
-
       {%- if base_prefix == blank and parent_prefix == blank -%}
+        {%- comment -%} Collect root categories with counts {%- endcomment -%}
+        {%- assign root_items = '' -%}
         {%- assign processed_roots = ',' -%}
         {%- for value in category_filter.values -%}
           {%- assign parts = value.label | split: '/' -%}
@@ -126,45 +114,62 @@
               {%- endif -%}
             {%- endfor -%}
 
-            {%- assign has_children = false -%}
-            {%- for v in category_filter.values -%}
-              {%- assign v_parts2 = v.label | split: '/' -%}
-              {%- if v_parts2.size > 1 and v_parts2.first == root_name -%}
-                {%- assign has_children = true -%}{%- break -%}
-              {%- endif -%}
-            {%- endfor -%}
-
-            <li>
-              <label class="htree__row" for="htree-{{ root_name | handleize }}" onclick="htreeSelectFilter('{{ root_name }}', event)">
-                <input
-                  type="checkbox"
-                  id="htree-{{ root_name | handleize }}"
-                  name="{{ cat_key }}"
-                  value="{{ root_name }}"
-                  style="display: none;"
-                  ref="facetInputs[]"
-                >
-                <span class="htree__name">{{ root_name }}</span>
-                <span class="htree__meta">
-                  {%- if root_count > 0 -%}
-                    <span class="htree__count">{{ root_count }}</span>
-                  {%- endif -%}
-                  {%- if has_children -%}
-                    <span class="htree__chev">›</span>
-                  {%- endif -%}
-                </span>
-              </label>
-            </li>
+            {%- comment -%} Create sortable string: pad count to 10 digits, append name {%- endcomment -%}
+            {%- assign padded_count = root_count | prepend: '0000000000' | slice: -10, 10 -%}
+            {%- assign item_data = padded_count | append: '|||' | append: root_name | append: '|||' | append: root_count -%}
+            {%- if root_items == blank -%}
+              {%- assign root_items = item_data -%}
+            {%- else -%}
+              {%- assign root_items = root_items | append: '::ITEM::' | append: item_data -%}
+            {%- endif -%}
           {%- endunless -%}
+        {%- endfor -%}
+
+        {%- comment -%} Sort and render {%- endcomment -%}
+        {%- assign sorted_items = root_items | split: '::ITEM::' | sort | reverse -%}
+        {%- for item in sorted_items -%}
+          {%- assign item_parts = item | split: '|||' -%}
+          {%- assign root_name = item_parts[1] -%}
+          {%- assign root_count = item_parts[2] | times: 1 -%}
+
+          {%- assign has_children = false -%}
+          {%- for v in category_filter.values -%}
+            {%- assign v_parts2 = v.label | split: '/' -%}
+            {%- if v_parts2.size > 1 and v_parts2.first == root_name -%}
+              {%- assign has_children = true -%}{%- break -%}
+            {%- endif -%}
+          {%- endfor -%}
+
+          <li>
+            <label class="htree__row" data-filter-value="{{ root_name }}">
+              <input
+                type="checkbox"
+                name="{{ cat_key }}"
+                value="{{ root_name }}"
+                style="display: none;"
+                ref="facetInputs[]"
+              >
+              <span class="htree__name">{{ root_name }}</span>
+              <span class="htree__meta">
+                {%- if root_count > 0 -%}
+                  <span class="htree__count">{{ root_count }}</span>
+                {%- endif -%}
+                {%- if has_children -%}
+                  <span class="htree__chev">›</span>
+                {%- endif -%}
+              </span>
+            </label>
+          </li>
         {%- endfor -%}
 
       {%- else -%}
         {%- assign anchor_prefix = base_prefix | default: parent_prefix -%}
         {%- assign anchor_depth = anchor_prefix | split: '/' | size -%}
         {%- assign want_depth = anchor_depth | plus: 1 -%}
-
         {%- assign processed_paths = ',' -%}
-
+        
+        {%- comment -%} Collect child items with counts {%- endcomment -%}
+        {%- assign child_items = '' -%}
         {%- for value in category_filter.values -%}
           {%- assign parts = value.label | split: '/' -%}
           {%- assign depth = parts.size -%}
@@ -177,45 +182,74 @@
           {%- assign path_check = ',' | append: value.label | append: ',' -%}
           {%- unless processed_paths contains path_check -%}
             {%- assign processed_paths = processed_paths | append: value.label | append: ',' -%}
-            {%- assign name = parts | last -%}
-
-            {%- assign has_children = false -%}
-            {%- assign child_probe = value.label | append: '/' -%}
-            {%- for v2 in category_filter.values -%}
-              {%- if v2.label != value.label and v2.label contains child_probe -%}
-                {%- assign has_children = true -%}{%- break -%}
-              {%- endif -%}
-            {%- endfor -%}
-
-            <li>
-              <label class="htree__row" for="htree-{{ value.label | handleize }}" onclick="htreeSelectFilter('{{ value.label }}', event)">
-                <input
-                  type="checkbox"
-                  id="htree-{{ value.label | handleize }}"
-                  name="{{ cat_key }}"
-                  value="{{ value.label }}"
-                  {% if value.active %}checked{% endif %}
-                  style="display: none;"
-                  ref="facetInputs[]"
-                >
-                <span class="htree__name">{{ name }}</span>
-                <span class="htree__meta">
-                  {%- if value.count -%}
-                    <span class="htree__count">{{ value.count }}</span>
-                  {%- endif -%}
-                  {%- if has_children -%}
-                    <span class="htree__chev">›</span>
-                  {%- endif -%}
-                </span>
-              </label>
-            </li>
+            
+            {%- comment -%} Create sortable string: pad count to 10 digits, append label {%- endcomment -%}
+            {%- assign padded_count = value.count | prepend: '0000000000' | slice: -10, 10 -%}
+            {%- assign item_data = padded_count | append: '|||' | append: value.label | append: '|||' | append: value.count | append: '|||' | append: value.active -%}
+            {%- if child_items == blank -%}
+              {%- assign child_items = item_data -%}
+            {%- else -%}
+              {%- assign child_items = child_items | append: '::ITEM::' | append: item_data -%}
+            {%- endif -%}
           {%- endunless -%}
+        {%- endfor -%}
+
+        {%- comment -%} Sort and render {%- endcomment -%}
+        {%- assign sorted_children = child_items | split: '::ITEM::' | sort | reverse -%}
+        {%- for item in sorted_children -%}
+          {%- assign item_parts = item | split: '|||' -%}
+          {%- assign item_label = item_parts[1] -%}
+          {%- assign item_count = item_parts[2] | times: 1 -%}
+          {%- assign item_active = item_parts[3] -%}
+          {%- assign parts = item_label | split: '/' -%}
+          {%- assign name = parts | last -%}
+
+          {%- assign has_children = false -%}
+          {%- assign child_probe = item_label | append: '/' -%}
+          {%- for v2 in category_filter.values -%}
+            {%- if v2.label != item_label and v2.label contains child_probe -%}
+              {%- assign has_children = true -%}{%- break -%}
+            {%- endif -%}
+          {%- endfor -%}
+
+          <li>
+            <label class="htree__row" data-filter-value="{{ item_label }}">
+              <input
+                type="checkbox"
+                name="{{ cat_key }}"
+                value="{{ item_label }}"
+                {% if item_active == 'true' %}checked{% endif %}
+                style="display: none;"
+                ref="facetInputs[]"
+              >
+              <span class="htree__name">{{ name }}</span>
+              <span class="htree__meta">
+                {%- if item_count > 0 -%}
+                  <span class="htree__count">{{ item_count }}</span>
+                {%- endif -%}
+                {%- if has_children -%}
+                  <span class="htree__chev">›</span>
+                {%- endif -%}
+              </span>
+            </label>
+          </li>
         {%- endfor -%}
       {%- endif -%}
     </ul>
 
     <style>
-      .htree__breadcrumb { margin-bottom: .5rem; font-size: 14px }
+      /* GPU acceleration ile repaint optimizasyonu */
+      .htree { 
+        contain: layout style paint;
+        will-change: auto;
+      }
+      
+      .htree__breadcrumb { 
+        margin-bottom: .5rem; 
+        font-size: 14px;
+        contain: layout style;
+      }
+      
       .htree__breadcrumb .htree__crumb { 
         background: none; 
         border: none; 
@@ -224,137 +258,218 @@
         cursor: pointer;
         padding: 0;
         font: inherit;
+        touch-action: manipulation;
       }
-      .htree__breadcrumb .htree__crumb:hover { text-decoration: underline }
-      .htree__breadcrumb .sep { margin: 0 4px; color: #999 }
-      .htree__current { font-weight: 600; color: #222 }
-      .htree__list { list-style: none; margin: 0; padding: 0 }
-      .htree__row { display: flex; align-items: center; justify-content: space-between; padding: 6px 0; text-decoration: none; color: #222; cursor: pointer }
-      .htree__row:hover { text-decoration: underline }
-      .htree__meta { display: inline-flex; gap: 8px; align-items: center }
-      .htree__count { font-size: 12px; color: #666 }
-      .htree__chev { font-weight: 600 }
+      
+      .htree__breadcrumb .htree__crumb:hover { 
+        text-decoration: underline;
+      }
+      
+      .htree__breadcrumb .sep { 
+        margin: 0 4px; 
+        color: #999;
+      }
+      
+      .htree__current { 
+        font-weight: 600; 
+        color: #222;
+      }
+      
+      .htree__list { 
+        list-style: none; 
+        margin: 0; 
+        padding: 0;
+        contain: layout style;
+      }
+      
+      .htree__row { 
+        display: flex; 
+        align-items: center; 
+        justify-content: space-between; 
+        padding: 6px 0; 
+        text-decoration: none; 
+        color: #222; 
+        cursor: pointer;
+        /* Layout thrashing'i önlemek için */
+        backface-visibility: hidden;
+        transform: translateZ(0);
+      }
+      
+      .htree__row:hover { 
+        text-decoration: underline;
+      }
+      
+      .htree__meta { 
+        display: inline-flex; 
+        gap: 8px; 
+        align-items: center;
+      }
+      
+      .htree__count { 
+        font-size: 12px; 
+        color: #666;
+      }
+      
+      .htree__chev { 
+        font-weight: 600;
+      }
     </style>
 
     <script>
-      // Brand sayfası kontrolü - tek yerden
-      function isBrandPage() {
-        return window.location.pathname.includes('/collections/brand-');
-      }
-      
-      // URL bazlı breadcrumb navigasyonu (üst dizinlere çıkma - URL değişimi ile)
-      function htreeNavigate(button) {
-        const filterValue = button.dataset.filterValue;
+      // Script'i IIFE içine alarak scope izolasyonu
+      (function() {
+        'use strict';
+        
+        // Tek bir event listener ile delegation pattern
         const htreeContainer = document.querySelector('[data-htree]');
-        const catKey = htreeContainer.dataset.catKey;
         
-        // Mevcut URL parametrelerini al
-        const currentUrl = new URL(window.location);
-        const searchParams = new URLSearchParams(currentUrl.search);
-        const currentPath = currentUrl.pathname;
-        
-        if (!filterValue) {
-          // Ana collections sayfasına git ama diğer filtreleri koru
-          const newUrl = new URL('/collections', window.location.origin);
-          // Hierarchy dışındaki tüm parametreleri koru (sort_by dahil)
-          for (const [key, value] of searchParams.entries()) {
-            if (key !== catKey) {
-              newUrl.searchParams.append(key, value);
-            }
-          }
-          window.location.href = newUrl.toString();
+        if (!htreeContainer) {
           return;
         }
         
-        // Brand sayfasında isek, aynı brand sayfasında kal, sadece category filtresini güncelle
-        if (isBrandPage()) {
-          const newUrl = new URL(currentPath, window.location.origin);
+        const catKey = htreeContainer.dataset.catKey;
+        
+        // Debounce helper
+        function debounce(func, wait) {
+          let timeout;
+          return function executedFunction(...args) {
+            const later = () => {
+              clearTimeout(timeout);
+              func(...args);
+            };
+            clearTimeout(timeout);
+            timeout = setTimeout(later, wait);
+          };
+        }
+        
+        // Brand sayfası kontrolü
+        function isBrandPage() {
+          return window.location.pathname.includes('/collections/brand-');
+        }
+        
+        // Breadcrumb navigasyonu
+        function handleNavigate(filterValue) {
+          const currentUrl = new URL(window.location);
+          const searchParams = new URLSearchParams(currentUrl.search);
+          const currentPath = currentUrl.pathname;
           
-          // Mevcut filtreleri koru (hierarchy hariç)
+          if (!filterValue) {
+            const newUrl = new URL('/collections', window.location.origin);
+            for (const [key, value] of searchParams.entries()) {
+              if (key !== catKey) {
+                newUrl.searchParams.append(key, value);
+              }
+            }
+            window.location.href = newUrl.toString();
+            return;
+          }
+          
+          if (isBrandPage()) {
+            const newUrl = new URL(currentPath, window.location.origin);
+            for (const [key, value] of searchParams.entries()) {
+              if (key !== catKey) {
+                newUrl.searchParams.append(key, value);
+              }
+            }
+            newUrl.searchParams.set(catKey, filterValue);
+            window.location.href = newUrl.toString();
+            return;
+          }
+          
+          const urlHandle = filterValue
+            .toLowerCase()
+            .split('/')
+            .map(part => part.trim().replace(/&/g, '-'))
+            .join('-')
+            .replace(/[^a-z0-9-]/g, '')
+            .replace(/-+/g, '-')
+            .replace(/^-+|-+$/g, '');
+          
+          const newUrl = new URL(`/collections/no-index-${urlHandle}`, window.location.origin);
+          
           for (const [key, value] of searchParams.entries()) {
             if (key !== catKey) {
               newUrl.searchParams.append(key, value);
             }
           }
           
-          // Yeni hierarchy değerini ekle
           newUrl.searchParams.set(catKey, filterValue);
           
-          window.location.href = newUrl.toString();
-          return;
+          // Sayfa yenilemesini garanti altına al
+          window.location.replace(newUrl.toString());
         }
         
-        // Normal category sayfaları için eski mantık
-        // womans/clothings -> womans-clothings şeklinde çevir
-        const urlHandle = filterValue
-          .toLowerCase()
-          .split('/')
-          .map(part => part.trim().replace(/&/g, '-'))  // & işaretini - ile değiştir
-          .join('-')
-          .replace(/[^a-z0-9-]/g, '')  // Sadece harf, rakam ve tire
-          .replace(/-+/g, '-')         // Çoklu tireleri tek tire yap
-          .replace(/^-+|-+$/g, '');    // Başta ve sonda olan tireleri kaldır
-        
-        // Yeni collection URL'ini oluştur
-        const newUrl = new URL(`/collections/no-index-${urlHandle}`, window.location.origin);
-        
-        // Mevcut filtreleri yeni URL'e ekle (hierarchy hariç, sort_by dahil)
-        for (const [key, value] of searchParams.entries()) {
-          if (key !== catKey) {
-            newUrl.searchParams.append(key, value);
-          }
+        // Filter seçimi
+        function handleFilterSelect(filterValue) {
+          // Batch DOM updates
+          requestAnimationFrame(() => {
+            const allInputs = document.querySelectorAll(`input[name="${catKey}"]`);
+            allInputs.forEach(input => {
+              input.checked = false;
+            });
+            
+            const targetInput = document.querySelector(`input[name="${catKey}"][value="${filterValue}"]`);
+            
+            if (targetInput) {
+              targetInput.checked = true;
+              targetInput.dispatchEvent(new Event('change', { bubbles: true }));
+            } else {
+              const form = document.querySelector('form[data-section-type="collection-filters"]') || 
+                          document.querySelector('.facets-form') ||
+                          document.querySelector('form');
+              
+              if (form) {
+                const existingHiddens = form.querySelectorAll(`input[type="hidden"][name="${catKey}"]`);
+                existingHiddens.forEach(hidden => hidden.remove());
+                
+                const hiddenInput = document.createElement('input');
+                hiddenInput.type = 'hidden';
+                hiddenInput.name = catKey;
+                hiddenInput.value = filterValue;
+                form.appendChild(hiddenInput);
+                
+                form.submit();
+              }
+            }
+          });
         }
         
-        // Yeni hierarchy değerini ekle
-        newUrl.searchParams.set(catKey, filterValue);
-        
-        // Collection URL'ine git (diğer filtreler korunarak)
-        window.location.href = newUrl.toString();
-      }
-      
-      // Filter bazlı kategori seçimi (alt dizinlere inme - filtre ile)
-      function htreeSelectFilter(filterValue, event) {
-        if (event) {
-          event.preventDefault();
-        }
-        
-        const htreeContainer = document.querySelector('[data-htree]');
-        const catKey = htreeContainer.dataset.catKey;
-        
-        // TÜM aynı kategorideki checkbox'ları temizle
-        const allInputs = document.querySelectorAll(`input[name="${catKey}"]`);
-        allInputs.forEach(input => {
-          input.checked = false;
-        });
-        
-        // Sadece seçilen değeri aktif et
-        const targetInput = document.querySelector(`input[name="${catKey}"][value="${filterValue}"]`);
-        if (targetInput) {
-          targetInput.checked = true;
-          targetInput.dispatchEvent(new Event('change', { bubbles: true }));
-        } else {
-          // Eğer bu seviye için checkbox yoksa, form submit ile filtreyi uygula
-          const form = document.querySelector('form[data-section-type="collection-filters"]') || 
-                      document.querySelector('.facets-form') ||
-                      document.querySelector('form');
+        // Event delegation - tek listener (capture phase ile öncelikli)
+        htreeContainer.addEventListener('click', function(e) {
+          const crumb = e.target.closest('.htree__crumb');
+          const row = e.target.closest('.htree__row');
           
-          if (form) {
-            // Önceki gizli inputları temizle
-            const existingHiddens = form.querySelectorAll(`input[type="hidden"][name="${catKey}"]`);
-            existingHiddens.forEach(hidden => hidden.remove());
-            
-            // Geçici bir hidden input oluştur
-            const hiddenInput = document.createElement('input');
-            hiddenInput.type = 'hidden';
-            hiddenInput.name = catKey;
-            hiddenInput.value = filterValue;
-            form.appendChild(hiddenInput);
-            
-            // Formu submit et
-            form.submit();
+          if (crumb) {
+            e.preventDefault();
+            e.stopPropagation();
+            e.stopImmediatePropagation();
+            const filterValue = crumb.dataset.filterValue;
+            handleNavigate(filterValue);
+            return false;
+          } else if (row) {
+            e.preventDefault();
+            const filterValue = row.dataset.filterValue;
+            handleFilterSelect(filterValue);
           }
-        }
-      }
+        }, true);
+        
+        // Passive event listeners için
+        htreeContainer.addEventListener('touchstart', function() {}, { passive: true });
+        
+        // Global backup listener - en erken capture için
+        document.addEventListener('click', function(e) {
+          const crumb = e.target.closest('.htree__crumb');
+          if (crumb) {
+            e.preventDefault();
+            e.stopPropagation();
+            e.stopImmediatePropagation();
+            const filterValue = crumb.dataset.filterValue;
+            handleNavigate(filterValue);
+            return false;
+          }
+        }, true);
+        
+      })();
     </script>
     
   </div>

@@ -11,6 +11,7 @@
   - inputRef (optional): @string - input ref for use with component framework
   - labelRef (optional): @string - label ref for use with component framework
   - autofocus: (optional) @boolean - whether the input should be autofocused
+  - count: (optional) @number - item count to display next to label
 {% endcomment %}
 
 {%- comment -%}
@@ -71,7 +72,7 @@
       <div style="width: 20px; height: 20px; background: var({{ color_swatch }}); margin-right: 6px; flex-shrink: 0; "></div>
     {% endif %}
     <span class="checkbox__label-text" {% if color_swatch != blank %}style="font-weight: var(--checkbox-checked-font-weight, normal); color: var(--checkbox-checked-color, inherit);"{% endif %}>
-      {{- capitalized_label -}}
+      {{- capitalized_label -}}{% if count != blank %} ({{ count }}){% endif %}
     </span>
   </label>
 </div>

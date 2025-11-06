@@ -58,7 +58,11 @@
   .collapsible-row-layout .accordion:first-of-type {
     border-top: none;
   }
-
+@media screen and (max-width: 768px) {
+  .collapsible-content-body {
+    max-width: 100%!important;
+  }
+}
   .accordion details { padding: 1.5rem 0; margin-top: 1rem; }
   .accordion summary { display: flex; justify-content: space-between; align-items: center; cursor: pointer; list-style: none; }
   .accordion summary::-webkit-details-marker { display: none; }
@@ -98,7 +102,7 @@
       </div>
     {%- endif -%}
 
-    <div style="max-width: 80%; margin-right:auto; margin-left:auto;">
+    <div style="max-width: 80%; margin-right:auto; margin-left:auto;" class="collapsible-content-body">
         <div class="collapsible-content__rows-wrapper">
             {%- for block in section.blocks -%}
                 <div 

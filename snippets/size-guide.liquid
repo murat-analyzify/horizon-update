@@ -24,8 +24,9 @@
       id="PopupModal-size-guide" 
       class="product-popup-modal"
       scroll-lock
+      onclick="this.closest('dialog-component').closeDialog()"
     >
-      <div class="product-popup-modal__content">
+      <div class="product-popup-modal__content" onclick="event.stopPropagation()">
         <button
           id="ModalClose-size-guide"
           type="button"

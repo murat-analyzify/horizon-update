@@ -1694,6 +1694,10 @@ media-gallery:where(.media-gallery--grid) .media-gallery__grid {
   media-gallery:where(.media-gallery--grid) .media-gallery__grid {
     display: grid;
   }
+
+  .media-gallery__grid--placeholder {
+    height: 500px;
+  }
 }
 
 @media screen and (width >= 996px) {
@@ -1710,12 +1714,12 @@ media-gallery:where(.media-gallery--grid) .media-gallery__grid {
   .media-gallery--two-column .product-media-container:only-child {
     /* First child spans 2 columns */
     grid-column: span 2;
-   height: 550px;
     justify-self: center;
   }
-  .media-gallery--single-media .product-media-container:not([aria-hidden=true]) {
-    max-height:550px;
-  }
+   .media-gallery--single-media .product-media-container:not([aria-hidden=true]) {
+    max-height:65vh;
+  } 
+ 
   @media screen and (width >= 1700px) {
     .media-gallery--large-first-image .product-media-container:first-child,
     .media-gallery--two-column .product-media-container:only-child {

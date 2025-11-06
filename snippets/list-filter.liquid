@@ -24,9 +24,6 @@
 .facets__summary span.svg-wrapper{
   align-items:center!important;
 }
-  .facets .checkbox .icon-checkmark {
-    transition: border-color 0.2s ease, background-color 0.2s ease;
-  }
 
   .facets .checkbox:not(:has(.checkbox__input:disabled)):hover .icon-checkmark {
     border-color: rgb(from var(--color-foreground) r g b / 40%);
@@ -41,9 +38,6 @@
     color: rgb(from var(--color-foreground) r g b / 90%);
   }
 
-  .facets .checkbox .checkbox__label-text {
-    transition: color 0.2s ease, font-weight 0.2s ease;
-  }
 
   /* Pill style */
   .facets__pill-label {
@@ -68,7 +62,6 @@
     color: rgb(from var(--pill-label-color) r g b / 100%);
     background-color: rgb(from var(--pill-label-background-color) r g b / 100%);
     cursor: pointer;
-    transition: color var(--animation-speed) var(--animation-easing),
       background-color var(--animation-speed) var(--animation-easing);
     outline-color: var(--pill-label-focus-outline-color);
 
@@ -214,7 +207,6 @@
     color: rgb(from var(--color-foreground) r g b / 100%);
     background-color: rgb(from var(--color-background) r g b / 100%);
     font-weight: 500;
-    transition: font-weight 0.2s ease;
   }
 
   .facets .variant-option--swatches {
@@ -264,7 +256,6 @@
 
     &:has(input:checked) {
       font-weight: 500;
-      transition: font-weight 0.2s ease;
     }
 
     &:has(input:checked):hover {

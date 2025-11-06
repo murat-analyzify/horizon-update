@@ -82,24 +82,37 @@ class FacetsFormComponent extends Component {
 
   /**
    * Updates filters and renders the section
+   * Optimistic UI: Visual updates happen immediately, section render in background
    */
   updateFilters = () => {
+    // 1. Immediately update URL (for browser history)
     this.#updateURLHash();
+    
+    // 2. Dispatch event for other components
     this.dispatchEvent(new FilterUpdateEvent(this.createURLParameters()));
+    
+    // 3. Update section in background (non-blocking)
+    // Section renderer automatically cancels previous requests
     this.#updateSection();
     
-    this.#scrollToTop();
+    // 4. Scroll only if not in drawer (smoother UX)
+    if (!this.closest('dialog')) {
+      this.#scrollToTop();
+    }
   };
 
   /**
    * Scrolls to the top of the page smoothly
+   * Only scrolls if necessary (user is not already at top)
    */
   #scrollToTop() {
-    // Smooth scroll to top
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    });
+    // Only scroll if user has scrolled down
+    if (window.scrollY > 100) {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    }
   }
 
   /**
@@ -148,14 +161,18 @@ class FacetInputsComponent extends Component {
 
   /**
    * Updates filters and the selected facet summary
+   * Optimistic UI: Summary updates immediately for instant feedback
    */
   updateFilters() {
     const facetsForm = this.closest('facets-form-component');
 
     if (!(facetsForm instanceof FacetsFormComponent)) return;
 
-    facetsForm.updateFilters();
+    // 1. Update visual summary FIRST (instant feedback)
     this.#updateSelectedFacetSummary();
+    
+    // 2. Then trigger filter update (non-blocking)
+    facetsForm.updateFilters();
   }
 
   /**
@@ -177,6 +194,7 @@ class FacetInputsComponent extends Component {
 
   /**
    * Handles mouseover events on facet labels
+   * Prefetches the page for faster response when user actually clicks
    * @param {MouseEvent} event - The mouseover event
    */
   prefetchPage = debounce((event) => {
@@ -204,7 +222,7 @@ class FacetInputsComponent extends Component {
     if (inputElement.checked) url.searchParams.delete(inputElement.name, inputElement.value);
 
     sectionRenderer.getSectionHTML(this.sectionId, true, url);
-  }, 200);
+  }, 150); // Reduced from 200ms to 150ms for faster prefetch
 
   cancelPrefetchPage = () => this.prefetchPage.cancel();
 

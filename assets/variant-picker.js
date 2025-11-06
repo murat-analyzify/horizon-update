@@ -31,18 +31,26 @@ export default class VariantPicker extends Component {
   /** @type {((event: Event) => void) | null} */
   #boundLeaveHandler = null;
 
+  /** @type {Array<any> | null} */
+  #variantData = null;
+
   connectedCallback() {
     super.connectedCallback();
 
     this.addEventListener('change', this.variantChanged.bind(this));
     this.setupVariantHoverListeners();
     this.#initializeColorNames();
-    
+
+    // Update option availability on initial page load
+    // Liquid sets initial data-option-available based on global availability
+    // JavaScript needs to recalculate based on current selections
+    this.updateOptionAvailability();
+
     // Cache current page and prefetch available color variants for current size
     if ('requestIdleCallback' in window) {
       requestIdleCallback(() => {
-        this.#cacheCurrentPage();
-        this.#prefetchAvailableColorVariants();
+          this.#cacheCurrentPage();
+          this.#prefetchAvailableColorVariants();
       }, { timeout: 100 });
     } else {
       // Safari fallback
@@ -55,7 +63,7 @@ export default class VariantPicker extends Component {
 
   disconnectedCallback() {
     super.disconnectedCallback();
-    
+
     // Remove event listeners to prevent memory leaks
     if (this.#listenersAttached && this.#boundHoverHandler && this.#boundLeaveHandler) {
       this.removeEventListener('mouseenter', this.#boundHoverHandler, true);
@@ -64,9 +72,199 @@ export default class VariantPicker extends Component {
       this.#boundHoverHandler = null;
       this.#boundLeaveHandler = null;
     }
-    
+
     // Clear cache to prevent memory leaks
     this.#htmlCache.clear();
+  }
+
+  /**
+   * Gets the variant data from the JSON script tag
+   * @returns {Array<any>} Array of variant objects
+   */
+  getVariantData() {
+    if (this.#variantData) {
+      return this.#variantData;
+    }
+
+    try {
+      // In Horizon theme, variant data is in [data-product-variants] script tag
+      // This is rendered by Liquid in variant-main-picker.liquid as {{ product_resource.variants | json }}
+      const variantsScript = document.querySelector("[data-product-variants]");
+
+      if (variantsScript && variantsScript.textContent) {
+        const variants = JSON.parse(variantsScript.textContent);
+        this.#variantData = Array.isArray(variants) ? variants : [];
+        return this.#variantData;
+      }
+
+      console.warn(
+        "variant-picker: Could not find product variant data. Expected [data-product-variants] script tag."
+      );
+      this.#variantData = [];
+    } catch (error) {
+      console.error("Error parsing variant data:", error);
+      this.#variantData = [];
+    }
+
+    return this.#variantData;
+  }
+
+  /**
+   * Gets current selections as a map of option position to value
+   * @returns {Map<number, string>} Map of option position (1-indexed) to selected value
+   */
+  getCurrentSelections() {
+    const selections = new Map();
+    const fieldsets = this.querySelectorAll(
+      "fieldset.variant-option, .variant-option--dropdowns"
+    );
+
+    fieldsets.forEach((fieldset, index) => {
+      const checkedInput = fieldset.querySelector("input:checked");
+      const selectedOption = fieldset.querySelector("select option[selected]");
+
+      let value = null;
+      if (checkedInput instanceof HTMLInputElement) {
+        value = checkedInput.value;
+      } else if (selectedOption instanceof HTMLOptionElement) {
+        value = selectedOption.textContent?.trim() || selectedOption.value;
+      }
+
+      if (value) {
+        // Store with 1-indexed position to match Shopify's option1, option2, option3
+        selections.set(index + 1, value);
+      }
+    });
+
+    return selections;
+  }
+
+  /**
+   * Calculates which option values are available based on current selections
+   * @returns {Map<number, Set<string>>} Map of option position to Set of available values
+   */
+  calculateAvailableOptions() {
+    const variants = this.getVariantData();
+    if (!variants || variants.length === 0) {
+      return new Map();
+    }
+
+    const currentSelections = this.getCurrentSelections();
+    const availableOptions = new Map();
+
+    // Determine how many options this product has
+    const numOptions = variants[0]?.options?.length || 0;
+
+    // For each option position, calculate available values
+    for (let position = 1; position <= numOptions; position++) {
+      const availableValues = new Set();
+
+      // Filter variants that match selections in OTHER positions
+      const matchingVariants = variants.filter((variant) => {
+        // Skip unavailable variants
+        if (!variant.available) return false;
+
+        // Check if this variant matches all OTHER selected options
+        for (
+          let otherPosition = 1;
+          otherPosition <= numOptions;
+          otherPosition++
+        ) {
+          if (otherPosition === position) continue; // Skip the position we're calculating for
+
+          const selectedValue = currentSelections.get(otherPosition);
+          if (!selectedValue) continue; // No selection for this position yet
+
+          const variantValue = variant.options[otherPosition - 1];
+          if (variantValue !== selectedValue) {
+            return false; // This variant doesn't match the selected option
+          }
+        }
+
+        return true; // This variant matches all other selections
+      });
+
+      // Extract unique values for this position from matching variants
+      matchingVariants.forEach((variant) => {
+        const value = variant.options[position - 1];
+        if (value) {
+          availableValues.add(value);
+        }
+      });
+
+      availableOptions.set(position, availableValues);
+    }
+
+    return availableOptions;
+  }
+
+  /**
+   * Updates option availability in the DOM based on current selections
+   * This method updates data-option-available attributes while respecting
+   * Liquid's hiding of variants without stock across all sizes OR without images
+   */
+  updateOptionAvailability() {
+    const availableOptions = this.calculateAvailableOptions();
+    if (availableOptions.size === 0) {
+      return; // No variant data available
+    }
+
+    const fieldsets = this.querySelectorAll(
+      "fieldset.variant-option, .variant-option--dropdowns"
+    );
+
+    fieldsets.forEach((fieldset, index) => {
+      const position = index + 1; // 1-indexed to match Shopify's option1, option2, option3
+      const availableValues = availableOptions.get(position);
+
+      if (!availableValues) return;
+
+      // Find all inputs in this fieldset
+      const inputs = fieldset.querySelectorAll(
+        'input[type="radio"], select option'
+      );
+
+      inputs.forEach((input) => {
+        // Don't modify elements hidden by Liquid (no stock across ALL sizes OR no image)
+        // These are permanently hidden with the .variant-option__button-label--hidden class
+        const label = input.closest(".variant-option__button-label");
+        if (
+          label &&
+          label.classList.contains("variant-option__button-label--hidden")
+        ) {
+          return; // Skip - Liquid hid this for a permanent reason (no image or no stock at all)
+        }
+
+        // Get the value to check
+        let valueToCheck = "";
+        if (
+          input instanceof HTMLInputElement ||
+          input instanceof HTMLSelectElement
+        ) {
+          valueToCheck = input.value;
+        }
+        if (input instanceof HTMLOptionElement) {
+          valueToCheck =
+            input.textContent?.trim().replace(" - Unavailable", "") ||
+            input.value;
+        }
+
+        // Check if this value is available in current context
+        const isAvailable = availableValues.has(valueToCheck);
+
+        // Update the data attribute
+        if (input instanceof HTMLElement) {
+          input.dataset.optionAvailable = String(isAvailable);
+        }
+
+        // Update aria-disabled for accessibility
+        if (!isAvailable) {
+          input.setAttribute("aria-disabled", "true");
+        } else {
+          input.removeAttribute("aria-disabled");
+        }
+      });
+    });
   }
 
   /**
@@ -81,26 +279,26 @@ export default class VariantPicker extends Component {
       .filter(option => option instanceof HTMLElement)
       .map(option => option.dataset.optionValueId)
       .filter(id => id !== undefined);
-    
+
     if (optionValueIds.length === 0) return;
-    
+
     // Build URL manually to match what buildRequestUrl will produce
     const productUrl = this.dataset.productUrl;
     const url = `${productUrl}?option_values=${optionValueIds.join(',')}`;
-    
+
     // Cache only the main element to reduce memory footprint
     const mainElement = document.querySelector('main');
     if (!mainElement) return;
-    
+
     // Store only the main element without wrapper (DOMParser will auto-wrap)
     const currentHtml = mainElement.outerHTML;
-    
+
     // Check cache size before adding
     if (this.#htmlCache.size >= this.#MAX_CACHE_SIZE) {
       const firstKey = this.#htmlCache.keys().next().value;
       this.#htmlCache.delete(firstKey);
     }
-    
+
     this.#htmlCache.set(url, currentHtml);
 
   }
@@ -112,8 +310,8 @@ export default class VariantPicker extends Component {
     // Use requestIdleCallback to avoid blocking UI updates
     if ('requestIdleCallback' in window) {
       requestIdleCallback(() => {
-        this.#cacheCurrentPage();
-        this.#prefetchAvailableColorVariants();
+          this.#cacheCurrentPage();
+          this.#prefetchAvailableColorVariants();
       }, { timeout: 50 });
     } else {
       // Safari fallback
@@ -128,17 +326,24 @@ export default class VariantPicker extends Component {
    * Prefetches only available color variants for current size
    */
   #prefetchAvailableColorVariants() {
-    const allInputs = this.querySelectorAll('input[type="radio"][data-option-value-id]');
+    // Get calculated availability for all options
+    const availableOptions = this.calculateAvailableOptions();
+
+    const allInputs = this.querySelectorAll(
+      'input[type="radio"][data-option-value-id]'
+    );
     /** @type {{name: string, id: string | undefined, fieldset: string} | null} */
     let currentlySelected = null;
-    
+
     allInputs.forEach((option, index) => {
       if (!(option instanceof HTMLInputElement)) return;
-      
-      const fieldset = option.closest('fieldset.variant-option');
-      const fieldsetName = fieldset?.querySelector('.variant-option__name')?.textContent?.trim() || 'Unknown';
+
+      const fieldset = option.closest("fieldset.variant-option");
+      const fieldsetName =
+        fieldset?.querySelector(".variant-option__name")?.textContent?.trim() ||
+        "Unknown";
       const isColor = this.#isColorOption(option);
-      
+
       // Track currently selected color
       if (option.checked && isColor) {
         currentlySelected = {
@@ -147,31 +352,50 @@ export default class VariantPicker extends Component {
           fieldset: fieldsetName
         };
       }
-      
+
       if (option.checked) return; // Skip currently selected
-      
+
       if (!isColor) return;
-      
+
       // Check if the color is visible on page (not hidden by Liquid)
       const label = option.closest('label');
       const isHidden = label && (
         label.classList.contains('variant-option__button-label--hidden') ||
         label.style.display === 'none'
       );
-      
+
       if (isHidden) {
         // Don't prefetch hidden colors (no stock across all sizes OR no image)
         return;
       }
-      
+
       // Check if this color is the same as currently selected color
       const isSameColorAsSelected = currentlySelected && option.value === currentlySelected.name;
-      
+
       if (isSameColorAsSelected) {
         return; // Skip prefetch - same color image already on page
       }
-      
-      // Prefetch regardless of availability (as long as it's visible on page)
+
+      // Check if this color is available in current context (e.g., current size selection)
+      const fieldsets = this.querySelectorAll(
+        "fieldset.variant-option, .variant-option--dropdowns"
+      );
+      let colorPosition = -1;
+      fieldsets.forEach((fs, idx) => {
+        if (fs === fieldset) {
+          colorPosition = idx + 1; // 1-indexed
+        }
+      });
+
+      if (colorPosition > 0) {
+        const availableValues = availableOptions.get(colorPosition);
+        if (availableValues && !availableValues.has(option.value)) {
+          // This color is not available in the current context (e.g., not available in current size)
+          return;
+        }
+      }
+
+      // Prefetch only if available in current context
       const url = this.#buildHoverUrl(option);
       if (url && !this.#htmlCache.has(url)) {
         this.#prefetchSingleVariant(option);
@@ -187,45 +411,45 @@ export default class VariantPicker extends Component {
     try {
       // Build URL with the option as if it was selected
       const url = this.#buildHoverUrl(option);
-      
+
       // Skip if already cached or being fetched
       if (!url || this.#htmlCache.has(url)) {
         return;
       }
       
-            
+
       // Fetch and cache as text
       const response = await fetch(url);
-      
+
       // Check for valid response
       if (!response.ok) {
         return;
       }
-      
+
       const text = await response.text();
-      
+
       // Validate response content
       if (!text || text.trim().length === 0) {
         return;
       }
-      
+
       // Parse response and extract only the main element to reduce memory usage
       const parsedDoc = new DOMParser().parseFromString(text, 'text/html');
       const mainElement = parsedDoc.querySelector('main');
-      
+
       if (!mainElement) {
         return;
       }
-      
+
       // Store only the main element without wrapper (DOMParser will auto-wrap)
       const minimalHtml = mainElement.outerHTML;
-      
+
       // Implement LRU: remove oldest entry if cache is full
       if (this.#htmlCache.size >= this.#MAX_CACHE_SIZE) {
         const firstKey = this.#htmlCache.keys().next().value;
         this.#htmlCache.delete(firstKey);
       }
-      
+
       this.#htmlCache.set(url, minimalHtml);
       
     } catch (error) {
@@ -244,7 +468,7 @@ export default class VariantPicker extends Component {
 
     // Get all currently selected options
     const selectedOptions = Array.from(this.querySelectorAll('select option[selected], fieldset input:checked'));
-    
+
     // Create array of option value IDs, replacing the one from same fieldset with target option
     const optionValueIds = selectedOptions
       .filter(opt => opt instanceof HTMLElement)
@@ -278,7 +502,7 @@ export default class VariantPicker extends Component {
       }
       return `${productUrl}?section_id=section-rendering-product-card&${params.join('&')}`;
     }
-    
+
     return `${productUrl}?${params.join('&')}`;
   }
 
@@ -290,10 +514,10 @@ export default class VariantPicker extends Component {
   #isColorOption(element) {
     const fieldset = element.closest('fieldset.variant-option');
     if (!fieldset) return false;
-    
+
     const legend = fieldset.querySelector('.variant-option__name');
     if (!legend) return false;
-    
+
     const optionName = legend.textContent?.toLowerCase() || '';
     return optionName.includes('color') || optionName.includes('colour') || optionName.includes('renk');
   }
@@ -308,12 +532,12 @@ export default class VariantPicker extends Component {
     // Check if this is a color option
     const legend = fieldset.querySelector('.variant-option__name');
     if (!legend) return name;
-    
+
     const optionName = legend.textContent?.toLowerCase() || '';
     const isColorOption = optionName.includes('color') || optionName.includes('colour') || optionName.includes('renk');
-    
+
     if (!isColorOption) return name;
-    
+
     // Capitalize first letter and after special characters (space, /, &, -, etc.)
     return name.toLowerCase().replace(/(^|[\s\-\/&])\w/g, (match) => match.toUpperCase());
   }
@@ -324,15 +548,15 @@ export default class VariantPicker extends Component {
   #initializeColorNames() {
     // Find all fieldsets with swatch values
     const fieldsets = this.querySelectorAll('fieldset.variant-option, .variant-option--dropdowns');
-    
+
     fieldsets.forEach(fieldset => {
       const swatchValue = fieldset.querySelector('.variant-option__swatch-value');
       if (!swatchValue) return;
-      
+
       // Get the currently selected variant name
       const selectedName = this.getSelectedVariantName(fieldset);
       if (!selectedName) return;
-      
+
       // Apply capitalization
       swatchValue.textContent = this.#capitalizeColorName(selectedName, fieldset);
     });
@@ -348,7 +572,7 @@ export default class VariantPicker extends Component {
     // Store bound handlers so they can be removed if needed
     const hoverHandler = this.handleVariantHover.bind(this);
     const leaveHandler = this.handleVariantLeave.bind(this);
-    
+
     this.#boundHoverHandler = hoverHandler;
     this.#boundLeaveHandler = leaveHandler;
 
@@ -358,55 +582,55 @@ export default class VariantPicker extends Component {
 
     this.#listenersAttached = true;
   }
-  
+
   /**
    * Unified hover handler using event delegation
    * @param {Event} event - The hover event
    */
   handleVariantHover(event) {
     const target = event.target;
-    
+
     // Type guard for HTMLElement
     if (!(target instanceof HTMLElement)) return;
-    
+
     // Check if target is a relevant element
     if (!this.isVariantElement(target)) return;
-    
+
     const fieldset = target.closest('fieldset.variant-option, .variant-option--dropdowns');
     if (!fieldset) return;
-    
+
     const variantName = this.getVariantName(target);
     if (!variantName) return;
-    
+
     const swatchValue = fieldset.querySelector('.variant-option__swatch-value');
     if (swatchValue) {
       swatchValue.textContent = this.#capitalizeColorName(variantName, fieldset);
     }
   }
-  
+
   /**
    * Unified leave handler using event delegation
    * @param {Event} event - The leave event
    */
   handleVariantLeave(event) {
     const target = event.target;
-    
+
     // Type guard for HTMLElement
     if (!(target instanceof HTMLElement)) return;
-    
+
     if (!this.isVariantElement(target)) return;
-    
+
     const fieldset = target.closest('fieldset.variant-option, .variant-option--dropdowns');
     if (!fieldset) return;
-    
+
     const swatchValue = fieldset.querySelector('.variant-option__swatch-value');
     if (!swatchValue) return;
-    
+
     // Reset to selected or default value
     const selectedName = this.getSelectedVariantName(fieldset);
     swatchValue.textContent = this.#capitalizeColorName(selectedName, fieldset);
   }
-  
+
   /**
    * Check if element is a variant-related element
    * @param {HTMLElement} element - Element to check
@@ -414,10 +638,10 @@ export default class VariantPicker extends Component {
    */
   isVariantElement(element) {
     if (!element.matches) return false;
-    
+
     return element.matches('input[type="radio"][data-option-value-id], .variant-option__button-label, select');
   }
-  
+
   /**
    * Extract variant name from different element types
    * @param {HTMLElement} element - The element to extract name from
@@ -428,7 +652,7 @@ export default class VariantPicker extends Component {
     if (element instanceof HTMLInputElement && element.type === 'radio') {
       return element.value;
     }
-    
+
     // Handle button labels
     if (element.classList.contains('variant-option__button-label')) {
       const input = element.querySelector('input[type="radio"]');
@@ -437,21 +661,21 @@ export default class VariantPicker extends Component {
       }
       return element.textContent ? element.textContent.trim() : '';
     }
-    
+
     if (element instanceof HTMLSelectElement) {
       // For select elements during hover, we should get the option being hovered over
       // This requires different handling as select hover behavior is complex
     const hoveredOption = element.querySelector('option:hover');
-    if (hoveredOption?.textContent) {
+      if (hoveredOption?.textContent) {
       return hoveredOption.textContent.replace(' - Unavailable', '').trim();
-    }
+      }
       return '';
     }
-    
+
     // Fallback
     return element.textContent ? element.textContent.trim() : '';
   }
-  
+
   /**
    * Get the currently selected variant name from fieldset
    * @param {Element} fieldset - The fieldset to search in
@@ -466,24 +690,24 @@ export default class VariantPicker extends Component {
       }
       return checkedInput.value || '';
     }
-    
+
     // Check for selected option in select
     const selectedOption = fieldset.querySelector('option[selected]');
     if (selectedOption instanceof HTMLOptionElement) {
       return selectedOption.textContent ? selectedOption.textContent.trim() : '';
     }
-    
+
     // Fallback to first available option
     const firstInput = fieldset.querySelector('input[type="radio"]');
     if (firstInput instanceof HTMLInputElement) {
       return firstInput.value || '';
     }
-    
+
     const firstOption = fieldset.querySelector('option');
     if (firstOption instanceof HTMLOptionElement) {
       return firstOption.textContent ? firstOption.textContent.trim() : '';
     }
-    
+
     return '';
   }
   
@@ -517,15 +741,15 @@ export default class VariantPicker extends Component {
     const requestUrl = this.buildRequestUrl(event.target);
     const cachedHtmlText = this.#htmlCache.get(requestUrl);
     const isColorChange = this.#isColorOptionChange(event.target);
-    
+
     if (cachedHtmlText && isOnProductPage && isColorChange) {
       
       // Parse cached HTML text into a fresh Document
       const cachedHtml = new DOMParser().parseFromString(cachedHtmlText, 'text/html');
-      
+
       // Use cached HTML instead of fetching
       this.#updateWithCachedHtml(cachedHtml, loadsNewProduct, isColorChange);
-      
+
       // Update URL
       const url = new URL(window.location.href);
       if (event.target.dataset.variantId) {
@@ -533,11 +757,11 @@ export default class VariantPicker extends Component {
       } else {
         url.searchParams.delete('variant');
       }
-      
+
       if (url.href !== window.location.href) {
         history.replaceState({}, '', url.toString());
       }
-      
+
       return;
     }
 
@@ -586,9 +810,9 @@ export default class VariantPicker extends Component {
       if (this.selectedOptionId) {
         this.dispatchEvent(
           new VariantUpdateEvent(JSON.parse(textContent), this.selectedOptionId, {
-            html: cachedHtml,
+              html: cachedHtml,
             productId: this.dataset.productId ?? '',
-            newProduct,
+              newProduct,
           })
         );
       }
@@ -596,6 +820,9 @@ export default class VariantPicker extends Component {
 
     // Reinitialize color names after morph
     this.#initializeColorNames();
+
+    // Update option availability based on current selections
+    this.updateOptionAvailability();
 
     // Prefetch after size changes (not color changes - those use cache)
     if (!isColorChange) {
@@ -699,9 +926,9 @@ export default class VariantPicker extends Component {
           if (this.selectedOptionId) {
             this.dispatchEvent(
               new VariantUpdateEvent(JSON.parse(textContent), this.selectedOptionId, {
-                html,
+                  html,
                 productId: this.dataset.productId ?? '',
-                newProduct,
+                  newProduct,
               })
             );
           }
@@ -710,6 +937,9 @@ export default class VariantPicker extends Component {
         // Reinitialize color names after morph
         this.#initializeColorNames();
 
+        // Update option availability based on current selections
+        this.updateOptionAvailability();
+
         // Prefetch after size changes (not color changes - those use cache)
         if (!isColorChange) {
           this.#prefetchAfterSizeChange();
@@ -717,7 +947,7 @@ export default class VariantPicker extends Component {
       })
       .catch((error) => {
         if (error.name === 'AbortError') {
-        } 
+        }
       });
   }
 
@@ -759,6 +989,9 @@ export default class VariantPicker extends Component {
 
     // Update product-details to refresh app blocks
     this.#updateProductDetails(newHtml);
+
+    // Update option availability based on current selections
+    this.updateOptionAvailability();
 
     return newProduct;
   }

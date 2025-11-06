@@ -181,11 +181,27 @@
     opacity: 0.4;
   }
 
+  /* Strikethrough X mark - hidden by default */
+  .variant-strikethrough {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
   /* General variant button availability styles */
   .variant-option__button-label:has([data-option-available='false']) {
     opacity: 0.5;
     position: relative;
     pointer-events: auto;
+  }
+
+  /* Show X mark on unavailable variants */
+  .variant-option__button-label:has([data-option-available='false']) .variant-strikethrough {
+    opacity: 0.7 !important;
   }
 
   /* .variant-option__button-label:has([data-option-available='false'])::after {
@@ -535,19 +551,14 @@
                   assign is_color_option_class = true
                 endif
 
-                # Check if color option has featured media and stock
+                # Check if ANY variant with this color has featured media
                 assign hide_variant = false
                 if is_color_option_class
-                  assign featured_media_check = product_option_value.variant.featured_media
-                  if featured_media_check == blank and product_option_value.product_url
-                    assign featured_media_check = product_option_value.variant.product.featured_media
-                  endif
+                  # Check if ANY variant with this color value has a featured image
+                  assign color_has_image = false
+                  assign current_color_value = product_option_value | upcase | replace: ' ', ''
                   
-                  # Check if this color has any stock across all sizes
-                  assign color_has_stock = false
-                  assign current_color = product_option_value | upcase | replace: ' ', ''
-                  
-                  # Find the correct option index
+                  # Find the color option index
                   assign color_option_index = -1
                   for option in product_resource.options_with_values
                     assign check_option_name = option.name | downcase
@@ -557,21 +568,22 @@
                     endif
                   endfor
                   
+                  # Loop through all variants to check if any with this color have an image
                   if color_option_index >= 0
                     for variant in product_resource.variants
-                      if variant.available
-                        assign variant_color = variant.options[color_option_index] | upcase | replace: ' ', ''
-                        if variant_color == current_color
-                          assign color_has_stock = true
+                      assign variant_color = variant.options[color_option_index] | upcase | replace: ' ', ''
+                      if variant_color == current_color_value
+                        if variant.featured_media
+                          assign color_has_image = true
                           break
                         endif
                       endif
                     endfor
                   endif
                   
-                  # NEW LOGIC: Only show colors that have both stock AND featured media
-                  # If no stock OR no image: hide completely (no placeholder)
-                  if color_has_stock == false or featured_media_check == blank
+                  # Only hide colors without ANY featured media across all sizes
+                  # Colors without stock will be shown but marked as unavailable by JavaScript
+                  if color_has_image == false
                     assign hide_variant = true
                   endif
                 endif
@@ -628,10 +640,32 @@
                   %}
                 {% elsif is_color_option %}
                   {% liquid
-                    assign featured_media = product_option_value.variant.featured_media
+                    # Find ANY variant with this color that has a featured image
+                    assign featured_media = blank
+                    assign current_color_value = product_option_value | upcase | replace: ' ', ''
+                    
+                    # Find the color option index
+                    assign color_option_index = -1
+                    for option in product_resource.options_with_values
+                      assign check_option_name = option.name | downcase
+                      if check_option_name contains 'color' or check_option_name contains 'colour' or check_option_name contains 'renk'
+                        assign color_option_index = forloop.index0
+                        break
+                      endif
+                    endfor
+                    
+                    # Find first variant with this color that has a featured image
+                    if color_option_index >= 0
+                      for variant in product_resource.variants
+                        assign variant_color = variant.options[color_option_index] | upcase | replace: ' ', ''
+                        if variant_color == current_color_value and variant.featured_media
+                          assign featured_media = variant.featured_media
+                          break
+                        endif
+                      endfor
+                    endif
 
-                    # If the variant has no featured media, and we have a combined listing product, then fall back to
-                    # using the featured media of the child product that is linked to this option value.
+                    # Fallback: If we have a combined listing product
                     if featured_media == blank and product_option_value.product_url
                       assign featured_media = product_option_value.variant.product.featured_media
                     endif
@@ -730,8 +764,8 @@
     </form>
   </variant-picker>
 
-  {%- comment -%}Product data for image preloading{%- endcomment -%}
-  <script type="application/json" data-product-json>
-    {{ product_resource | json }}
+  {%- comment -%}Product variants data for variant availability logic{%- endcomment -%}
+  <script type="application/json" data-product-variants>
+    {{ product_resource.variants | json }}
   </script>
 {% endunless %}

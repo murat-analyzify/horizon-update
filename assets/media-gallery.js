@@ -176,8 +176,43 @@ export class MediaGallery extends Component {
     
     if (!newMediaGallery) return;
 
-    // connectedCallback of the new element will handle filtering
-    this.replaceWith(newMediaGallery);
+    // Check if the featured image has actually changed to prevent unnecessary image flashing
+    // Compare image filenames since same color can have same image across sizes
+    // but different media IDs or paths (/files/ vs /products/)
+    const currentFirstImage = this.querySelector(".product-media__image");
+    const newFirstImage = newMediaGallery.querySelector(
+      ".product-media__image"
+    );
+
+    // Type guard and get image source
+    let currentImageSrc = null;
+    if (currentFirstImage instanceof HTMLImageElement) {
+      currentImageSrc = currentFirstImage.src || currentFirstImage.dataset?.src;
+    }
+
+    let newImageSrc = null;
+    if (newFirstImage instanceof HTMLImageElement) {
+      newImageSrc = newFirstImage.src || newFirstImage.dataset?.src;
+    }
+
+    if (!currentImageSrc || !newImageSrc) {
+      // Can't compare, replace the gallery
+      this.replaceWith(newMediaGallery);
+      return;
+    }
+
+    // Extract just the filename (e.g., "25882xBLACKxPrimary_72832441.jpg")
+    // This handles cases where path differs (/files/ vs /products/) but image is same
+    const currentFilename = currentImageSrc.split("/").pop()?.split("?")[0];
+    const newFilename = newImageSrc.split("/").pop()?.split("?")[0];
+
+    // Only replace the gallery if the image filename has actually changed
+    // This prevents flashing when changing size but keeping the same color
+    if (currentFilename !== newFilename) {
+      // connectedCallback of the new element will handle filtering
+      this.replaceWith(newMediaGallery);
+    }
+    // If the image filename is the same, don't replace the gallery (prevents flashing)
   };
 
   /**

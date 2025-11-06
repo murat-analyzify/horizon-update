@@ -482,7 +482,7 @@
 
   {% if block.settings.media_presentation == 'grid' %}
     <ul
-      class="media-gallery__grid list-unstyled"
+      class="media-gallery__grid list-unstyled{% if sorted_media.size == 0 %} media-gallery__grid--placeholder{% endif %}"
       data-testid="media-gallery-grid"
     >
       {% if sorted_media.size == 0 %}

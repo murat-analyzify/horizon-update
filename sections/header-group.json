@@ -249,7 +249,7 @@
         "logo_padding_right": 0,
         "hide_logo_on_home_page": false,
         "enable_transparent_header": false,
-        "menu": "main-menu-v2",
+        "menu": "horizon-main-menu-v2",
         "banner_position": "right",
         "gift_card_url": "shopify://products/e-gift-card",
         "store_locations_url": "shopify://pages/store-locations-v2",

@@ -299,6 +299,63 @@ class ProductFormComponent extends Component {
   }
 
   /**
+   * Filtreler media gallery'deki resimleri color değerine göre
+   * @param {string} sourceId - Tıklanan option elementinin ID'si
+   * @param {Document | HTMLElement} newHtml - Event'ten gelen yeni HTML
+   */
+  #filterMediaByColor(sourceId, newHtml) {
+    try {
+      // Section ve variant picker'ı bul
+      const section = this.closest('.shopify-section, dialog');
+      const variantPicker = section?.querySelector('variant-picker');
+
+      if (!variantPicker) return;
+
+      // Checked olan input'u bul (sadece Color option'ı)
+      const selectedOption = /** @type {HTMLInputElement | null} */ (variantPicker.querySelector('input[type="radio"][name*="Color"]:checked'));
+    
+      if (!selectedOption) return;
+
+      // Color değerini al ve sadece ilk kelimeyi kullan
+      const fullColorValue = selectedOption.value || selectedOption.getAttribute('aria-label') || '';
+      if (!fullColorValue) return;
+      
+      const colorValue = fullColorValue.trim().split(' ')[0];
+      if (!colorValue) return;
+
+      // Mevcut media gallery'yi bul
+      const currentMediaGallery = /** @type {any} */ (section?.querySelector('media-gallery'));
+      if (!currentMediaGallery || !currentMediaGallery.media) return;
+      
+      // Color değerine göre filtrele - SADECE mevcut DOM'daki resimleri kullan
+      currentMediaGallery.media.forEach((/** @type {HTMLElement} */ media, /** @type {number} */ index) => {
+        const currentImg = media.querySelector('img');
+        if (!currentImg) return;
+        
+        const src = currentImg.getAttribute('src') || currentImg.dataset?.src || '';
+        if (!src) return;
+        
+        // Color değeri src'de var mı kontrol et
+        if (src.toLowerCase().includes(colorValue.toLowerCase())) {
+          // Göster
+          if (media instanceof HTMLElement) {
+            media.style.display = '';
+            media.removeAttribute('aria-hidden');
+          }
+        } else {
+          // Gizle
+          if (media instanceof HTMLElement) {
+            media.style.display = 'none';
+            media.setAttribute('aria-hidden', 'true');
+          }
+        }
+      });
+    } catch (error) {
+      console.error('Error filtering media by color:', error);
+    }
+  }
+
+  /**
    * @param {VariantUpdateEvent} event
    */
   #onVariantUpdate = (event) => {
@@ -329,8 +386,26 @@ class ProductFormComponent extends Component {
       morph(currentAddToCartButton, newAddToCartButton);
     }
 
+
     // Update the variant ID
-    variantId.value = event.detail.resource.id ?? '';
+    variantId.value = event.detail.resource?.id ?? '';
+
+    // Color option değiştiğinde resimleri filtrele
+    // sourceId yerine direkt checked color input'unu kontrol edelim
+    const section = this.closest('.shopify-section, dialog');
+    const variantPicker = section?.querySelector('variant-picker');
+    if (variantPicker) {
+      const colorInput = variantPicker.querySelector('input[type="radio"][name*="Color"]:checked');
+      
+      if (colorInput) {
+        // DOM güncellemesini bekle
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            this.#filterMediaByColor(event.detail.sourceId, event.detail.data.html);
+          });
+        });
+      }
+    }
 
     // Set the data attribute for the add to cart button to the product variant media if it exists
     if (event.detail.resource) {

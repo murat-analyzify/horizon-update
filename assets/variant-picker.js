@@ -34,10 +34,14 @@ export default class VariantPicker extends Component {
   /** @type {Array<any> | null} */
   #variantData = null;
 
+  /** @type {Map<HTMLElement, {swatchValue: HTMLElement, isColorOption: boolean}>} */
+  #fieldsetCache = new Map();
+
   connectedCallback() {
     super.connectedCallback();
 
     this.addEventListener('change', this.variantChanged.bind(this));
+    this.#cacheFieldsetElements();
     this.setupVariantHoverListeners();
     this.#initializeColorNames();
 
@@ -73,8 +77,9 @@ export default class VariantPicker extends Component {
       this.#boundLeaveHandler = null;
     }
 
-    // Clear cache to prevent memory leaks
+    // Clear caches to prevent memory leaks
     this.#htmlCache.clear();
+    this.#fieldsetCache.clear();
   }
 
   /**
@@ -376,26 +381,7 @@ export default class VariantPicker extends Component {
         return; // Skip prefetch - same color image already on page
       }
 
-      // Check if this color is available in current context (e.g., current size selection)
-      const fieldsets = this.querySelectorAll(
-        "fieldset.variant-option, .variant-option--dropdowns"
-      );
-      let colorPosition = -1;
-      fieldsets.forEach((fs, idx) => {
-        if (fs === fieldset) {
-          colorPosition = idx + 1; // 1-indexed
-        }
-      });
-
-      if (colorPosition > 0) {
-        const availableValues = availableOptions.get(colorPosition);
-        if (availableValues && !availableValues.has(option.value)) {
-          // This color is not available in the current context (e.g., not available in current size)
-          return;
-        }
-      }
-
-      // Prefetch only if available in current context
+      // Prefetch all colors including unavailable ones (for better UX when switching sizes)
       const url = this.#buildHoverUrl(option);
       if (url && !this.#htmlCache.has(url)) {
         this.#prefetchSingleVariant(option);
@@ -523,19 +509,32 @@ export default class VariantPicker extends Component {
   }
 
   /**
+   * Caches fieldset elements and their metadata for faster hover operations
+   */
+  #cacheFieldsetElements() {
+    const fieldsets = this.querySelectorAll('fieldset.variant-option, .variant-option--dropdowns');
+    
+    fieldsets.forEach(fieldset => {
+      if (!(fieldset instanceof HTMLElement)) return;
+
+      const swatchValue = fieldset.querySelector('.variant-option__swatch-value');
+      if (!(swatchValue instanceof HTMLElement)) return;
+
+      const legend = fieldset.querySelector('.variant-option__name');
+      const optionName = legend?.textContent?.toLowerCase() || '';
+      const isColorOption = optionName.includes('color') || optionName.includes('colour') || optionName.includes('renk');
+
+      this.#fieldsetCache.set(fieldset, { swatchValue, isColorOption });
+    });
+  }
+
+  /**
    * Capitalizes color name if the fieldset is a color option
    * @param {string} name - The variant name
-   * @param {Element} fieldset - The fieldset element
+   * @param {boolean} isColorOption - Whether this is a color option
    * @returns {string} - Capitalized name if color option, otherwise original name
    */
-  #capitalizeColorName(name, fieldset) {
-    // Check if this is a color option
-    const legend = fieldset.querySelector('.variant-option__name');
-    if (!legend) return name;
-
-    const optionName = legend.textContent?.toLowerCase() || '';
-    const isColorOption = optionName.includes('color') || optionName.includes('colour') || optionName.includes('renk');
-
+  #capitalizeColorName(name, isColorOption) {
     if (!isColorOption) return name;
 
     // Capitalize first letter and after special characters (space, /, &, -, etc.)
@@ -546,19 +545,12 @@ export default class VariantPicker extends Component {
    * Initializes color names on page load
    */
   #initializeColorNames() {
-    // Find all fieldsets with swatch values
-    const fieldsets = this.querySelectorAll('fieldset.variant-option, .variant-option--dropdowns');
-
-    fieldsets.forEach(fieldset => {
-      const swatchValue = fieldset.querySelector('.variant-option__swatch-value');
-      if (!swatchValue) return;
-
-      // Get the currently selected variant name
+    // Use cached fieldset data
+    this.#fieldsetCache.forEach((cache, fieldset) => {
       const selectedName = this.getSelectedVariantName(fieldset);
       if (!selectedName) return;
 
-      // Apply capitalization
-      swatchValue.textContent = this.#capitalizeColorName(selectedName, fieldset);
+      cache.swatchValue.textContent = this.#capitalizeColorName(selectedName, cache.isColorOption);
     });
   }
 
@@ -597,15 +589,16 @@ export default class VariantPicker extends Component {
     if (!this.isVariantElement(target)) return;
 
     const fieldset = target.closest('fieldset.variant-option, .variant-option--dropdowns');
-    if (!fieldset) return;
+    if (!(fieldset instanceof HTMLElement)) return;
+
+    // Use cached fieldset data
+    const cache = this.#fieldsetCache.get(fieldset);
+    if (!cache) return;
 
     const variantName = this.getVariantName(target);
     if (!variantName) return;
 
-    const swatchValue = fieldset.querySelector('.variant-option__swatch-value');
-    if (swatchValue) {
-      swatchValue.textContent = this.#capitalizeColorName(variantName, fieldset);
-    }
+    cache.swatchValue.textContent = this.#capitalizeColorName(variantName, cache.isColorOption);
   }
 
   /**
@@ -621,14 +614,15 @@ export default class VariantPicker extends Component {
     if (!this.isVariantElement(target)) return;
 
     const fieldset = target.closest('fieldset.variant-option, .variant-option--dropdowns');
-    if (!fieldset) return;
+    if (!(fieldset instanceof HTMLElement)) return;
 
-    const swatchValue = fieldset.querySelector('.variant-option__swatch-value');
-    if (!swatchValue) return;
+    // Use cached fieldset data
+    const cache = this.#fieldsetCache.get(fieldset);
+    if (!cache) return;
 
     // Reset to selected or default value
     const selectedName = this.getSelectedVariantName(fieldset);
-    swatchValue.textContent = this.#capitalizeColorName(selectedName, fieldset);
+    cache.swatchValue.textContent = this.#capitalizeColorName(selectedName, cache.isColorOption);
   }
 
   /**
@@ -818,6 +812,10 @@ export default class VariantPicker extends Component {
       }
     }
 
+    // Recache fieldset elements after DOM update
+    this.#fieldsetCache.clear();
+    this.#cacheFieldsetElements();
+
     // Reinitialize color names after morph
     this.#initializeColorNames();
 
@@ -933,6 +931,10 @@ export default class VariantPicker extends Component {
             );
           }
         }
+
+        // Recache fieldset elements after DOM update
+        this.#fieldsetCache.clear();
+        this.#cacheFieldsetElements();
 
         // Reinitialize color names after morph
         this.#initializeColorNames();

@@ -22,8 +22,8 @@ export default class VariantImagePreloader extends Component {
     // Setup hover-based preloading
     this.#setupHoverPreload();
     
-    // Preload current variant images immediately
-    this.#preloadCurrentVariant();
+    // Wait for variant-picker to be fully defined and mounted before preloading
+    this.#waitForVariantPickerAndPreload();
   }
 
   disconnectedCallback() {
@@ -37,15 +37,64 @@ export default class VariantImagePreloader extends Component {
   }
 
   /**
+   * Waits for variant-picker component to be ready and then preloads current variant
+   * Only attempts once - no retries
+   */
+  async #waitForVariantPickerAndPreload() {
+    // First, check if variant-picker already exists in DOM
+    const existingPicker = document.querySelector('variant-picker');
+    if (existingPicker) {
+      console.log('✓ variant-picker already mounted, preloading immediately');
+      this.#preloadCurrentVariant();
+      return;
+    }
+
+    try {
+      // Wait for the custom element to be defined (only attempts once)
+      await customElements.whenDefined('variant-picker');
+      
+      // Use requestIdleCallback to ensure the element is actually in DOM
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(() => {
+          this.#preloadCurrentVariant();
+        }, { timeout: 50 });
+      } else {
+        // Safari fallback
+        setTimeout(() => {
+          this.#preloadCurrentVariant();
+        }, 50);
+      }
+    } catch (error) {
+      console.warn('⚠️  Error waiting for variant-picker:', error);
+    }
+  }
+
+  /**
    * Preloads images for the currently selected variant
    */
   #preloadCurrentVariant() {
-    const selectedInput = document.querySelector('variant-picker input[type="radio"]:checked');
-    if (selectedInput instanceof HTMLInputElement && this.#isColorOption(selectedInput)) {
-      const colorValue = selectedInput.value;
-      // Preload immediately without debounce
-      this.#preloadImagesForColor(colorValue);
+    const variantPicker = document.querySelector('variant-picker');
+    if (!variantPicker) {
+      return;
     }
+
+    const selectedInput = variantPicker.querySelector('input[type="radio"]:checked');
+    if (!selectedInput) {
+      return;
+    }
+
+    if (!(selectedInput instanceof HTMLInputElement)) {
+      return;
+    }
+
+    if (!this.#isColorOption(selectedInput)) {
+      return;
+    }
+
+    const colorValue = selectedInput.value;
+    
+    // Preload immediately without debounce
+    this.#preloadImagesForColor(colorValue);
   }
 
   /**

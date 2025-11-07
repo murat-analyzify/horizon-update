@@ -437,16 +437,14 @@
             facet-type="list"
           >
             <span
-              {% if active_value_count > 1 %}
+              {% if active_value_count > 0 %}
                 class="bubble facets__bubble"
               {% endif %}
               hide-when-empty
               ref="facetStatus"
             >
               {%- liquid
-                if active_value_count == 1
-                  echo filter.active_values[0].label
-                elsif active_value_count > 1
+                if active_value_count > 0
                   echo active_value_count
                 endif
               -%}

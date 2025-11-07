@@ -568,22 +568,22 @@
                     endif
                   endfor
                   
-                  # Loop through all variants to check if any with this color have an image
+                  # Loop through all variants to check if any with this color have stock
+                  assign color_has_stock = false
                   if color_option_index >= 0
                     for variant in product_resource.variants
                       assign variant_color = variant.options[color_option_index] | upcase | replace: ' ', ''
                       if variant_color == current_color_value
-                        if variant.featured_media
-                          assign color_has_image = true
+                        if variant.available
+                          assign color_has_stock = true
                           break
                         endif
                       endif
                     endfor
                   endif
                   
-                  # Only hide colors without ANY featured media across all sizes
-                  # Colors without stock will be shown but marked as unavailable by JavaScript
-                  if color_has_image == false
+                  # Only hide colors without ANY stock across all sizes
+                  if color_has_stock == false
                     assign hide_variant = true
                   endif
                 endif

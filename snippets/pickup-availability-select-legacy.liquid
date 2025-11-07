@@ -92,11 +92,8 @@
                 * This ensures we only display locations we want to show
                 **/
             for(i in inventoryParser.locationMap) {
-
-                //looks like we dont have this location in the inventory object
-                if(typeof(inventoryData[i]) == "undefined") {
-                continue;
-                }
+                // Get stock count, default to 0 if location not in inventory data
+                var stockCount = (typeof(inventoryData[i]) !== "undefined") ? inventoryData[i] : 0;
 
                 var option = document.createElement('option');
                 option.value= "pickup " + inventoryParser.locationMap[i];
@@ -105,9 +102,9 @@
                     option.selected = true;
                 }
 
-                option.text = inventoryParser.locationMap[i] + " - " + inventoryData[i];
-                if(inventoryData[i] <= 0) {
-                option.disabled = true;
+                option.text = inventoryParser.locationMap[i] + " - " + stockCount;
+                if(stockCount <= 0) {
+                    option.disabled = true;
                 }
                 selectBox.appendChild(option);
             }
@@ -137,9 +134,45 @@
           let inventoryData = inventoryParser.loadData(ShopifyAnalytics.meta.selectedVariantId, inventoryParser.inventoryJson);
           inventoryParser.createDropdown(inventoryData,document.getElementById('pickup_select_holder'));
       });
-      window.addEventListener('locationchange', function () {
-         let inventoryData = inventoryParser.loadData(ShopifyAnalytics.meta.selectedVariantId, inventoryParser.inventoryJson);
-         inventoryParser.createDropdown(inventoryData,document.getElementById('pickup_select_holder'));
+      
+      // Listen for variant updates from the variant picker
+      document.addEventListener('variant:update', function (event) {
+          const variantId = event.detail?.resource?.id;
+          const variantAvailable = event.detail?.resource?.available;
+          const dropdownHolder = document.getElementById('pickup_select_holder');
+          
+          if (!dropdownHolder) return;
+          
+          // If no variant ID or variant not available, hide the dropdown
+          if (!variantId || !variantAvailable) {
+              dropdownHolder.innerHTML = '';
+              dropdownHolder.classList.remove('pickup-select');
+              dropdownHolder.style.setProperty('display', 'none', 'important');
+              return;
+          }
+          
+          // Load inventory data for the new variant
+          let inventoryData = inventoryParser.loadData(variantId, inventoryParser.inventoryJson);
+          
+          if (!inventoryData || typeof inventoryData === 'undefined') {
+              inventoryData = {};
+          }
+          
+          // Show dropdown holder and add the pickup-select class for the arrow
+          dropdownHolder.style.removeProperty('display');
+          if (!dropdownHolder.classList.contains('pickup-select')) {
+              dropdownHolder.classList.add('pickup-select');
+          }
+          
+          // Recreate the dropdown with new data
+          inventoryParser.createDropdown(inventoryData, dropdownHolder);
+          
+          // Check if dropdown is empty and hide if so
+          if (!dropdownHolder.querySelector('select')) {
+              dropdownHolder.innerHTML = '';
+              dropdownHolder.classList.remove('pickup-select');
+              dropdownHolder.style.setProperty('display', 'none', 'important');
+          }
       });
     {% endunless %}
 

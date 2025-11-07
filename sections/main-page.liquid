@@ -52,6 +52,13 @@
       font-size: 2.2rem;
     }
   }
+  .page-width--content {
+    max-width: 600px;
+    margin: 0 auto;
+    padding-top: 48px;
+  }
+
+
 
   {{ section.settings.custom_css }}
 {%- endstyle -%}
@@ -76,6 +83,13 @@
       {%- endif -%}
     </div>
   </div>
+
+  {% unless page.content == blank %}
+    <div class="rte page-width--content">
+      {{ page.content }}
+      {{ page.metafields.custom.size_chart }}
+    </div>
+  {% endunless %}
 </div>
 
 {% schema %}

@@ -26,14 +26,12 @@
           <svg class="pagination__icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
-          <span class="pagination__text">Previous</span>
         </button>
       {% else %}
         <span class="pagination__link pagination__link--prev pagination__link--disabled" aria-disabled="true">
           <svg class="pagination__icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
-          <span class="pagination__text">Previous</span>
         </span>
       {% endif %}
 
@@ -131,14 +129,12 @@
           class="pagination__link pagination__link--next"
           aria-label="Next page"
         >
-          <span class="pagination__text">Next</span>
           <svg class="pagination__icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </button>
       {% else %}
         <span class="pagination__link pagination__link--next pagination__link--disabled" aria-disabled="true">
-          <span class="pagination__text">Next</span>
           <svg class="pagination__icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
@@ -146,12 +142,7 @@
       {% endif %}
     </div>
 
-    {% comment %} Page info {% endcomment %}
-    <div class="pagination__info" aria-live="polite">
-      <span class="pagination__text">
-        Showing {{ paginate.current_offset | plus: 1 }}-{{ paginate.current_offset | plus: paginate.page_size | at_most: paginate.items }} of {{ paginate.items }} products
-      </span>
-    </div>
+  
   </nav>
 {% endif %}
 
@@ -199,20 +190,26 @@
     line-height: inherit;
   }
 
-  .pagination__link:hover:not(.pagination__link--disabled):not(.pagination__link--current) {
-    background: var(--color-background-2);
-    border-color: var(--color-border);
-  }
-
   .pagination__link:focus-visible {
     outline: 2px solid var(--color-foreground);
     outline-offset: 2px;
   }
 
   .pagination__link--current {
-    background: var(--color-foreground);
-    color: var(--color-background);
-    border-color: var(--color-foreground);
+    border-bottom: none;
+    border-radius: 0;
+    position: relative;
+  }
+
+  .pagination__link--current::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 35%;
+    height: 1px;
+    background: currentColor;
   }
 
   .pagination__link--disabled {

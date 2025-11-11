@@ -152,16 +152,20 @@
           if (colorOption && product.variants.length > 1) {
             let colorSwatches = '';
             const uniqueColors = {};
+            
+            // Only include colors that have at least one available variant
             product.variants.forEach(variant => {
               const colorValue = variant.options[colorOption.position - 1];
-              if (colorValue && !uniqueColors[colorValue]) {
+              if (colorValue && !uniqueColors[colorValue] && variant.available) {
                 uniqueColors[colorValue] = variant;
               }
             });
 
-            Object.values(uniqueColors).slice(0, 5).forEach((variant, index) => {
+            const swatchLimit = 5;
+            const totalSwatches = Object.values(uniqueColors).length;
+            
+            Object.values(uniqueColors).slice(0, swatchLimit).forEach((variant, index) => {
               const isActive = index === 0 ? 'product-card__swatch--active' : '';
-              const isOutOfStock = !variant.available ? 'product-card__swatch--out-of-stock' : '';
               const mainImageUrl = variant.featured_image ? variant.featured_image.src : product.featured_image;
               
               let hoverImageUrlForSwatch = mainImageUrl;
@@ -179,7 +183,7 @@
 
               colorSwatches += `
                 <label 
-                  class="product-card__swatch ${isActive} ${isOutOfStock}"
+                  class="product-card__swatch ${isActive}"
                   data-variant-id="${variant.id}"
                   data-media-id="${variant.featured_media?.id}"
                   data-image-url="${mainImageUrl}"
@@ -196,6 +200,16 @@
                 </label>
               `;
             });
+            
+            // Add remaining swatches indicator if there are more than the limit
+            if (totalSwatches > swatchLimit) {
+              const remainingSwatches = totalSwatches - swatchLimit;
+              colorSwatches += `
+                <div class="product-card__swatch-more">
+                  +${remainingSwatches}
+                </div>
+              `;
+            }
             
             if (colorSwatches) {
               swatchesHtml = `<div class="product-card__swatches">${colorSwatches}</div>`;

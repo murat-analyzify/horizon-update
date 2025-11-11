@@ -215,8 +215,8 @@
     "inventory_in_stock": "In stock",
     "inventory_out_of_stock": "Out of stock",
     "item_count": {
-      "one": "{{ count }} item",
-      "other": "{{ count }} items"
+      "one": "{{ count }} result",
+      "other": "{{ count }} results"
     },
     "seller_note_placeholder": "You can enter a message",
     "language": "Language",

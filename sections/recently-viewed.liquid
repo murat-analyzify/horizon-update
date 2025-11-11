@@ -143,6 +143,34 @@
             }
           }
           
+          // Limit swatches to 5 for recently viewed
+          const swatchesContainer = clonedNode.querySelector('.product-card__swatches');
+          if (swatchesContainer) {
+            const swatches = swatchesContainer.querySelectorAll('.product-card__swatch');
+            const swatchMoreIndicator = swatchesContainer.querySelector('.product-card__swatch-more');
+            const swatchLimit = 5;
+            
+            if (swatches.length > swatchLimit) {
+              // Remove swatches beyond the limit
+              swatches.forEach((swatch, index) => {
+                if (index >= swatchLimit) {
+                  swatch.remove();
+                }
+              });
+              
+              // Update or create the "more" indicator
+              const remainingCount = swatches.length - swatchLimit;
+              if (swatchMoreIndicator) {
+                swatchMoreIndicator.textContent = `+${remainingCount}`;
+              } else {
+                const moreIndicator = document.createElement('div');
+                moreIndicator.className = 'product-card__swatch-more';
+                moreIndicator.textContent = `+${remainingCount}`;
+                swatchesContainer.appendChild(moreIndicator);
+              }
+            }
+          }
+          
           listItem.appendChild(clonedNode);
           this.grid.appendChild(listItem);
         });

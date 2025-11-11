@@ -80,12 +80,26 @@
     background-color: var(--color-background-2, #f3f3f3);
   }
 
+  .product-card__badge {
+    position: absolute;
+    bottom: 0.5rem;
+    left: 0;
+    background-color: #000000;
+    color: #ffffff;
+    padding: 4px 8px;
+    font-size: 14px;
+    font-weight: 700;
+    z-index: 4;
+    letter-spacing: 0.02em;
+  }
+
   /* Product card info */
   .product-card__info {
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
     text-align: center;
+    padding-inline: 0.5rem;
   }
 
   .product-card__vendor {
@@ -341,6 +355,19 @@
           <div class="product-card__placeholder">
             {% render 'icon', icon: 'placeholder', size: 'large' %}
           </div>
+        {% endif %}
+     
+        
+        {%- liquid
+          assign show_sale_badge = false
+          assign badge_variant = target_variant | default: product.selected_or_first_available_variant | default: product.variants.first
+          if badge_variant.compare_at_price and badge_variant.compare_at_price > badge_variant.price
+            assign show_sale_badge = true
+          endif
+        -%}
+        
+        {% if show_sale_badge and request.page_type == 'product' %}
+          <div class="product-card__badge">% Sale</div>
         {% endif %}
         
         {% if has_quick_add and product.available %}

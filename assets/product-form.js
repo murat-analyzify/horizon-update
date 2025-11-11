@@ -326,7 +326,7 @@ class ProductFormComponent extends Component {
       // Mevcut media gallery'yi bul
       const currentMediaGallery = /** @type {any} */ (section?.querySelector('media-gallery'));
       if (!currentMediaGallery || !currentMediaGallery.media) return;
-      
+
       // Color değerine göre filtrele - SADECE mevcut DOM'daki resimleri kullan
       currentMediaGallery.media.forEach((/** @type {HTMLElement} */ media, /** @type {number} */ index) => {
         const currentImg = media.querySelector('img');
@@ -335,8 +335,12 @@ class ProductFormComponent extends Component {
         const src = currentImg.getAttribute('src') || currentImg.dataset?.src || '';
         if (!src) return;
         
+        // Normalize: özel karakterleri kaldır (/, boşluk, &, -, vb.)
+        const normalizedColorValue = colorValue.toLowerCase().replace(/[\s\/\-&]/g, '');
+        const normalizedSrc = src.toLowerCase().replace(/[\s\/\-&]/g, '');
+        
         // Color değeri src'de var mı kontrol et
-        if (src.toLowerCase().includes(colorValue.toLowerCase())) {
+        if (normalizedSrc.includes(normalizedColorValue)) {
           // Göster
           if (media instanceof HTMLElement) {
             media.style.display = '';

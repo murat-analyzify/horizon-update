@@ -283,8 +283,7 @@
     "your_cart_is_empty": "Your cart is empty",
     "product_count": "Product count",
     "errors": "Errors",
-    "wrong_password": "Wrong password",
-    "shipping_sale_info": "*Sale items are excluded from the subtotal needed for free shipping."
+    "wrong_password": "Wrong password"
 
     
   },
@@ -331,6 +330,7 @@
       "unavailable": "Unavailable",
       "gift_card_option_name": "Amount",
       "cashback_amount": "You're getting {{ cashback_amount }} in St. Bernard Rewards",
+      "shipping_sale_info": "*Sale items are excluded from the subtotal needed for free shipping.",
       "pickup_availability": {
         "view_store_info": "View store information",
         "check_other_stores": "Check availability at other stores",

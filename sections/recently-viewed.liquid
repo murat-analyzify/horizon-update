@@ -129,7 +129,21 @@
 
         productsToRender.forEach(node => {
           const listItem = document.createElement('li');
-          listItem.appendChild(node.cloneNode(true));
+          const clonedNode = node.cloneNode(true);
+          
+          // Add sale badge if product is on sale
+          const compareAtPrice = clonedNode.querySelector('.compare-at-price');
+          if (compareAtPrice) {
+            const gallery = clonedNode.querySelector('.product-card__gallery');
+            if (gallery) {
+              const badge = document.createElement('div');
+              badge.className = 'product-card__badge';
+              badge.textContent = '% Sale';
+              gallery.appendChild(badge);
+            }
+          }
+          
+          listItem.appendChild(clonedNode);
           this.grid.appendChild(listItem);
         });
         

@@ -1,0 +1,16 @@
+{% comment %}
+  Renders shipping information for products on sale
+
+  Accepts:
+  - product_variant: {Object} Product variant object or Line item variant object in case of cart page
+
+  Usage:
+  {% render 'shipping-sale-info',
+    product_variant: product.selected_or_first_available_variant
+  %}
+{% endcomment %}
+
+{% if product_variant.price < product_variant.compare_at_price %}
+    <div class="caption policy-caption rte">{{ 'products.product.shipping_sale_info' | t }}</div>
+  {% endif %}
+  

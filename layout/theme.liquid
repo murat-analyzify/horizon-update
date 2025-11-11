@@ -61,6 +61,10 @@
     <script src="{{ 'critical.js' | asset_url }}"></script>
     {% # theme-check-enable ParserBlockingScript %}
 
+    {% if template.name == 'product' %}
+      <script src="{{ 'okendo-scroll.js' | asset_url }}" defer></script>
+    {% endif %}
+
     {% if settings.quick_add or settings.mobile_quick_add %}
       {% render 'quick-add-modal' %}
     {% endif %}

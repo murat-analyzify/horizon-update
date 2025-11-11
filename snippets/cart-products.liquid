@@ -847,7 +847,6 @@
                       assign strlen = 0
                     endif
                   -%}
-
                   {% if strlen > 2 and template.name == 'cart' %}
                     <div class="pickup-locations cart-pickup-select" style="margin-top: var(--margin-xs);">
                       <div
@@ -863,6 +862,17 @@
                       data-inventory-json="{{ item.product.metafields.inv_qty | json | escape }}"
                       data-product-variant-id="{{ item.variant.id }}"
                       data-weight="{{ item.variant.weight }}"></div>
+                  {% elsif strlen > 2 and template.name != 'cart' and item.properties['Shipping Option'] %}
+                    {%- liquid
+                      assign shipping_option = item.properties['Shipping Option']
+                      if shipping_option contains 'pickup '
+                        assign shipping_option = shipping_option | replace: 'pickup ', ''
+                      endif
+                    -%}
+                    <div class="cart-items__variant">
+                      <span class="cart-items__variant-label">Shipping Option:</span>
+                      <span class="cart-items__variant-value">{{ shipping_option }}</span>
+                    </div>
                   {% endif %}
                 </td>
                 <td

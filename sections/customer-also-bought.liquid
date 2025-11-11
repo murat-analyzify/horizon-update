@@ -202,6 +202,9 @@
             }
           }
 
+          const showSaleBadge = product.compare_at_price && product.compare_at_price > product.price;
+          const saleBadgeHtml = showSaleBadge ? '<div class="product-card__badge">% Sale</div>' : '';
+
           productsHtml += `
             <li class="customer-also-bought__product-card-item">
               <product-card class="product-card" data-product-variants-size="${product.variants.length}">
@@ -209,6 +212,7 @@
                   <div class="product-card__gallery">
                     <img src="${product.featured_image}" alt="${product.title.replace(/"/g, '&quot;')}" loading="lazy" class="product-card__image">
                     <img src="${initialHoverImage}" alt="" loading="lazy" class="product-card__image product-card__image--hover" aria-hidden="true">
+                    ${saleBadgeHtml}
                   </div>
                   <div class="product-card__info">
                     ${product.vendor ? `<div class="product-card__vendor">${product.vendor.toUpperCase()}</div>` : ''}

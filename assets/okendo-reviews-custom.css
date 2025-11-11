@@ -40,3 +40,18 @@
 #shopify-block-AdGtrV0RlREN2cGFwc__okendo_reviews_widget_RyVgrU {
     width: 100%;
 }
+
+/* Make Okendo star ratings clickable to scroll to reviews */
+.okeReviews {
+    cursor: pointer !important;
+}
+
+/* Disable Okendo's default links but keep the element clickable */
+.okeReviews a,
+.okeReviews [href] {
+    pointer-events: none !important;
+}
+
+.okeReviews {
+    pointer-events: auto !important;
+}

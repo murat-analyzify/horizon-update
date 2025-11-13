@@ -176,6 +176,20 @@ export async function morphSection(sectionId, html) {
   }
 
   morph(existingElement, newElement);
+  
+  // Trigger reflow for overflow-list components after DOM settles
+  // Using single rAF as morph already ensures DOM is ready
+  requestAnimationFrame(() => {
+    const overflowLists = existingElement.querySelectorAll('overflow-list');
+    overflowLists.forEach((list) => {
+      if ('dispatchEvent' in list) {
+        list.dispatchEvent(new CustomEvent('reflow', { 
+          detail: { lastVisibleElement: null },
+          bubbles: false 
+        }));
+      }
+    });
+  });
 }
 
 export const sectionRenderer = new SectionRenderer();

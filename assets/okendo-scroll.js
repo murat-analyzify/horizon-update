@@ -9,25 +9,33 @@ const handleOkendoClick = (e) => {
   if (!e.target) return;
   const target = /** @type {HTMLElement} */ (e.target).closest('.okeReviews');
   
-  if (target) {
-    // Prevent default and stop propagation
-    e.preventDefault();
-    e.stopImmediatePropagation();
+  // Only handle clicks on star rating (oke-sr), not on the reviews widget itself
+  if (target && target.classList.contains('oke-sr')) {
+    // Check if this is NOT inside the reviews widget
+    const isInsideReviewsWidget = target.closest('[data-oke-reviews-widget], .okeReviews-reviews-widget, [id*="okendo_reviews_widget"]');
     
-    // Find the reviews widget
-    const reviewsWidget = document.querySelector('[data-oke-reviews-widget], .okeReviews-reviews-widget, [id*="okendo_reviews_widget"]');
-    
-    if (reviewsWidget) {
-      reviewsWidget.scrollIntoView({ 
-        behavior: 'smooth', 
-        block: 'start' 
-      });
-    } else {
-      // Fallback: scroll to bottom
-      window.scrollTo({ 
-        top: document.body.scrollHeight, 
-        behavior: 'smooth' 
-      });
+    if (!isInsideReviewsWidget) {
+      // Prevent default and stop propagation
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      
+      // Find the reviews widget
+      const reviewsWidget = document.querySelector('[data-oke-reviews-widget], .okeReviews-reviews-widget, [id*="okendo_reviews_widget"]');
+      
+      if (reviewsWidget) {
+        // Calculate position with 50px offset (scroll less down)
+        const targetPosition = reviewsWidget.getBoundingClientRect().top + window.pageYOffset - 50;
+        window.scrollTo({ 
+          top: targetPosition, 
+          behavior: 'smooth' 
+        });
+      } else {
+        // Fallback: scroll to bottom
+        window.scrollTo({ 
+          top: document.body.scrollHeight, 
+          behavior: 'smooth' 
+        })  ;
+      }
     }
   }
 };

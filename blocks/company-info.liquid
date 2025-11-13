@@ -28,7 +28,7 @@
       {% endif %}
       {% if block.settings.contact_phone %}
         <div class="company-info-block__contact-item">
-          {% render 'icon-phone-new' %}
+          {% render 'icon-phone-new' stroke_width: 1 %}
           <div class="company-info-block__phone">
             <a href="tel:{{ block.settings.contact_phone | replace: ' ', '' | replace: '(', '' | replace: ')', '' | replace: '-', '' }}">{{ block.settings.contact_phone }}</a>
             {% if block.settings.phone_hours %}
@@ -130,7 +130,7 @@
     width: 1.25rem;
     height: 1.25rem;
     flex-shrink: 0;
-    margin-top: 0.1rem;
+    margin-top: calc(0.1rem + 1px);
   }
 
   .company-info-block__contact-item a {

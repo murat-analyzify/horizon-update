@@ -132,11 +132,35 @@ class FacetsFormComponent extends Component {
    * Updates filters based on a provided URL
    * @param {string} url - The URL to update filters with
    */
-  updateFiltersByURL(url) {
+  updateFiltersByURL =  (url) => {
+    const section = this.closest('.shopify-section');
+  
+    if (section) {
+      // Dinamik header height değerini al
+      const headerHeight = parseInt(
+        getComputedStyle(document.body).getPropertyValue('--header-height') || '90'
+      );
+      
+      const sectionTop = section.getBoundingClientRect().top + window.scrollY;
+      
+      // Dinamik offset hesaplama (header height + biraz padding)
+      const scrollOffset = headerHeight + 20;
+      
+      // requestAnimationFrame ile scroll'u bir sonraki frame'e ertele
+      // Böylece DOM güncellemeleri tamamlanır ve daha smooth bir deneyim sağlanır
+      requestAnimationFrame(() => {
+        window.scrollTo({
+          top: Math.max(0, sectionTop - scrollOffset),
+          behavior: 'smooth'
+        });
+      });
+    }
+  
     history.pushState('', '', url);
     this.dispatchEvent(new FilterUpdateEvent(this.createURLParameters()));
     this.#updateSection();
   }
+  
 }
 
 if (!customElements.get('facets-form-component')) {

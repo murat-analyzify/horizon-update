@@ -35,7 +35,7 @@
   .facets-block-wrapper--horizontal.is-sticky {
     @media screen and (width >= 750px) {
       position: fixed;
-      top: 90px;
+      top: var(--header-height);
       left: 0;
       right: 0;
       z-index: var(--layer-sticky);
@@ -271,10 +271,14 @@
     --variant-picker-swatch-height: 32px;
     --icon-opacity: 0.5;
 
+
     @media screen and (width >= 750px) {
       --variant-picker-swatch-width: 26px;
       --variant-picker-swatch-height: 26px;
     }
+    @media screen and (width < 750px) {
+      width:150px;
+}
 
     display: flex;
     justify-content: space-between;
@@ -575,6 +579,18 @@
     }
   }
 
+  .facets-mobile-wrapper .products-count-wrapper {
+    display: flex;
+    align-items: center;
+    color: var(--color-foreground-muted);
+    font-size: var(--font-paragraph--size);
+    order: 2;
+  }
+
+  .facets-mobile-wrapper .sorting-filter {
+    order: 1;
+  }
+
   /* Mobile specific components */
   .facets__title-wrapper {
     background-color: var(--color-background);
@@ -729,10 +745,7 @@
     assign should_show_pane = block.settings.enable_filtering
   endif
 
-  assign should_use_select_on_mobile = true
-  if block.settings.enable_filtering == false and block.settings.enable_sorting
-    assign should_use_select_on_mobile = false
-  endif
+  assign should_use_select_on_mobile = false
 
   assign should_show_vertical_clear_all = true
   if block.settings.filter_style == 'vertical'
@@ -972,20 +985,51 @@
       </div>
     {% endif %}
 
-    <div class="facets-mobile-wrapper facets-controls-wrapper">
-      {% if block.settings.enable_filtering == false and block.settings.enable_sorting %}
-        {% render 'sorting',
-          results: results,
-          sort_by: sort_by,
-          filter_style: block.settings.filter_style,
-          suffix: 'mobile',
-          should_use_select_on_mobile: should_use_select_on_mobile
-        %}
-      {% endif %}
-      {% if block.settings.enable_grid_density %}
-        {% render 'grid-density-controls', viewport: 'mobile' %}
-      {% endif %}
-    </div>
+    <facets-form-component
+      section-id="{{ section.id }}"
+    >
+      <form
+        action="{{ results_url }}"
+        id="FacetFiltersForm--{{ section.id }}-mobile"
+        class="facets-mobile-wrapper facets-controls-wrapper"
+        ref="facetsForm"
+      >
+        {% comment %} Copy all active filter parameters to mobile form {% endcomment %}
+        {% for filter in filters %}
+          {% case filter.type %}
+            {% when 'list', 'boolean' %}
+              {% for value in filter.active_values %}
+                <input type="hidden" name="{{ value.param_name }}" value="{{ value.value }}">
+              {% endfor %}
+            {% when 'price_range' %}
+              {% if filter.min_value.value %}
+                <input type="hidden" name="{{ filter.min_value.param_name }}" value="{{ filter.min_value.value }}">
+              {% endif %}
+              {% if filter.max_value.value %}
+                <input type="hidden" name="{{ filter.max_value.param_name }}" value="{{ filter.max_value.value }}">
+              {% endif %}
+          {% endcase %}
+        {% endfor %}
+        
+        <div class="products-count-wrapper">
+          <span title="{{ 'content.product_count' | t }}">
+            {{- 'content.item_count' | t: count: products_count -}}
+          </span>
+        </div>
+        {% if block.settings.enable_sorting %}
+          {% render 'sorting',
+            results: results,
+            sort_by: sort_by,
+            filter_style: block.settings.filter_style,
+            suffix: 'mobile',
+            should_use_select_on_mobile: should_use_select_on_mobile
+          %}
+        {% endif %}
+        {% if block.settings.enable_grid_density %}
+          {% render 'grid-density-controls', viewport: 'mobile' %}
+        {% endif %}
+      </form>
+    </facets-form-component>
   </div>
 {% else %}
   <div></div>
@@ -1090,16 +1134,6 @@
                 {% endcase %}
               {%- endfor -%}
             </div>
-          {% endif %}
-
-          {% if block.settings.enable_sorting %}
-            {% render 'sorting',
-              results: results,
-              sort_by: sort_by,
-              filter_style: block.settings.filter_style,
-              suffix: 'overflow',
-              should_use_select_on_mobile: should_use_select_on_mobile
-            %}
           {% endif %}
         </form>
       </facets-form-component>
@@ -1213,16 +1247,6 @@
                 {% endcase %}
               {%- endfor -%}
             </div>
-          {% endif %}
-
-          {% if block.settings.enable_sorting %}
-            {% render 'sorting',
-              results: results,
-              sort_by: sort_by,
-              filter_style: block.settings.filter_style,
-              suffix: 'vertical',
-              should_use_select_on_mobile: should_use_select_on_mobile
-            %}
           {% endif %}
         </form>
       </facets-form-component>

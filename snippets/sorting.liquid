@@ -65,9 +65,9 @@
 
   .facets-toggle--no-filters .sorting-filter__select-wrapper { @media screen and (width < 750px) { padding-inline-start: 0; } }
   .facets-mobile-wrapper .sorting-filter .facets__panel { padding-inline: 0; position: relative; }
-  .facets-mobile-wrapper .sorting-filter .facets__status { display: none; }
+  .facets-mobile-wrapper .sorting-filter .facets__label { display: none; }
+  .facets-mobile-wrapper .sorting-filter .facets__status { display: block; margin-inline-end: var(--margin-2xs); font-size: var(--font-paragraph--size); color: var(--color-foreground); font-weight: 400; }
   .facets-mobile-wrapper:has(> :nth-child(2)) .sorting-filter .sorting-filter__options { left: 0; right: unset; }
-  .facets-mobile-wrapper .sorting-filter .facets__label { margin-inline-end: var(--margin-2xs); font-size: var(--font-paragraph--size); color: var(--color-foreground-muted); }
 
   .facets-mobile-wrapper .sorting-filter__options {
     border-radius: var(--style-border-radius-popover); position: absolute; top: 0; right: 0; width: max-content;
@@ -153,7 +153,6 @@
       data-disable-animation-on-desktop="true"
       data-close-with-escape="true"
     {% endif %}
-    open-by-default-on-mobile
   >
     <details
       ref="details"
@@ -162,7 +161,6 @@
       class="facets__panel {% if should_use_select_on_mobile %} mobile:hidden {% endif %}"
       style="z-index: var(--layer-overlay);"
       data-auto-close-details="desktop,mobile"
-      open-by-default-on-mobile
     >
       <summary class="facets__summary">
         <span class="facets__label">Sort</span>

@@ -81,4 +81,11 @@ li.menu__item.paragraph:not(last-child) {
 summary.menu__heading.menu__heading--empty.h3{
     text-transform: uppercase;
 }
+.join-to-the-club h2{
+    line-height: 50px;
+}
+.join-to-the-club-text p{
+    font-size: 16px;
+    line-height: 24px;
+}
   

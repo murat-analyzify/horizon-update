@@ -13,6 +13,7 @@
     align-items: center;
     position: relative;
 
+
     @media screen and (width < 750px) {
       grid-column: 1 / -1;
     }
@@ -96,6 +97,10 @@
       flex-direction: row;
       justify-content: center;
     }
+    @media screen and (width < 750px) {
+      font-size: 12px;
+      
+    }
 
     a {
       padding: 0;
@@ -139,7 +144,7 @@
 <div class="section-background color-{{ section.settings.color_scheme }}"></div>
 <aside
   class="announcement-bar spacing-style section section--{{ section.settings.section_width }} color-{{ section.settings.color_scheme }}"
-  style="{% render 'spacing-padding', settings: section.settings %}; --border-bottom-width: {{ section.settings.divider_width }}px;"
+  style="--padding-block-start: 8px; --padding-block-end: 8px;"
 >
   {% liquid
     assign autoplay = false

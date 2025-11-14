@@ -7,6 +7,9 @@
   @param {object} children - The children of the product card
   @param {number} [product_card_gap] - The gap between the product card children (overrides block settings)
   @param {boolean} [show_variants] - Whether to show the variant picker
+  @param {number} [card_index] - The index of the card for loading optimization
+  @param {string} [color_filter_group] - The color filter group for variant selection
+  @param {object} [variant] - The specific variant to display
 {% enddoc %}
 
 {% stylesheet %}
@@ -386,9 +389,40 @@
         {%- endif -%}
 
         {% if first_image != blank %}
-          {{ first_image | image_url: width: 500 | image_tag: loading: 'lazy', alt: product.title, class: 'product-card__image' }}
+          {%- comment -%}
+            Performance: Progressive image loading strategy
+            - First 4 cards: fetchpriority="high" + loading="eager" for instant LCP
+            - Cards 5-8: loading="eager" for above-fold rendering
+            - Rest: loading="lazy" for bandwidth savings
+            Uses card_index parameter if passed, otherwise falls back to forloop
+          {%- endcomment -%}
+          {%- liquid
+            assign card_index_value = card_index | default: forloop.index0 | default: 0
+            assign is_priority_image = false
+            assign image_loading = 'lazy'
+            
+            if card_index_value < 4
+              assign is_priority_image = true
+              assign image_loading = 'eager'
+            elsif card_index_value < 8
+              assign image_loading = 'eager'
+            endif
+          -%}
+          
+          {%- comment -%}
+            Only add fetchpriority attribute when true to avoid fetchpriority="false"
+          {%- endcomment -%}
+          {% if is_priority_image %}
+            {{ first_image | image_url: width: 500 | image_tag: loading: image_loading, fetchpriority: 'high', alt: product.title, class: 'product-card__image' }}
+          {% else %}
+            {{ first_image | image_url: width: 500 | image_tag: loading: image_loading, alt: product.title, class: 'product-card__image' }}
+          {% endif %}
 
-          {{ hover_image | image_url: width: 500 | image_tag: loading: 'lazy', alt: product.title, class: 'product-card__image product-card__image--hover' }}
+          {%- comment -%}
+            Performance: Hover image uses same loading strategy as main image
+            Ensures hover effect works smoothly for above-fold products
+          {%- endcomment -%}
+          {{ hover_image | image_url: width: 500 | image_tag: loading: image_loading, alt: product.title, class: 'product-card__image product-card__image--hover' }}
         {% else %}
           <div class="product-card__placeholder">
             {% render 'icon', icon: 'placeholder', size: 'large' %}
@@ -529,14 +563,20 @@
               {% assign total_swatches = 0 %}
               {% assign swatch_limit = swatch_limit | default: 7 %}
               
+              {% comment %}
+                Performance: Pre-calculate available variants to avoid repeated loops
+                Original code loops through all variants for each color value (O(n²))
+                New approach filters once and reuses the result (O(n))
+              {% endcomment %}
+              {% assign color_position = color_option.position | minus: 1 %}
+              {% assign available_color_variants = product.variants | where: "available", true %}
+              
               {% comment %} First, count total available swatches - only colors with stock {% endcomment %}
               {% for color_value in color_option.values %}
-                {% assign color_position = color_option.position | minus: 1 %}
-                
-                {% comment %} Check if this color has ANY variant with stock {% endcomment %}
+                {% comment %} Check if this color has ANY variant with stock using pre-filtered array {% endcomment %}
                 {% assign color_has_stock = false %}
-                {% for variant_check in product.variants %}
-                  {% if variant_check.options[color_position] == color_value and variant_check.available %}
+                {% for variant_check in available_color_variants %}
+                  {% if variant_check.options[color_position] == color_value %}
                     {% assign color_has_stock = true %}
                     {% break %}
                   {% endif %}
@@ -555,9 +595,11 @@
                 
                 {% assign color_variant = null %}
                 {% assign has_available_variant = false %}
-                {% assign color_position = color_option.position | minus: 1 %}
                 
-                {% comment %} Find featured image variant and check for availability {% endcomment %}
+                {% comment %} 
+                  Performance: Use pre-filtered available_color_variants array
+                  Find featured image variant and check for availability 
+                {% endcomment %}
                 {% assign featured_variant = null %}
                 {% assign available_variant_for_color = null %}
                 {% assign any_variant_for_color = null %}

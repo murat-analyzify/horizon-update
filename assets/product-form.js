@@ -402,11 +402,10 @@ class ProductFormComponent extends Component {
       const colorInput = variantPicker.querySelector('input[type="radio"][name*="Color"]:checked');
       
       if (colorInput) {
-        // DOM güncellemesini bekle
+        // Single RAF is sufficient to wait for DOM updates
+        // Double RAF was adding unnecessary 16-32ms delay
         requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            this.#filterMediaByColor(event.detail.sourceId, event.detail.data.html);
-          });
+          this.#filterMediaByColor(event.detail.sourceId, event.detail.data.html);
         });
       }
     }

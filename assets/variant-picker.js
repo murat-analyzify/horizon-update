@@ -37,6 +37,12 @@ export default class VariantPicker extends Component {
   /** @type {Map<HTMLElement, {swatchValue: HTMLElement, isColorOption: boolean}>} */
   #fieldsetCache = new Map();
 
+  /** @type {Set<string>} */
+  #preloadedImageUrls = new Set();
+
+  /** @type {{add_to_cart: string, sold_out: string, unavailable: string} | null} */
+  #cachedTranslations = null;
+
   connectedCallback() {
     super.connectedCallback();
 
@@ -270,6 +276,104 @@ export default class VariantPicker extends Component {
         }
       });
     });
+
+    // Update add to cart button state based on selected variant availability
+    this.updateAddToCartButton();
+  }
+
+  /**
+   * Gets translations for button text, with caching and multiple fallback strategies
+   * @returns {{add_to_cart: string, sold_out: string, unavailable: string}}
+   */
+  getButtonTranslations() {
+    // Return cached translations if available
+    if (this.#cachedTranslations) {
+      return this.#cachedTranslations;
+    }
+
+    // Try to get from Theme.translations (set by Shopify)
+    // @ts-ignore - Theme is a global object set by Shopify
+    const themeTranslations = window.Theme?.translations || {};
+    
+    // Build translations object with fallbacks
+    this.#cachedTranslations = {
+      add_to_cart: themeTranslations.add_to_cart || 'Add to cart',
+      sold_out: themeTranslations.sold_out || 'Sold out',
+      unavailable: themeTranslations.unavailable || 'Unavailable'
+    };
+
+    return this.#cachedTranslations;
+  }
+
+  /**
+   * Updates the add to cart button state based on the currently selected variant
+   * This runs immediately after availability calculation for instant feedback
+   */
+  updateAddToCartButton() {
+    const selectedVariant = this.getSelectedVariant();
+    
+    // Find the product form in the same section
+    const section = this.closest('.shopify-section, dialog');
+    const productForm = section?.querySelector('product-form-component');
+    
+    if (!productForm) return;
+
+    // Find the add to cart button and text element
+    const addToCartButton = productForm.querySelector('[ref="addToCartButton"]');
+    const acceleratedCheckout = productForm.querySelector('[ref="acceleratedCheckoutButtonContainer"]');
+    const buttonTextElement = addToCartButton?.querySelector('.add-to-cart-text__content');
+    
+    if (!addToCartButton) return;
+
+    // Get translations (cached after first call)
+    const translations = this.getButtonTranslations();
+
+    // Update button state and text based on variant availability
+    if (!selectedVariant || !selectedVariant.available) {
+      addToCartButton.setAttribute('disabled', 'true');
+      acceleratedCheckout?.setAttribute('hidden', 'true');
+      
+      // Update button text to show sold out/unavailable
+      if (buttonTextElement) {
+        buttonTextElement.textContent = selectedVariant ? translations.sold_out : translations.unavailable;
+      }
+    } else {
+      addToCartButton.removeAttribute('disabled');
+      acceleratedCheckout?.removeAttribute('hidden');
+      
+      // Update button text back to add to cart
+      if (buttonTextElement) {
+        buttonTextElement.textContent = translations.add_to_cart;
+      }
+    }
+  }
+
+  /**
+   * Finds the variant that matches current selections
+   * @returns {any | null} The matching variant object or null if not found
+   */
+  getSelectedVariant() {
+    const variants = this.getVariantData();
+    if (!variants || variants.length === 0) return null;
+
+    const currentSelections = this.getCurrentSelections();
+    
+    // Find variant that matches all current selections
+    const matchingVariant = variants.find((variant) => {
+      // Check if this variant matches all selected options
+      for (let position = 1; position <= variant.options.length; position++) {
+        const selectedValue = currentSelections.get(position);
+        if (!selectedValue) continue; // No selection for this position yet
+        
+        const variantValue = variant.options[position - 1];
+        if (variantValue !== selectedValue) {
+          return false; // This variant doesn't match
+        }
+      }
+      return true; // All selections match
+    });
+
+    return matchingVariant || null;
   }
 
   /**
@@ -295,8 +399,20 @@ export default class VariantPicker extends Component {
     const mainElement = document.querySelector('main');
     if (!mainElement) return;
 
-    // Store only the main element without wrapper (DOMParser will auto-wrap)
-    const currentHtml = mainElement.outerHTML;
+    // Clone and clean the HTML before caching
+    // Remove any display:none or aria-hidden from media elements that were filtered
+    const clonedMain = /** @type {HTMLElement} */ (mainElement.cloneNode(true));
+    const hiddenMedia = clonedMain.querySelectorAll('[ref="media[]"][style*="display: none"], [ref="media[]"][aria-hidden="true"]');
+    
+    hiddenMedia.forEach((/** @type {Element} */ media) => {
+      if (media instanceof HTMLElement) {
+        media.style.display = '';
+        media.removeAttribute('aria-hidden');
+      }
+    });
+    
+    // Store the cleaned HTML
+    const currentHtml = clonedMain.outerHTML;
 
     // Check cache size before adding
     if (this.#htmlCache.size >= this.#MAX_CACHE_SIZE) {
@@ -427,6 +543,17 @@ export default class VariantPicker extends Component {
         return;
       }
 
+      // Clean any hidden media elements before caching
+      // Server might send pre-filtered HTML or client-side filtering might have run
+      const hiddenMedia = mainElement.querySelectorAll('[ref="media[]"][style*="display: none"], [ref="media[]"][aria-hidden="true"]');
+      
+      hiddenMedia.forEach(media => {
+        if (media instanceof HTMLElement) {
+          media.style.display = '';
+          media.removeAttribute('aria-hidden');
+        }
+      });
+
       // Store only the main element without wrapper (DOMParser will auto-wrap)
       const minimalHtml = mainElement.outerHTML;
 
@@ -437,6 +564,10 @@ export default class VariantPicker extends Component {
       }
 
       this.#htmlCache.set(url, minimalHtml);
+      
+      // Preload images from the cached HTML to prevent flashing
+      // Extract and preload all product media images for instant display
+      this.#preloadImagesFromHTML(mainElement);
       
     } catch (error) {
     }
@@ -720,6 +851,10 @@ export default class VariantPicker extends Component {
     this.updateSelectedOption(event.target);
     this.dispatchEvent(new VariantSelectedEvent({ id: event.target.dataset.optionValueId ?? '' }));
 
+    // Update availability IMMEDIATELY after selection change
+    // This provides instant visual feedback without waiting for HTML fetch/morph
+    this.updateOptionAvailability();
+
     const isOnProductPage =
       Theme.template.name === 'product' &&
       !event.target.closest('product-card') &&
@@ -797,6 +932,14 @@ export default class VariantPicker extends Component {
 
     if (shouldMorphMain) {
       this.updateMain(cachedHtml);
+      // When morphing main, variant picker is also morphed, so recache and recalculate
+      this.#fieldsetCache.clear();
+      this.#cacheFieldsetElements();
+      this.#initializeColorNames();
+      // Recalculate option availability after morph
+      requestAnimationFrame(() => {
+        this.updateOptionAvailability();
+      });
     } else {
       const newProduct = this.updateVariantPicker(cachedHtml);
 
@@ -810,17 +953,22 @@ export default class VariantPicker extends Component {
           })
         );
       }
+
+      // Recache fieldset elements after DOM update
+      this.#fieldsetCache.clear();
+      this.#cacheFieldsetElements();
+
+      // Reinitialize color names after morph
+      this.#initializeColorNames();
+
+      // Recalculate option availability after morph
+      // Server HTML has data-option-available based on global availability,
+      // but we need to recalculate based on current selections
+      // Use requestAnimationFrame to ensure DOM is fully updated
+      requestAnimationFrame(() => {
+        this.updateOptionAvailability();
+      });
     }
-
-    // Recache fieldset elements after DOM update
-    this.#fieldsetCache.clear();
-    this.#cacheFieldsetElements();
-
-    // Reinitialize color names after morph
-    this.#initializeColorNames();
-
-    // Update option availability based on current selections
-    this.updateOptionAvailability();
 
     // Prefetch after size changes (not color changes - those use cache)
     if (!isColorChange) {
@@ -917,6 +1065,14 @@ export default class VariantPicker extends Component {
 
         if (shouldMorphMain) {
           this.updateMain(html);
+          // When morphing main, variant picker is also morphed, so recache and recalculate
+          this.#fieldsetCache.clear();
+          this.#cacheFieldsetElements();
+          this.#initializeColorNames();
+          // Recalculate option availability after morph
+          requestAnimationFrame(() => {
+            this.updateOptionAvailability();
+          });
         } else {
           const newProduct = this.updateVariantPicker(html);
 
@@ -930,17 +1086,22 @@ export default class VariantPicker extends Component {
               })
             );
           }
+
+          // Recache fieldset elements after DOM update
+          this.#fieldsetCache.clear();
+          this.#cacheFieldsetElements();
+
+          // Reinitialize color names after morph
+          this.#initializeColorNames();
+
+          // Recalculate option availability after morph
+          // Server HTML has data-option-available based on global availability,
+          // but we need to recalculate based on current selections
+          // Use requestAnimationFrame to ensure DOM is fully updated
+          requestAnimationFrame(() => {
+            this.updateOptionAvailability();
+          });
         }
-
-        // Recache fieldset elements after DOM update
-        this.#fieldsetCache.clear();
-        this.#cacheFieldsetElements();
-
-        // Reinitialize color names after morph
-        this.#initializeColorNames();
-
-        // Update option availability based on current selections
-        this.updateOptionAvailability();
 
         // Prefetch after size changes (not color changes - those use cache)
         if (!isColorChange) {
@@ -992,8 +1153,6 @@ export default class VariantPicker extends Component {
     // Update product-details to refresh app blocks
     this.#updateProductDetails(newHtml);
 
-    // Update option availability based on current selections
-    this.updateOptionAvailability();
 
     return newProduct;
   }
@@ -1084,6 +1243,53 @@ export default class VariantPicker extends Component {
    */
   #isColorOptionChange(target) {
     return this.#isColorOption(target);
+  }
+
+  /**
+   * Preloads images from cached HTML to prevent flashing on variant switch
+   * Uses <link rel="preload"> for better Safari compatibility
+   * @param {Element} htmlElement - The HTML element containing images
+   */
+  #preloadImagesFromHTML(htmlElement) {
+    // Extract and preload gallery images for instant display
+    // This prevents white flashing when switching to cached variant
+    const mediaGallery = htmlElement.querySelector('media-gallery');
+    if (!mediaGallery) return;
+
+    // Get all product media images (not thumbnails, not zoom dialog images)
+    const galleryImages = mediaGallery.querySelectorAll('.product-media__image');
+    
+    // Preload first 4 images to match our eager loading strategy
+    // Gallery shows 2-4 images simultaneously in grid layout - all need preloading
+    const imagesToPreload = Array.from(galleryImages).slice(0, 4);
+    
+    imagesToPreload.forEach((img) => {
+      if (!(img instanceof HTMLImageElement)) return;
+      
+      // Get the src from the cached HTML
+      const src = img.getAttribute('src') || img.dataset.src;
+      if (!src || this.#preloadedImageUrls.has(src)) return;  // Skip if already preloaded
+      
+      // Use <link rel="preload"> for better Safari compatibility
+      // Safari doesn't reliably cache new Image() - link preload is more reliable
+      const preload = document.createElement('link');
+      preload.rel = 'preload';
+      preload.as = 'image';
+      preload.href = src;
+      
+      // Handle srcset for responsive images
+      const srcset = img.getAttribute('srcset');
+      if (srcset) {
+        preload.setAttribute('imagesrcset', srcset);
+        const sizes = img.getAttribute('sizes');
+        if (sizes) {
+          preload.setAttribute('imagesizes', sizes);
+        }
+      }
+      
+      document.head.appendChild(preload);
+      this.#preloadedImageUrls.add(src);
+    });
   }
 }
 

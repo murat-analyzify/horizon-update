@@ -401,7 +401,8 @@
     {% else %}
       {% for media in sorted_media %}
         {% capture children %}
-          {%- render 'product-media', media: media -%}
+          {%- comment -%}Pass media_index for LCP optimization{%- endcomment -%}
+          {%- render 'product-media', media: media, media_index: forloop.index0 -%}
         {% endcapture %}
         {% capture class %}
           product-media-container product-media-container--{{ media.media_type }}{% if block.settings.constrain_to_viewport %} constrain-height{% endif %}{% if block.settings.aspect_ratio != 'adapt' %} media-fit{% endif %}{% if block.settings.zoom %} product-media-container--zoomable{% endif %}
@@ -529,7 +530,8 @@
             {%- comment -%}
               TODO aria-hidden should only be applied if we are on a mobile view for Grid, or always for a carousel
             {%- endcomment -%}
-            {%- render 'product-media', media: media -%}
+            {%- comment -%}Pass media_index for LCP optimization{%- endcomment -%}
+            {%- render 'product-media', media: media, media_index: forloop.index0 -%}
           </li>
         {% endfor %}
       {% endif %}
@@ -614,12 +616,13 @@
               {% endif %}
             >
               {% # TODO aria-hidden should only be applied if we are on a mobile view for Grid, or always for a carousel %}
+              {%- comment -%}Pass media_index for LCP optimization{%- endcomment -%}
               {% if media.media_type == 'image' %}
                 <drag-zoom-wrapper class="product-media__drag-zoom-wrapper">
-                  {%- render 'product-media', media: media -%}
+                  {%- render 'product-media', media: media, media_index: forloop.index0 -%}
                 </drag-zoom-wrapper>
               {% else %}
-                {%- render 'product-media', media: media -%}
+                {%- render 'product-media', media: media, media_index: forloop.index0 -%}
               {% endif %}
             </li>
           {%- endfor -%}

@@ -123,10 +123,13 @@
               class="product-grid__item product-grid__item--{{ forloop.index0 }}"
               data-page="{{ paginate.current_page }}"
               data-product-id="{{ product.id }}"
-              data-view-transition-id="{{ product.id }}"
-              ref="cards[]"
-            >
-              {% render 'product-card', product: product, color_filter_group: global_color_filter_group %}
+                  data-view-transition-id="{{ product.id }}"
+                  ref="cards[]"
+                >
+                  {%- comment -%}
+                    Pass card_index for progressive loading strategy
+                  {%- endcomment -%}
+                  {% render 'product-card', product: product, card_index: forloop.index0, color_filter_group: global_color_filter_group %}
             </li>
           {% endfor %}
         {% endcapture %}
@@ -199,7 +202,8 @@
                         ref="cards[]"
                       >
                         {% # theme-check-disable %}
-                        {% render 'product-card', product: product, variant: variant, color_filter_group: global_color_filter_group %}
+                        {%- comment -%}Performance: Pass card_index for progressive loading{%- endcomment -%}
+                        {% render 'product-card', product: product, variant: variant, card_index: global_card_index, color_filter_group: global_color_filter_group %}
                         {% # theme-check-enable %}
                       </li>
                       {% assign global_card_index = global_card_index | plus: 1 %}
@@ -225,7 +229,8 @@
                     ref="cards[]"
                   >
                     {% # theme-check-disable %}
-                    {% render 'product-card', product: product, variant: first_variant, color_filter_group: global_color_filter_group %}
+                    {%- comment -%}Performance: Pass card_index for progressive loading{%- endcomment -%}
+                    {% render 'product-card', product: product, variant: first_variant, card_index: global_card_index, color_filter_group: global_color_filter_group %}
                     {% # theme-check-enable %}
                   </li>
                   {% assign global_card_index = global_card_index | plus: 1 %}
@@ -243,7 +248,8 @@
                   ref="cards[]"
                 >
                   {% # theme-check-disable %}
-                  {% render 'product-card', product: product, color_filter_group: global_color_filter_group %}
+                  {%- comment -%}Performance: Pass card_index for progressive loading{%- endcomment -%}
+                  {% render 'product-card', product: product, card_index: global_card_index, color_filter_group: global_color_filter_group %}
                   {% # theme-check-enable %}
                 </li>
                 {% assign global_card_index = global_card_index | plus: 1 %}

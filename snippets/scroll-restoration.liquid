@@ -1,0 +1,48 @@
+{%- comment -%}
+  Smart scroll restoration for product card navigation
+  Only restores scroll when navigating BACK from a product page
+  Clears state on refresh or direct navigation to prevent incorrect scrolling
+{%- endcomment -%}
+<script>
+  (function() {
+    // Restore scroll position only when navigating back from product page
+    window.addEventListener('pageshow', (event) => {
+      const state = history.state;
+      const nav = performance.getEntriesByType('navigation')[0];
+      
+      // Safety check - ensure navigation API is available
+      if (!nav) return;
+      
+      // Only scroll if:
+      // 1. We have a scroll anchor in state
+      // 2. Navigation type is 'back_forward' (user clicked back button)
+      // 3. Page was not restored from cache (event.persisted handles those)
+      const isBackNavigation = nav.type === 'back_forward';
+      const hasScrollAnchor = state?.scrollAnchor;
+      
+      if (hasScrollAnchor && isBackNavigation) {
+        requestAnimationFrame(() => {
+          const element = document.getElementById(state.scrollAnchor);
+          if (element) {
+            // Scroll to the product card user clicked
+            element.scrollIntoView({ 
+              behavior: event.persisted ? 'instant' : 'smooth',
+              block: 'center' 
+            });
+            
+            // Clear the state after scrolling to prevent re-scrolling on refresh
+            const newState = { ...state };
+            delete newState.scrollAnchor;
+            history.replaceState(newState, '', window.location.href);
+          }
+        });
+      } else if (hasScrollAnchor && !isBackNavigation) {
+        // Clean up stale scroll anchor if not a back navigation
+        const newState = { ...state };
+        delete newState.scrollAnchor;
+        history.replaceState(newState, '', window.location.href);
+      }
+    });
+  })();
+</script>
+

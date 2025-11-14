@@ -14,6 +14,20 @@
 
 {% liquid
   assign widths = widths | default: '300, 450, 600, 750, 900'
+  assign media_index_value = media_index | default: 99
+  
+  comment
+    All product gallery images use eager loading for instant display
+    Gallery images are equally important and should load immediately
+    First image gets fetchpriority for LCP optimization
+    Safari requires eager loading for proper variant switching
+  endcomment
+  
+  assign image_priority = false
+  
+  if media_index_value == 0
+    assign image_priority = true
+  endif
 %}
 
 {% stylesheet %}
@@ -99,18 +113,39 @@
   {% liquid
     assign high_res_url = media.preview_image | image_url: width: 1440
   %}
-  {{
-    media.preview_image
-    | image_url: width: 1946
-    | image_tag:
-      widths: widths,
-      alt: media.alt,
-      sizes: sizes,
-      loading: loading,
-      class: 'product-media__image',
-      transitionToProduct: settings.transition_to_main_product,
-      data_max_resolution: high_res_url
-  }}
+  {%- comment -%}
+    All gallery images use eager loading
+    First image: eager + fetchpriority for instant LCP
+    Other images: eager for instant variant switching (Safari compatibility)
+  {%- endcomment -%}
+  {% if image_priority %}
+    {{
+      media.preview_image
+      | image_url: width: 1946
+      | image_tag:
+        widths: widths,
+        alt: media.alt,
+        sizes: sizes,
+        loading: 'eager',
+        fetchpriority: 'high',
+        class: 'product-media__image',
+        transitionToProduct: settings.transition_to_main_product,
+        data_max_resolution: high_res_url
+    }}
+  {% else %}
+    {{
+      media.preview_image
+      | image_url: width: 1946
+      | image_tag:
+        widths: widths,
+        alt: media.alt,
+        sizes: sizes,
+        loading: 'eager',
+        class: 'product-media__image',
+        transitionToProduct: settings.transition_to_main_product,
+        data_max_resolution: high_res_url
+    }}
+  {% endif %}
 
   {%- comment -%}
     TODO we should likely extract to a media snippet

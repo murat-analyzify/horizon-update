@@ -75,10 +75,14 @@
 
       {%- if block.settings.media_type_1 == 'image' -%}
         {%- if block_index == 1 -%}
+          {%- comment -%}
+            First slide image gets fetchpriority="high" for faster LCP
+            This is typically the Largest Contentful Paint element on homepage
+          {%- endcomment -%}
           {{
             block.settings.image_1
             | image_url: width: 3840
-            | image_tag: height: height, sizes: sizes, widths: widths, loading: 'eager', class: 'slide__image'
+            | image_tag: height: height, sizes: sizes, widths: widths, loading: 'eager', fetchpriority: 'high', class: 'slide__image'
           }}
         {%- else -%}
           {{

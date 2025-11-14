@@ -21,6 +21,16 @@ class ProductPrice extends HTMLElement {
   }
 
   /**
+   * Gets translation for unavailable text
+   * @returns {string} The translation for "unavailable"
+   */
+  #getUnavailableText() {
+    // @ts-ignore - Theme is a global object set by Shopify
+    const themeTranslations = window.Theme?.translations || {};
+    return themeTranslations.unavailable || 'Not available';
+  }
+
+  /**
    * Updates the price.
    * @param {VariantUpdateEvent} event - The variant update event.
    */
@@ -31,13 +41,34 @@ class ProductPrice extends HTMLElement {
       return;
     }
 
-    const newPrice = event.detail.data.html.querySelector('product-price [ref="priceContainer"]');
     const currentPrice = this.querySelector('[ref="priceContainer"]');
+    if (!currentPrice) return;
 
-    if (!newPrice || !currentPrice) return;
+    const newPrice = event.detail.data.html.querySelector('product-price [ref="priceContainer"]');
+    
+    // Check if variant is unavailable
+    const isUnavailable = event.detail.resource == null || event.detail.resource.available === false;
 
-    if (currentPrice.innerHTML !== newPrice.innerHTML) {
-      currentPrice.replaceWith(newPrice);
+    // If variant is unavailable, always show "Not available" (even if server returned a fallback price)
+    if (isUnavailable) {
+      const priceSpan = currentPrice.querySelector('.price');
+      if (priceSpan) {
+        priceSpan.textContent = this.#getUnavailableText();
+        // Hide compare-at-price and discount badge for unavailable variants
+        const compareAtPrice = currentPrice.querySelector('.compare-at-price');
+        const discountBadge = currentPrice.querySelector('.discount-badge');
+        if (compareAtPrice) compareAtPrice.style.display = 'none';
+        if (discountBadge) discountBadge.style.display = 'none';
+      }
+      return;
+    }
+
+    // If variant is available, update with price from server HTML
+    // This handles both initial load and switching back from unavailable variants
+    if (newPrice) {
+      if (currentPrice.innerHTML !== newPrice.innerHTML) {
+        currentPrice.replaceWith(newPrice);
+      }
     }
   };
 }

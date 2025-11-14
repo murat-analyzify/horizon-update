@@ -23,6 +23,16 @@ export class MediaGallery extends Component {
       signal,
     });
     
+    // Skip filtering if this gallery came from variant cache
+    // Cached galleries are already filtered on the server, re-filtering can hide images in Safari
+    const isFromVariantCache = this.hasAttribute('data-skip-filter');
+    
+    if (isFromVariantCache) {
+      this.classList.add('filtered');  // Mark as filtered without actually filtering
+      this.removeAttribute('data-skip-filter');  // Clean up marker
+      return;
+    }
+    
     // Lazy loading: filter images after page load
     if ('requestIdleCallback' in window) {
       requestIdleCallback(() => {
@@ -49,6 +59,10 @@ export class MediaGallery extends Component {
    * @param {Element} container - Container holding media elements
    */
   #filterMediaImages(container) {
+    // Skip if already filtered to prevent redundant processing
+    // Filtering involves expensive DOM queries and string operations
+    if (this.classList.contains('filtered')) return;
+    
     // Find zoom-dialog once (for performance)
     const zoomDialog = container.querySelector('zoom-dialog');
     
@@ -209,7 +223,12 @@ export class MediaGallery extends Component {
     // Only replace the gallery if the image filename has actually changed
     // This prevents flashing when changing size but keeping the same color
     if (currentFilename !== newFilename) {
-      // connectedCallback of the new element will handle filtering
+      // Mark gallery to skip filtering (already filtered on server)
+      // Safari bug: Re-filtering can incorrectly hide images 2-4 before they load
+      if (newMediaGallery instanceof HTMLElement) {
+        newMediaGallery.setAttribute('data-skip-filter', 'true');
+      }
+      // connectedCallback of the new element will check this marker
       this.replaceWith(newMediaGallery);
     }
     // If the image filename is the same, don't replace the gallery (prevents flashing)

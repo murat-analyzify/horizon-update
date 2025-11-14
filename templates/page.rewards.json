@@ -286,7 +286,7 @@
         "open_first_collapsible_row": true,
         "padding_top": 0,
         "padding_bottom": 0,
-        "custom_mobile_padding": false,
+        "custom_mobile_padding": true,
         "mobile_padding_top": 48,
         "mobile_padding_bottom": 48,
         "show_section_divider": true

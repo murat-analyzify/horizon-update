@@ -1,0 +1,108 @@
+/* Category Tree Styles */
+
+.htree { 
+  contain: layout style paint;
+}
+
+.htree__breadcrumb { 
+  margin-bottom: .5rem; 
+  font-size: 14px;
+  contain: layout style;
+  display: flex;
+  align-items: center;
+}
+
+.htree__breadcrumb .htree__crumb { 
+  background: none; 
+  border: none; 
+  color: #333; 
+  text-decoration: none; 
+  cursor: pointer;
+  padding: 0;
+  font: inherit;
+  touch-action: manipulation;
+}
+
+.htree__breadcrumb .htree__crumb:hover { 
+  text-decoration: underline;
+}
+
+.htree__breadcrumb .htree__crumb:focus-visible {
+  outline: 2px solid #333;
+  outline-offset: 2px;
+}
+
+.htree__breadcrumb .sep { 
+  margin: 0 4px; 
+  color: #999;
+  width: 12px;
+  height: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.htree__breadcrumb .sep svg {
+  width: 100%;
+  height: 100%;
+}
+
+.htree__current { 
+  font-weight: 600; 
+  color: #222;
+}
+
+.htree__list { 
+  list-style: none; 
+  padding: 0;
+}
+
+.htree__row { 
+  display: flex; 
+  align-items: center; 
+  justify-content: space-between; 
+  padding: 6px 0; 
+  text-decoration: none; 
+  color: #222; 
+  cursor: pointer;
+}
+
+.htree__row:hover { 
+  text-decoration: underline;
+}
+
+.htree__row:focus-visible {
+  outline: 2px solid #333;
+  outline-offset: 2px;
+}
+
+
+.htree__row:hover { 
+  text-decoration: underline;
+}
+
+.htree__meta { 
+  display: inline-flex; 
+  gap: 8px; 
+  align-items: center;
+}
+
+.htree__count { 
+  font-size: 14px; 
+  color: #666;
+}
+
+.htree__chev { 
+  width: 14px;
+  height: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #666;
+}
+
+.htree__chev svg {
+  width: 100%;
+  height: 100%;
+}
+

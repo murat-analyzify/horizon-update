@@ -1,0 +1,39 @@
+{%- comment -%}
+  Category Tree Item
+  Renders a single category item
+  
+  Parameters:
+  - cat_key: Filter parameter key
+  - filter_value: Full category path value
+  - name: Display name
+  - count: Product count
+  - has_children: Boolean for child categories
+  - is_active: Boolean for active state
+{%- endcomment -%}
+
+<li>
+  <label class="htree__row" data-filter-value="{{ filter_value }}">
+    <input
+      type="checkbox"
+      name="{{ cat_key }}"
+      value="{{ filter_value }}"
+      {% if is_active == 'true' or is_active == true %}checked{% endif %}
+      style="display: none;"
+      ref="facetInputs[]"
+    >
+    <span class="htree__name">
+      {{ name }}
+      {%- if count > 0 -%}
+        <span class="htree__count">({{ count }})</span>
+      {%- endif -%}
+    </span>
+    <span class="htree__meta">
+      {%- if has_children -%}
+        <span class="svg-wrapper icon-caret icon-caret--forward htree__chev">
+          {{- 'icon-caret.svg' | inline_asset_content -}}
+        </span>
+      {%- endif -%}
+    </span>
+  </label>
+</li>
+

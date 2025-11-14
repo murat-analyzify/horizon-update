@@ -1,0 +1,63 @@
+{%- comment -%}
+  Category Tree Root List
+  Renders root level categories
+  
+  Parameters:
+  - category_filter: Filter object
+  - cat_key: Filter parameter key
+{%- endcomment -%}
+
+{%- comment -%} Collect root categories with counts {%- endcomment -%}
+{%- assign root_items = '' -%}
+{%- assign processed_roots = ',' -%}
+{%- for value in category_filter.values -%}
+  {%- assign parts = value.label | split: '/' -%}
+  {%- assign root_name = parts.first -%}
+  {%- assign root_check = ',' | append: root_name | append: ',' -%}
+  {%- unless processed_roots contains root_check -%}
+    {%- assign processed_roots = processed_roots | append: root_name | append: ',' -%}
+
+    {%- assign root_count = 0 -%}
+    {%- for v in category_filter.values -%}
+      {%- assign v_parts = v.label | split: '/' -%}
+      {%- if v_parts.first == root_name -%}
+        {%- assign root_count = root_count | plus: v.count -%}
+      {%- endif -%}
+    {%- endfor -%}
+
+    {%- comment -%} Create sortable string: pad count to 10 digits, append name {%- endcomment -%}
+    {%- assign padded_count = root_count | prepend: '0000000000' | slice: -10, 10 -%}
+    {%- assign item_data = padded_count | append: '|||' | append: root_name | append: '|||' | append: root_count -%}
+    {%- if root_items == blank -%}
+      {%- assign root_items = item_data -%}
+    {%- else -%}
+      {%- assign root_items = root_items | append: '::ITEM::' | append: item_data -%}
+    {%- endif -%}
+  {%- endunless -%}
+{%- endfor -%}
+
+{%- comment -%} Sort and render {%- endcomment -%}
+{%- assign sorted_items = root_items | split: '::ITEM::' | sort | reverse -%}
+{%- for item in sorted_items -%}
+  {%- assign item_parts = item | split: '|||' -%}
+  {%- assign root_name = item_parts[1] -%}
+  {%- assign root_count = item_parts[2] | times: 1 -%}
+
+  {%- assign has_children = false -%}
+  {%- for v in category_filter.values -%}
+    {%- assign v_parts2 = v.label | split: '/' -%}
+    {%- if v_parts2.size > 1 and v_parts2.first == root_name -%}
+      {%- assign has_children = true -%}{%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
+
+  {%- render 'category-tree-item',
+    cat_key: cat_key,
+    filter_value: root_name,
+    name: root_name,
+    count: root_count,
+    has_children: has_children,
+    is_active: false
+  -%}
+{%- endfor -%}
+

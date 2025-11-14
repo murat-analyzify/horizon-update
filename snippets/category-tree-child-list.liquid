@@ -1,0 +1,70 @@
+{%- comment -%}
+  Category Tree Child List
+  Renders child categories for current level
+  
+  Parameters:
+  - category_filter: Filter object
+  - cat_key: Filter parameter key
+  - base_prefix: Base category path
+  - parent_prefix: Parent category path
+{%- endcomment -%}
+
+{%- assign anchor_prefix = base_prefix | default: parent_prefix -%}
+{%- assign anchor_depth = anchor_prefix | split: '/' | size -%}
+{%- assign want_depth = anchor_depth | plus: 1 -%}
+{%- assign processed_paths = ',' -%}
+
+{%- comment -%} Collect child items with counts {%- endcomment -%}
+{%- assign child_items = '' -%}
+{%- for value in category_filter.values -%}
+  {%- assign parts = value.label | split: '/' -%}
+  {%- assign depth = parts.size -%}
+  {%- if depth != want_depth -%}{%- continue -%}{%- endif -%}
+
+  {%- assign probe = anchor_prefix | append: '/' -%}
+  {%- if value.label == anchor_prefix -%}{%- continue -%}{%- endif -%}
+  {%- unless value.label contains probe -%}{%- continue -%}{%- endunless -%}
+
+  {%- assign path_check = ',' | append: value.label | append: ',' -%}
+  {%- unless processed_paths contains path_check -%}
+    {%- assign processed_paths = processed_paths | append: value.label | append: ',' -%}
+    
+    {%- comment -%} Create sortable string: pad count to 10 digits, append label {%- endcomment -%}
+    {%- assign padded_count = value.count | prepend: '0000000000' | slice: -10, 10 -%}
+    {%- assign item_data = padded_count | append: '|||' | append: value.label | append: '|||' | append: value.count | append: '|||' | append: value.active -%}
+    {%- if child_items == blank -%}
+      {%- assign child_items = item_data -%}
+    {%- else -%}
+      {%- assign child_items = child_items | append: '::ITEM::' | append: item_data -%}
+    {%- endif -%}
+  {%- endunless -%}
+{%- endfor -%}
+
+{%- comment -%} Sort and render {%- endcomment -%}
+{%- assign sorted_children = child_items | split: '::ITEM::' | sort | reverse -%}
+{%- for item in sorted_children -%}
+  {%- assign item_parts = item | split: '|||' -%}
+  {%- assign item_label = item_parts[1] -%}
+  {%- assign item_count = item_parts[2] | times: 1 -%}
+  {%- assign item_active = item_parts[3] -%}
+  {%- assign parts = item_label | split: '/' -%}
+  {%- assign name = parts | last -%}
+
+  {%- assign has_children = false -%}
+  {%- assign child_probe = item_label | append: '/' -%}
+  {%- for v2 in category_filter.values -%}
+    {%- if v2.label != item_label and v2.label contains child_probe -%}
+      {%- assign has_children = true -%}{%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
+
+  {%- render 'category-tree-item',
+    cat_key: cat_key,
+    filter_value: item_label,
+    name: name,
+    count: item_count,
+    has_children: has_children,
+    is_active: item_active
+  -%}
+{%- endfor -%}
+

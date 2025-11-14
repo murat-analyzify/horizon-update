@@ -68,6 +68,10 @@
   .facets-mobile-wrapper .sorting-filter .facets__label { display: none; }
   .facets-mobile-wrapper .sorting-filter .facets__status { display: block; margin-inline-end: var(--margin-2xs); font-size: var(--font-paragraph--size); color: var(--color-foreground); font-weight: 400; }
   .facets-mobile-wrapper:has(> :nth-child(2)) .sorting-filter .sorting-filter__options { left: 0; right: unset; }
+ 
+  /*  Show selected sort option on desktop too */
+  .sorting-filter .facets__status { display: block !important; margin-inline-end: var(--margin-2xs); font-size: var(--font-paragraph--size); color: var(--color-foreground); font-weight: 400; }
+  .sorting-filter .facets__panel .facets__status { display: block !important; }
 
   .facets-mobile-wrapper .sorting-filter__options {
     border-radius: var(--style-border-radius-popover); position: absolute; top: 0; right: 0; width: max-content;
@@ -163,8 +167,7 @@
       data-auto-close-details="desktop,mobile"
     >
       <summary class="facets__summary">
-        <span class="facets__label">Sort</span>
-        <span class="facets__status h6 desktop:hidden">{{- status -}}</span>
+        <span class="facets__status h6">{{- status -}}</span>
         <span class="svg-wrapper icon-caret icon-animated">
           {{- 'icon-caret.svg' | inline_asset_content -}}
         </span>

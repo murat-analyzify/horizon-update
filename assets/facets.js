@@ -119,7 +119,11 @@ class FacetsFormComponent extends Component {
    * Updates the section
    */
   #updateSection() {
-    const viewTransition = !this.closest('dialog');
+    // Drawer açık mı kontrol et (herhangi bir drawer)
+    const hasOpenDrawer = document.querySelector('dialog[open]') !== null;
+    
+    // Dialog içindeyse veya herhangi bir drawer açıksa view transition kullanma
+    const viewTransition = !this.closest('dialog') && !hasOpenDrawer;
 
     if (viewTransition) {
       startViewTransition(() => sectionRenderer.renderSection(this.sectionId), ['product-grid']);

@@ -55,7 +55,14 @@
               <details class="accordion-item">
                 <summary class="accordion-title">
                   <strong>{{ title }}</strong>
-                  <span class="accordion-icon"></span>
+                  <span class="accordion-icon">
+                    <span class="svg-wrapper icon-plus">
+                      {{- 'icon-plus.svg' | inline_asset_content -}}
+                    </span>
+                    <span class="svg-wrapper icon-minus">
+                      {{- 'icon-minus.svg' | inline_asset_content -}}
+                    </span>
+                  </span>
                 </summary>
                 <div class="accordion-content">
                   {{ content }}
@@ -101,11 +108,12 @@
       background: transparent;
       cursor: pointer;
       list-style: none;
-      font-weight: 700;
+      font-weight: 700!important;
+      line-height: 100%;
       font-size: 1rem;
       text-transform: uppercase;
       letter-spacing: 0.5px;
-      color: #000;
+      color: var(--color--foreground);
       transition: none;
       margin: 0;
       padding-top:24px;
@@ -115,17 +123,24 @@
     
     
     .accordion-icon {
-      font-size: 1.25rem;
-      font-weight: 300;
-      line-height: 1;
+      display: flex;
+      align-items: center;
+      width: 14px;
+      height: 14px;
     }
     
-    .accordion-item[open] .accordion-icon::before {
-      content: '-';
+    .accordion-icon .svg-wrapper {
+      width: 100%;
+      height: 100%;
+      display: block;
     }
     
-    .accordion-icon::before {
-      content: '+';
+    .accordion-item[open] .accordion-icon .icon-plus {
+      display: none;
+    }
+    
+    .accordion-item:not([open]) .accordion-icon .icon-minus {
+      display: none;
     }
     
     .accordion-content {

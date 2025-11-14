@@ -276,9 +276,8 @@
       --variant-picker-swatch-width: 26px;
       --variant-picker-swatch-height: 26px;
     }
-    @media screen and (width < 750px) {
-      width:150px;
-}
+    
+  
 
     display: flex;
     justify-content: space-between;
@@ -287,6 +286,11 @@
       --icon-opacity: 1;
     }
   }
+  @media screen and (width < 750px) {
+      .facets-toggle .facets__summary {
+        width: 150px;
+      } 
+}
   .facets--drawer .facets__filters-wrapper{
     border-top: 1px solid var(--color-border);
   }

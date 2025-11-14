@@ -145,7 +145,7 @@
 {% render 'cart-discount' %}
 <div class="cart__summary-item tax-note cart-primary-typography">
   {% comment %} {% render 'tax-info', has_discounts_enabled: settings.show_add_discount_code %} {% endcomment %}
-  {{ 'content.shipping_sale_info' | t }}
+  {{ 'products.product.shipping_sale_info' | t }}
 </div>
 {% if settings.show_cart_note%}
   <div class="cart-actions">   

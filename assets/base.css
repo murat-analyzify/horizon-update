@@ -976,7 +976,7 @@ h6,
   line-height: var(--font-h6--line-height);
   letter-spacing: var(--font-h6--letter-spacing);
   text-transform: var(--font-h6--case);
-  color: var(--color, var(--font-h6-color));
+  color: var(--color--foreground);
 }
 
 :is(.h1, .h2, .h3, .h4, .h5, .h6):first-child {
@@ -2200,7 +2200,12 @@ deferred-media[class] :is(.deferred-media__poster-button img, .deferred-media__p
 .unit-price {
   white-space: nowrap;
 }
-
+.product-card__price .price{
+  line-height: 100%;
+}
+.product-details .price{
+  line-height: 120%;
+}
 .unit-price {
   display: block;
   font-size: 0.85em;
@@ -2210,6 +2215,11 @@ deferred-media[class] :is(.deferred-media__poster-button img, .deferred-media__p
 .compare-at-price {
   opacity: 0.4;
   text-decoration-thickness: 1.5px;
+}
+@media screen and (max-width: 749px) {
+  .compare-at-price {
+    font-size: 12px;
+  }
 }
 
 .tax-note,
@@ -2737,7 +2747,7 @@ button#BuyButtons-ProductSubmitButton-AaDR1eHUrdk8vbmM0R__add-to-cart {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  color: var(--color-input-text);
+  color: var(--color--foreground);
   background-color: var(--color-input-background);
   border: var(--style-border-width-inputs) solid var(--color-input-border);
   border-radius: var(--style-border-radius-buttons-primary);
@@ -2766,7 +2776,7 @@ button#BuyButtons-ProductSubmitButton-AaDR1eHUrdk8vbmM0R__add-to-cart {
   width: var(--minimum-touch-target);
   height: var(--minimum-touch-target);
   flex-shrink: 0;
-  color: var(--color-input-text);
+  color: var(--color--foreground);
 }
 
 .quantity-selector .quantity-minus {
@@ -2809,6 +2819,7 @@ button.button.quantity-plus.button-unstyled{
   color: var(--color-input-text);
   background-color: transparent;
   min-width: 40px;
+  font-size: 16px;
 }
 
 /* Chrome, Safari, Edge, Opera */
@@ -4412,7 +4423,7 @@ rte-formatter.spacing-style.text-block.text-block--ASEdBZ2ZSK1dvK240W__text_xrnf
   text-decoration: none;
   font-weight: 700;
   font-size: 16px;
-  line-height: 1;
+  line-height: 120%;
 }
 .vendor-title-text p{
   color:#473D3E!important;
@@ -4475,7 +4486,8 @@ margin-top: 12px;
 }
 .rewards__product{
   color:#5D5758!important;
-  line-height:1.25;
+  line-height:1.20;
+  font-size: 12px;
 }
 .rewards__cart{
   color:#cd2027;
@@ -4484,4 +4496,7 @@ margin-top: 12px;
 
 .okeReviews.oke-sr {
   margin-bottom: 16px;
+}
+.policies-block {
+  padding:0;
 }

@@ -68,7 +68,7 @@
       {%- if has_discounts_enabled -%}
         {{ 'content.taxes_at_checkout_shipping_at_checkout_without_policy_without_discounts' | t }}
       {%- else -%}
-        {{ 'content.shipping_sale_info' | t }}
+        {{ 'products.product.shipping_sale_info' | t }}
       {%- endif -%}
     {%- else -%}
       {%- if has_discounts_enabled -%}

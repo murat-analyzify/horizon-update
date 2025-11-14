@@ -47,6 +47,9 @@ class ProductCard extends Component {
     // Initialize swatch functionality
     this.#initSwatches();
 
+    // Initialize responsive swatch limit
+    this.#updateSwatchLimit();
+
     // Preload the next image on the slideshow to avoid white flashes on previewImage
     setTimeout(() => {
       if (this.refs.slideshow?.isNested) {
@@ -630,6 +633,25 @@ class ProductCard extends Component {
     mainImage.style.transition = '';
     mainImage.style.transform = '';
     mainImage.style.opacity = '';
+  }
+
+  /**
+   * Update swatch visibility based on screen size
+   */
+  #updateSwatchLimit() {
+    const swatchContainer = this.querySelector('.product-card__swatches');
+    if (!swatchContainer) return;
+
+    const swatches = swatchContainer.querySelectorAll('.product-card__swatch');
+    if (swatches.length === 0) return;
+
+  
+    const limit = window.innerWidth < 700 ? 5 : 7;
+
+    // Show/hide swatches based on the limit
+    swatches.forEach((swatch, index) => {
+      /** @type {HTMLElement} */ (swatch).style.display = index < limit ? '' : 'none';
+    });
   }
 }
 

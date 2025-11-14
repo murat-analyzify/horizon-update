@@ -95,11 +95,11 @@
         "buttons_ypYEnm"
       ],
       "custom_css": [
-        "p{color: #ffffff}"
+        "p {color: #ffffff;}"
       ],
       "name": "Simple image banner",
       "settings": {
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-a7752f53-7348-475e-8e22-ec5249387d9c",
         "full_width": true,
         "bg_image": "shopify://shop_images/page-careers-banner-desktop.jpg",
         "mobile_bg_image": "shopify://shop_images/page-careers-banner.jpg",

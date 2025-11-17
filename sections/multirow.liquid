@@ -57,8 +57,33 @@
     margin-bottom: 1rem;
     font-size: 1rem;
   }
+  .multirow__text a {
+    text-decoration: underline;
+    transition: text-decoration 0.2s ease;
+  }
+  .multirow__text a:hover {
+    text-decoration: none;
+  }
 
   @media screen and (max-width: 749px) {
+    .multirow__heading {
+      font-size: 28px !important;
+    }
+    .multirow__text p,
+    .multirow__text li,
+    .multirow__text ol,
+    .multirow__text ul {
+      font-size: 16px !important;
+    }
+    .multirow__media-wrapper {
+      max-width: 190px;
+      margin: 0 auto;
+    }
+    .multirow__media-wrapper img {
+      width: 190px;
+      height: 190px;
+      object-fit: contain;
+    }
     .multirow__content.mobile-text-left {
       text-align: left;
       align-items: flex-start;

@@ -61,6 +61,19 @@
   .menu--plus .icon-caret {
     display: none;
   }
+
+  .menu__item a {
+    text-decoration: none;
+    transition: text-decoration 0.2s ease;
+  }
+
+  .menu__item a:hover {
+    text-decoration: underline;
+  }
+
+  .menu__item a.active {
+    text-decoration: underline;
+  }
 {% endstylesheet %}
 
 {% liquid
@@ -117,7 +130,7 @@
           <ul class="list-unstyled">
             {% for link in menu.links %}
               <li class="menu__item {{ block.settings.link_preset }}">
-                <a href="{{ link.url }}">
+                <a href="{{ link.url }}" {% if link.active %}class="active"{% endif %}>
                   {{ link.title }}
                 </a>
               </li>

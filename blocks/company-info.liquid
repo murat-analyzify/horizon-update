@@ -14,10 +14,18 @@
       <h4 class="company-info-block__heading">{{ block.settings.company_title | default: 'Company Info' }}</h4>
       <ul class="company-info-block__links">
         {% if block.settings.show_store_locations %}
-          <li><a href="{{ block.settings.store_locations_link | default: '#' }}">{{ block.settings.store_locations_text | default: 'Store Locations' }}</a></li>
+          <li>
+            <a href="{{ block.settings.store_locations_link | default: '#' }}" {% if request.path == block.settings.store_locations_link %}class="active"{% endif %}>
+              {{ block.settings.store_locations_text | default: 'Store Locations' }}
+            </a>
+          </li>
         {% endif %}
         {% if block.settings.show_snow_shops %}
-          <li><a href="{{ block.settings.snow_shops_link | default: '#' }}">{{ block.settings.snow_shops_text | default: 'Snow Shops' }}</a></li>
+          <li>
+            <a href="{{ block.settings.snow_shops_link | default: '#' }}" {% if request.path == block.settings.snow_shops_link %}class="active"{% endif %}>
+              {{ block.settings.snow_shops_text | default: 'Snow Shops' }}
+            </a>
+          </li>
         {% endif %}
       </ul>
       {% if block.settings.contact_email %}
@@ -111,11 +119,15 @@
     color: var(--color-foreground);
     text-decoration: none;
     font-size: 0.9rem;
-    transition: opacity 0.2s ease;
+    transition: text-decoration 0.2s ease;
   }
 
   .company-info-block__links a:hover {
-    opacity: 0.7;
+    text-decoration: underline;
+  }
+
+  .company-info-block__links a.active {
+    text-decoration: underline;
   }
 
   .company-info-block__contact-item {

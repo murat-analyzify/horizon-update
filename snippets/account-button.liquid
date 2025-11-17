@@ -19,6 +19,21 @@
     transition: color var(--animation-speed) var(--animation-easing);
   }
 
+  .account-button .svg-wrapper,
+  .account-button .account-button__icon,
+  .account-button .account-button__avatar {
+    transition: transform 200ms ease-in-out;
+    transform-origin: center;
+    will-change: transform;
+    backface-visibility: hidden;
+  }
+
+  .account-button:hover .svg-wrapper,
+  .account-button:hover .account-button__icon,
+  .account-button:hover .account-button__avatar {
+    transform: scale(1.15);
+  }
+
   .account-button__avatar {
     --account-button-size: 1.625rem;
     display: flex;

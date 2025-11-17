@@ -68,6 +68,12 @@
   .accordion summary::-webkit-details-marker { display: none; }
   .accordion__title { margin: 0; font-size: 1.6rem; word-break: break-word; padding-right: 1rem; }
   .accordion__content { margin-top: 1.5rem; padding-right: 2.5rem; }
+  .accordion__content a:hover {
+    text-decoration: none !important;
+  }
+  .accordion__content a:hover span {
+    text-decoration: none !important;
+  }
   .accordion__icon { width: 2rem; height: 2rem; flex-shrink: 0; margin-left: 1rem; }
   details[open] > summary .icon-plus { display: none; }
   details:not([open]) > summary .icon-minus { display: none; }

@@ -1,3 +1,22 @@
+{% stylesheet %}
+  .header__icon {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .header__icon svg {
+    transition: transform 200ms ease-in-out;
+    transform-origin: center;
+    will-change: transform;
+    backface-visibility: hidden;
+  }
+
+  .header__icon:hover svg {
+    transform: scale(1.15);
+  }
+{% endstylesheet %}
+
 <div class="header-icons">
   <a href="/products/e-gift-card" title="Gift Cards" class="header__icon header__icon--giftcard link focus-inset">
     {% render 'icon-giftcard' %}

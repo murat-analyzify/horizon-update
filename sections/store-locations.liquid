@@ -99,6 +99,13 @@
       gap: 0.9rem;
       row-gap: 4.5rem;
     }
+    .store-locations__grid--single {
+      display: flex;
+      justify-content: center;
+    }
+    .store-locations__grid--single .store-locations__grid-item {
+      max-width: 400px;
+    }
   }
   .slider { position: relative; }
   .slider--mobile { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
@@ -121,7 +128,7 @@
     {%- endif -%}
 
     <div
-      class="store-locations__grid {% if show_mobile_slider %} slider slider--mobile {% endif %}"
+      class="store-locations__grid {% if show_mobile_slider %} slider slider--mobile {% endif %} {% if section.blocks.size == 1 %}store-locations__grid--single{% endif %}"
       {% if show_mobile_slider %}
         id="Slider-{{ section.id }}"
         role="list"
@@ -177,6 +184,14 @@
               <div class="store-location__links">
                 {%- if block.settings.directions != blank -%}
                   <a href="{{ block.settings.directions }}">Directions</a>
+                {%- endif -%}
+                {%- if block.settings.directions != blank and block.settings.store_details_page != blank and section.blocks.size != 1 -%}
+                  <span> | </span>
+                {%- endif -%}
+                {%- if block.settings.store_details_page != blank -%}
+                  {%- unless section.blocks.size == 1 -%}
+                    <a href="{{ block.settings.store_details_page.url }}">Store Details</a>
+                  {%- endunless -%}
                 {%- endif -%}
               </div>
             </div>
@@ -338,7 +353,8 @@
         { "type": "text", "id": "address", "label": "Address", "default": "5570 W. Lovers Ln #388, Dallas, TX - 75209" },
         { "type": "text", "id": "phone", "label": "Phone", "default": "214.357.9700" },
         { "type": "richtext", "id": "opening_hours", "label": "Opening hours", "default": "<p>Mon - Sat: 10am - 8pm<br>& Sun: 12pm - 6pm</p>" },
-        { "type": "url", "id": "directions", "label": "Directions link" }
+        { "type": "url", "id": "directions", "label": "Directions link" },
+        { "type": "page", "id": "store_details_page", "label": "Store Details page" }
       ]
     }
   ],

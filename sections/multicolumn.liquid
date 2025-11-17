@@ -105,6 +105,10 @@
     max-width: 10rem;
   }
 
+  .multicolumn-card--clickable {
+    cursor: pointer;
+  }
+
   @media screen and (min-width: 750px) {
     .section-{{ section.id }} .multicolumn-list {
       grid-template-columns: repeat({{ section.settings.number_of_columns_on_desktop }}, 1fr);
@@ -122,6 +126,16 @@
   }
 
   @media screen and (max-width: 749px) {
+    .multicolumn-card__image-wrapper {
+      max-width: 80px !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+    }
+    .multicolumn-card__image-wrapper img {
+      width: 80px !important;
+      height: 80px !important;
+      object-fit: contain;
+    }
     {%- if show_mobile_slider -%}
       .section-{{ section.id }} .multicolumn-list {
         display: flex;
@@ -171,7 +185,11 @@
               align-{{ section.settings.column_alignment }}
               {% if section.settings.secondary_background != 'none' %}multicolumn-card--background-{{ section.settings.secondary_background }}{% endif %}
               {% if section.settings.column_border %}multicolumn-card--bordered{% endif %}
+              {% if block.settings.isColumnURL and block.settings.link != blank %}multicolumn-card--clickable{% endif %}
             "
+            {% if block.settings.isColumnURL and block.settings.link != blank %}
+              data-column-url="{{ block.settings.link }}"
+            {% endif %}
           >
             {%- if block.settings.image != blank -%}
               <div class="multicolumn-card__image-wrapper{% if block.settings.image_display_mode == 'icon' %} multicolumn-card__image-wrapper--icon-width{% endif %}">
@@ -232,6 +250,24 @@
 {% if section.settings.show_section_divider %}
   <div class="page-width"><hr></div>
 {% endif %}
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Use event delegation to handle clicks on clickable multicolumn cards
+    document.addEventListener('click', function(event) {
+      const clickableCard = event.target.closest('.multicolumn-card--clickable');
+      
+      if (clickableCard && clickableCard.dataset.columnUrl) {
+        // Don't navigate if clicking on a link inside the card
+        if (event.target.closest('a')) {
+          return;
+        }
+        
+        window.location.href = clickableCard.dataset.columnUrl;
+      }
+    });
+  });
+</script>
 
 {% schema %}
 {
@@ -449,6 +485,13 @@
         },
         { "type": "text", "id": "link_label", "label": "Link label" },
         { "type": "url", "id": "link", "label": "Link" },
+        { 
+          "type": "checkbox", 
+          "id": "isColumnURL", 
+          "label": "Make entire column clickable", 
+          "default": false,
+          "info": "When enabled, clicking anywhere on the column will navigate to the link above."
+        },
         { "type": "text", "id": "second_link_label", "label": "Second link label" },
         { "type": "url", "id": "second_link", "label": "Second link" }
       ]

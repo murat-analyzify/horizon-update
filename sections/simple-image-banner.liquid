@@ -91,13 +91,23 @@
       padding-bottom: {{ section.settings.padding_bottom }}px;
     }
   }
+
+  {%- for block in section.blocks -%}
+    {%- if block.type == 'heading' and block.settings.custom_mobile_size -%}
+      @media screen and (max-width: 749px) {
+        #block-{{ block.id }} .simple-banner__heading {
+          font-size: {{ block.settings.mobile_heading_size }}px !important;
+        }
+      }
+    {%- endif -%}
+  {%- endfor -%}
 {%- endstyle -%}
 
 <div class="section-{{ section.id }} color-{{ section.settings.color_scheme }} section-{{ section.id }}-padding{% unless section.settings.full_width %} page-width{% endunless %}">
   <div id="Banner-{{ section.id }}" class="simple-banner{% if section.settings.full_width %} full-width{% endif %}">
     <div class="simple-banner__content color-inverse">
       {%- for block in section.blocks -%}
-        <div class="simple-banner__block" style="padding-top: {{ block.settings.padding_top }}px; padding-bottom: {{ block.settings.padding_bottom }}px;" {{ block.shopify_attributes }}>
+        <div id="block-{{ block.id }}" class="simple-banner__block" style="padding-top: {{ block.settings.padding_top }}px; padding-bottom: {{ block.settings.padding_bottom }}px;" {{ block.shopify_attributes }}>
           {%- case block.type -%}
             {%- when 'icon' -%}
               <div class="simple-banner__block--icon-wrapper simple-banner__block--align-{{ block.settings.icon_alignment }}">
@@ -256,6 +266,10 @@
         { "type": "inline_richtext", "id": "heading", "default": "Image banner", "label": "Desktop heading" },
         { "type": "richtext", "id": "heading_mobile", "label": "Mobile heading" },
         { "type": "range", "id": "heading_size", "min": 24, "max": 100, "step": 2, "unit": "px", "label": "Heading size", "default": 48 },
+        { "type": "header", "content": "Mobile Font Size" },
+        { "type": "checkbox", "id": "custom_mobile_size", "label": "Custom mobile size", "default": false },
+        { "type": "range", "id": "mobile_heading_size", "min": 20, "max": 80, "step": 2, "unit": "px", "label": "Mobile heading size", "default": 32 },
+        { "type": "header", "content": "Spacing" },
         { "type": "range", "id": "padding_top", "min": 0, "max": 50, "step": 2, "unit": "px", "label": "Top spacing", "default": 0 },
         { "type": "range", "id": "padding_bottom", "min": 0, "max": 50, "step": 2, "unit": "px", "label": "Bottom spacing", "default": 16 }
       ]

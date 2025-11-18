@@ -60,6 +60,8 @@
             "heading": "Get 5 % Back On Purchases",
             "heading_mobile": "",
             "heading_size": 72,
+            "custom_mobile_size": false,
+            "mobile_heading_size": 32,
             "padding_top": 0,
             "padding_bottom": 16
           }
@@ -333,7 +335,8 @@
             "address": "{{ block.repeater.address.value }}",
             "phone": "{{ block.repeater.phone.value }}",
             "opening_hours": "<p>{{ block.repeater.opening_hours | metafield_tag }}</p>",
-            "directions": "{{ block.repeater.directions.value }}"
+            "directions": "{{ block.repeater.directions.value }}",
+            "store_details_page": "{{ block.repeater.store_details.value }}"
           }
         }
       },

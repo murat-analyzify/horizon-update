@@ -87,7 +87,8 @@
                 "padding-block-start": 48,
                 "padding-block-end": 48,
                 "padding-inline-start": 48,
-                "padding-inline-end": 48
+                "padding-inline-end": 48,
+                "custom_class": ""
               },
               "blocks": {
                 "text_RdTfPk": {
@@ -158,7 +159,7 @@
             "phone": "{{ block.repeater.phone.value }}",
             "opening_hours": "<p>{{ block.repeater.opening_hours | metafield_tag }}</p>",
             "directions": "{{ block.repeater.directions.value }}",
-            "store_details_page": "{{ block.repeater.store_details_page.value }}"
+            "store_details_page": "{{ block.repeater.store_details.value }}"
           }
         }
       },

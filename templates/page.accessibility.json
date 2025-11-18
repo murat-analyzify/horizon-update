@@ -113,6 +113,7 @@
             "html_description": "",
             "link_label": "Read more",
             "link": "https://www.section508.gov/manage/laws-and-policies/",
+            "isColumnURL": true,
             "second_link_label": "",
             "second_link": ""
           }
@@ -129,6 +130,7 @@
             "html_description": "",
             "link_label": "Read more",
             "link": "https://www.access-board.gov/",
+            "isColumnURL": true,
             "second_link_label": "",
             "second_link": ""
           }
@@ -145,6 +147,7 @@
             "html_description": "",
             "link_label": "Read more",
             "link": "https://www.w3.org/WAI/ER/tools/index.html",
+            "isColumnURL": true,
             "second_link_label": "",
             "second_link": ""
           }
@@ -161,6 +164,7 @@
             "html_description": "",
             "link_label": "Read more",
             "link": "https://www.w3.org/WAI/ER/tools/index.html",
+            "isColumnURL": true,
             "second_link_label": "",
             "second_link": ""
           }

@@ -216,7 +216,7 @@
               "type": "discount-badge",
               "name": "Discount Badge",
               "settings": {
-                "product": "",
+                "product": "{{ closest.product }}",
                 "variant_sale": true,
                 "allproducts_sale": false
               },

@@ -40,7 +40,7 @@
         "link_color": "#180405",
         "link_hover_color": "#444444",
         "link_url": "",
-        "show_variant_picker": false,
+        "show_variant_picker": true,
         "page_padding": 80,
         "page_padding_top": 40,
         "page_padding_bottom": 50,

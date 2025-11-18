@@ -182,6 +182,14 @@
                     "custom_liquid": "{% render 'shipping_sale_info', product_variant: product.selected_or_first_available_variant %}"
                   },
                   "blocks": {}
+                },
+                "discount_badge_custom": {
+                  "type": "discount-badge",
+                  "settings": {
+                    "product": "{{ closest.product }}",
+                    "variant_sale": false,
+                    "allproducts_sale": false
+                  }
                 }
               },
               "block_order": [
@@ -190,7 +198,8 @@
                 "price_tVjtKg",
                 "okendo_star_rating_FYyGfL",
                 "saint_bernard_powerups_rewards_fDyKBz",
-                "shipping_sale_info_block"
+                "shipping_sale_info_block",
+                "discount_badge_custom"
               ]
             },
             "saint_bernard_powerups_sale_discount_xjHjqR": {

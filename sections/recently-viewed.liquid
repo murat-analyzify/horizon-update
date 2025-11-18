@@ -148,7 +148,7 @@
           if (swatchesContainer) {
             const swatches = swatchesContainer.querySelectorAll('.product-card__swatch');
             const swatchMoreIndicator = swatchesContainer.querySelector('.product-card__swatch-more');
-            const swatchLimit = 5;
+            const swatchLimit = window.innerWidth < 500 ? 2 : 5;
             
             if (swatches.length > swatchLimit) {
               // Remove swatches beyond the limit

@@ -50,6 +50,41 @@
   a.cart__view-cart-button.button{
     border: 1px solid black;
   }
+
+  .cart__continue-shopping-wrapper {
+    width: 100%;
+  }
+
+  .cart__continue-shopping-divider {
+    width: 100%;
+    height: 1px;
+    background-color:#F2F2F2;
+    margin: 12px 0;
+  }
+
+  .cart__continue-shopping-button {
+    background-color: transparent;
+    border: 1px solid var(--color-button-primary);
+    color: var(--color-button-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 0;
+    width: 100%;
+  }
+
+  .cart__continue-shopping-button:hover {
+    background-color: var(--color-button-primary);
+    color: var(--color-button-primary-text);
+  }
+
+  .cart__continue-shopping-button svg {
+    flex-shrink: 0;
+    transform: rotate(90deg);
+    width: 14px;
+    height: 14px;
+  }
   
 {% endstylesheet %}
 
@@ -182,9 +217,21 @@
     </button>
   </div>
 
-  {% if additional_checkout_buttons and settings.show_accelerated_checkout_buttons and template.name == 'cart' %}
+  {% if template.name == 'cart' %}
     <div class="additional-checkout-buttons additional-checkout-buttons--horizontal">
       {{ content_for_additional_checkout_buttons }}
+    </div>
+    
+    <div class="cart__continue-shopping-wrapper">
+      <div class="cart__continue-shopping-divider"></div>
+      
+      <a
+       href="{{ routes.all_products_collection_url }}"
+        class="cart__continue-shopping-button "
+      >
+        {{- 'icon-caret.svg' | inline_asset_content -}}
+        {{ 'actions.continue_shopping' | t }}
+      </a>
     </div>
   {% endif %}
 </div>

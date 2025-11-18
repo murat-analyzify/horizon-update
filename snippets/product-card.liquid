@@ -101,6 +101,12 @@
     z-index: 4;
     letter-spacing: 0.02em;
   }
+  .product-card .sale-discount-badge {
+    border:1px solid rgb(229, 225, 225);
+    padding: 6px 8px;
+}
+
+
 
   /* Product card info */
   .product-card__info {
@@ -558,7 +564,19 @@
               {% endunless %}
             {% endunless %}
             
-            <div class="product-card__swatches" data-product-id="{{ product.id }}" data-active-variant-id="{{ active_variant_id }}">
+            {% comment %} Find the active variant's color value for show_multiple_colors products {% endcomment %}
+            {% assign active_color_value = null %}
+            {% if active_variant_id %}
+              {% for variant_check in product.variants %}
+                {% if variant_check.id == active_variant_id %}
+                  {% assign color_position = color_option.position | minus: 1 %}
+                  {% assign active_color_value = variant_check.options[color_position] %}
+                  {% break %}
+                {% endif %}
+              {% endfor %}
+            {% endif %}
+            
+            <div class="product-card__swatches" data-product-id="{{ product.id }}" data-active-variant-id="{{ active_variant_id }}" data-active-color="{{ active_color_value | escape }}">
               {% assign swatch_count = 0 %}
               {% assign total_swatches = 0 %}
               {% assign swatch_limit = swatch_limit | default: 7 %}
@@ -633,21 +651,20 @@
 
                 {% comment %} Only show swatch if this color has stock in any size {% endcomment %}
                 {% if color_variant and has_available_variant %}
-                  {% comment %}DEBUG_VARIANT: Color={{ color_value }}, Variant_ID={{ color_variant.id }}, Price={{ color_variant.price }}, Compare={{ color_variant.compare_at_price }}, Has_Featured_Image={{ color_variant.featured_image != blank }}, Any_Size_Available={{ has_available_variant }}{% endcomment %}
                   {% comment %} Check if this is the active variant color {% endcomment %}
                   {% assign is_active_color = false %}
                   
-                  {% comment %} First priority: Check if this color variant matches the active variant ID (for split by color products) {% endcomment %}
-                  {% if active_variant_id and color_variant.id == active_variant_id %}
+                  {% comment %} First priority: Check if color filter group matches variant's simple_color {% endcomment %}
+                  {% if color_filter_group and color_variant.metafields.sbs.simple_color == color_filter_group %}
                     {% assign is_active_color = true %}
-                  {% comment %} Second priority: Check if color filter group matches variant's simple_color {% endcomment %}
-                  {% elsif color_filter_group %}
-                    {% comment %} If color filter is active, show the matching color as active regardless of stock {% endcomment %}
-                    {% if color_variant.metafields.sbs.simple_color == color_filter_group %}
-                      {% assign is_active_color = true %}
-                    {% endif %}
-                  {% comment %} Third priority: Default to first swatch if no variant parameter, filter group, or no matching filter found {% endcomment %}
-                  {% elsif swatch_count == 0 %}
+                  {% comment %} Second priority: For show_multiple_colors products, match by color value {% endcomment %}
+                  {% elsif active_color_value and color_value == active_color_value %}
+                    {% assign is_active_color = true %}
+                  {% comment %} Third priority: Check if this color variant matches the active variant ID (for regular products) {% endcomment %}
+                  {% elsif active_variant_id and color_variant.id == active_variant_id %}
+                    {% assign is_active_color = true %}
+                  {% comment %} Fourth priority: Only for non-showMultiple products - Default to first swatch if no filter and no variant parameter {% endcomment %}
+                  {% elsif swatch_count == 0 and variant == null and color_filter_group == null %}
                     {% assign is_active_color = true %}
                   {% endif %}
 
@@ -689,7 +706,6 @@
                       {% if is_active_color %}checked{% endif %}
                       style="display: none;"
                     >
-                    {% comment %}DEBUG: Color variant: {{ color_value }}, Has featured_image: {{ color_variant.featured_image != blank }}, Show variant image: {{ settings.show_variant_image }}{% endcomment %}
                     {% render 'swatch', 
                       swatch: color_variant.metafields.custom.swatch, 
                       variant_image: color_variant.featured_image,
@@ -710,6 +726,9 @@
             </div>
           {% endif %}
         {% endif %}
+        
+        {% comment %} Discount badge - shown for all products {% endcomment %}
+        {% render 'discount-badge', product: product, variant_sale: true, allproducts_sale: false %}
       </div>
     {% endif %}
   </a>

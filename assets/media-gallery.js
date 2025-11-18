@@ -1,5 +1,6 @@
 import { Component } from '@theme/component';
 import { ThemeEvents, VariantUpdateEvent, ZoomMediaSelectedEvent } from '@theme/events';
+import { morph } from '@theme/morph';
 
 /**
  * A custom element that renders a media gallery.
@@ -23,15 +24,8 @@ export class MediaGallery extends Component {
       signal,
     });
     
-    // Skip filtering if this gallery came from variant cache
-    // Cached galleries are already filtered on the server, re-filtering can hide images in Safari
-    const isFromVariantCache = this.hasAttribute('data-skip-filter');
-    
-    if (isFromVariantCache) {
-      this.classList.add('filtered');  // Mark as filtered without actually filtering
-      this.removeAttribute('data-skip-filter');  // Clean up marker
-      return;
-    }
+    // Note: Removed data-skip-filter logic because server-side filtering is not working
+    // Always filter on client-side to ensure correct media visibility
     
     // Lazy loading: filter images after page load
     if ('requestIdleCallback' in window) {
@@ -47,21 +41,88 @@ export class MediaGallery extends Component {
   }
 
   #controller = new AbortController();
+  
+  /** @type {string | null} - Cache key for filtering to avoid redundant work */
+  #filterCacheKey = null;
 
   disconnectedCallback() {
     super.disconnectedCallback();
+
+    // Cancel any pending animation frame to prevent memory leaks
+    if (this.#updatePending) {
+      cancelAnimationFrame(this.#updatePending);
+      this.#updatePending = null;
+    }
 
     this.#controller.abort();
   }
   
   /**
-   * Filters media images - optimized version
+   * Updates the last-visible-odd class on the appropriate media element
+   * Works with already-filtered galleries (from server or client-side filtering)
+   * Uses requestAnimationFrame to batch DOM updates and prevent flickering
+   */
+  #updateLastVisibleClass() {
+    // Cancel any pending update to avoid redundant work
+    if (this.#updatePending) {
+      cancelAnimationFrame(this.#updatePending);
+    }
+    
+    // Schedule the update for the next animation frame
+    this.#updatePending = requestAnimationFrame(() => {
+      const zoomDialog = this.querySelector('zoom-dialog');
+      const allMedia = this.querySelectorAll('[ref="media[]"]');
+      
+      const galleryMedia = [];
+      const visible = [];
+      
+      for (const media of allMedia) {
+        if (zoomDialog?.contains(media) || !(media instanceof HTMLElement)) continue;
+        
+        galleryMedia.push(media);
+        
+        if (media.getAttribute('aria-hidden') !== 'true' && media.style.display !== 'none') {
+          visible.push(media);
+        }
+      }
+    
+      const count = visible.length;
+      const lastVisibleElement = visible[count - 1];
+      const shouldMarkLastOdd = count > 1 && count % 2 !== 0;
+      
+      // Batch all class updates together to minimize reflows
+      for (const el of galleryMedia) {
+        el.classList.toggle('last-visible-odd', el === lastVisibleElement && shouldMarkLastOdd);
+      }
+      
+      this.classList.toggle('media-gallery--single-media', count === 1);
+      this.classList.toggle('media-gallery--multiple-media', count > 1);
+      
+      // Clear the pending flag
+      this.#updatePending = null;
+    });
+  }
+  
+  /** @type {number | null} */
+  #updatePending = null;
+  
+  /**
+   * Filters media images - optimized version with caching
    * @param {Element} container - Container holding media elements
    */
   #filterMediaImages(container) {
     // Skip if already filtered to prevent redundant processing
     // Filtering involves expensive DOM queries and string operations
     if (this.classList.contains('filtered')) return;
+    
+    // Generate a cache key based on media content to avoid re-filtering identical content
+    const cacheKey = this.#generateMediaCacheKey(container);
+    if (cacheKey && cacheKey === this.#filterCacheKey) {
+      // Same content, just mark as filtered and update classes
+      this.classList.add('filtered');
+      this.#updateLastVisibleClass();
+      return;
+    }
     
     // Find zoom-dialog once (for performance)
     const zoomDialog = container.querySelector('zoom-dialog');
@@ -161,20 +222,68 @@ export class MediaGallery extends Component {
       });
     }
     
-    // Calculate visible media count and update layout class
-    const visibleCount = galleryMediaElements.length - hiddenIndices.size;
+    // Mark as filtered
+    this.classList.add('filtered');
     
-    // Remove any existing count classes
-    this.classList.remove('media-gallery--single-media', 'media-gallery--multiple-media');
+    // Save cache key to avoid re-filtering same content
+    this.#filterCacheKey = cacheKey;
     
-    // Add appropriate class based on visible count
-    if (visibleCount === 1) {
-      this.classList.add('media-gallery--single-media');
-    } else if (visibleCount > 1) {
-      this.classList.add('media-gallery--multiple-media');
+    // Update layout classes and last-visible-odd
+    this.#updateLastVisibleClass();
+  }
+  
+  /**
+   * Generates a lightweight cache key based on media content
+   * @param {Element} container - Container holding media elements
+   * @returns {string | null} Cache key or null if not enough data
+   */
+  #generateMediaCacheKey(container) {
+    const allMedia = container.querySelectorAll('[ref="media[]"]');
+    if (allMedia.length === 0) return null;
+    
+    // Create a lightweight signature: count + first 3 image sources
+    // This is much faster than deep comparison but catches most changes
+    const signatures = [];
+    let count = 0;
+    
+    for (const media of allMedia) {
+      if (count >= 3) break; // Only check first 3 for performance
+      const img = media.querySelector('img');
+      if (img) {
+        const src = img.getAttribute('src') || img.getAttribute('data-src') || '';
+        // Just use filename, not full path
+        const filename = src.split('/').pop()?.split('?')[0] || '';
+        if (filename) {
+          signatures.push(filename);
+          count++;
+        }
+      }
     }
     
-    this.classList.add('filtered');
+    return `${allMedia.length}-${signatures.join(',')}`;
+  }
+  
+  /**
+   * Morphs the gallery and intelligently re-filters only if needed
+   * @param {Element} newMediaGallery - New media gallery element
+   */
+  #morphAndRefilter(newMediaGallery) {
+    // Check if content is actually different before doing expensive work
+    const newCacheKey = this.#generateMediaCacheKey(newMediaGallery);
+    const contentChanged = newCacheKey !== this.#filterCacheKey;
+    
+    // Always morph for smooth transition
+    morph(this, newMediaGallery);
+    
+    // Only re-filter if content actually changed
+    if (contentChanged) {
+      this.classList.remove('filtered');
+      this.#filterCacheKey = null; // Invalidate cache
+      this.#filterMediaImages(this);
+    } else {
+      // Content is the same, just update classes without re-filtering
+      this.#updateLastVisibleClass();
+    }
   }
 
   /**
@@ -210,8 +319,8 @@ export class MediaGallery extends Component {
     }
 
     if (!currentImageSrc || !newImageSrc) {
-      // Can't compare, replace the gallery
-      this.replaceWith(newMediaGallery);
+      // Can't compare, morph the gallery for smooth transition
+      this.#morphAndRefilter(newMediaGallery);
       return;
     }
 
@@ -220,18 +329,13 @@ export class MediaGallery extends Component {
     const currentFilename = currentImageSrc.split("/").pop()?.split("?")[0];
     const newFilename = newImageSrc.split("/").pop()?.split("?")[0];
 
-    // Only replace the gallery if the image filename has actually changed
+    // Only morph the gallery if the image filename has actually changed
     // This prevents flashing when changing size but keeping the same color
     if (currentFilename !== newFilename) {
-      // Mark gallery to skip filtering (already filtered on server)
-      // Safari bug: Re-filtering can incorrectly hide images 2-4 before they load
-      if (newMediaGallery instanceof HTMLElement) {
-        newMediaGallery.setAttribute('data-skip-filter', 'true');
-      }
-      // connectedCallback of the new element will check this marker
-      this.replaceWith(newMediaGallery);
+      // Morph the gallery for smooth transition instead of replacing
+      this.#morphAndRefilter(newMediaGallery);
     }
-    // If the image filename is the same, don't replace the gallery (prevents flashing)
+    // If the image filename is the same, don't morph the gallery (prevents flashing)
   };
 
   /**

@@ -724,7 +724,13 @@
           assign total_active_values = total_active_values | plus: 1
         endif
       else
-        assign active_value_count = filter.active_values | size
+        # Count active values excluding hierarchy_paths parameter
+        assign active_value_count = 0
+        for value in filter.active_values
+          unless value.param_name contains 'hierarchy_paths'
+            assign active_value_count = active_value_count | plus: 1
+          endunless
+        endfor
         assign total_active_values = total_active_values | plus: active_value_count
     endcase
   endfor
@@ -871,7 +877,13 @@
                       assign is_active = true
                     endif
 
-                    assign active_value_count = filter.active_values | size
+                    # Count active values excluding hierarchy_paths parameter
+                    assign active_value_count = 0
+                    for value in filter.active_values
+                      unless value.param_name contains 'hierarchy_paths'
+                        assign active_value_count = active_value_count | plus: 1
+                      endunless
+                    endfor
                     assign total_active_values = total_active_values | plus: active_value_count
                     if block.settings.filter_style != 'vertical'
                       assign should_render_clear = true
@@ -1131,7 +1143,13 @@
                         assign is_active = true
                       endif
 
-                      assign active_value_count = filter.active_values | size
+                    # Count active values excluding hierarchy_paths parameter
+                    assign active_value_count = 0
+                    for value in filter.active_values
+                      unless value.param_name contains 'hierarchy_paths'
+                        assign active_value_count = active_value_count | plus: 1
+                      endunless
+                    endfor
                       assign total_active_values = total_active_values | plus: active_value_count
                       render 'list-filter', filter: filter, filter_style: 'vertical', active_value_count: active_value_count, should_render_clear: false, autofocus: should_autofocus, in_drawer: true, sectionId: section.id
                     %}
@@ -1152,7 +1170,7 @@
     </dialog>
   </dialog-component>
 
-  {% comment %} Vertical Filters Drawer - Dikey Filtrelerin Tamam\u0131 {% endcomment %}
+  {% comment %} Vertical Filters Drawer - Dikey Filtrelerin Tamamı {% endcomment %}
   <dialog-component
     id="vertical-filters-drawer"
     class="facets-block-wrapper facets-block-wrapper--vertical facets-block-wrapper--drawer color-{{ settings.drawer_color_scheme }}"
@@ -1244,7 +1262,13 @@
                         assign vertical_is_active = true
                       endif
 
-                      assign active_value_count = filter.active_values | size
+                      # Count active values excluding hierarchy_paths parameter
+                      assign active_value_count = 0
+                      for value in filter.active_values
+                        unless value.param_name contains 'hierarchy_paths'
+                          assign active_value_count = active_value_count | plus: 1
+                        endunless
+                      endfor
                       assign vertical_total_active_values = vertical_total_active_values | plus: active_value_count
                       render 'list-filter', filter: filter, filter_style: 'vertical', active_value_count: active_value_count, should_render_clear: false, autofocus: should_autofocus, in_drawer: true, sectionId: section.id
                     %}

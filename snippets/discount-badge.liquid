@@ -1,0 +1,41 @@
+{% comment %}
+  Renders a pre-defined discount badge
+  Accepts:
+  - product: {Object} Product Liquid object (optional)
+  - variant_sale: {Boolean} Show variant sale discount (optional, default: false)
+  - allproducts_sale: {Boolean} Show all products sale discount (optional, default: false)
+  Usage:
+  {% render 'discount-badge', product: product, variant_sale: false, allproducts_sale: false %}
+{% endcomment %}
+{%- assign all_collection_handles = product.collections | map: 'handle' -%}
+{%- capture discount_content -%}
+  {%- for count in (3..8) -%}
+    {%- capture meta_handle -%}{{ count }}{%- endcapture -%}
+    {%- if all_collection_handles contains shop.metaobjects.discount_badge[meta_handle].badge_handle -%}
+      <span class="sale-discount-badge__text highlight">{{ shop.metaobjects.discount_badge[meta_handle].badge_label }}</span>
+      <span class="sale-discount-badge__code">{{ shop.metaobjects.discount_badge[meta_handle].discount_code }}</span>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if discount_content != blank -%}
+  <div class="sale-discount-badge center">
+    {{ discount_content }}
+  </div>
+{% else %}
+  {% if variant_sale == true and all_collection_handles contains 'extra20' %}
+    <div class="sale-discount-badge center on-sale-variant" id="variant-discount">
+      <div class="variant-discount">
+        <span class="sale-discount-badge__text highlight">{{ shop.metaobjects.discount_badge["2"].badge_label }}</span>
+        <span class="sale-discount-badge__code">{{ shop.metaobjects.discount_badge["2"].discount_code }}</span>
+      </div>
+    </div>
+  {% endif %}
+  {% if allproducts_sale == true %}
+    <div class="sale-discount-badge center {% if product.selected_or_first_available_variant.compare_at_price > product.price %}hidden{% endif %}{% unless product.selected_or_first_available_variant.available %} hidden{% endunless %}" id="product-discount">
+      <div class="product-discount">
+        <span class="sale-discount-badge__text highlight">{{ shop.metaobjects.discount_badge["1"].badge_label }}</span>
+        <span class="sale-discount-badge__code">{{ shop.metaobjects.discount_badge["1"].discount_code }}</span>
+      </div>
+    </div>
+  {% endif %}
+{%- endif -%}

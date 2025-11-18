@@ -563,15 +563,31 @@ class ProductCard extends Component {
     if (!swatchContainer) return;
 
     const activeVariantId = /** @type {HTMLElement} */ (swatchContainer).dataset.activeVariantId;
-    if (!activeVariantId) return;
+    const activeColor = /** @type {HTMLElement} */ (swatchContainer).dataset.activeColor;
+    
+    // Always clean up all active classes first to prevent multiple active swatches
+    const allSwatches = swatchContainer.querySelectorAll('.product-card__swatch');
+    allSwatches.forEach(s => s.classList.remove('product-card__swatch--active'));
+    
+    if (!activeVariantId && !activeColor) return;
 
     // Find the swatch that matches the active variant
-    const activeSwatch = swatchContainer.querySelector(`[data-variant-id="${activeVariantId}"]`);
+    // For show_multiple_colors products, match by color value first, then fall back to variant ID
+    let activeSwatch = null;
+    
+    // Priority 1: Match by color value (for show_multiple_colors products)
+    if (activeColor) {
+      // Escape special characters in color value for CSS selector
+      const escapedColor = CSS.escape(activeColor);
+      activeSwatch = swatchContainer.querySelector(`[data-color="${escapedColor}"]`);
+    }
+    
+    // Priority 2: Match by variant ID (fallback for regular products)
+    if (!activeSwatch && activeVariantId) {
+      activeSwatch = swatchContainer.querySelector(`[data-variant-id="${activeVariantId}"]`);
+    }
+    
     if (activeSwatch) {
-      // Make sure only this swatch is active
-      const allSwatches = swatchContainer.querySelectorAll('.product-card__swatch');
-      allSwatches.forEach(s => s.classList.remove('product-card__swatch--active'));
-      
       // Set this swatch as active
       activeSwatch.classList.add('product-card__swatch--active');
       

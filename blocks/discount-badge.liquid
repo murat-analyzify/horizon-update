@@ -1,0 +1,58 @@
+{% comment %}
+  Discount Badge Block
+  Renders the discount badge for products
+{% endcomment %}
+
+{% stylesheet %}
+ .variant-discount {
+  line-height: 1.44;
+}
+
+  .sale-discount-badge.hidden {
+    display: none;
+  }
+{% endstylesheet %}
+
+{% liquid
+  assign product = block.settings.product | default: closest.product
+  assign variant_sale = block.settings.variant_sale | default: false
+  assign allproducts_sale = block.settings.allproducts_sale | default: false
+%}
+
+<div class="discount-badge-wrapper" {{ block.shopify_attributes }}>
+  {% render 'discount-badge', product: product, variant_sale: variant_sale, allproducts_sale: allproducts_sale %}
+</div>
+
+{% schema %}
+{
+  "name": "Discount Badge",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product",
+      "info": "Leave empty to use current product"
+    },
+    {
+      "type": "checkbox",
+      "id": "variant_sale",
+      "label": "Show variant sale discount",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "allproducts_sale",
+      "label": "Show all products sale discount",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "Discount Badge",
+      "category": "Product"
+    }
+  ]
+}
+{% endschema %}
+

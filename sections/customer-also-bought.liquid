@@ -161,7 +161,7 @@
               }
             });
 
-            const swatchLimit = 5;
+            const swatchLimit = window.innerWidth < 500 ? 2 : 5;
             const totalSwatches = Object.values(uniqueColors).length;
             
             Object.values(uniqueColors).slice(0, swatchLimit).forEach((variant, index) => {

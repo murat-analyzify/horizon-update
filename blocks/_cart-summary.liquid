@@ -68,6 +68,9 @@
       grid-template-rows: subgrid;
       grid-row: 1 / -1;
     }
+    @media screen and (width >= 996px) {
+      justify-items: end;
+    }
   }
 
   .cart__summary-container:not(.cart__container--extend),
@@ -99,7 +102,7 @@
 
     @media screen and (width >= 750px) {
       grid-row: 2 / -1;
-      padding-inline: var(--page-margin);
+      padding-inline: 24px;
       width: var(--sidebar-width);
     }
   }

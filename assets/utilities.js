@@ -35,9 +35,13 @@ const viewTransitionTypes = {
       rootMargin: `0px 0px 1000px 0px`,
     });
 
-    visibleProductCards.forEach((card) =>
-      card.style.setProperty('view-transition-name', `product-card-${card.dataset.productId}`)
-    );
+    visibleProductCards.forEach((card) => {
+      // Use both productId and variantId to ensure uniqueness for show_multiple_colors products
+      const productId = card.dataset.productId;
+      const variantId = card.dataset.variantId;
+      const transitionName = variantId ? `product-card-${productId}-${variantId}` : `product-card-${productId}`;
+      card.style.setProperty('view-transition-name', transitionName);
+    });
 
     return () => visibleProductCards.forEach((card) => card.style.removeProperty('view-transition-name'));
   },

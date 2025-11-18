@@ -149,7 +149,7 @@
             <input
               class="field__input price-facet__input"
               name="{{ filter.min_value.param_name }}"
-              id="{{ filter.label | escape }}-GTE"
+              id="{{ sectionId }}-{{ filter.label | escape }}-GTE"
               {%- if filter.min_value.value -%}
                 value="{{ filter.min_value.value | money_without_currency }}"
               {%- endif -%}
@@ -166,7 +166,7 @@
             >
             <label
               class="field__label price-facet__label"
-              for="{{ filter.label | escape }}-GTE"
+              for="{{ sectionId }}-{{ filter.label | escape }}-GTE"
             >
               {{ cart.currency.symbol }}
             </label>
@@ -178,7 +178,7 @@
             <input
               class="field__input price-facet__input"
               name="{{ filter.max_value.param_name }}"
-              id="{{ filter.label | escape }}-LTE"
+              id="{{ sectionId }}-{{ filter.label | escape }}-LTE"
               {%- if filter.max_value.value -%}
                 value="{{ filter.max_value.value | money_without_currency }}"
               {%- endif -%}
@@ -195,7 +195,7 @@
             >
             <label
               class="field__label price-facet__label"
-              for="{{ filter.label | escape }}-LTE"
+              for="{{ sectionId }}-{{ filter.label | escape }}-LTE"
             >
               {{ cart.currency.symbol }}
             </label>

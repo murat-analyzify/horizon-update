@@ -103,13 +103,13 @@
       {{
         video
         | external_video_url: autoplay: true, loop: video_loop, playlist: video.external_id, mute: '1', controls: controls, enablejsapi: enable_js_api
-        | external_video_tag: data-video-type: 'youtube'
+        | external_video_tag: data-video-type: 'youtube', title: video_alt
       }}
     {% elsif video.host == 'vimeo' %}
       {{
         video
         | external_video_url: autoplay: true, loop: video_loop, muted: '1', controls: controls, api: enable_js_api
-        | external_video_tag: data-video-type: 'vimeo'
+        | external_video_tag: data-video-type: 'vimeo', title: video_alt
       }}
     {% else %}
       {{ video | video_tag: image_size: '2500x', autoplay: true, loop: video_loop, muted: true, controls: controls }}

@@ -34,6 +34,7 @@
   </button>
   <input
     type="number"
+    aria-label="Quantity"
     name="{% if line_index %}updates[]{% else %}quantity{% endif %}"
     value="{{ in_cart_quantity | default: 1 }}"
     min="{{ min | default: 1 }}"

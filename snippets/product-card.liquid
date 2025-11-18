@@ -701,6 +701,7 @@
                       type="radio"
                       name="color-{{ product.id }}"
                       value="{{ color_value | escape }}"
+                      aria-label="{{ color_value }}"
                       data-option-media-id="{{ color_variant.featured_image.id }}"
                       data-variant-id="{{ color_variant.id }}"
                       {% if is_active_color %}checked{% endif %}

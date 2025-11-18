@@ -195,7 +195,7 @@
                   data-compare-price-raw="${variant.compare_at_price}"
                   title="${variant.options[colorOption.position - 1]}"
                   onclick="this.closest('product-card').selectVariant('${variant.featured_media?.id}', event)">
-                  <input type="radio" name="product-color-swatch-{{ product.id }}-{{ section.id }}" value="${variant.id}" ${index === 0 ? 'checked' : ''} class="visually-hidden">
+                  <input type="radio" name="product-color-swatch-{{ product.id }}-{{ section.id }}" value="${variant.id}" ${index === 0 ? 'checked' : ''} class="visually-hidden" aria-label="${variant.options[colorOption.position - 1]}">
                   <span class="swatch" style="background-color: ${variant.options[colorOption.position - 1]}; background-image: url(${mainImageUrl});"></span>
                 </label>
               `;

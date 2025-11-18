@@ -77,6 +77,18 @@
   .multicolumn-card__image--icon { width: 50%; }
   .multicolumn-card__image--full { width: 100%; }
   .multicolumn-card__image { height: 100%; object-fit: cover; margin-left: auto; margin-right: auto; }
+  
+  {%- for block in section.blocks -%}
+    {%- if block.settings.image_display_mode == 'full' and block.settings.full_width_image_height > 0 -%}
+      .multicolumn-list__item[data-block-id="{{ block.id }}"] .multicolumn-card__image-wrapper .media {
+        height: {{ block.settings.full_width_image_height }}px;
+      }
+      .multicolumn-list__item[data-block-id="{{ block.id }}"] .multicolumn-card__image--full {
+        height: {{ block.settings.full_width_image_height }}px;
+        width: 100%;
+      }
+    {%- endif -%}
+  {%- endfor -%}
   .multicolumn-card__content > *:first-child { margin-top: 0; }
   .multicolumn-card__content > *:last-child { margin-bottom: 0; }
   .multicolumn-card__links { margin-top: 1.5rem; }
@@ -178,7 +190,7 @@
       role="list"
     >
       {%- for block in section.blocks -%}
-        <li class="multicolumn-list__item" {{ block.shopify_attributes }}>
+        <li class="multicolumn-list__item" data-block-id="{{ block.id }}" {{ block.shopify_attributes }}>
           <div
             class="
               multicolumn-card
@@ -460,6 +472,17 @@
             { "value": "icon", "label": "Icon (Small)" }
           ],
           "default": "full"
+        },
+        {
+          "type": "range",
+          "id": "full_width_image_height",
+          "min": 0,
+          "max": 800,
+          "step": 20,
+          "unit": "px",
+          "label": "Full Width Image Height",
+          "default": 0,
+          "info": "Set to 0 for auto height. Only applies when Image display mode is 'Full Width'"
         },
         {
           "type": "checkbox",

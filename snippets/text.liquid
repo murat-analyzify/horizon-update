@@ -131,6 +131,15 @@
   .custom-color > :is(h1, h2, h3, h4, h5, h6, p, *) {
     color: var(--color);
   }
+
+  .text-block.h4.custom-typography > * {
+    font-family: var(--font-family, 'ZalandoSansExpanded', var(--font-h4--family));
+    font-weight: var(--font-weight, 700);
+    font-size: var(--font-size, var(--font-h4--size));
+    line-height: var(--line-height, var(--font-h4--line-height));
+    letter-spacing: var(--letter-spacing, var(--font-h4--letter-spacing));
+    text-transform: var(--text-transform, none);
+  }
 {% endstylesheet %}
 
 {% liquid
@@ -163,6 +172,9 @@
       if block.settings.color != ''
         echo ' custom-color '
       endif
+    endif
+    if block.settings.type_preset == 'h4'
+      echo ' custom-typography custom-color '
     endif
     if block.settings.background
       echo ' text-block--background '

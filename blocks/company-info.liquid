@@ -99,8 +99,8 @@
   }
 
   .company-info-block__heading {
-    font-size: 1.125rem;
-    font-weight: 600;
+    font-size: 16px;
+    text-transform: uppercase;
     color: var(--color-foreground);
     margin: 0;
   }
@@ -241,6 +241,148 @@ margin-top:56px
       "id": "company_title",
       "label": "Company title",
       "default": "Company Info"
+    },
+    {
+      "type": "header",
+      "content": "Company Title Typography"
+    },
+    {
+      "type": "select",
+      "id": "title_font_size",
+      "label": "Font Size",
+      "options": [
+        {
+          "value": "",
+          "label": "Default"
+        },
+        {
+          "value": "0.875rem",
+          "label": "14px"
+        },
+        {
+          "value": "1rem",
+          "label": "16px"
+        },
+        {
+          "value": "1.125rem",
+          "label": "18px"
+        },
+        {
+          "value": "1.25rem",
+          "label": "20px"
+        },
+        {
+          "value": "1.5rem",
+          "label": "24px"
+        },
+        {
+          "value": "2rem",
+          "label": "32px"
+        }
+      ],
+      "default": ""
+    },
+    {
+      "type": "select",
+      "id": "title_font_weight",
+      "label": "Font Weight",
+      "options": [
+        {
+          "value": "400",
+          "label": "Normal (400)"
+        },
+        {
+          "value": "600",
+          "label": "Semi Bold (600)"
+        },
+        {
+          "value": "700",
+          "label": "Bold (700)"
+        },
+        {
+          "value": "900",
+          "label": "Black (900)"
+        }
+      ],
+      "default": "600"
+    },
+    {
+      "type": "select",
+      "id": "title_text_transform",
+      "label": "Text Transform",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "uppercase",
+          "label": "Uppercase"
+        },
+        {
+          "value": "lowercase",
+          "label": "Lowercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "Capitalize"
+        }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "color",
+      "id": "title_text_color",
+      "label": "Text Color",
+      "default": "#000000"
+    },
+    {
+      "type": "select",
+      "id": "title_line_height",
+      "label": "Line Height",
+      "options": [
+        {
+          "value": "",
+          "label": "Default"
+        },
+        {
+          "value": "1.2",
+          "label": "Tight (1.2)"
+        },
+        {
+          "value": "1.5",
+          "label": "Normal (1.5)"
+        },
+        {
+          "value": "1.8",
+          "label": "Loose (1.8)"
+        }
+      ],
+      "default": ""
+    },
+    {
+      "type": "select",
+      "id": "title_letter_spacing",
+      "label": "Letter Spacing",
+      "options": [
+        {
+          "value": "",
+          "label": "Default"
+        },
+        {
+          "value": "-0.02em",
+          "label": "Tight"
+        },
+        {
+          "value": "0",
+          "label": "Normal"
+        },
+        {
+          "value": "0.05em",
+          "label": "Loose"
+        }
+      ],
+      "default": ""
     },
     {
       "type": "checkbox",

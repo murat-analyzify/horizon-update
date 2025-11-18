@@ -131,10 +131,10 @@
   {%- endif -%}
 
   <div class="sorting-filter__container {% if should_use_select_on_mobile %} desktop:hidden {% else %} hidden {% endif %}">
-    <label for="sort-select-{{ section.id }}" class="facets__label">Sort</label>
+    <label for="sort-select-{{ section.id }}-{{ suffix }}" class="facets__label">Sort</label>
     <div class="sorting-filter__select-wrapper">
       <select
-        id="sort-select-{{ section.id }}"
+        id="sort-select-{{ section.id }}-{{ suffix }}"
         name="sort_by"
         class="sorting-filter__select"
         {% if should_use_select_on_mobile == false %}disabled{% endif %}
@@ -160,7 +160,7 @@
   >
     <details
       ref="details"
-      id="Sorting-{{ section.id }}"
+      id="Sorting-{{ section.id }}-{{ suffix }}"
       data-default-sort-by="{{ default_sort_by }}"
       class="facets__panel {% if should_use_select_on_mobile %} mobile:hidden {% endif %}"
       style="z-index: var(--layer-overlay);"

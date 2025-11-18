@@ -36,14 +36,14 @@
       {% endif %}
 
       {% comment %} Page numbers with ellipsis {% endcomment %}
-      <div class="pagination__numbers" role="list">
+      <div class="pagination__numbers">
         {% assign current_page = paginate.current_page %}
         {% assign total_pages = paginate.pages %}
         {% assign delta = 2 %}
         
         {% comment %} Show first page {% endcomment %}
         {% if current_page == 1 %}
-          <span class="pagination__link pagination__link--number pagination__link--current" aria-current="page" role="listitem">
+          <span class="pagination__link pagination__link--number pagination__link--current" aria-current="page">
             1
           </span>
         {% else %}
@@ -51,7 +51,6 @@
             data-pagination-url="{{ paginate.parts.first.url }}" 
             class="pagination__link pagination__link--number"
             aria-label="Page 1"
-            role="listitem"
           >
             1
           </button>
@@ -60,7 +59,7 @@
         {% comment %} Left ellipsis {% endcomment %}
         {% assign left_gap = current_page | minus: delta | minus: 1 %}
         {% if left_gap > 1 %}
-          <span class="pagination__ellipsis" aria-hidden="true" role="listitem">…</span>
+          <span class="pagination__ellipsis" aria-hidden="true">…</span>
         {% endif %}
         
         {% comment %} Pages around current page {% endcomment %}
@@ -77,7 +76,7 @@
         
         {% for i in (start_page..end_page) %}
           {% if i == current_page %}
-            <span class="pagination__link pagination__link--number pagination__link--current" aria-current="page" role="listitem">
+            <span class="pagination__link pagination__link--number pagination__link--current" aria-current="page">
               {{ i }}
             </span>
           {% else %}
@@ -87,7 +86,6 @@
                   data-pagination-url="{{ part.url }}" 
                   class="pagination__link pagination__link--number"
                   aria-label="Page {{ i }}"
-                  role="listitem"
                 >
                   {{ i }}
                 </button>
@@ -100,13 +98,13 @@
         {% comment %} Right ellipsis {% endcomment %}
         {% assign right_gap = total_pages | minus: current_page | minus: delta %}
         {% if right_gap > 1 %}
-          <span class="pagination__ellipsis" aria-hidden="true" role="listitem">…</span>
+          <span class="pagination__ellipsis" aria-hidden="true">…</span>
         {% endif %}
         
         {% comment %} Show last page {% endcomment %}
         {% if total_pages > 1 %}
           {% if current_page == total_pages %}
-            <span class="pagination__link pagination__link--number pagination__link--current" aria-current="page" role="listitem">
+            <span class="pagination__link pagination__link--number pagination__link--current" aria-current="page">
               {{ total_pages }}
             </span>
           {% else %}
@@ -114,7 +112,6 @@
               data-pagination-url="{{ paginate.parts.last.url }}" 
               class="pagination__link pagination__link--number"
               aria-label="Page {{ total_pages }}"
-              role="listitem"
             >
               {{ total_pages }}
             </button>

@@ -55,9 +55,16 @@
 
         },
         createDropdown : function(inventoryData, dropdownElem, selectedLoc = "", itemWeight) {
+            // Create label
+            let label = document.createElement('label');
+            label.htmlFor = "pickup-select";
+            label.textContent = "Shipping Option";
+            label.className = "visually-hidden";
+            
             let selectBox = document.createElement('select');
             selectBox.id = "pickup-select";
             selectBox.name="properties[Shipping Option]";
+            selectBox.setAttribute('aria-label', 'Shipping Option');
 
             {% if template == "cart" %}
                 selectBox.onchange = inventoryParser.updateSelectedPickup;
@@ -110,6 +117,7 @@
             }
 
             dropdownElem.innerHTML = "";
+            dropdownElem.appendChild(label);
             dropdownElem.appendChild(selectBox);
         }
       {% if template == "cart" %}

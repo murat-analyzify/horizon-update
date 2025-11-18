@@ -60,6 +60,8 @@
             "heading": "Saint Bernard Has Been One of the Southwest’s Premier Apparel, Ski and Snowboard Specialty Shops Since 1978.",
             "heading_mobile": "",
             "heading_size": 42,
+            "custom_mobile_size": true,
+            "mobile_heading_size": 24,
             "padding_top": 0,
             "padding_bottom": 16
           }
@@ -108,7 +110,7 @@
         "banner_height": 80,
         "padding_top": 0,
         "padding_bottom": 0,
-        "mobile_padding_top": 36,
+        "mobile_padding_top": 0,
         "mobile_padding_bottom": 36,
         "show_section_divider": false
       }
@@ -297,7 +299,8 @@
             "address": "{{ block.repeater.address.value }}",
             "phone": "{{ block.repeater.phone.value }}",
             "opening_hours": "<p>{{ block.repeater.opening_hours | metafield_tag }}</p>",
-            "directions": "{{ block.repeater.directions.value }}"
+            "directions": "{{ block.repeater.directions.value }}",
+            "store_details_page": ""
           }
         }
       },

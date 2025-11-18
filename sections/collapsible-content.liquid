@@ -11,6 +11,10 @@
         padding-bottom: {{ section.settings.mobile_padding_bottom }}px;
       }
     {% endif %}
+
+    .section-{{ section.id }}-padding .collapsible-content__heading {
+      font-size: {{ section.settings.mobile_heading_size }}px !important;
+    }
   }
   @media screen and (min-width: 750px) {
     .section-{{ section.id }}-padding {
@@ -21,62 +25,74 @@
     }
   }
 
-  .collapsible-content__header {
+  .section-{{ section.id }}-padding .collapsible-content__header {
     text-align: {{ section.settings.heading_alignment }};
     margin-bottom: 3rem;
   }
-  .collapsible-content__media {
+  
+  .section-{{ section.id }}-padding .collapsible-content__media {
     margin-bottom: 3rem;
     display: block;
     position: relative;
     overflow: hidden;
   }
-  .collapsible-content__media img {
+  .section-{{ section.id }}-padding .collapsible-content__media img {
     width: 100%;
     height: auto;
     display: block;
   }
 
-  .collapsible-row-layout .accordion {
+  .section-{{ section.id }}-padding .collapsible-row-layout .accordion {
     background: rgb(var(--color-background));
     color: rgb(var(--color-foreground));
     padding: 1.5rem 2rem;
     margin-bottom: 1rem;
     border: none;
   }
-  .collapsible-row-layout .accordion details {
+  .section-{{ section.id }}-padding .collapsible-row-layout .accordion details {
     border-bottom: none;
     padding: 0;
   }
 
-  .accordion {
+  .section-{{ section.id }}-padding .accordion {
     border-bottom: 1px solid #E5E5E5;
   }
-  .accordion:first-of-type {
+  .section-{{ section.id }}-padding .accordion:first-of-type {
     border-top: 1px solid #E5E5E5;
   }
-  .collapsible-row-layout .accordion:first-of-type {
+  .section-{{ section.id }}-padding .collapsible-row-layout .accordion:first-of-type {
     border-top: none;
   }
-@media screen and (max-width: 768px) {
-  .collapsible-content-body {
-    max-width: 100%!important;
+  
+  @media screen and (max-width: 749px) {
+    .section-{{ section.id }}-padding .collapsible-content-body {
+      max-width: 100% !important;
+    }
   }
-}
-  .accordion details { padding: 1.5rem 0; margin-top: 1rem; }
-  .accordion summary { display: flex; justify-content: space-between; align-items: center; cursor: pointer; list-style: none; }
-  .accordion summary::-webkit-details-marker { display: none; }
-  .accordion__title { margin: 0; font-size: 1.6rem; word-break: break-word; padding-right: 1rem; }
-  .accordion__content { margin-top: 1.5rem; padding-right: 2.5rem; }
-  .accordion__content a:hover {
+  
+  .section-{{ section.id }}-padding .accordion details { padding: 1.5rem 0; margin-top: 1rem; }
+  .section-{{ section.id }}-padding .accordion summary { display: flex; justify-content: space-between; align-items: center; cursor: pointer; list-style: none; }
+  .section-{{ section.id }}-padding .accordion summary::-webkit-details-marker { display: none; }
+  .section-{{ section.id }}-padding .accordion__title { margin: 0; font-size: 1.6rem; word-break: break-word; padding-right: 1rem; }
+  .section-{{ section.id }}-padding .accordion__content { margin-top: 1.5rem; padding-right: 2.5rem; }
+
+  @media screen and (max-width: 749px) {
+    .section-{{ section.id }}-padding .accordion__title { font-size: {{ section.settings.mobile_row_heading_size }}px !important; }
+    .section-{{ section.id }}-padding .accordion__content { font-size: {{ section.settings.mobile_row_content_size }}px !important; margin-top: 0.5rem !important; padding-bottom: 0.5rem !important; }
+    .section-{{ section.id }}-padding .accordion summary { padding-top: {{ section.settings.mobile_row_spacing | divided_by: 2.0 }}px !important; padding-bottom: {{ section.settings.mobile_row_spacing | divided_by: 2.0 }}px !important; }
+    .section-{{ section.id }}-padding .accordion details { padding: 0 !important; margin-top: 0 !important; }
+    .section-{{ section.id }}-padding .collapsible-row-layout.accordion { padding: 1.5rem !important; margin-bottom: 1rem !important; }
+    .section-{{ section.id }}-padding .collapsible-row-layout.accordion summary { padding-top: {{ section.settings.mobile_row_spacing | divided_by: 2.0 }}px !important; padding-bottom: {{ section.settings.mobile_row_spacing | divided_by: 2.0 }}px !important; }
+  }
+  .section-{{ section.id }}-padding .accordion__content a:hover {
     text-decoration: none !important;
   }
-  .accordion__content a:hover span {
+  .section-{{ section.id }}-padding .accordion__content a:hover span {
     text-decoration: none !important;
   }
-  .accordion__icon { width: 2rem; height: 2rem; flex-shrink: 0; margin-left: 1rem; }
-  details[open] > summary .icon-plus { display: none; }
-  details:not([open]) > summary .icon-minus { display: none; }
+  .section-{{ section.id }}-padding .accordion__icon { width: 2rem; height: 2rem; flex-shrink: 0; margin-left: 1rem; }
+  .section-{{ section.id }}-padding details[open] > summary .icon-plus { display: none; }
+  .section-{{ section.id }}-padding details:not([open]) > summary .icon-minus { display: none; }
 
 {%- endstyle -%}
 
@@ -172,6 +188,16 @@
       "default": 32
     },
     {
+      "type": "range",
+      "id": "mobile_heading_size",
+      "min": 16,
+      "max": 48,
+      "step": 1,
+      "unit": "px",
+      "label": "Mobile heading size",
+      "default": 24
+    },
+    {
       "type": "select",
       "id": "heading_alignment",
       "label": "Heading alignment",
@@ -211,6 +237,41 @@
       "id": "open_first_collapsible_row",
       "default": false,
       "label": "Open first collapsible row"
+    },
+    {
+      "type": "header",
+      "content": "Mobile Font Sizes"
+    },
+    {
+      "type": "range",
+      "id": "mobile_row_heading_size",
+      "min": 12,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "label": "Mobile row heading size",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "mobile_row_content_size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Mobile row content size",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "mobile_row_spacing",
+      "min": 10,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "label": "Mobile row spacing",
+      "info": "Total space between row headings",
+      "default": 24
     },
     {
       "type": "header",

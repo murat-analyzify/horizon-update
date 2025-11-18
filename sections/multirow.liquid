@@ -66,22 +66,19 @@
   }
 
   @media screen and (max-width: 749px) {
-    .multirow__heading {
-      font-size: 28px !important;
+    .section-{{ section.id }}-padding .multirow__text p,
+    .section-{{ section.id }}-padding .multirow__text li,
+    .section-{{ section.id }}-padding .multirow__text ol,
+    .section-{{ section.id }}-padding .multirow__text ul {
+      font-size: {{ section.settings.mobile_text_font_size }}px !important;
     }
-    .multirow__text p,
-    .multirow__text li,
-    .multirow__text ol,
-    .multirow__text ul {
-      font-size: 16px !important;
-    }
-    .multirow__media-wrapper {
-      max-width: 190px;
+    .section-{{ section.id }}-padding .multirow__media-wrapper {
+      max-width: {{ section.settings.mobile_image_width }}px;
       margin: 0 auto;
     }
-    .multirow__media-wrapper img {
-      width: 190px;
-      height: 190px;
+    .section-{{ section.id }}-padding .multirow__media-wrapper img {
+      width: {{ section.settings.mobile_image_width }}px;
+      height: {{ section.settings.mobile_image_width }}px;
       object-fit: contain;
     }
     .multirow__content.mobile-text-left {
@@ -166,7 +163,19 @@
               mobile-text-{{ section.settings.mobile_content_alignment }}"
           >
             {%- if block.settings.heading != blank -%}
-              <h2 class="multirow__heading" style="font-size: {{ section.settings.heading_font_size }}px;">
+              {%- style -%}
+                .multirow__heading--{{ block.id }},
+                .multirow__heading--{{ block.id }} p {
+                  font-size: {{ section.settings.heading_font_size }}px;
+                }
+                @media screen and (max-width: 749px) {
+                  .multirow__heading--{{ block.id }},
+                  .multirow__heading--{{ block.id }} p {
+                    font-size: {{ section.settings.mobile_heading_font_size }}px !important;
+                  }
+                }
+              {%- endstyle -%}
+              <h2 class="multirow__heading multirow__heading--{{ block.id }}">
                 {{ block.settings.heading }}
               </h2>
             {%- endif -%}
@@ -304,6 +313,36 @@
       ],
       "default": "left",
       "label": "Mobile content alignment"
+    },
+    {
+      "type": "range",
+      "id": "mobile_image_width",
+      "min": 100,
+      "max": 400,
+      "step": 10,
+      "unit": "px",
+      "label": "Mobile image width",
+      "default": 190
+    },
+    {
+      "type": "range",
+      "id": "mobile_heading_font_size",
+      "min": 16,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "label": "Mobile heading font size",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "mobile_text_font_size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Mobile text font size",
+      "default": 16
     },
     {
       "type": "header",

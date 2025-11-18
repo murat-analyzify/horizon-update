@@ -11,6 +11,13 @@
     padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
     padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
   }
+
+  @media screen and (max-width: 749px) {
+    #shopify-section-{{ section.id }} .store_locations__title {
+      font-size: {{ section.settings.mobile_heading_size }}px !important;
+    }
+  }
+
   @media screen and (min-width: 750px) {
     .section-{{ section.id }}-padding {
       padding-top: {{ section.settings.padding_top }}px;
@@ -253,6 +260,16 @@
       "unit": "px",
       "label": "Heading size",
       "default": 32
+    },
+    {
+      "type": "range",
+      "id": "mobile_heading_size",
+      "min": 16,
+      "max": 48,
+      "step": 1,
+      "unit": "px",
+      "label": "Mobile heading size",
+      "default": 24
     },
     {
       "type": "radio",

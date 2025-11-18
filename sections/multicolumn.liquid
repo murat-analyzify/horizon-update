@@ -33,6 +33,10 @@
       padding-top: {{ section.settings.mobile_padding_top }}px;
       padding-bottom: {{ section.settings.mobile_padding_bottom }}px;
     }
+
+    .section-{{ section.id }} .title {
+      font-size: {{ section.settings.mobile_heading_size }}px !important;
+    }
   }
 
   .section-{{ section.id }} .title-wrapper {
@@ -297,6 +301,16 @@
       "unit": "px",
       "label": "Heading size",
       "default": 32
+    },
+    {
+      "type": "range",
+      "id": "mobile_heading_size",
+      "min": 16,
+      "max": 48,
+      "step": 1,
+      "unit": "px",
+      "label": "Mobile heading size",
+      "default": 24
     },
     {
       "type": "select",

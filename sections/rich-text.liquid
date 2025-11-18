@@ -4,6 +4,15 @@
     padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
   }
 
+  @media screen and (max-width: 749px) {
+    {% if section.settings.custom_mobile_padding %}
+      .section-{{ section.id }}-padding {
+        padding-top: {{ section.settings.mobile_padding_top }}px;
+        padding-bottom: {{ section.settings.mobile_padding_bottom }}px;
+      }
+    {% endif %}
+  }
+
   @media screen and (min-width: 750px) {
     .section-{{ section.id }}-padding {
       padding-top: {{ section.settings.padding_top }}px;
@@ -162,6 +171,13 @@
 
             {%- case block.type -%}
               {%- when 'heading' -%}
+                {%- style -%}
+                  @media screen and (max-width: 749px) {
+                    .block-{{ block.id }} .rich-text__heading {
+                      --custom-font-size: {{ block.settings.mobile_font_size }}px !important;
+                    }
+                  }
+                {%- endstyle -%}
                 <h2
                   class="rich-text__heading rte inline-richtext {{ block.settings.heading_alignment }}"
                   style="--custom-font-size: {{ block.settings.font_size }}px;"
@@ -170,6 +186,13 @@
                 </h2>
 
               {%- when 'caption' -%}
+                {%- style -%}
+                  @media screen and (max-width: 749px) {
+                    .block-{{ block.id }} .rich-text__caption {
+                      --custom-font-size: {{ block.settings.mobile_font_size }}px !important;
+                    }
+                  }
+                {%- endstyle -%}
                 <p
                   class="rich-text__caption {{ block.settings.caption_alignment }}"
                   style="--custom-font-size: {{ block.settings.font_size }}px; {% if block.settings.text_uppercase %}text-transform: uppercase; letter-spacing: 0.1em;{% endif %}"
@@ -178,6 +201,13 @@
                 </p>
 
               {%- when 'text' -%}
+                {%- style -%}
+                  @media screen and (max-width: 749px) {
+                    .block-{{ block.id }} .rich-text__text .rte-setting {
+                      --custom-font-size: {{ block.settings.mobile_font_size }}px !important;
+                    }
+                  }
+                {%- endstyle -%}
                 <div
                   class="rich-text__text rte {{ block.settings.text_alignment }}"
                   style="--custom-font-size: {{ block.settings.font_size }}px; --custom-text-color: {{ block.settings.text_color }};"
@@ -284,6 +314,32 @@
       "unit": "px",
       "label": "Bottom padding",
       "default": 80
+    },
+    {
+      "type": "checkbox",
+      "id": "custom_mobile_padding",
+      "label": "Custom mobile padding",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "Mobile top padding",
+      "default": 42
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "Mobile bottom padding",
+      "default": 60
     }
   ],
   "blocks": [
@@ -307,6 +363,16 @@
           "unit": "px",
           "label": "Font size",
           "default": 36
+        },
+        {
+          "type": "range",
+          "id": "mobile_font_size",
+          "min": 12,
+          "max": 48,
+          "step": 1,
+          "unit": "px",
+          "label": "Mobile font size",
+          "default": 24
         },
         {
           "type": "select",
@@ -374,6 +440,16 @@
           "unit": "px",
           "label": "Font size",
           "default": 14
+        },
+        {
+          "type": "range",
+          "id": "mobile_font_size",
+          "min": 10,
+          "max": 24,
+          "step": 1,
+          "unit": "px",
+          "label": "Mobile font size",
+          "default": 12
         },
         {
           "type": "checkbox",
@@ -447,6 +523,16 @@
           "unit": "px",
           "label": "Font size",
           "default": 16
+        },
+        {
+          "type": "range",
+          "id": "mobile_font_size",
+          "min": 12,
+          "max": 28,
+          "step": 1,
+          "unit": "px",
+          "label": "Mobile font size",
+          "default": 14
         },
         {
           "type": "color",

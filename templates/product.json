@@ -189,7 +189,8 @@
                     "product": "{{ closest.product }}",
                     "variant_sale": false,
                     "allproducts_sale": false
-                  }
+                  },
+                  "blocks": {}
                 }
               },
               "block_order": [
@@ -210,6 +211,16 @@
                 "variant_sale": false,
                 "products_sale": false
               }
+            },
+            "discount_badge_9JcDVV": {
+              "type": "discount-badge",
+              "name": "Discount Badge",
+              "settings": {
+                "product": "",
+                "variant_sale": true,
+                "allproducts_sale": false
+              },
+              "blocks": {}
             },
             "variant_picker_R3rGDr": {
               "type": "variant-picker",
@@ -502,6 +513,7 @@
           "block_order": [
             "group_icgrde",
             "saint_bernard_powerups_sale_discount_xjHjqR",
+            "discount_badge_9JcDVV",
             "variant_picker_R3rGDr",
             "buy_buttons_eYQEYi",
             "group_JbmQwr",

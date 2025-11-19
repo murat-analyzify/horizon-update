@@ -131,6 +131,9 @@
           const listItem = document.createElement('li');
           const clonedNode = node.cloneNode(true);
           
+          // Add section name attribute
+          clonedNode.setAttribute('data-section-name', 'recently-viewed');
+          
           // Add sale badge if product is on sale
           const compareAtPrice = clonedNode.querySelector('.compare-at-price');
           if (compareAtPrice) {
@@ -140,34 +143,6 @@
               badge.className = 'product-card__badge';
               badge.textContent = '% Sale';
               gallery.appendChild(badge);
-            }
-          }
-          
-          // Limit swatches to 5 for recently viewed
-          const swatchesContainer = clonedNode.querySelector('.product-card__swatches');
-          if (swatchesContainer) {
-            const swatches = swatchesContainer.querySelectorAll('.product-card__swatch');
-            const swatchMoreIndicator = swatchesContainer.querySelector('.product-card__swatch-more');
-            const swatchLimit = window.innerWidth < 500 ? 2 : 5;
-            
-            if (swatches.length > swatchLimit) {
-              // Remove swatches beyond the limit
-              swatches.forEach((swatch, index) => {
-                if (index >= swatchLimit) {
-                  swatch.remove();
-                }
-              });
-              
-              // Update or create the "more" indicator
-              const remainingCount = swatches.length - swatchLimit;
-              if (swatchMoreIndicator) {
-                swatchMoreIndicator.textContent = `+${remainingCount}`;
-              } else {
-                const moreIndicator = document.createElement('div');
-                moreIndicator.className = 'product-card__swatch-more';
-                moreIndicator.textContent = `+${remainingCount}`;
-                swatchesContainer.appendChild(moreIndicator);
-              }
             }
           }
           

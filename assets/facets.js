@@ -484,19 +484,6 @@ class FacetRemoveComponent extends Component {
     let url = this.dataset.url;
     if (!url) return;
 
-    // Clear all butonuysa ve category parametresi varsa, onu koru
-    const isClearAll = this.querySelector('.facets__clear-all-link') !== null;
-    if (isClearAll) {
-      const currentUrl = new URL(window.location.href);
-      const hierarchyParam = currentUrl.searchParams.get('filter.p.m.custom.hierarchy_paths');
-      
-      if (hierarchyParam) {
-        const targetUrl = new URL(url, window.location.origin);
-        targetUrl.searchParams.set('filter.p.m.custom.hierarchy_paths', hierarchyParam);
-        url = targetUrl.toString();
-      }
-    }
-
     const facetsForm = form ? document.getElementById(form) : this.closest('facets-form-component');
 
     if (!(facetsForm instanceof FacetsFormComponent)) return;

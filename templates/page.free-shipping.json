@@ -48,6 +48,7 @@
           "settings": {
             "heading": "Free 2-Day Delivery",
             "font_size": 36,
+            "mobile_font_size": 24,
             "heading_alignment": "center",
             "margin_top": 0,
             "mobile_margin_top": 0
@@ -58,6 +59,7 @@
           "settings": {
             "caption": "On most orders over $199",
             "font_size": 16,
+            "mobile_font_size": 12,
             "text_uppercase": true,
             "caption_alignment": "center",
             "margin_top": 0,
@@ -69,6 +71,7 @@
           "settings": {
             "text": "<p><strong>*As of 6/10/2025: Sale items will no longer be calculated towards the $199 subtotal needed in the shopping cart for free shipping. Only full priced items will count towards the $199.</strong></p>",
             "font_size": 18,
+            "mobile_font_size": 14,
             "text_color": "",
             "text_alignment": "left",
             "margin_top": 0,
@@ -80,6 +83,7 @@
           "settings": {
             "text": "<p>Eligible orders will arrive two business days from the date of shipment. Simply select the “2-Day Free Delivery” option at Checkout. Orders placed on weekdays before 2 pm (CST) typically ship the same day. Orders placed over the weekend or on a Holiday will ship the following business day.</p>",
             "font_size": 16,
+            "mobile_font_size": 14,
             "text_color": "",
             "text_alignment": "left",
             "margin_top": 0,
@@ -91,6 +95,7 @@
           "settings": {
             "text": "<p><strong>*Free 2-Day Delivery offer excludes:</strong><br/></p><ul><li>Skis, Snowboards, Ski & Snowboard Boots, select Footwear, Helmets, Luggage, Coolers, and Blankets, Ski Poles, Books, as well as midweight & bulky/heavy items. Other exclusions may apply.</li><li>Orders shipping via SmartPost and USPS, including PO Box addresses.</li></ul><p></p><ul><li>Obermeyer items that directly ship from Obermeyer and may need additional processing time.</li></ul>",
             "font_size": 16,
+            "mobile_font_size": 14,
             "text_color": "",
             "text_alignment": "left",
             "margin_top": 0,
@@ -102,6 +107,7 @@
           "settings": {
             "text": "<p>You will receive an order confirmation email within 15 minutes after your order is placed. Once shipped you will receive another email with tracking information.</p>",
             "font_size": 16,
+            "mobile_font_size": 14,
             "text_color": "",
             "text_alignment": "left",
             "margin_top": 0,
@@ -113,6 +119,7 @@
           "settings": {
             "text": "<p>Have questions? Call <a href=\"tel:+18004614450\">1.800.461.4450</a> or Email <a href=\"mailto:info@saintbernard.com\">info@saintbernard.com</a></p>",
             "font_size": 16,
+            "mobile_font_size": 14,
             "text_color": "",
             "text_alignment": "center",
             "margin_top": 0,
@@ -146,7 +153,10 @@
         "content_alignment": "center",
         "color_scheme": "",
         "padding_top": 0,
-        "padding_bottom": 20
+        "padding_bottom": 20,
+        "custom_mobile_padding": false,
+        "mobile_padding_top": 42,
+        "mobile_padding_bottom": 60
       }
     },
     "multicolumn_qKRCk9": {
@@ -156,6 +166,7 @@
           "type": "column",
           "settings": {
             "image_display_mode": "full",
+            "full_width_image_height": 0,
             "force_square_images": false,
             "enable_hover_effect": true,
             "heading": "<strong>Economy</strong>",
@@ -163,6 +174,7 @@
             "html_description": "<div>\n<p>Cost</p>\n<p><b>$14.00</b></p>\n</div>\n<div>\n<p>Expected Arrival</p>\n<p><b>2 - 7 Business Days</b></p>\n</div>",
             "link_label": "",
             "link": "",
+            "isColumnURL": false,
             "second_link_label": "",
             "second_link": ""
           }
@@ -171,6 +183,7 @@
           "type": "column",
           "settings": {
             "image_display_mode": "full",
+            "full_width_image_height": 0,
             "force_square_images": false,
             "enable_hover_effect": true,
             "heading": "<strong>2-Day</strong>",
@@ -178,6 +191,7 @@
             "html_description": "<div>\n<p>Cost</p>\n<p><b>$20.00</b></p>\n</div>\n<div>\n<p>Expected Arrival</p>\n<p><b>2 Business Days</b></p>\n</div>",
             "link_label": "",
             "link": "",
+            "isColumnURL": false,
             "second_link_label": "",
             "second_link": ""
           }
@@ -186,6 +200,7 @@
           "type": "column",
           "settings": {
             "image_display_mode": "full",
+            "full_width_image_height": 0,
             "force_square_images": false,
             "enable_hover_effect": true,
             "heading": "<strong>Overnight</strong>",
@@ -193,6 +208,7 @@
             "html_description": "<div>\n<p>Cost</p>\n<p><b>$49.50+</b></p>\n</div>\n<div>\n<p>Expected Arrival</p>\n<p><b>Next Business Day</b></p>\n</div>",
             "link_label": "",
             "link": "",
+            "isColumnURL": false,
             "second_link_label": "",
             "second_link": ""
           }
@@ -207,6 +223,7 @@
       "settings": {
         "heading": "Orders Less Than $199",
         "heading_size": 32,
+        "mobile_heading_size": 24,
         "content_alignment": "center",
         "description": "",
         "header_margin_bottom": 30,
@@ -224,7 +241,7 @@
         "swipe_on_mobile": false,
         "padding_top": 20,
         "padding_bottom": 32,
-        "mobile_padding_top": 48,
+        "mobile_padding_top": 20,
         "mobile_padding_bottom": 24,
         "grid_gap_size": 30,
         "show_section_divider": false
@@ -237,6 +254,7 @@
           "type": "column",
           "settings": {
             "image_display_mode": "full",
+            "full_width_image_height": 0,
             "force_square_images": false,
             "enable_hover_effect": true,
             "heading": "<strong>Overnight Shipping</strong>",
@@ -244,6 +262,7 @@
             "html_description": "<div>\n<p>Cost</p>\n<p><b>$36.00+</b></p>\n</div>\n<div>\n<p>Expected Arrival</p>\n<p><b>Next Business Day</b></p>\n</div>",
             "link_label": "",
             "link": "",
+            "isColumnURL": false,
             "second_link_label": "",
             "second_link": ""
           }
@@ -256,6 +275,7 @@
       "settings": {
         "heading": "Overnight for Orders More Than $199",
         "heading_size": 32,
+        "mobile_heading_size": 24,
         "content_alignment": "center",
         "description": "",
         "header_margin_bottom": 52,
@@ -273,7 +293,7 @@
         "swipe_on_mobile": false,
         "padding_top": 32,
         "padding_bottom": 32,
-        "mobile_padding_top": 48,
+        "mobile_padding_top": 16,
         "mobile_padding_bottom": 24,
         "grid_gap_size": 30,
         "show_section_divider": false
@@ -286,6 +306,7 @@
           "type": "column",
           "settings": {
             "image_display_mode": "full",
+            "full_width_image_height": 0,
             "force_square_images": false,
             "enable_hover_effect": true,
             "heading": "<strong>Ground</strong>",
@@ -293,6 +314,7 @@
             "html_description": "<div>\n<p>Cost</p>\n<p><b>FREE</b></p>\n</div>\n<div>\n<p>Expected Arrival</p>\n<p><b>Up to 5 Business Days</b></p>\n</div>",
             "link_label": "",
             "link": "",
+            "isColumnURL": false,
             "second_link_label": "",
             "second_link": ""
           }
@@ -301,6 +323,7 @@
           "type": "column",
           "settings": {
             "image_display_mode": "full",
+            "full_width_image_height": 0,
             "force_square_images": false,
             "enable_hover_effect": true,
             "heading": "<strong>2-Day</strong>",
@@ -308,6 +331,7 @@
             "html_description": "<div>\n<p>Cost</p>\n<p><b>$65+</b></p>\n</div>\n<div>\n<p>Expected Arrival</p>\n<p><b>2 Business Days</b></p>\n</div>",
             "link_label": "",
             "link": "",
+            "isColumnURL": false,
             "second_link_label": "",
             "second_link": ""
           }
@@ -316,6 +340,7 @@
           "type": "column",
           "settings": {
             "image_display_mode": "full",
+            "full_width_image_height": 0,
             "force_square_images": false,
             "enable_hover_effect": true,
             "heading": "<strong>Overnight</strong>",
@@ -323,6 +348,7 @@
             "html_description": "<div>\n<p>Cost</p>\n<p><b>$119+</b></p>\n</div>\n<div>\n<p>Expected Arrival</p>\n<p><b>Next Business Day</b></p>\n</div>",
             "link_label": "",
             "link": "",
+            "isColumnURL": false,
             "second_link_label": "",
             "second_link": ""
           }
@@ -337,6 +363,7 @@
       "settings": {
         "heading": "Midweight and Bulky",
         "heading_size": 32,
+        "mobile_heading_size": 24,
         "content_alignment": "center",
         "description": "<p>Includes footwear, small equipment, books,blankets. Other exclusions may apply.</p>",
         "header_margin_bottom": 60,
@@ -354,7 +381,7 @@
         "swipe_on_mobile": false,
         "padding_top": 32,
         "padding_bottom": 32,
-        "mobile_padding_top": 48,
+        "mobile_padding_top": 20,
         "mobile_padding_bottom": 24,
         "grid_gap_size": 30,
         "show_section_divider": false
@@ -367,6 +394,7 @@
           "type": "column",
           "settings": {
             "image_display_mode": "full",
+            "full_width_image_height": 0,
             "force_square_images": false,
             "enable_hover_effect": true,
             "heading": "<strong>Ground</strong>",
@@ -374,6 +402,7 @@
             "html_description": "<div>\n<p>Cost</p>\n<p><b>FREE</b></p>\n</div>\n<div>\n\n<p>Expected Arrival</p>\n<p><b>Up to 5 Business Days</b></p>\n</div>",
             "link_label": "",
             "link": "",
+            "isColumnURL": false,
             "second_link_label": "",
             "second_link": ""
           }
@@ -382,6 +411,7 @@
           "type": "column",
           "settings": {
             "image_display_mode": "full",
+            "full_width_image_height": 0,
             "force_square_images": false,
             "enable_hover_effect": true,
             "heading": "<strong>2-Day</strong>",
@@ -389,6 +419,7 @@
             "html_description": "<div>\n<p>Cost</p>\n<p><b>$75+</b></p>\n</div>\n<div>\n<p>Expected Arrival</p>\n<p><b>2 Business Days</b></p>\n</div>",
             "link_label": "",
             "link": "",
+            "isColumnURL": false,
             "second_link_label": "",
             "second_link": ""
           }
@@ -397,6 +428,7 @@
           "type": "column",
           "settings": {
             "image_display_mode": "full",
+            "full_width_image_height": 0,
             "force_square_images": false,
             "enable_hover_effect": true,
             "heading": "<strong>Overnight</strong>",
@@ -404,6 +436,7 @@
             "html_description": "<div>\n<p>Cost</p>\n<p><b>$165+</b></p>\n</div>\n<div>\n\n<p>Expected Arrival</p>\n<p><b>Next Business Day</b></p>\n</div>",
             "link_label": "",
             "link": "",
+            "isColumnURL": false,
             "second_link_label": "",
             "second_link": ""
           }
@@ -418,6 +451,7 @@
       "settings": {
         "heading": "Heavy Orders",
         "heading_size": 32,
+        "mobile_heading_size": 24,
         "content_alignment": "center",
         "description": "<p>Includes skis, snowboards, ski & snowboard boots, helmets, luggage, coolers. Other exclusions may apply.</p>",
         "header_margin_bottom": 60,
@@ -435,7 +469,7 @@
         "swipe_on_mobile": false,
         "padding_top": 32,
         "padding_bottom": 32,
-        "mobile_padding_top": 48,
+        "mobile_padding_top": 20,
         "mobile_padding_bottom": 24,
         "grid_gap_size": 30,
         "show_section_divider": false
@@ -449,6 +483,7 @@
           "settings": {
             "image": "shopify://shop_images/drop-shipped.png",
             "image_display_mode": "icon",
+            "full_width_image_height": 0,
             "force_square_images": false,
             "enable_hover_effect": true,
             "heading": "<strong>Drop-Shipped & Third Party Shipping</strong>",
@@ -456,6 +491,7 @@
             "html_description": "",
             "link_label": "",
             "link": "",
+            "isColumnURL": false,
             "second_link_label": "",
             "second_link": ""
           }
@@ -465,6 +501,7 @@
           "settings": {
             "image": "shopify://shop_images/delivery.png",
             "image_display_mode": "icon",
+            "full_width_image_height": 0,
             "force_square_images": false,
             "enable_hover_effect": true,
             "heading": "<strong>Shipping Carriers</strong>",
@@ -472,6 +509,7 @@
             "html_description": "",
             "link_label": "",
             "link": "",
+            "isColumnURL": false,
             "second_link_label": "",
             "second_link": ""
           }
@@ -481,6 +519,7 @@
           "settings": {
             "image": "shopify://shop_images/returns.png",
             "image_display_mode": "icon",
+            "full_width_image_height": 0,
             "force_square_images": false,
             "enable_hover_effect": true,
             "heading": "<strong>Returns</strong>",
@@ -488,6 +527,7 @@
             "html_description": "",
             "link_label": "",
             "link": "",
+            "isColumnURL": false,
             "second_link_label": "",
             "second_link": ""
           }
@@ -502,6 +542,7 @@
       "settings": {
         "heading": "",
         "heading_size": 20,
+        "mobile_heading_size": 24,
         "content_alignment": "center",
         "description": "",
         "header_margin_bottom": 0,
@@ -540,6 +581,7 @@
           "settings": {
             "heading": "Mail All Returns To:",
             "font_size": 36,
+            "mobile_font_size": 24,
             "heading_alignment": "center",
             "margin_top": 32,
             "mobile_margin_top": 24
@@ -550,6 +592,7 @@
           "settings": {
             "text": "<p>Saint Bernard<br/>ATTN: RETURNS<br/>8700 Ambassador Row<br/>Dallas, TX 75247</p>",
             "font_size": 16,
+            "mobile_font_size": 14,
             "text_color": "",
             "text_alignment": "center",
             "margin_top": 24,
@@ -561,6 +604,7 @@
           "settings": {
             "text": "<p>We provide free return shipping for the majority of purchased within the continental United States (excluding only skis, snowboards, ski & snowboard boots, luggage and coolers). <strong>A restocking fee of $10 incurs after 15 days. After 45 days your order is only redeemable for store credit.</strong>*All dates are based on the date you received your order. $20 fee will apply if the product box (including shoe or binding boxes) is missing or damaged. <br/>Please use the return label that came with your shipment and drop your return off at the appropriate carrier.</p>",
             "font_size": 16,
+            "mobile_font_size": 14,
             "text_color": "",
             "text_alignment": "center",
             "margin_top": 24,
@@ -588,7 +632,10 @@
         "content_alignment": "center",
         "color_scheme": "",
         "padding_top": 16,
-        "padding_bottom": 16
+        "padding_bottom": 16,
+        "custom_mobile_padding": false,
+        "mobile_padding_top": 42,
+        "mobile_padding_bottom": 60
       }
     },
     "collapsible_content_YrEKc7": {
@@ -706,11 +753,15 @@
         "caption": "",
         "heading": "Returns FAQ",
         "heading_size": 32,
+        "mobile_heading_size": 24,
         "heading_alignment": "center",
         "layout": "none",
         "color_scheme": "",
         "container_color_scheme": "",
-        "open_first_collapsible_row": false,
+        "open_first_collapsible_row": true,
+        "mobile_row_heading_size": 16,
+        "mobile_row_content_size": 14,
+        "mobile_row_spacing": 24,
         "padding_top": 16,
         "padding_bottom": 16,
         "custom_mobile_padding": false,

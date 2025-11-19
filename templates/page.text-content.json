@@ -55,6 +55,7 @@
           "settings": {
             "heading": "Kindly Note That:",
             "font_size": 36,
+            "mobile_font_size": 24,
             "heading_alignment": "center",
             "margin_top": 100,
             "mobile_margin_top": 100
@@ -63,8 +64,9 @@
         "text_e9WbPa": {
           "type": "text",
           "settings": {
-            "text": "<ul><li>All returned items must be unworn, in new-condition and have the original tags attached.</li><li>Shipping charges on your order are non-refundable</li><li>We recommend not using Drop Off Boxes, as we are not responsible for lost return packages.</li><li>Orders returned after 15 days will be subject to a $10 Restocking fee.</li><li>Returns received after 45 days can only be refunded as Store Credit.</li><li>A $10 Return fee will apply to heavy items including Skis, Snowboards, Ski & Snowboard Boots and Bindings, Luggage, Coolers, etc.</li><li>When returning Shoes or Bindings, if the box is missing or damaged a $20 fee will apply.<br/><br/><br/></li></ul>",
+            "text": "<ul><li>All returned items must be unworn, in new-condition and have the original tags attached.</li><li>Shipping charges on your order are non-refundable</li><li>We recommend not using Drop Off Boxes, as we are not responsible for lost return packages.</li><li>Orders returned after 15 days will be subject to a $10 Restocking fee.</li><li>Returns received after 45 days can only be refunded as Store Credit.</li><li>A $10 Return fee will apply to heavy items including Skis, Snowboards, Ski & Snowboard Boots and Bindings, Luggage, Coolers, etc.</li><li>When returning Shoes or Bindings, if the box is missing or damaged a $20 fee will apply.<br/></li></ul>",
             "font_size": 16,
+            "mobile_font_size": 14,
             "text_color": "",
             "text_alignment": "left",
             "margin_top": 24,
@@ -75,7 +77,7 @@
           "type": "divider",
           "settings": {
             "margin_top": 100,
-            "mobile_margin_top": 100
+            "mobile_margin_top": 0
           }
         },
         "heading_Pt9Xhr": {
@@ -83,6 +85,7 @@
           "settings": {
             "heading": "Mail All Returns To:",
             "font_size": 36,
+            "mobile_font_size": 24,
             "heading_alignment": "center",
             "margin_top": 100,
             "mobile_margin_top": 100
@@ -93,6 +96,7 @@
           "settings": {
             "text": "<p>Saint Bernard</p><p>ATTN: RETURNS</p><p>8700 Ambassador Row</p><p>Dallas, TX 75247</p><p><em><strong>*Orders can also be returned at your </strong></em><a href=\"https://www.saintbernard.com/pages/store-locations-v2\" target=\"_blank\" title=\"https://www.saintbernard.com/pages/store-locations-v2\"><em><strong>local St. Bernard</strong></em></a></p>",
             "font_size": 16,
+            "mobile_font_size": 14,
             "text_color": "",
             "text_alignment": "center",
             "margin_top": 24,
@@ -104,6 +108,7 @@
           "settings": {
             "text": "<p>We provide free return shipping for the majority of purchased within the continental United States ( excluding skis, snowboards, blankets, ski & snowboard boots, luggage, coolers and other heavy or bulky items ). Please use the FedEx return label that came with your shipment and drop your return off at FedEx.</p>",
             "font_size": 16,
+            "mobile_font_size": 14,
             "text_color": "",
             "text_alignment": "center",
             "margin_top": 24,
@@ -122,6 +127,7 @@
           "settings": {
             "heading": "How to Return an Order",
             "font_size": 36,
+            "mobile_font_size": 24,
             "heading_alignment": "center",
             "margin_top": 100,
             "mobile_margin_top": 100
@@ -132,6 +138,7 @@
           "settings": {
             "text": "<ol><li>Pack the item(s) that you want to return and include the packing slip.</li><li>Affix the provided prepaid return label to the outside of the box.</li><li>Visit a FedEx or UPS** staffed store to drop off the package. <em>** Please check your return label to identify the return shipping carrier.</em></li><li>That’s all! You will receive an email notification, once your return is processed. Allow up to 10 business days for the bank to process your refund.</li></ol>",
             "font_size": 16,
+            "mobile_font_size": 14,
             "text_color": "",
             "text_alignment": "left",
             "margin_top": 24,
@@ -157,7 +164,10 @@
         "content_alignment": "center",
         "color_scheme": "",
         "padding_top": 0,
-        "padding_bottom": 80
+        "padding_bottom": 80,
+        "custom_mobile_padding": true,
+        "mobile_padding_top": 30,
+        "mobile_padding_bottom": 30
       }
     },
     "rich_text_VheYrw": {
@@ -175,9 +185,10 @@
           "settings": {
             "heading": "What is Final Sale?",
             "font_size": 36,
+            "mobile_font_size": 24,
             "heading_alignment": "center",
             "margin_top": 100,
-            "mobile_margin_top": 100
+            "mobile_margin_top": 32
           }
         },
         "text_pFXRFN": {
@@ -185,6 +196,7 @@
           "settings": {
             "text": "<p>Final Sale means no returns or exchanges. We unfortunately are unable to accept items that are labeled Final Sale back for return or exchange. Our regular Sale items are <strong>not</strong> Final Sale. The Final Sale policy is only in place if the item specifically reads \"FINAL SALE\", which will be visible on product page and at checkout. If you've received a damaged or defective item, please contact us and we can help you find the best solution!</p>",
             "font_size": 16,
+            "mobile_font_size": 14,
             "text_color": "",
             "text_alignment": "center",
             "margin_top": 24,
@@ -195,7 +207,7 @@
           "type": "divider",
           "settings": {
             "margin_top": 100,
-            "mobile_margin_top": 100
+            "mobile_margin_top": 32
           }
         },
         "heading_kMz8wY": {
@@ -203,9 +215,10 @@
           "settings": {
             "heading": "Contact Us",
             "font_size": 36,
+            "mobile_font_size": 24,
             "heading_alignment": "center",
             "margin_top": 100,
-            "mobile_margin_top": 100
+            "mobile_margin_top": 32
           }
         },
         "text_rQrjiw": {
@@ -213,6 +226,7 @@
           "settings": {
             "text": "<p>Email us at <a href=\"mailto:info@saintbernard.com\" title=\"mailto:info@saintbernard.com\">info@saintbernard.com</a></p><p>Give us a ring at <a href=\"tel:1.800.461.4450\" title=\"tel:1.800.461.4450\">1.800.461.4450</a></p>",
             "font_size": 16,
+            "mobile_font_size": 14,
             "text_color": "",
             "text_alignment": "center",
             "margin_top": 24,
@@ -223,7 +237,7 @@
           "type": "divider",
           "settings": {
             "margin_top": 100,
-            "mobile_margin_top": 100
+            "mobile_margin_top": 32
           }
         },
         "heading_FDQtPY": {
@@ -231,9 +245,10 @@
           "settings": {
             "heading": "Order Changes and Cancellations",
             "font_size": 36,
+            "mobile_font_size": 24,
             "heading_alignment": "center",
             "margin_top": 100,
-            "mobile_margin_top": 100
+            "mobile_margin_top": 32
           }
         },
         "text_QC89f6": {
@@ -241,6 +256,7 @@
           "settings": {
             "text": "<p>Once an order is submitted, we can't change or modify it, but we might be able to cancel it. Contact us as soon as possible to see how we can help!</p>",
             "font_size": 16,
+            "mobile_font_size": 14,
             "text_color": "",
             "text_alignment": "center",
             "margin_top": 24,
@@ -265,7 +281,10 @@
         "content_alignment": "center",
         "color_scheme": "",
         "padding_top": 56,
-        "padding_bottom": 80
+        "padding_bottom": 80,
+        "custom_mobile_padding": true,
+        "mobile_padding_top": 0,
+        "mobile_padding_bottom": 30
       }
     }
   },

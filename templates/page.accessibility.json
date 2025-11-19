@@ -94,6 +94,9 @@
         "color_scheme": "",
         "container_color_scheme": "",
         "mobile_content_alignment": "left",
+        "mobile_image_width": 190,
+        "mobile_heading_font_size": 28,
+        "mobile_text_font_size": 16,
         "padding_top": 40,
         "padding_bottom": 80
       }
@@ -106,6 +109,7 @@
           "settings": {
             "image": "shopify://shop_images/icon-section.svg",
             "image_display_mode": "full",
+            "full_width_image_height": 0,
             "force_square_images": false,
             "enable_hover_effect": true,
             "heading": "<strong>Section 508</strong>",
@@ -123,6 +127,7 @@
           "settings": {
             "image": "shopify://shop_images/icon-access.svg",
             "image_display_mode": "full",
+            "full_width_image_height": 0,
             "force_square_images": false,
             "enable_hover_effect": true,
             "heading": "<strong>U.S. Access Board</strong>",
@@ -140,6 +145,7 @@
           "settings": {
             "image": "shopify://shop_images/icon-accessibility.svg",
             "image_display_mode": "full",
+            "full_width_image_height": 0,
             "force_square_images": false,
             "enable_hover_effect": true,
             "heading": "<strong>W3C’s Web Accessibility Initiative (WAI)</strong>",
@@ -157,6 +163,7 @@
           "settings": {
             "image": "shopify://shop_images/icon-listooftools.svg",
             "image_display_mode": "full",
+            "full_width_image_height": 0,
             "force_square_images": false,
             "enable_hover_effect": true,
             "heading": "<strong>Web Accessibility Evaluation Tools</strong>",
@@ -180,6 +187,7 @@
       "settings": {
         "heading": "Learn more",
         "heading_size": 40,
+        "mobile_heading_size": 24,
         "content_alignment": "center",
         "description": "",
         "header_margin_bottom": 63,
@@ -197,7 +205,7 @@
         "swipe_on_mobile": false,
         "padding_top": 80,
         "padding_bottom": 32,
-        "mobile_padding_top": 48,
+        "mobile_padding_top": 0,
         "mobile_padding_bottom": 24,
         "grid_gap_size": 30,
         "show_section_divider": false

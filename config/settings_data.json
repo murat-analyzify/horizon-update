@@ -10,6 +10,7 @@
 {
   "current": {
     "logo": "{{ shop.brand.logo }}",
+    "favicon": "shopify://shop_images/favion_7c9cd9a5-d3ba-4b71-8334-f2bcbcd92ae8.png",
     "type_body_font": "inter_n4",
     "type_subheading_font": "inter_n5",
     "type_heading_font": "inter_n7",

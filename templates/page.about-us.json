@@ -276,9 +276,9 @@
         "color_scheme": "",
         "padding_top": 56,
         "padding_bottom": 80,
-        "custom_mobile_padding": false,
+        "custom_mobile_padding": true,
         "mobile_padding_top": 42,
-        "mobile_padding_bottom": 60
+        "mobile_padding_bottom": 16
       }
     },
     "rich_text_QBFVmK": {
@@ -319,9 +319,9 @@
         "color_scheme": "",
         "padding_top": 56,
         "padding_bottom": 80,
-        "custom_mobile_padding": false,
-        "mobile_padding_top": 42,
-        "mobile_padding_bottom": 60
+        "custom_mobile_padding": true,
+        "mobile_padding_top": 16,
+        "mobile_padding_bottom": 16
       }
     },
     "multirow_DBx6Ed": {

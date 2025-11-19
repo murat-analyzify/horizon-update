@@ -300,8 +300,8 @@
         "padding_top": 0,
         "padding_bottom": 0,
         "custom_mobile_padding": true,
-        "mobile_padding_top": 48,
-        "mobile_padding_bottom": 48,
+        "mobile_padding_top": 30,
+        "mobile_padding_bottom": 30,
         "show_section_divider": true
       }
     },
@@ -428,9 +428,9 @@
         "mobile_row_spacing": 24,
         "padding_top": 80,
         "padding_bottom": 80,
-        "custom_mobile_padding": false,
-        "mobile_padding_top": 48,
-        "mobile_padding_bottom": 48,
+        "custom_mobile_padding": true,
+        "mobile_padding_top": 24,
+        "mobile_padding_bottom": 30,
         "show_section_divider": false
       }
     }

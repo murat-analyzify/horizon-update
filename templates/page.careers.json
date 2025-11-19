@@ -123,6 +123,7 @@
           "settings": {
             "heading": "Land Your Dream Job - About Saint Bernard",
             "font_size": 36,
+            "mobile_font_size": 24,
             "heading_alignment": "center",
             "margin_top": 0,
             "mobile_margin_top": 0
@@ -133,6 +134,7 @@
           "settings": {
             "text": "<p>With an extremely talented team and insatiable work ethic, we're among the most knowledgeable in the industry focusing on the latest snow-sports developments and annually receiving training in the latest equipment and apparel innovations from industry experts. In addition to a fantastic selection of snow-sports equipment and apparel, we also offer an outstanding line of footwear and fashion apparel. We carry everything from jackets that can withstand arctic weather to skis & snowboards for all ages all from top brands like The North Face, Patagonia, Canada Goose, K2, Burton, Ugg and more.</p>",
             "font_size": 16,
+            "mobile_font_size": 14,
             "text_color": "",
             "text_alignment": "center",
             "margin_top": 24,
@@ -158,7 +160,10 @@
         "content_alignment": "center",
         "color_scheme": "",
         "padding_top": 56,
-        "padding_bottom": 80
+        "padding_bottom": 80,
+        "custom_mobile_padding": true,
+        "mobile_padding_top": 16,
+        "mobile_padding_bottom": 16
       }
     },
     "rich_text_xA7UWw": {
@@ -169,6 +174,7 @@
           "settings": {
             "heading": "Company Benefits",
             "font_size": 36,
+            "mobile_font_size": 24,
             "heading_alignment": "center",
             "margin_top": 0,
             "mobile_margin_top": 0
@@ -179,6 +185,7 @@
           "settings": {
             "text": "<p>We believe the best way to attract great talent is by delivering a benefits package that—just like our store—is unlike anything offered by anyone else. That’s why we provide a suite of premier benefits, including comprehensive medical, dental, and vision, Employee discount and wholesale purchase programs, a lengthy allowance of Paid Time Off , and an unsurpassed 401(k) plan.</p>",
             "font_size": 16,
+            "mobile_font_size": 14,
             "text_color": "",
             "text_alignment": "center",
             "margin_top": 24,
@@ -196,7 +203,10 @@
         "content_alignment": "center",
         "color_scheme": "",
         "padding_top": 56,
-        "padding_bottom": 80
+        "padding_bottom": 80,
+        "custom_mobile_padding": true,
+        "mobile_padding_top": 16,
+        "mobile_padding_bottom": 16
       }
     },
     "collapsible_content_LCwDbV": {
@@ -258,15 +268,19 @@
         "caption": "",
         "heading": "",
         "heading_size": 20,
+        "mobile_heading_size": 24,
         "heading_alignment": "center",
         "layout": "none",
         "color_scheme": "",
         "container_color_scheme": "",
         "open_first_collapsible_row": true,
+        "mobile_row_heading_size": 16,
+        "mobile_row_content_size": 14,
+        "mobile_row_spacing": 24,
         "padding_top": 0,
         "padding_bottom": 36,
         "custom_mobile_padding": false,
-        "mobile_padding_top": 20,
+        "mobile_padding_top": 0,
         "mobile_padding_bottom": 20,
         "show_section_divider": false
       }
@@ -300,7 +314,7 @@
             "phone": "{{ block.repeater.phone.value }}",
             "opening_hours": "<p>{{ block.repeater.opening_hours | metafield_tag }}</p>",
             "directions": "{{ block.repeater.directions.value }}",
-            "store_details_page": ""
+            "store_details_page": "{{ block.repeater.store_details.value }}"
           }
         }
       },
@@ -312,6 +326,7 @@
         "color_scheme": "",
         "heading": "<p>St. Bernard Store Locations</p>",
         "heading_size": 32,
+        "mobile_heading_size": 24,
         "heading_alignment": "text-center",
         "image_ratio": "adapt",
         "columns_desktop": 4,
@@ -330,6 +345,7 @@
           "settings": {
             "heading": "Saint Bernard Headquarters",
             "font_size": 36,
+            "mobile_font_size": 24,
             "heading_alignment": "center",
             "margin_top": 0,
             "mobile_margin_top": 0
@@ -340,6 +356,7 @@
           "settings": {
             "caption": "Dallas, Texas",
             "font_size": 16,
+            "mobile_font_size": 12,
             "text_uppercase": false,
             "caption_alignment": "center",
             "margin_top": 12,
@@ -351,6 +368,7 @@
           "settings": {
             "caption": "8700 Ambassador Row, Dallas TX - 75247",
             "font_size": 14,
+            "mobile_font_size": 12,
             "text_uppercase": false,
             "caption_alignment": "center",
             "margin_top": 12,
@@ -362,6 +380,7 @@
           "settings": {
             "caption": "1.800.461.4450 | Mon - Fri: 9am - 5pm",
             "font_size": 14,
+            "mobile_font_size": 12,
             "text_uppercase": false,
             "caption_alignment": "center",
             "margin_top": 12,
@@ -381,7 +400,10 @@
         "content_alignment": "center",
         "color_scheme": "",
         "padding_top": 56,
-        "padding_bottom": 80
+        "padding_bottom": 80,
+        "custom_mobile_padding": true,
+        "mobile_padding_top": 16,
+        "mobile_padding_bottom": 16
       }
     }
   },

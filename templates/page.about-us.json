@@ -411,9 +411,9 @@
         "color_scheme": "",
         "padding_top": 56,
         "padding_bottom": 0,
-        "custom_mobile_padding": false,
-        "mobile_padding_top": 42,
-        "mobile_padding_bottom": 60
+        "custom_mobile_padding": true,
+        "mobile_padding_top": 0,
+        "mobile_padding_bottom": 0
       }
     },
     "multicolumn_RFaBnj": {

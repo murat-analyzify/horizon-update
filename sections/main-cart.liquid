@@ -85,12 +85,18 @@
     border: 1px solid #F2F2F2;
     max-width:28rem;
     padding-bottom:12px;
+    margin-left: auto;
   }
 
   @media screen and (width >= 750px) {
-
 .cart-page .cart-page__items {
   margin-top: 0px !important;
+}
+
+}
+@media screen and (width <= 750px) {
+  .cart-page .cart-page__summary .cart__summary-inner{
+  max-width:none;
 }
   }
 

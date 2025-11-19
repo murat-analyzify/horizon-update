@@ -71,7 +71,10 @@
     @media screen and (width >= 996px) {
       justify-items: end;
     }
+    @media screen and (width <= 996px) {
+      display:block;
   }
+}
 
   .cart__summary-container:not(.cart__container--extend),
   .cart__summary-container:not(.cart__container--extend) .cart__summary-inner {
@@ -98,7 +101,7 @@
 
   .cart__container--extend .cart__summary-inner {
     height: 100%;
-    padding: var(--padding-md) 0 var(--padding-4xl);
+    padding: var(--padding-md) var(--padding-4xl);
 
     @media screen and (width >= 750px) {
       grid-row: 2 / -1;

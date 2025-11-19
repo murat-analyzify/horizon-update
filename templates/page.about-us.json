@@ -424,7 +424,6 @@
           "settings": {
             "image": "shopify://shop_images/Brands-W.jpg",
             "image_display_mode": "full",
-            "full_width_image_height": 0,
             "force_square_images": false,
             "enable_hover_effect": true,
             "heading": "",
@@ -442,7 +441,6 @@
           "settings": {
             "image": "shopify://shop_images/Brands-M.jpg",
             "image_display_mode": "full",
-            "full_width_image_height": 0,
             "force_square_images": false,
             "enable_hover_effect": true,
             "heading": "",
@@ -480,6 +478,7 @@
         "color_scheme": "",
         "columns_mobile": "1",
         "swipe_on_mobile": false,
+        "mobile_image_size": 400,
         "padding_top": 80,
         "padding_bottom": 32,
         "mobile_padding_top": 48,

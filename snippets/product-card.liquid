@@ -10,6 +10,7 @@
   @param {number} [card_index] - The index of the card for loading optimization
   @param {string} [color_filter_group] - The color filter group for variant selection
   @param {object} [variant] - The specific variant to display
+  @param {string} [section_name] - The name of the section rendering this card
 {% enddoc %}
 
 {% stylesheet %}
@@ -280,6 +281,8 @@
 {% endstyle %}
 
 {% liquid
+  assign section_name = section_name | default: ''
+  
   assign has_quick_add = false
   if settings.quick_add and product.available
     assign has_quick_add = true
@@ -352,7 +355,9 @@
   data-product-variants-size="{{ product.variants.size }}"
   id="product-card-default-{{ product.id }}"
   data-product-transition="{{ settings.transition_to_main_product }}"
->
++  {% if section_name != blank %}data-section-name="{{ section_name | escape }}"{% endif %}
+  >
+
   <a
     id="{{ product_card_id | md5 }}"
     {% unless onboarding %}

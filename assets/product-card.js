@@ -18,6 +18,9 @@ import { morph } from '@theme/morph';
 class ProductCard extends Component {
   requiredRefs = ['productCardLink'];
 
+  /** @type {string} */
+  sectionName = '';
+
   /**
    * Cache frequently accessed DOM elements to avoid repeated queries
    * querySelector is expensive - caching reduces lookups from 38 to ~5 per interaction
@@ -69,6 +72,9 @@ class ProductCard extends Component {
 
     const link = this.refs.productCardLink;
     if (!(link instanceof HTMLAnchorElement)) throw new Error('Product card link not found');
+    
+    // Get section name if available
+    this.sectionName = this.dataset.sectionName || '';
     
     // Initialize DOM cache early to avoid repeated queries
     this.#initDOMCache();
@@ -734,7 +740,14 @@ class ProductCard extends Component {
     if (swatches.length === 0) return;
 
   
-    const limit = window.innerWidth < 700 ? 5 : 7;
+    const isMobile = window.innerWidth < 700;
+    const specialSections = ['complete-the-look', 'recently-viewed', 'customer-also-bought'];
+    const isSpecialSection = specialSections.includes(this.sectionName);
+    
+    const limit = isMobile
+      ? (isSpecialSection ? 2 : 5)
+      : (isSpecialSection ? 5 : 7);
+    
 
     // Show/hide swatches based on the limit
     swatches.forEach((swatch, index) => {

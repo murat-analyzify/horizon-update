@@ -226,7 +226,7 @@
             {%- assign product_item = all_products[handle] -%}
             {%- if product_item and product_item != empty -%}
               <li class="complete-the-look__product-card">
-                {%- render 'product-card', product: product_item, show_variants: show_variant_picker, swatch_limit: 5 -%}
+                {%- render 'product-card', product: product_item, show_variants: show_variant_picker, swatch_limit: 5, section_name: 'complete-the-look' -%}
               </li>
             {%- endif -%}
           {%- endfor -%}

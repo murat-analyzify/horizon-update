@@ -161,7 +161,8 @@
               }
             });
 
-            const swatchLimit = window.innerWidth < 500 ? 2 : 5;
+            const isMobile = window.innerWidth < 500;
+            const swatchLimit = isMobile ? 2 : 5;
             const totalSwatches = Object.values(uniqueColors).length;
             
             Object.values(uniqueColors).slice(0, swatchLimit).forEach((variant, index) => {
@@ -221,7 +222,7 @@
 
           productsHtml += `
             <li class="customer-also-bought__product-card-item">
-              <product-card class="product-card" data-product-variants-size="${product.variants.length}">
+              <product-card class="product-card" data-product-variants-size="${product.variants.length}" data-section-name="customer-also-bought">
                 <a href="${product.url}" ref="productCardLink" class="layout-panel-flex layout-panel-flex--column product-card__link product-grid__link spacing-style border-style gap-style" style="--product-card-gap: 16px;">
                   <div class="product-card__gallery">
                     <img src="${product.featured_image}" alt="${product.title.replace(/"/g, '&quot;')}" loading="lazy" class="product-card__image">

@@ -119,6 +119,7 @@
           "settings": {
             "heading": "ST. BERNARD Rewards",
             "font_size": 36,
+            "mobile_font_size": 24,
             "heading_alignment": "center",
             "margin_top": 0,
             "mobile_margin_top": 0
@@ -129,6 +130,7 @@
           "settings": {
             "caption": "Earn St. Bernard Rewards on every purchase. The more you shop, the more you earn. Rewards can be used toward any future purchases online or in-stores.",
             "font_size": 18,
+            "mobile_font_size": 12,
             "text_uppercase": false,
             "caption_alignment": "center",
             "margin_top": 12,
@@ -140,6 +142,7 @@
           "settings": {
             "caption": "*\"Discounted items\" includes items on sale or discounted via coupon code or the use of St. Bernard Rewards. St. Bernard Rewards Expire 365 Days After The Date On Which They Are Issued. 5% Back Is Not Valid On The Purchase Of Gift Cards. Some Exclusions May Apply. Shipping Fees Excluded. Reward Balance Will Be Available Once You Reach $5 In Rewards. Rewards are not redeemable for a cash value.",
             "font_size": 14,
+            "mobile_font_size": 12,
             "text_uppercase": false,
             "caption_alignment": "center",
             "margin_top": 12,
@@ -151,6 +154,7 @@
           "settings": {
             "text": "<p>Have questions? Call <a href=\"tel:1.800.461.4450 \" title=\"tel:1.800.461.4450 \">1.800.461.4450 </a>or Email <a href=\"mailto:info@saintbernard.com\" title=\"mailto:info@saintbernard.com\">info@saintbernard.com</a></p>",
             "font_size": 18,
+            "mobile_font_size": 14,
             "text_color": "",
             "text_alignment": "center",
             "margin_top": 0,
@@ -178,7 +182,10 @@
         "content_alignment": "center",
         "color_scheme": "",
         "padding_top": 40,
-        "padding_bottom": 40
+        "padding_bottom": 40,
+        "custom_mobile_padding": false,
+        "mobile_padding_top": 42,
+        "mobile_padding_bottom": 60
       }
     },
     "numbered_list_wX7zFH": {
@@ -241,7 +248,7 @@
         "heading_alignment": "center",
         "padding_top": 20,
         "padding_bottom": 40,
-        "mobile_padding_top": 48,
+        "mobile_padding_top": 0,
         "mobile_padding_bottom": 48,
         "show_section_divider": true
       }
@@ -281,11 +288,15 @@
         "caption": "",
         "heading": "Rewards FAQ",
         "heading_size": 36,
+        "mobile_heading_size": 24,
         "heading_alignment": "center",
         "layout": "none",
         "color_scheme": "",
         "container_color_scheme": "",
         "open_first_collapsible_row": true,
+        "mobile_row_heading_size": 16,
+        "mobile_row_content_size": 14,
+        "mobile_row_spacing": 24,
         "padding_top": 0,
         "padding_bottom": 0,
         "custom_mobile_padding": true,
@@ -302,6 +313,7 @@
           "settings": {
             "text": "<p>STORE LOCATIONS</p>",
             "font_size": 16,
+            "mobile_font_size": 14,
             "text_color": "",
             "text_alignment": "center",
             "margin_top": 24,
@@ -318,7 +330,10 @@
         "content_alignment": "center",
         "color_scheme": "",
         "padding_top": 56,
-        "padding_bottom": 0
+        "padding_bottom": 0,
+        "custom_mobile_padding": false,
+        "mobile_padding_top": 42,
+        "mobile_padding_bottom": 60
       }
     },
     "store_locations_hR44e4": {
@@ -348,6 +363,7 @@
         "color_scheme": "",
         "heading": "<p>Use Your Rewards In-Stores</p>",
         "heading_size": 32,
+        "mobile_heading_size": 24,
         "heading_alignment": "text-center",
         "image_ratio": "adapt",
         "columns_desktop": 4,
@@ -401,11 +417,15 @@
         "caption": "",
         "heading": "ST. BERNARD Rewards Terms and Conditions",
         "heading_size": 36,
+        "mobile_heading_size": 24,
         "heading_alignment": "center",
         "layout": "none",
         "color_scheme": "",
         "container_color_scheme": "",
         "open_first_collapsible_row": true,
+        "mobile_row_heading_size": 16,
+        "mobile_row_content_size": 14,
+        "mobile_row_spacing": 24,
         "padding_top": 80,
         "padding_bottom": 80,
         "custom_mobile_padding": false,

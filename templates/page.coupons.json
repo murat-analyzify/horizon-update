@@ -28,6 +28,8 @@
             "heading": "Saint Bernard Coupon Codes",
             "heading_mobile": "<p>Saint Bernard<br/>Coupon Codes</p>",
             "heading_size": 48,
+            "custom_mobile_size": true,
+            "mobile_heading_size": 32,
             "padding_top": 0,
             "padding_bottom": 16
           }
@@ -61,6 +63,7 @@
           "settings": {
             "heading": "Searching for a Discount?",
             "font_size": 36,
+            "mobile_font_size": 24,
             "heading_alignment": "center",
             "margin_top": 0,
             "mobile_margin_top": 0
@@ -71,6 +74,7 @@
           "settings": {
             "text": "<p><strong>Don't bother heading to a coupon or discount web sites.</strong></p>",
             "font_size": 18,
+            "mobile_font_size": 14,
             "text_color": "",
             "text_alignment": "center",
             "margin_top": 24,
@@ -82,6 +86,7 @@
           "settings": {
             "text": "<p>We've published the ONLY valid Saint Bernard coupons on this page. Any other codes from coupon or discount sites are likely to be old and invalid. You can shop now and save now with confidence.</p>",
             "font_size": 22,
+            "mobile_font_size": 14,
             "text_color": "",
             "text_alignment": "center",
             "margin_top": 24,
@@ -93,6 +98,7 @@
           "settings": {
             "caption": "All Promotions Are Subject to Brand Restrictions",
             "font_size": 14,
+            "mobile_font_size": 12,
             "text_uppercase": false,
             "caption_alignment": "center",
             "margin_top": 12,
@@ -120,7 +126,10 @@
         "content_alignment": "center",
         "color_scheme": "",
         "padding_top": 56,
-        "padding_bottom": 20
+        "padding_bottom": 20,
+        "custom_mobile_padding": false,
+        "mobile_padding_top": 42,
+        "mobile_padding_bottom": 60
       }
     },
     "coupon_f7qLW7": {

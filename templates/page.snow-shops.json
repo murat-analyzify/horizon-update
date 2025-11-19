@@ -68,6 +68,8 @@
             "heading": "The Snow Shop Locations",
             "heading_mobile": "",
             "heading_size": 48,
+            "custom_mobile_size": true,
+            "mobile_heading_size": 32,
             "padding_top": 0,
             "padding_bottom": 16
           }
@@ -107,7 +109,8 @@
             "address": "{{ block.repeater.address.value }}",
             "phone": "{{ block.repeater.phone.value }}",
             "opening_hours": "<p>{{ block.repeater.opening_hours | metafield_tag }}</p>",
-            "directions": "{{ block.repeater.directions.value }}"
+            "directions": "{{ block.repeater.directions.value }}",
+            "store_details_page": "{{ block.repeater.store_details.value }}"
           }
         }
       },
@@ -119,6 +122,7 @@
         "color_scheme": "",
         "heading": "",
         "heading_size": 32,
+        "mobile_heading_size": 24,
         "heading_alignment": "text-center",
         "image_ratio": "adapt",
         "columns_desktop": 4,
@@ -137,6 +141,7 @@
           "settings": {
             "text": "<p>Call or visit one of these stores to make an appointment. If you have an appointment and are unable to keep your appointment please let us know at least 24 hours in advance so that we may schedule a new time for you. Thank you for your consideration.</p>",
             "font_size": 16,
+            "mobile_font_size": 14,
             "text_color": "",
             "text_alignment": "center",
             "margin_top": 24,
@@ -153,7 +158,10 @@
         "content_alignment": "center",
         "color_scheme": "",
         "padding_top": 56,
-        "padding_bottom": 80
+        "padding_bottom": 80,
+        "custom_mobile_padding": false,
+        "mobile_padding_top": 42,
+        "mobile_padding_bottom": 60
       }
     },
     "table_W6zCNx": {
@@ -292,6 +300,7 @@
         "col_4_width": 10,
         "table_heading": "Ski Tuning Service",
         "heading_size": 32,
+        "mobile_heading_size": 24,
         "heading_alignment": "center",
         "col_1_head": "Pricing",
         "col_2_head": "Cost with Purchase*",
@@ -299,6 +308,9 @@
         "col_4_head": "Head content",
         "padding_top": 80,
         "padding_bottom": 16,
+        "mobile_header_size": 16,
+        "mobile_row_title_size": 18,
+        "mobile_row_content_size": 16,
         "padding_top_mobile": 48,
         "padding_bottom_mobile": 16
       }
@@ -311,6 +323,7 @@
           "settings": {
             "text": "<p>*If purchased from saintbernard.com, just bring in your online order receipt to get the cost with purchase pricing.<br/>**Not availble at our San Antonio store location.</p>",
             "font_size": 16,
+            "mobile_font_size": 14,
             "text_color": "",
             "text_alignment": "left",
             "margin_top": 0,
@@ -327,7 +340,10 @@
         "content_alignment": "center",
         "color_scheme": "",
         "padding_top": 0,
-        "padding_bottom": 72
+        "padding_bottom": 72,
+        "custom_mobile_padding": false,
+        "mobile_padding_top": 42,
+        "mobile_padding_bottom": 60
       }
     },
     "divider_Xbj8gy": {
@@ -410,6 +426,7 @@
         "col_4_width": 24,
         "table_heading": "Custom Boot Fitting",
         "heading_size": 24,
+        "mobile_heading_size": 24,
         "heading_alignment": "center",
         "col_1_head": "Free Custom Boot Fitting by MasterFit Certified Staff with the Purchase of Any Boots from Saint Bernard*",
         "col_2_head": "",
@@ -417,6 +434,9 @@
         "col_4_head": "",
         "padding_top": 80,
         "padding_bottom": 16,
+        "mobile_header_size": 16,
+        "mobile_row_title_size": 18,
+        "mobile_row_content_size": 16,
         "padding_top_mobile": 48,
         "padding_bottom_mobile": 16
       }
@@ -429,6 +449,7 @@
           "settings": {
             "caption": "*If purchased from saintbernard.com, just bring in your online order receipt to get the cost with purchase pricing.",
             "font_size": 12,
+            "mobile_font_size": 12,
             "text_uppercase": false,
             "caption_alignment": "left",
             "margin_top": 12,
@@ -445,7 +466,10 @@
         "content_alignment": "left",
         "color_scheme": "",
         "padding_top": 0,
-        "padding_bottom": 48
+        "padding_bottom": 48,
+        "custom_mobile_padding": false,
+        "mobile_padding_top": 42,
+        "mobile_padding_bottom": 60
       }
     },
     "simple_image_banner_Ae3nR6": {

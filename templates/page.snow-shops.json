@@ -159,9 +159,9 @@
         "color_scheme": "",
         "padding_top": 56,
         "padding_bottom": 80,
-        "custom_mobile_padding": false,
-        "mobile_padding_top": 42,
-        "mobile_padding_bottom": 60
+        "custom_mobile_padding": true,
+        "mobile_padding_top": 4,
+        "mobile_padding_bottom": 40
       }
     },
     "table_W6zCNx": {
@@ -311,7 +311,7 @@
         "mobile_header_size": 16,
         "mobile_row_title_size": 18,
         "mobile_row_content_size": 16,
-        "padding_top_mobile": 48,
+        "padding_top_mobile": 0,
         "padding_bottom_mobile": 16
       }
     },
@@ -341,9 +341,9 @@
         "color_scheme": "",
         "padding_top": 0,
         "padding_bottom": 72,
-        "custom_mobile_padding": false,
-        "mobile_padding_top": 42,
-        "mobile_padding_bottom": 60
+        "custom_mobile_padding": true,
+        "mobile_padding_top": 0,
+        "mobile_padding_bottom": 20
       }
     },
     "divider_Xbj8gy": {
@@ -437,8 +437,8 @@
         "mobile_header_size": 16,
         "mobile_row_title_size": 18,
         "mobile_row_content_size": 16,
-        "padding_top_mobile": 48,
-        "padding_bottom_mobile": 16
+        "padding_top_mobile": 20,
+        "padding_bottom_mobile": 0
       }
     },
     "rich_text_GH3bqA": {

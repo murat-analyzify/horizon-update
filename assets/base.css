@@ -1718,9 +1718,8 @@ media-gallery:where(.media-gallery--grid) .media-gallery__grid {
     justify-self: center;
   }
 
-  /* When there's an odd number of images, the last one should span 2 columns */
-  .media-gallery--two-column .product-media-container:nth-child(odd):last-child,
-  .media-gallery--two-column .product-media-container.last-visible-odd {
+  /* When there's an odd number of VISIBLE images, the last visible one should span 2 columns */
+  .media-gallery--two-column.media-gallery--odd-count .product-media-container.last-visible-media {
     grid-column: span 2;
     justify-self: center;
   }

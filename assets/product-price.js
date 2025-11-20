@@ -1,4 +1,5 @@
 import { ThemeEvents, VariantUpdateEvent } from '@theme/events';
+import { morph } from '@theme/morph';
 
 /**
  * A custom element that displays a product price.
@@ -12,6 +13,51 @@ class ProductPrice extends HTMLElement {
     const closestSection = this.closest('.shopify-section, dialog');
     if (!closestSection) return;
     closestSection.addEventListener(ThemeEvents.variantUpdate, this.updatePrice);
+    
+    // Check initial state on page load
+    this.#checkInitialState();
+  }
+  
+  /**
+   * Checks if the initial variant is unavailable and updates price accordingly
+   * This ensures consistency between initial page load and variant changes
+   */
+  #checkInitialState() {
+    // Get variant data from the page
+    const variantsScript = document.querySelector('[data-product-variants]');
+    if (!variantsScript) return;
+    
+    try {
+      const variants = JSON.parse(variantsScript.textContent || '[]');
+      
+      // Get current variant ID from URL
+      const urlParams = new URLSearchParams(window.location.search);
+      const variantId = urlParams.get('variant');
+      
+      if (!variantId) return;
+      
+      // Find the current variant
+      const currentVariant = variants.find((/** @type {any} */ v) => v.id === parseInt(variantId));
+      
+      // If variant is unavailable, update price immediately
+      if (currentVariant && !currentVariant.available) {
+        const priceContainer = this.querySelector('[ref="priceContainer"]');
+        const priceSpan = priceContainer?.querySelector('.price');
+        
+        if (priceSpan) {
+          priceSpan.textContent = this.#getUnavailableText();
+          
+          // Hide compare-at-price and discount badge
+          const compareAtPrice = priceContainer?.querySelector('.compare-at-price');
+          const discountBadge = priceContainer?.querySelector('.discount-badge');
+          if (compareAtPrice instanceof HTMLElement) compareAtPrice.style.display = 'none';
+          if (discountBadge instanceof HTMLElement) discountBadge.style.display = 'none';
+        }
+      }
+    } catch (error) {
+      // Silently fail if variant data is not available
+      console.warn('Could not check initial variant state:', error);
+    }
   }
 
   disconnectedCallback() {
@@ -57,18 +103,18 @@ class ProductPrice extends HTMLElement {
         // Hide compare-at-price and discount badge for unavailable variants
         const compareAtPrice = currentPrice.querySelector('.compare-at-price');
         const discountBadge = currentPrice.querySelector('.discount-badge');
-        if (compareAtPrice) compareAtPrice.style.display = 'none';
-        if (discountBadge) discountBadge.style.display = 'none';
+        if (compareAtPrice instanceof HTMLElement) compareAtPrice.style.display = 'none';
+        if (discountBadge instanceof HTMLElement) discountBadge.style.display = 'none';
       }
       return;
     }
 
     // If variant is available, update with price from server HTML
-    // This handles both initial load and switching back from unavailable variants
+    // Use morph for safe DOM updates that preserve elements
     if (newPrice) {
-      if (currentPrice.innerHTML !== newPrice.innerHTML) {
-        currentPrice.replaceWith(newPrice);
-      }
+      // Clone before morphing to avoid mutating shared Document
+      const clonedPrice = newPrice.cloneNode(true);
+      morph(currentPrice, clonedPrice);
     }
   };
 }

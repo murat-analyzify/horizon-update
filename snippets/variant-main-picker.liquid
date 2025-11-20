@@ -582,8 +582,21 @@
                     endfor
                   endif
                   
-                  # Only hide colors without ANY stock across all sizes
-                  if color_has_stock == false
+                  # Loop through all variants to check if any with this color have a featured image
+                  if color_option_index >= 0
+                    for variant in product_resource.variants
+                      assign variant_color = variant.options[color_option_index] | upcase | replace: ' ', ''
+                      if variant_color == current_color_value
+                        if variant.featured_media
+                          assign color_has_image = true
+                          break
+                        endif
+                      endif
+                    endfor
+                  endif
+                  
+                  # Hide colors without ANY stock across all sizes OR without ANY featured image
+                  if color_has_stock == false or color_has_image == false
                     assign hide_variant = true
                   endif
                 endif

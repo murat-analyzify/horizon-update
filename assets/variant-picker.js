@@ -22,6 +22,9 @@ export default class VariantPicker extends Component {
   /** @type {number} */
   #MAX_CACHE_SIZE = 50;
 
+  /** @type {number} */
+  #variantChangeSequence = 0;
+
   /** @type {boolean} */
   #listenersAttached = false;
 
@@ -399,19 +402,10 @@ export default class VariantPicker extends Component {
     const mainElement = document.querySelector('main');
     if (!mainElement) return;
 
-    // Clone and clean the HTML before caching
-    // Remove any display:none or aria-hidden from media elements that were filtered
+    // Clone the main element for caching
     const clonedMain = /** @type {HTMLElement} */ (mainElement.cloneNode(true));
-    const hiddenMedia = clonedMain.querySelectorAll('[ref="media[]"][style*="display: none"], [ref="media[]"][aria-hidden="true"]');
     
-    hiddenMedia.forEach((/** @type {Element} */ media) => {
-      if (media instanceof HTMLElement) {
-        media.style.display = '';
-        media.removeAttribute('aria-hidden');
-      }
-    });
-    
-    // Store the cleaned HTML
+    // Store the HTML as-is (no cleaning needed with alt-text filtering)
     const currentHtml = clonedMain.outerHTML;
 
     // Check cache size before adding
@@ -543,18 +537,8 @@ export default class VariantPicker extends Component {
         return;
       }
 
-      // Clean any hidden media elements before caching
-      // Server might send pre-filtered HTML or client-side filtering might have run
-      const hiddenMedia = mainElement.querySelectorAll('[ref="media[]"][style*="display: none"], [ref="media[]"][aria-hidden="true"]');
-      
-      hiddenMedia.forEach(media => {
-        if (media instanceof HTMLElement) {
-          media.style.display = '';
-          media.removeAttribute('aria-hidden');
-        }
-      });
-
       // Store only the main element without wrapper (DOMParser will auto-wrap)
+      // No cleaning needed with alt-text filtering approach
       const minimalHtml = mainElement.outerHTML;
 
       // Implement LRU: remove oldest entry if cache is full
@@ -711,13 +695,11 @@ export default class VariantPicker extends Component {
    * @param {Event} event - The hover event
    */
   handleVariantHover(event) {
-    const target = event.target;
+    const target = event.target instanceof Element 
+      ? event.target.closest('.variant-option__button-label, select') 
+      : null;
 
-    // Type guard for HTMLElement
-    if (!(target instanceof HTMLElement)) return;
-
-    // Check if target is a relevant element
-    if (!this.isVariantElement(target)) return;
+    if (!target) return;
 
     const fieldset = target.closest('fieldset.variant-option, .variant-option--dropdowns');
     if (!(fieldset instanceof HTMLElement)) return;
@@ -726,7 +708,7 @@ export default class VariantPicker extends Component {
     const cache = this.#fieldsetCache.get(fieldset);
     if (!cache) return;
 
-    const variantName = this.getVariantName(target);
+    const variantName = this.getVariantName(/** @type {HTMLElement} */ (target));
     if (!variantName) return;
 
     cache.swatchValue.textContent = this.#capitalizeColorName(variantName, cache.isColorOption);
@@ -737,12 +719,11 @@ export default class VariantPicker extends Component {
    * @param {Event} event - The leave event
    */
   handleVariantLeave(event) {
-    const target = event.target;
+    const target = event.target instanceof Element 
+      ? event.target.closest('.variant-option__button-label, select') 
+      : null;
 
-    // Type guard for HTMLElement
-    if (!(target instanceof HTMLElement)) return;
-
-    if (!this.isVariantElement(target)) return;
+    if (!target) return;
 
     const fieldset = target.closest('fieldset.variant-option, .variant-option--dropdowns');
     if (!(fieldset instanceof HTMLElement)) return;
@@ -848,6 +829,10 @@ export default class VariantPicker extends Component {
 
     if (!(event.target instanceof HTMLElement)) return;
 
+    // Increment sequence to track this variant change
+    this.#variantChangeSequence++;
+    const currentSequence = this.#variantChangeSequence;
+
     this.updateSelectedOption(event.target);
     this.dispatchEvent(new VariantSelectedEvent({ id: event.target.dataset.optionValueId ?? '' }));
 
@@ -872,12 +857,11 @@ export default class VariantPicker extends Component {
     const isColorChange = this.#isColorOptionChange(event.target);
 
     if (cachedHtmlText && isOnProductPage && isColorChange) {
-      
       // Parse cached HTML text into a fresh Document
       const cachedHtml = new DOMParser().parseFromString(cachedHtmlText, 'text/html');
 
       // Use cached HTML instead of fetching
-      this.#updateWithCachedHtml(cachedHtml, loadsNewProduct, isColorChange);
+      this.#updateWithCachedHtml(cachedHtml, loadsNewProduct, isColorChange, currentSequence);
 
       // Update URL
       const url = new URL(window.location.href);
@@ -895,7 +879,7 @@ export default class VariantPicker extends Component {
     }
 
     // Otherwise fetch as normal
-    this.fetchUpdatedSection(requestUrl, loadsNewProduct, isColorChange);
+    this.fetchUpdatedSection(requestUrl, loadsNewProduct, isColorChange, currentSequence);
 
     const url = new URL(window.location.href);
 
@@ -918,18 +902,103 @@ export default class VariantPicker extends Component {
   }
 
   /**
+   * Captures the current user selection state before morph
+   * This prevents race conditions where fast clicks cause selection to revert
+   * @returns {Array<{optionValueId: string, fieldsetIndex: number}>} Array of selected option IDs
+   */
+  #captureCurrentSelection() {
+    /** @type {Array<{optionValueId: string, fieldsetIndex: number}>} */
+    const selections = [];
+    const fieldsets = this.querySelectorAll('fieldset.variant-option, .variant-option--dropdowns');
+
+    fieldsets.forEach((fieldset, index) => {
+      // Check for radio input
+      const checkedInput = fieldset.querySelector('input:checked');
+      if (checkedInput instanceof HTMLInputElement && checkedInput.dataset.optionValueId) {
+        selections.push({
+          optionValueId: checkedInput.dataset.optionValueId,
+          fieldsetIndex: index
+        });
+        return;
+      }
+
+      // Check for select dropdown
+      const selectedOption = fieldset.querySelector('select option[selected]');
+      if (selectedOption instanceof HTMLOptionElement) {
+        const optionInput = fieldset.querySelector(`[data-option-value-id="${selectedOption.value}"]`);
+        if (optionInput instanceof HTMLElement && optionInput.dataset.optionValueId) {
+          selections.push({
+            optionValueId: optionInput.dataset.optionValueId,
+            fieldsetIndex: index
+          });
+        }
+      }
+    });
+
+    return selections;
+  }
+
+  /**
+   * Restores user selection after morph completes
+   * This ensures the user's latest click is always respected, even if morphed HTML has old selection
+   * @param {Array<{optionValueId: string, fieldsetIndex: number}>} savedSelections - The selections to restore
+   */
+  #restoreSelection(savedSelections) {
+    if (!savedSelections || savedSelections.length === 0) return;
+
+    savedSelections.forEach(({ optionValueId, fieldsetIndex }) => {
+      // Find the option by ID (more reliable than index after morph)
+      const optionToSelect = this.querySelector(`[data-option-value-id="${optionValueId}"]`);
+
+      if (optionToSelect instanceof HTMLInputElement && optionToSelect.type === 'radio') {
+        // Only restore if it's not already checked (avoid triggering unnecessary events)
+        if (!optionToSelect.checked) {
+          optionToSelect.checked = true;
+        }
+      } else if (optionToSelect instanceof HTMLInputElement) {
+        // Handle select dropdowns - get the value from the input element
+        const fieldsets = this.querySelectorAll('fieldset.variant-option, .variant-option--dropdowns');
+        const fieldset = fieldsets[fieldsetIndex];
+        if (fieldset) {
+          const select = fieldset.querySelector('select');
+          if (select instanceof HTMLSelectElement) {
+            const inputValue = optionToSelect.value;
+            const option = Array.from(select.options).find(
+              opt => opt.value === inputValue || opt.textContent?.trim() === optionToSelect.textContent?.trim()
+            );
+            if (option) {
+              // Remove selected from all options
+              Array.from(select.options).forEach(opt => opt.removeAttribute('selected'));
+              // Set the correct one
+              option.setAttribute('selected', 'selected');
+            }
+          }
+        }
+      }
+    });
+  }
+
+  /**
    * Updates the page with cached HTML
    * @param {Document} cachedHtml - The cached HTML document
    * @param {boolean} shouldMorphMain - Whether to morph the entire main content
    * @param {boolean} isColorChange - Whether this is a color option change
+   * @param {number} sequenceNumber - The sequence number of this variant change
    */
-  #updateWithCachedHtml(cachedHtml, shouldMorphMain = false, isColorChange = false) {
+  #updateWithCachedHtml(cachedHtml, shouldMorphMain = false, isColorChange = false, sequenceNumber = 0) {
     // Defer is only useful for the initial rendering of the page. Remove it here.
     cachedHtml.querySelector('overflow-list[defer]')?.removeAttribute('defer');
 
     const textContent = cachedHtml.querySelector(`variant-picker script[type="application/json"]`)?.textContent;
     if (!textContent) return;
 
+    // CAPTURE current user selection BEFORE morph to prevent race condition
+    // When users click variants quickly, the morph might contain stale HTML with old selection
+    // We preserve the current selection and restore it after morph completes
+    const currentSelection = this.#captureCurrentSelection();
+    const variants = JSON.parse(textContent);
+
+    // Morph FIRST (updates DOM to new variant state)
     if (shouldMorphMain) {
       this.updateMain(cachedHtml);
       // When morphing main, variant picker is also morphed, so recache and recalculate
@@ -941,18 +1010,7 @@ export default class VariantPicker extends Component {
         this.updateOptionAvailability();
       });
     } else {
-      const newProduct = this.updateVariantPicker(cachedHtml);
-
-      // We grab the variant object from the response and dispatch an event with it.
-      if (this.selectedOptionId) {
-        this.dispatchEvent(
-          new VariantUpdateEvent(JSON.parse(textContent), this.selectedOptionId, {
-              html: cachedHtml,
-            productId: this.dataset.productId ?? '',
-              newProduct,
-          })
-        );
-      }
+      this.updateVariantPicker(cachedHtml);
 
       // Recache fieldset elements after DOM update
       this.#fieldsetCache.clear();
@@ -968,6 +1026,22 @@ export default class VariantPicker extends Component {
       requestAnimationFrame(() => {
         this.updateOptionAvailability();
       });
+    }
+
+    // RESTORE user selection AFTER morph to prevent selection reverting during fast clicks
+    this.#restoreSelection(currentSelection);
+
+    // DISPATCH EVENT AFTER morph completes
+    // This ensures all DOM updates are complete before listeners act
+    // Listeners should still clone if they morph from event HTML (defensive copying)
+    if (this.selectedOptionId) {
+      this.dispatchEvent(
+        new VariantUpdateEvent(variants, this.selectedOptionId, {
+          html: cachedHtml,
+          productId: this.dataset.productId ?? '',
+          newProduct: undefined,
+        }, sequenceNumber)
+      );
     }
 
     // Prefetch after size changes (not color changes - those use cache)
@@ -1046,8 +1120,9 @@ export default class VariantPicker extends Component {
    * @param {string} requestUrl - The request URL.
    * @param {boolean} shouldMorphMain - If the entire main content should be morphed. By default, only the variant picker is morphed.
    * @param {boolean} isColorChange - Whether this is a color option change
+   * @param {number} sequenceNumber - The sequence number of this variant change
    */
-  fetchUpdatedSection(requestUrl, shouldMorphMain = false, isColorChange = false) {
+  fetchUpdatedSection(requestUrl, shouldMorphMain = false, isColorChange = false, sequenceNumber = 0) {
     // We use this to abort the previous fetch request if it's still pending.
     this.#abortController?.abort();
     this.#abortController = new AbortController();
@@ -1055,6 +1130,11 @@ export default class VariantPicker extends Component {
     fetch(requestUrl, { signal: this.#abortController.signal })
       .then((response) => response.text())
       .then((responseText) => {
+        // Check if this response is still current - discard stale responses
+        if (sequenceNumber < this.#variantChangeSequence) {
+          return; // A newer variant change has occurred, discard this response
+        }
+
         this.#pendingRequestUrl = undefined;
         const html = new DOMParser().parseFromString(responseText, 'text/html');
         // Defer is only useful for the initial rendering of the page. Remove it here.
@@ -1063,6 +1143,13 @@ export default class VariantPicker extends Component {
         const textContent = html.querySelector(`variant-picker script[type="application/json"]`)?.textContent;
         if (!textContent) return;
 
+        // CAPTURE current user selection BEFORE morph to prevent race condition
+        // When users click variants quickly, the morph might contain stale HTML with old selection
+        // We preserve the current selection and restore it after morph completes
+        const currentSelection = this.#captureCurrentSelection();
+        const variants = JSON.parse(textContent);
+
+        // Morph FIRST (updates DOM to new variant state)
         if (shouldMorphMain) {
           this.updateMain(html);
           // When morphing main, variant picker is also morphed, so recache and recalculate
@@ -1074,18 +1161,7 @@ export default class VariantPicker extends Component {
             this.updateOptionAvailability();
           });
         } else {
-          const newProduct = this.updateVariantPicker(html);
-
-          // We grab the variant object from the response and dispatch an event with it.
-          if (this.selectedOptionId) {
-            this.dispatchEvent(
-              new VariantUpdateEvent(JSON.parse(textContent), this.selectedOptionId, {
-                  html,
-                productId: this.dataset.productId ?? '',
-                  newProduct,
-              })
-            );
-          }
+          this.updateVariantPicker(html);
 
           // Recache fieldset elements after DOM update
           this.#fieldsetCache.clear();
@@ -1101,6 +1177,22 @@ export default class VariantPicker extends Component {
           requestAnimationFrame(() => {
             this.updateOptionAvailability();
           });
+        }
+
+        // RESTORE user selection AFTER morph to prevent selection reverting during fast clicks
+        this.#restoreSelection(currentSelection);
+
+        // DISPATCH EVENT AFTER morph completes
+        // This ensures all DOM updates are complete before listeners act
+        // Listeners should still clone if they morph from event HTML (defensive copying)
+        if (this.selectedOptionId) {
+          this.dispatchEvent(
+            new VariantUpdateEvent(variants, this.selectedOptionId, {
+              html,
+              productId: this.dataset.productId ?? '',
+              newProduct: undefined,
+            }, sequenceNumber)
+          );
         }
 
         // Prefetch after size changes (not color changes - those use cache)
@@ -1148,7 +1240,9 @@ export default class VariantPicker extends Component {
       this.dataset.productUrl = newProductUrl;
     }
 
-    morph(this, newVariantPickerSource);
+  // Clone before morphing to avoid mutating shared Document
+  const clonedVariantPicker = newVariantPickerSource.cloneNode(true);
+  morph(this, clonedVariantPicker);
 
     // Update product-details to refresh app blocks
     this.#updateProductDetails(newHtml);
@@ -1170,8 +1264,10 @@ export default class VariantPicker extends Component {
     const newProductDetails = newHtml.querySelector('[data-testid="product-information-details"]');
     if (!newProductDetails) return;
 
+    // Clone before morphing to avoid mutating shared Document
+    const clonedProductDetails = newProductDetails.cloneNode(true);
     // Morph the product details to update app blocks
-    morph(currentProductDetails, newProductDetails);
+    morph(currentProductDetails, clonedProductDetails);
   }
 
   /**
@@ -1186,7 +1282,9 @@ export default class VariantPicker extends Component {
       throw new Error('No new main source found');
     }
 
-    morph(main, newMain);
+    // Clone before morphing to avoid mutating shared Document
+    const clonedMain = newMain.cloneNode(true);
+    morph(main, clonedMain);
   }
 
   /**

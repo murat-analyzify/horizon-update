@@ -49,6 +49,21 @@ export class VariantSelectedEvent extends Event {
 /**
  * Event fired after a variant is updated
  * @extends {Event}
+ * 
+ * IMPORTANT: The `data.html` Document is shared by reference across all listeners.
+ * If you need to morph elements from this Document, clone them first to avoid
+ * mutating the shared Document and corrupting data for other listeners.
+ * 
+ * @example
+ * // CORRECT - Clone before morphing
+ * const element = event.detail.data.html.querySelector('...');
+ * const clonedElement = element.cloneNode(true);
+ * morph(targetElement, clonedElement);
+ * 
+ * @example
+ * // WRONG - Don't morph directly (mutates shared Document)
+ * const element = event.detail.data.html.querySelector('...');
+ * morph(targetElement, element); // BAD! Mutates shared Document
  */
 export class VariantUpdateEvent extends Event {
   /**
@@ -63,17 +78,19 @@ export class VariantUpdateEvent extends Event {
    * @param {string} [resource.featured_media.preview_image.src] - The src URL of the preview image
    * @param {string} sourceId - The id of the element the action was triggered from
    * @param {Object} data - Additional event data
-   * @param {Document} data.html - The new document fragment for the variant
+   * @param {Document} data.html - The new document fragment for the variant (shared by reference - clone before morphing!)
    * @param {string} data.productId - The product ID of the updated variant, used to ensure the correct product form is updated
    * @param {Object} [data.newProduct] - If a new product was loaded as part of the variant update (combined listing)
    * @param {string} data.newProduct.id - The id of the new product
    * @param {string} data.newProduct.url - The url of the new product
+   * @param {number} [sequenceNumber] - The sequence number to track request order and prevent race conditions
    */
-  constructor(resource, sourceId, data) {
+  constructor(resource, sourceId, data, sequenceNumber = 0) {
     super(ThemeEvents.variantUpdate, { bubbles: true });
     this.detail = {
       resource: resource || null,
       sourceId,
+      sequenceNumber,
       data: {
         html: data.html,
         productId: data.productId,

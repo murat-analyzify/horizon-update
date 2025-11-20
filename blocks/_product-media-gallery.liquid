@@ -287,23 +287,68 @@
   
   # Eğer color varyantı bulunduysa, sadece adında bu rengi içeren medyaları filtrele
   if selected_color != blank
+    # Step 1: Add the featured_media (Primary image) - Shopify's official primary
+    if selected_variant_media
+      assign sorted_media = sorted_media | concat: selected_product.media | where: 'id', selected_variant_media.id
+    endif
+    
+    # Step 2: Add ALL Alt images that match the color (no deduplication on Alts)
     for media in selected_product.media
-      # Dosya adını çıkarmak için URL'den son kısmı al
+      # Skip if it's the featured_media (already added in Step 1)
+      if media.id == selected_variant_media.id
+        continue
+      endif
+      
+      # Extract filename from URL
       assign media_url = media.src
       assign media_filename_parts = media_url | split: '/'
       assign media_filename = media_filename_parts.last
-      
-      # Dosya adını büyük harfe çevir ve kontrol et
       assign media_filename_upper = media_filename | upcase
       
-      if media_filename_upper contains selected_color
-        assign found_media = selected_product.media | where: 'id', media.id
-        assign sorted_media = sorted_media | concat: found_media
+      # Skip images without color markers in filename (e.g., generic images)
+      assign has_color_marker = false
+      assign filename_x_count = 0
+      assign filename_check_parts = media_filename | split: 'x'
+      assign filename_x_count = filename_check_parts.size
+      if filename_x_count >= 2
+        assign has_color_marker = true
       endif
+      
+      unless has_color_marker
+        continue
+      endunless
+      
+      # Check if filename OR alt text contains the color
+      assign media_alt_upper = media.alt | upcase
+      assign color_matches = false
+      
+      if media_filename_upper contains selected_color or media_alt_upper contains selected_color
+        assign color_matches = true
+      endif
+      
+      # Skip if color doesn't match
+      unless color_matches
+        continue
+      endunless
+      
+      # Color matches - check if it's a non-featured Primary image
+      assign is_primary = false
+      if media_filename_upper contains 'PRIMARY'
+        assign is_primary = true
+      endif
+      
+      # Skip non-featured Primary images (only the featured_media Primary should show)
+      if is_primary
+        continue
+      endif
+      
+      # It's an Alt image - add it (no deduplication needed)
+      assign found_media = selected_product.media | where: 'id', media.id
+      assign sorted_media = sorted_media | concat: found_media
     endfor
     
     # FALLBACK: If no media is found based on the color-based filtering,
-    #only display the variant’s thumbnail image.
+    #only display the variant's thumbnail image.
     if sorted_media.size == 0
       if selected_variant_media
         assign sorted_media = sorted_media | concat: selected_product.media | where: 'id', selected_variant_media.id
@@ -504,8 +549,21 @@
         </li>
       {% else %}
         {% for media in sorted_media %}
+          {%- liquid
+            # Extract color from filename for client-side filtering fallback
+            # Pattern: 25071xSTONExPrimary_144793426.jpg -> STONE
+            assign media_filename_parts = media.src | split: '/'
+            assign media_filename = media_filename_parts.last
+            assign filename_color_parts = media_filename | split: 'x'
+            if filename_color_parts.size > 1
+              assign media_color = filename_color_parts[1]
+            else
+              assign media_color = ''
+            endif
+          -%}
           <li
             ref="media[]"
+            data-media-color="{{ media_color }}"
             class="
               product-media-container
               product-media-container--{{ media.media_type }}
@@ -600,6 +658,17 @@
           class="dialog-zoomed-gallery list-unstyled"
         >
           {%- for media in sorted_media -%}
+            {%- liquid
+              # Extract color from filename for client-side filtering fallback
+              assign media_filename_parts = media.src | split: '/'
+              assign media_filename = media_filename_parts.last
+              assign filename_color_parts = media_filename | split: 'x'
+              if filename_color_parts.size > 1
+                assign media_color = filename_color_parts[1]
+              else
+                assign media_color = ''
+              endif
+            -%}
             <li
               id="product-{{ media.id}}-{{ forloop.index }}"
               class="
@@ -611,6 +680,7 @@
               "
               style="{% if block.settings.aspect_ratio == 'adapt' %} --media-preview-ratio: {{ media.preview_image.aspect_ratio | default: 1.0 }};{% endif %}"
               ref="media[]"
+              data-media-color="{{ media_color }}"
               {% if media.media_type == 'image' %}
                 on:click="/close"
               {% endif %}

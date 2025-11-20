@@ -27,7 +27,9 @@ class ProductInventory extends HTMLElement {
 
     if (!newInventory) return;
 
-    morph(this, newInventory, { childrenOnly: true });
+    // Clone before morphing to avoid mutating shared Document
+    const clonedInventory = newInventory.cloneNode(true);
+    morph(this, clonedInventory, { childrenOnly: true });
   };
 }
 

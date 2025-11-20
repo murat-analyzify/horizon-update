@@ -425,3 +425,365 @@
     });
   });
 {% endjavascript %}
+<script>
+/**
+ * PDP Layout Stabilization
+ * SMART: Always measures sale variants to capture maximum heights across ALL blocks
+ * Early exits, idle callbacks, debouncing, cache versioning
+ */
+(function() {
+  'use strict';
+
+  const CACHE_VERSION = 'v1'; // Increment when theme/apps change
+  const productId = '{{ product.id }}';
+  const sectionId = '{{ section.id }}';
+  const product = {{ product | json }};
+  const cacheKey = `layout_heights_${productId}_${CACHE_VERSION}`;
+  let heights = {};
+
+  // Create persistent style tag immediately
+  let styleTag = document.getElementById('layout-stabilizer-styles');
+  if (!styleTag) {
+    styleTag = document.createElement('style');
+    styleTag.id = 'layout-stabilizer-styles';
+    document.head.appendChild(styleTag);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+
+  async function init() {
+    console.log('[Layout Stabilizer] Initializing...');
+    
+    // Early exit for simple products
+    const hasSaleVariants = product.variants.some(v => 
+      v.compare_at_price && v.compare_at_price > v.price
+    );
+    const hasAvailabilityChanges = product.variants.some(v => v.available) && 
+                                    product.variants.some(v => !v.available);
+    
+    if (!hasSaleVariants && !hasAvailabilityChanges) {
+      console.log('[Layout Stabilizer] Skipping - no conditional states');
+      return;
+    }
+    
+    heights = loadCache(cacheKey);
+    console.log('[Layout Stabilizer] Cached heights:', heights);
+    
+    // Check if all states are already measured
+    const needsMoreMeasurements = determineVariantsToMeasure().length > 0;
+    
+    if (!needsMoreMeasurements) {
+      // We have everything cached, just apply CSS and exit
+      updateCSS(heights);
+      console.log('[Layout Stabilizer] ✓ All states cached, no listener needed');
+      return; // Skip setting up listener!
+    }
+    
+    // Use requestIdleCallback for measurements
+    if (Object.keys(heights).length > 0) {
+      updateCSS(heights);
+      console.log('[Layout Stabilizer] Applied cached CSS - measuring remaining states');
+    }
+    
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(() => processContainer(), { timeout: 2000 });
+    } else {
+      setTimeout(() => processContainer(), 100);
+    }
+    
+    watchForVariantChanges();
+  }
+
+  async function processContainer() {
+    // Target the product details container specifically
+    const container = document.querySelector('.product-details');
+    if (!container) return;
+
+    console.log('[Layout Stabilizer] Processing container...');
+
+    // ==========================================
+    // STEP 1: Measure current state
+    // ==========================================
+
+    const blocks = container.querySelectorAll('.shopify-app-block, #shipping-sale-policy-caption');
+    
+    blocks.forEach(block => {
+      const blockId = block.id;
+      if (!blockId) return;
+
+      const currentHeight = block.offsetHeight;
+      if (currentHeight > 0) {
+        const previousHeight = heights[blockId] || 0;
+        heights[blockId] = Math.max(currentHeight, previousHeight);
+        console.log(`[Layout Stabilizer] ✓ ${blockId}: ${heights[blockId]}px`);
+      }
+    });
+
+    // ==========================================
+    // STEP 2: Check if we need to measure other variant states
+    // ==========================================
+
+    const variantsToMeasure = determineVariantsToMeasure();
+    
+    if (variantsToMeasure.length > 0) {
+      console.log('[Layout Stabilizer] Need to measure', variantsToMeasure.length, 'additional variant states');
+
+      for (const variant of variantsToMeasure) {
+        console.log(`[Layout Stabilizer] Measuring variant ${variant.id} (${variant.reason})...`);
+        
+        const measuredHeights = await measureAllBlocksFromVariant(variant.id, sectionId);
+
+        // Update heights with maximum values
+        Object.entries(measuredHeights).forEach(([blockId, height]) => {
+          const currentMax = heights[blockId] || 0;
+          if (height > currentMax) {
+            heights[blockId] = height;
+            console.log(`[Layout Stabilizer] ✓ Updated ${blockId}: ${height}px from ${variant.reason}`);
+          }
+        });
+        
+        // Mark this state as measured
+        if (!heights._measured_states) heights._measured_states = {};
+        heights._measured_states[variant.stateType] = true;
+      }
+    }
+
+    // ==========================================
+    // STEP 3: Manage visibility of shipping-sale-policy-caption
+    // ==========================================
+
+    // The caption is always rendered in the DOM (either visible or hidden via inline style)
+    // We just need to ensure it's measured and CSS is applied
+    const caption = container.querySelector('#shipping-sale-policy-caption');
+    if (caption) {
+      // If it's hidden (placeholder state), make sure we still measure it
+      if (caption.style.visibility === 'hidden') {
+        console.log('[Layout Stabilizer] Caption placeholder detected (hidden)');
+      }
+    }
+
+    // ==========================================
+    // STEP 4: Update CSS and save
+    // ==========================================
+
+    updateCSS(heights);
+    saveCache(cacheKey, heights);
+    console.log('[Layout Stabilizer] Complete. Heights:', heights);
+  }
+
+  /**
+   * SMART: Determine which variant states we need to measure
+   * Returns array of variants representing different states
+   */
+  function determineVariantsToMeasure() {
+    const variantsToMeasure = [];
+    const currentVariantId = getCurrentVariantId();
+    
+    // Check what states exist for this product
+    const hasAvailableVariants = product.variants.some(v => v.available);
+    const hasSaleVariants = product.variants.some(v => 
+      v.compare_at_price && v.compare_at_price > v.price
+    );
+    const hasUnavailableVariants = product.variants.some(v => !v.available);
+    
+    // Check what we've already measured (stored in cache)
+    const measuredStates = heights._measured_states || {};
+    
+    console.log('[Layout Stabilizer] Product states:', {
+      hasAvailable: hasAvailableVariants,
+      hasSale: hasSaleVariants,
+      hasUnavailable: hasUnavailableVariants,
+      measured: measuredStates
+    });
+
+    // 1. CRITICAL: If product has sale variants and we haven't measured one yet
+    if (hasSaleVariants && !measuredStates.sale) {
+      const saleVariant = product.variants.find(v => 
+        v.available && v.compare_at_price && v.compare_at_price > v.price
+      );
+      if (saleVariant && saleVariant.id !== currentVariantId) {
+        variantsToMeasure.push({
+          ...saleVariant,
+          reason: 'sale variant',
+          stateType: 'sale'
+        });
+      }
+    }
+
+    // 2. If product has available variants and we haven't measured one
+    if (hasAvailableVariants && !measuredStates.available) {
+      const availableVariant = product.variants.find(v => 
+        v.available && !(v.compare_at_price && v.compare_at_price > v.price)
+      );
+      if (availableVariant && availableVariant.id !== currentVariantId) {
+        variantsToMeasure.push({
+          ...availableVariant,
+          reason: 'available variant',
+          stateType: 'available'
+        });
+      }
+    }
+
+    // 3. If product has unavailable variants and we haven't measured one
+    if (hasUnavailableVariants && !measuredStates.unavailable) {
+      const unavailableVariant = product.variants.find(v => !v.available);
+      if (unavailableVariant && unavailableVariant.id !== currentVariantId) {
+        variantsToMeasure.push({
+          ...unavailableVariant,
+          reason: 'unavailable variant',
+          stateType: 'unavailable'
+        });
+      }
+    }
+
+    return variantsToMeasure;
+  }
+
+  /**
+   * Get current variant ID from URL or product
+   */
+  function getCurrentVariantId() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const variantId = urlParams.get('variant');
+    if (variantId) return parseInt(variantId);
+    
+    return product.selected_or_first_available_variant?.id || product.variants[0]?.id;
+  }
+
+  /**
+   * Measure ALL blocks from a specific variant
+   * This captures the complete state including all app blocks
+   */
+  async function measureAllBlocksFromVariant(variantId, sectionId) {
+    try {
+      const url = `${window.location.pathname}?variant=${variantId}&section_id=${sectionId}`;
+      const response = await fetch(url);
+      
+      if (!response.ok) {
+        console.warn('[Layout Stabilizer] Failed to fetch variant:', response.status);
+        return {};
+      }
+
+      const html = await response.text();
+      const temp = document.createElement('div');
+      temp.style.cssText = 'position:absolute;visibility:hidden;left:-9999px;';
+      temp.innerHTML = html;
+      document.body.appendChild(temp);
+
+      const measuredHeights = {};
+
+      // Measure ALL app blocks and conditional elements
+      const blocks = temp.querySelectorAll('.shopify-app-block, #shipping-sale-policy-caption');
+      blocks.forEach(block => {
+        const blockId = block.id;
+        if (blockId) {
+          const height = block.offsetHeight;
+          if (height > 0) {
+            measuredHeights[blockId] = height;
+          }
+        }
+      });
+
+      temp.remove();
+      return measuredHeights;
+      
+    } catch (error) {
+      console.error('[Layout Stabilizer] Measurement error:', error);
+      return {};
+    }
+  }
+
+  function watchForVariantChanges() {
+    let debounceTimeout;
+    
+    const handler = async () => {
+      console.log('[Layout Stabilizer] Variant changed');
+      
+      clearTimeout(debounceTimeout);
+      debounceTimeout = setTimeout(async () => {
+        // Mark current state as measured
+        const currentVariantId = getCurrentVariantId();
+        const currentVariant = product.variants.find(v => v.id === currentVariantId);
+        
+        if (currentVariant) {
+          if (!heights._measured_states) heights._measured_states = {};
+          
+          if (currentVariant.compare_at_price && currentVariant.compare_at_price > currentVariant.price) {
+            heights._measured_states.sale = true;
+          } else if (currentVariant.available) {
+            heights._measured_states.available = true;
+          } else {
+            heights._measured_states.unavailable = true;
+          }
+          
+          saveCache(cacheKey, heights);
+        }
+        
+        // Only process if we discovered a new state
+        const needsProcessing = determineVariantsToMeasure().length > 0;
+        
+        if (needsProcessing) {
+          console.log('[Layout Stabilizer] New state detected, processing...');
+          await processContainer();
+          
+          // Check if we're done after processing
+          if (determineVariantsToMeasure().length === 0) {
+            console.log('[Layout Stabilizer] ✓ All states measured, removing listener');
+            document.removeEventListener('variant:update', handler);
+          }
+        } else {
+          console.log('[Layout Stabilizer] All states measured, removing listener');
+          document.removeEventListener('variant:update', handler);
+        }
+      }, 150);
+    };
+    
+    document.addEventListener('variant:update', handler);
+    console.log('[Layout Stabilizer] ✓ Watching for changes');
+  }
+
+  function updateCSS(heights) {
+    let css = `
+      /* Layout Stabilizer - Generic Solution */
+      .shopify-app-block:empty {
+        visibility: hidden !important;
+      }
+    `;
+
+    Object.entries(heights).forEach(([blockId, value]) => {
+      // Skip metadata
+      if (blockId.startsWith('_')) return;
+      
+      css += `
+      #${blockId} {
+        min-height: ${value}px !important;
+      }
+      #${blockId}:empty {
+        visibility: hidden !important;
+      }
+      `;
+    });
+
+    styleTag.textContent = css;
+  }
+
+  function loadCache(key) {
+    try {
+      return JSON.parse(localStorage.getItem(key) || '{}');
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function saveCache(key, heights) {
+    try {
+      localStorage.setItem(key, JSON.stringify(heights));
+    } catch (e) {}
+  }
+
+})();
+</script>

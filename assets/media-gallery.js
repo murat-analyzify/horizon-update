@@ -13,6 +13,9 @@ import { morph } from '@theme/morph';
  * @extends Component<Refs>
  */
 export class MediaGallery extends Component {
+  /** @type {number} */
+  #lastProcessedSequence = 0;
+
   connectedCallback() {
     super.connectedCallback();
 
@@ -24,265 +27,241 @@ export class MediaGallery extends Component {
       signal,
     });
     
-    // Note: Removed data-skip-filter logic because server-side filtering is not working
-    // Always filter on client-side to ensure correct media visibility
-    
-    // Lazy loading: filter images after page load
-    if ('requestIdleCallback' in window) {
-      requestIdleCallback(() => {
-        this.#filterMediaImages(this);
-      }, { timeout: 100 });
+    // Check if this is a variant switch (instant) or initial load (async)
+    const isVariantSwitch = this.hasAttribute('data-variant-switch');
+    if (isVariantSwitch) {
+      this.removeAttribute('data-variant-switch');
+      // Variant switch: filter immediately for instant display (no flash)
+      this.#filterMediaByColor();
+      this.classList.add('filtered');
     } else {
-      // Safari fallback
-      setTimeout(() => {
-        this.#filterMediaImages(this);
-      }, 100);
+      // Initial page load: filter async to avoid blocking
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(() => {
+          this.#filterMediaByColor();
+          this.classList.add('filtered');
+        }, { timeout: 100 });
+      } else {
+        setTimeout(() => {
+          this.#filterMediaByColor();
+          this.classList.add('filtered');
+        }, 100);
+      }
     }
   }
 
   #controller = new AbortController();
-  
-  /** @type {string | null} - Cache key for filtering to avoid redundant work */
-  #filterCacheKey = null;
 
   disconnectedCallback() {
     super.disconnectedCallback();
 
-    // Cancel any pending animation frame to prevent memory leaks
-    if (this.#updatePending) {
-      cancelAnimationFrame(this.#updatePending);
-      this.#updatePending = null;
-    }
-
     this.#controller.abort();
   }
-  
+
   /**
-   * Updates the last-visible-odd class on the appropriate media element
-   * Works with already-filtered galleries (from server or client-side filtering)
-   * Uses requestAnimationFrame to batch DOM updates and prevent flickering
+   * Hides a thumbnail at the given index in zoom dialog
+   * @param {number} index - Index of the thumbnail to hide
    */
-  #updateLastVisibleClass() {
-    // Cancel any pending update to avoid redundant work
-    if (this.#updatePending) {
-      cancelAnimationFrame(this.#updatePending);
+  #hideThumbnail(index) {
+    const thumbnails = this.querySelectorAll('.dialog-thumbnails-list button');
+    const thumbnail = thumbnails[index];
+    if (thumbnail instanceof HTMLElement) {
+      thumbnail.style.display = 'none';
+      thumbnail.setAttribute('aria-hidden', 'true');
     }
-    
-    // Schedule the update for the next animation frame
-    this.#updatePending = requestAnimationFrame(() => {
-      const zoomDialog = this.querySelector('zoom-dialog');
-      const allMedia = this.querySelectorAll('[ref="media[]"]');
-      
-      const galleryMedia = [];
-      const visible = [];
-      
-      for (const media of allMedia) {
-        if (zoomDialog?.contains(media) || !(media instanceof HTMLElement)) continue;
-        
-        galleryMedia.push(media);
-        
-        if (media.getAttribute('aria-hidden') !== 'true' && media.style.display !== 'none') {
-          visible.push(media);
-        }
-      }
-    
-      const count = visible.length;
-      const lastVisibleElement = visible[count - 1];
-      const shouldMarkLastOdd = count > 1 && count % 2 !== 0;
-      
-      // Batch all class updates together to minimize reflows
-      for (const el of galleryMedia) {
-        el.classList.toggle('last-visible-odd', el === lastVisibleElement && shouldMarkLastOdd);
-      }
-      
-      this.classList.toggle('media-gallery--single-media', count === 1);
-      this.classList.toggle('media-gallery--multiple-media', count > 1);
-      
-      // Clear the pending flag
-      this.#updatePending = null;
-    });
   }
-  
-  /** @type {number | null} */
-  #updatePending = null;
-  
+
   /**
-   * Filters media images - optimized version with caching
-   * @param {Element} container - Container holding media elements
+   * Shows a thumbnail at the given index in zoom dialog
+   * @param {number} index - Index of the thumbnail to show
    */
-  #filterMediaImages(container) {
-    // Skip if already filtered to prevent redundant processing
-    // Filtering involves expensive DOM queries and string operations
-    if (this.classList.contains('filtered')) return;
-    
-    // Generate a cache key based on media content to avoid re-filtering identical content
-    const cacheKey = this.#generateMediaCacheKey(container);
-    if (cacheKey && cacheKey === this.#filterCacheKey) {
-      // Same content, just mark as filtered and update classes
-      this.classList.add('filtered');
-      this.#updateLastVisibleClass();
-      return;
+  #showThumbnail(index) {
+    const thumbnails = this.querySelectorAll('.dialog-thumbnails-list button');
+    const thumbnail = thumbnails[index];
+    if (thumbnail instanceof HTMLElement) {
+      thumbnail.style.display = '';
+      thumbnail.removeAttribute('aria-hidden');
     }
-    
-    // Find zoom-dialog once (for performance)
-    const zoomDialog = container.querySelector('zoom-dialog');
-    
-    // Select all media elements once
-    const allMediaElements = container.querySelectorAll('[ref="media[]"]');
-    /** @type {Element[]} */
-    const galleryMediaElements = [];
-    
-    // Filter main gallery media (in a single loop)
-    allMediaElements.forEach((media) => {
-      if (!zoomDialog || !zoomDialog.contains(media)) {
-        galleryMediaElements.push(media);
-      }
-    });
-    
-    if (galleryMediaElements.length === 0) {
-      this.classList.add('filtered');
-      return;
-    }
-    
-    /** @type {Map<string, Array<{element: Element, index: number}>>} */
-    const fileNameToElements = new Map();
-    
-    // Collect file names and save with their indices
-    galleryMediaElements.forEach((media, index) => {
-      const img = media.querySelector('img');
-      if (!img) return;
-      
-      const src = img.getAttribute('src');
-      if (!src) return;
-      
-      const fileName = src.split('/').pop()?.split('?')[0];
-      if (!fileName) return;
-      
-      if (!fileNameToElements.has(fileName)) {
-        fileNameToElements.set(fileName, []);
-      }
-      fileNameToElements.get(fileName)?.push({ element: media, index });
-    });
-    
-    if (fileNameToElements.size === 0) {
-      this.classList.add('filtered');
-      return;
-    }
-    
-    const fileNames = Array.from(fileNameToElements.keys());
-    const shortestFileName = fileNames.reduce((shortest, current) => 
-      current.length < shortest.length ? current : shortest
-    );
-    
-    const shortestNameWithoutExt = shortestFileName.split('.')[0] || shortestFileName;
-    
-    // Track indices to be hidden
-    const hiddenIndices = new Set();
-    
-    // Apply filtering in the main gallery
-    fileNameToElements.forEach((items, fileName) => {
-      if (fileName !== shortestFileName && fileName.includes(shortestNameWithoutExt)) {
-        items.forEach(({ element, index }) => {
-          if (element instanceof HTMLElement) {
-            element.style.display = 'none';
-            element.setAttribute('aria-hidden', 'true');
-            hiddenIndices.add(index);
-          }
-        });
-      }
-      else if (items.length > 1) {
-        // Hide all except the first one
-        items.slice(1).forEach(({ element, index }) => {
-          if (element instanceof HTMLElement) {
-            element.style.display = 'none';
-            element.setAttribute('aria-hidden', 'true');
-            hiddenIndices.add(index);
-          }
-        });
-      }
-    });
-    
-    // If zoom-dialog exists, also hide media and thumbnails at the same indices
-    if (zoomDialog && hiddenIndices.size > 0) {
-      const zoomMediaElements = zoomDialog.querySelectorAll('[ref="media[]"]');
-      const thumbnails = zoomDialog.querySelectorAll('.dialog-thumbnails-list button');
-      
-      hiddenIndices.forEach(index => {
-        const zoomMedia = zoomMediaElements[index];
-        if (zoomMedia instanceof HTMLElement) {
-          zoomMedia.style.display = 'none';
-          zoomMedia.setAttribute('aria-hidden', 'true');
-        }
-        
-        const thumbnail = thumbnails[index];
-        if (thumbnail instanceof HTMLElement) {
-          thumbnail.style.display = 'none';
-          thumbnail.setAttribute('aria-hidden', 'true');
-        }
-      });
-    }
-    
-    // Mark as filtered
-    this.classList.add('filtered');
-    
-    // Save cache key to avoid re-filtering same content
-    this.#filterCacheKey = cacheKey;
-    
-    // Update layout classes and last-visible-odd
-    this.#updateLastVisibleClass();
   }
-  
+
   /**
-   * Generates a lightweight cache key based on media content
-   * @param {Element} container - Container holding media elements
-   * @returns {string | null} Cache key or null if not enough data
+   * Filters media by selected color using data-media-color attribute
+   * This is a backup filter that works even when Liquid filtering fails
+   * Uses two-pass approach: filters main gallery, then syncs zoom-dialog
+   * Only deduplicates Primary images - shows ALL Alt images (Alt1, Alt2, etc.)
+   * Updates layout classes based on visible media count
+   * Also filters thumbnails to match visible zoom media
    */
-  #generateMediaCacheKey(container) {
-    const allMedia = container.querySelectorAll('[ref="media[]"]');
-    if (allMedia.length === 0) return null;
+  #filterMediaByColor() {
+    // Get selected color from variant picker
+    const section = this.closest('.shopify-section, dialog');
+    const variantPicker = section?.querySelector('variant-picker');
+    if (!variantPicker) return;
     
-    // Create a lightweight signature: count + first 3 image sources
-    // This is much faster than deep comparison but catches most changes
-    const signatures = [];
-    let count = 0;
+    // Find checked color input
+    const colorInputs = variantPicker.querySelectorAll('input[type="radio"]');
+    let selectedColor = null;
     
-    for (const media of allMedia) {
-      if (count >= 3) break; // Only check first 3 for performance
-      const img = media.querySelector('img');
-      if (img) {
-        const src = img.getAttribute('src') || img.getAttribute('data-src') || '';
-        // Just use filename, not full path
-        const filename = src.split('/').pop()?.split('?')[0] || '';
-        if (filename) {
-          signatures.push(filename);
-          count++;
-        }
+    for (const input of colorInputs) {
+      if (!(input instanceof HTMLInputElement)) continue;
+      const fieldset = input.closest('fieldset.variant-option');
+      const fieldsetName = fieldset?.querySelector('.variant-option__name')?.textContent?.toLowerCase() || '';
+      const isColorField = fieldsetName.includes('color') || fieldsetName.includes('colour');
+      
+      if (isColorField && input.checked) {
+        selectedColor = input.value.replace(/[^a-zA-Z0-9]+/g, '').toUpperCase();
+        break;
       }
     }
     
-    return `${allMedia.length}-${signatures.join(',')}`;
-  }
-  
-  /**
-   * Morphs the gallery and intelligently re-filters only if needed
-   * @param {Element} newMediaGallery - New media gallery element
-   */
-  #morphAndRefilter(newMediaGallery) {
-    // Check if content is actually different before doing expensive work
-    const newCacheKey = this.#generateMediaCacheKey(newMediaGallery);
-    const contentChanged = newCacheKey !== this.#filterCacheKey;
+    if (!selectedColor) return; // No color selected
     
-    // Always morph for smooth transition
-    morph(this, newMediaGallery);
+    const zoomDialog = this.querySelector('zoom-dialog');
+    const allMedia = this.querySelectorAll('[ref="media[]"]');
     
-    // Only re-filter if content actually changed
-    if (contentChanged) {
-      this.classList.remove('filtered');
-      this.#filterCacheKey = null; // Invalidate cache
-      this.#filterMediaImages(this);
-    } else {
-      // Content is the same, just update classes without re-filtering
-      this.#updateLastVisibleClass();
+    // Helper to check if image is a Primary image
+    /** @param {string} filename */
+    const isPrimaryImage = (filename) => {
+      return filename.toUpperCase().includes('PRIMARY');
+    };
+    
+    const seenPrimaryImages = new Set();
+    
+    // FIRST PASS: Filter main gallery by color, deduplicate only Primary images
+    allMedia.forEach((mediaItem) => {
+      if (!(mediaItem instanceof HTMLElement)) return;
+      
+      // SKIP zoom-dialog on first pass
+      if (zoomDialog && zoomDialog.contains(mediaItem)) {
+        return;
+      }
+      
+      const mediaColor = (mediaItem.dataset.mediaColor || '').toUpperCase();
+      
+      // Explicitly hide images without color data when color filtering is active
+      if (!mediaColor || mediaColor === 'NO-COLOR-DATA') {
+        mediaItem.style.display = 'none';
+        mediaItem.setAttribute('aria-hidden', 'true');
+        return;
+      }
+      
+      // Check if color matches (search for color in data attribute)
+      if (!mediaColor.includes(selectedColor) && !selectedColor.includes(mediaColor)) {
+        mediaItem.style.display = 'none';
+        mediaItem.setAttribute('aria-hidden', 'true');
+        return;
+      }
+      
+      // Color matches - check if it's a Primary image
+      const img = mediaItem.querySelector('img');
+      const src = img?.getAttribute('src') || '';
+      const filename = src.split('/').pop()?.split('?')[0] || '';
+      
+      if (isPrimaryImage(filename)) {
+        // This is a Primary image - deduplicate
+        if (seenPrimaryImages.size > 0) {
+          // Already have a Primary image - hide this one
+          mediaItem.style.display = 'none';
+          mediaItem.setAttribute('aria-hidden', 'true');
+        } else {
+          // First Primary image - show it
+          seenPrimaryImages.add(filename);
+          mediaItem.style.display = '';
+          mediaItem.removeAttribute('aria-hidden');
+        }
+      } else {
+        // This is an Alt image - show ALL of them (no deduplication)
+        mediaItem.style.display = '';
+        mediaItem.removeAttribute('aria-hidden');
+      }
+    });
+    
+    // SECOND PASS: Filter zoom-dialog to match main gallery
+    const zoomSeenPrimary = new Set();
+    const zoomMediaArray = Array.from(allMedia).filter(el => zoomDialog && zoomDialog.contains(el));
+    
+    zoomMediaArray.forEach((mediaItem, index) => {
+      if (!(mediaItem instanceof HTMLElement)) return;
+      
+      const mediaColor = (mediaItem.dataset.mediaColor || '').toUpperCase();
+      
+      // Explicitly hide images without color data when color filtering is active
+      if (!mediaColor || mediaColor === 'NO-COLOR-DATA') {
+        mediaItem.style.display = 'none';
+        mediaItem.setAttribute('aria-hidden', 'true');
+        this.#hideThumbnail(index);
+        return;
+      }
+      
+      // Filter by color
+      if (!mediaColor.includes(selectedColor) && !selectedColor.includes(mediaColor)) {
+        mediaItem.style.display = 'none';
+        mediaItem.setAttribute('aria-hidden', 'true');
+        this.#hideThumbnail(index);
+        return;
+      }
+      
+      // Color matches - check if it's a Primary image
+      const img = mediaItem.querySelector('img');
+      const src = img?.getAttribute('src') || '';
+      const filename = src.split('/').pop()?.split('?')[0] || '';
+      
+      if (isPrimaryImage(filename)) {
+        // This is a Primary image - deduplicate
+        if (zoomSeenPrimary.size > 0) {
+          mediaItem.style.display = 'none';
+          mediaItem.setAttribute('aria-hidden', 'true');
+          this.#hideThumbnail(index);
+        } else {
+          // First Primary image - show it
+          zoomSeenPrimary.add(filename);
+          mediaItem.style.display = '';
+          mediaItem.removeAttribute('aria-hidden');
+          this.#showThumbnail(index);
+        }
+      } else {
+        // This is an Alt image - show ALL of them (no deduplication)
+        mediaItem.style.display = '';
+        mediaItem.removeAttribute('aria-hidden');
+        this.#showThumbnail(index);
+      }
+    });
+    
+    // Update layout classes based on visible media count
+    const visibleMedia = Array.from(allMedia).filter(el => {
+      if (!(el instanceof HTMLElement)) return false;
+      if (zoomDialog && zoomDialog.contains(el)) return false;
+      return el.style.display !== 'none';
+    });
+    
+    const visibleMainCount = visibleMedia.length;
+    
+    // Remove previous layout classes from all media containers
+    allMedia.forEach(el => {
+      if (el instanceof HTMLElement) {
+        el.classList.remove('last-visible-media');
+      }
+    });
+    
+    this.classList.remove('media-gallery--single-media', 'media-gallery--multiple-media', 'media-gallery--odd-count', 'media-gallery--even-count');
+    
+    if (visibleMainCount === 1) {
+      this.classList.add('media-gallery--single-media');
+    } else if (visibleMainCount > 1) {
+      this.classList.add('media-gallery--multiple-media');
+      
+      // Add odd/even count class
+      if (visibleMainCount % 2 === 1) {
+        this.classList.add('media-gallery--odd-count');
+      } else {
+        this.classList.add('media-gallery--even-count');
+      }
+      
+      // Mark the last visible media container
+      const lastVisibleMedia = visibleMedia[visibleMedia.length - 1];
+      if (lastVisibleMedia instanceof HTMLElement) {
+        lastVisibleMedia.classList.add('last-visible-media');
+      }
     }
   }
 
@@ -292,50 +271,50 @@ export class MediaGallery extends Component {
    * @param {VariantUpdateEvent} event - The variant update event.
    */
   #handleVariantUpdate = (event) => {
-    const source = event.detail?.data?.html;
+    // Check sequence to prevent processing stale events
+    const sequenceNumber = event.detail?.sequenceNumber || 0;
+    if (sequenceNumber < this.#lastProcessedSequence) {
+      return; // Ignore stale event
+    }
+    this.#lastProcessedSequence = sequenceNumber;
 
+    const source = event.detail?.data?.html;
     if (!source) return;
-    const newMediaGallery = source.querySelector('media-gallery');
     
+    const newMediaGallery = source.querySelector('media-gallery');
     if (!newMediaGallery) return;
 
-    // Check if the featured image has actually changed to prevent unnecessary image flashing
-    // Compare image filenames since same color can have same image across sizes
-    // but different media IDs or paths (/files/ vs /products/)
+    // Validate new gallery has valid images
+    const newFirstImage = newMediaGallery.querySelector(".product-media__image");
+    if (!newFirstImage) return;
+
+    const newSrc = newFirstImage instanceof HTMLImageElement ? 
+      (newFirstImage.src || newFirstImage.dataset?.src) : null;
+    if (!newSrc) return;
+
+    // Compare featured images
     const currentFirstImage = this.querySelector(".product-media__image");
-    const newFirstImage = newMediaGallery.querySelector(
-      ".product-media__image"
-    );
+    const currentSrc = currentFirstImage instanceof HTMLImageElement ? 
+      (currentFirstImage.src || currentFirstImage.dataset?.src) : null;
 
-    // Type guard and get image source
-    let currentImageSrc = null;
-    if (currentFirstImage instanceof HTMLImageElement) {
-      currentImageSrc = currentFirstImage.src || currentFirstImage.dataset?.src;
+    // Use morph to safely update gallery without destroying component state
+    // This preserves caches, event listeners, and avoids layout shifts
+    // Clone before morphing to avoid mutating shared Document
+    const clonedMediaGallery = newMediaGallery.cloneNode(true);
+    morph(this, clonedMediaGallery);
+
+    // If image changed (color changed), re-filter immediately
+    const currentFilename = currentSrc?.split("/").pop()?.split("?")[0];
+    const newFilename = newSrc.split("/").pop()?.split("?")[0];
+
+    if (!currentSrc || currentFilename !== newFilename) {
+      // Color changed or no current image - filter immediately
+      this.#filterMediaByColor();
+      this.classList.add('filtered');
+    } else {
+      // Same color, different size - re-filter to handle variant data changes
+      this.#filterMediaByColor();
     }
-
-    let newImageSrc = null;
-    if (newFirstImage instanceof HTMLImageElement) {
-      newImageSrc = newFirstImage.src || newFirstImage.dataset?.src;
-    }
-
-    if (!currentImageSrc || !newImageSrc) {
-      // Can't compare, morph the gallery for smooth transition
-      this.#morphAndRefilter(newMediaGallery);
-      return;
-    }
-
-    // Extract just the filename (e.g., "25882xBLACKxPrimary_72832441.jpg")
-    // This handles cases where path differs (/files/ vs /products/) but image is same
-    const currentFilename = currentImageSrc.split("/").pop()?.split("?")[0];
-    const newFilename = newImageSrc.split("/").pop()?.split("?")[0];
-
-    // Only morph the gallery if the image filename has actually changed
-    // This prevents flashing when changing size but keeping the same color
-    if (currentFilename !== newFilename) {
-      // Morph the gallery for smooth transition instead of replacing
-      this.#morphAndRefilter(newMediaGallery);
-    }
-    // If the image filename is the same, don't morph the gallery (prevents flashing)
   };
 
   /**

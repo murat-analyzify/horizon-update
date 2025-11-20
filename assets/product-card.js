@@ -194,7 +194,9 @@ class ProductCard extends Component {
     const newPriceElement = event.detail.data.html.querySelector(`product-price [ref='priceContainer']`);
 
     if (newPriceElement && priceContainer) {
-      morph(priceContainer, newPriceElement);
+      // Clone before morphing to avoid mutating shared Document
+      const clonedPrice = newPriceElement.cloneNode(true);
+      morph(priceContainer, clonedPrice);
     }
   }
 

@@ -124,6 +124,9 @@ class ProductFormComponent extends Component {
   /** @type {number | undefined} */
   #timeout;
 
+  /** @type {number} */
+  #lastProcessedSequence = 0;
+
   connectedCallback() {
     super.connectedCallback();
 
@@ -299,70 +302,16 @@ class ProductFormComponent extends Component {
   }
 
   /**
-   * Filtreler media gallery'deki resimleri color değerine göre
-   * @param {string} sourceId - Tıklanan option elementinin ID'si
-   * @param {Document | HTMLElement} newHtml - Event'ten gelen yeni HTML
-   */
-  #filterMediaByColor(sourceId, newHtml) {
-    try {
-      // Section ve variant picker'ı bul
-      const section = this.closest('.shopify-section, dialog');
-      const variantPicker = section?.querySelector('variant-picker');
-
-      if (!variantPicker) return;
-
-      // Checked olan input'u bul (sadece Color option'ı)
-      const selectedOption = /** @type {HTMLInputElement | null} */ (variantPicker.querySelector('input[type="radio"][name*="Color"]:checked'));
-    
-      if (!selectedOption) return;
-
-      // Color değerini al ve sadece ilk kelimeyi kullan
-      const fullColorValue = selectedOption.value || selectedOption.getAttribute('aria-label') || '';
-      if (!fullColorValue) return;
-      
-      const colorValue = fullColorValue.trim().split(' ')[0];
-      if (!colorValue) return;
-
-      // Mevcut media gallery'yi bul
-      const currentMediaGallery = /** @type {any} */ (section?.querySelector('media-gallery'));
-      if (!currentMediaGallery || !currentMediaGallery.media) return;
-
-      // Color değerine göre filtrele - SADECE mevcut DOM'daki resimleri kullan
-      currentMediaGallery.media.forEach((/** @type {HTMLElement} */ media, /** @type {number} */ index) => {
-        const currentImg = media.querySelector('img');
-        if (!currentImg) return;
-        
-        const src = currentImg.getAttribute('src') || currentImg.dataset?.src || '';
-        if (!src) return;
-        
-        // Normalize: özel karakterleri kaldır (/, boşluk, &, -, vb.)
-        const normalizedColorValue = colorValue.toLowerCase().replace(/[\s\/\-&]/g, '');
-        const normalizedSrc = src.toLowerCase().replace(/[\s\/\-&]/g, '');
-        
-        // Color değeri src'de var mı kontrol et
-        if (normalizedSrc.includes(normalizedColorValue)) {
-          // Göster
-          if (media instanceof HTMLElement) {
-            media.style.display = '';
-            media.removeAttribute('aria-hidden');
-          }
-        } else {
-          // Gizle
-          if (media instanceof HTMLElement) {
-            media.style.display = 'none';
-            media.setAttribute('aria-hidden', 'true');
-          }
-        }
-      });
-    } catch (error) {
-      console.error('Error filtering media by color:', error);
-    }
-  }
-
-  /**
    * @param {VariantUpdateEvent} event
    */
   #onVariantUpdate = (event) => {
+    // Check sequence to prevent processing stale events
+    const sequenceNumber = event.detail?.sequenceNumber || 0;
+    if (sequenceNumber < this.#lastProcessedSequence) {
+      return; // Ignore stale event
+    }
+    this.#lastProcessedSequence = sequenceNumber;
+
     if (event.detail.data.newProduct) {
       this.dataset.productId = event.detail.data.newProduct.id;
     } else if (event.detail.data.productId !== this.dataset.productId) {
@@ -387,28 +336,15 @@ class ProductFormComponent extends Component {
 
     // Update the add to cart button text and icon
     if (newAddToCartButton) {
-      morph(currentAddToCartButton, newAddToCartButton);
+      // Clone before morphing to avoid mutating shared Document
+      const clonedButton = newAddToCartButton.cloneNode(true);
+      morph(currentAddToCartButton, clonedButton);
     }
 
 
     // Update the variant ID
     variantId.value = event.detail.resource?.id ?? '';
 
-    // Color option değiştiğinde resimleri filtrele
-    // sourceId yerine direkt checked color input'unu kontrol edelim
-    const section = this.closest('.shopify-section, dialog');
-    const variantPicker = section?.querySelector('variant-picker');
-    if (variantPicker) {
-      const colorInput = variantPicker.querySelector('input[type="radio"][name*="Color"]:checked');
-      
-      if (colorInput) {
-        // Single RAF is sufficient to wait for DOM updates
-        // Double RAF was adding unnecessary 16-32ms delay
-        requestAnimationFrame(() => {
-          this.#filterMediaByColor(event.detail.sourceId, event.detail.data.html);
-        });
-      }
-    }
 
     // Set the data attribute for the add to cart button to the product variant media if it exists
     if (event.detail.resource) {

@@ -179,7 +179,7 @@
                 "shipping_sale_info_block": {
                   "type": "custom-liquid",
                   "settings": {
-                    "custom_liquid": "{% render 'shipping_sale_info', product_variant: product.selected_or_first_available_variant %}"
+                    "custom_liquid": "{% render 'shipping_sale_info', product_variant: product.selected_or_first_available_variant, product: product %}"
                   },
                   "blocks": {}
                 },

@@ -44,7 +44,7 @@
           "type": "_product-details",
           "static": true,
           "settings": {
-            "gap": 28,
+            "gap": 16,
             "sticky_details_desktop": true,
             "width": "fill",
             "custom_width": 100,

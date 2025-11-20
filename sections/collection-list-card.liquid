@@ -53,16 +53,21 @@
      grid-template-columns: repeat({{ block_count }}, 1fr);
      gap: 30px;
    }
-
+ 
    .collection-list-card__item-content {
      text-align: center;
      margin-top: 24px;
+   }
+
+   .collection-list-card__item-image-wrapper {
+     overflow: hidden;
    }
 
    .collection-list-card__item-image {
      width: 100%;
      height: auto;
      display: block;
+     transition: transform 0.3s ease-in-out;
    }
 
    .collection-list-card__item-title {
@@ -99,6 +104,18 @@
        text-transform: uppercase;
        font-size: 14px;
        margin-right: auto;
+   }
+
+   /* Desktop hover effects */
+   @media (min-width: 769px) {
+     .collection-list-card__item:hover .collection-list-card__item-image-wrapper {
+       opacity: 0.5;
+       transition: opacity 0.2s ease-in-out;
+     }
+     
+     .collection-list-card__item:hover .collection-list-card__item-image {
+       transform: scale(1.02);
+     }
    }
 
    /* Mobile */
@@ -157,18 +174,20 @@
         {%- for block in section.blocks -%}
           <div class="collection-list-card__item" {{ block.shopify_attributes }}>
             <a href="{{ block.settings.link_url }}">
-              {%- if block.settings.image != blank -%}
-                <img
-                  class="collection-list-card__item-image"
-                  src="{{ block.settings.image | image_url: width: 400 }}"
-                  alt="{{ block.settings.image.alt | default: block.settings.title | escape }}"
-                  width="400"
-                  height="{{ 400 | divided_by: block.settings.image.aspect_ratio | round }}"
-                  loading="lazy"
-                >
-              {%- else -%}
-                {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
-              {%- endif -%}
+              <div class="collection-list-card__item-image-wrapper">
+                {%- if block.settings.image != blank -%}
+                  <img
+                    class="collection-list-card__item-image"
+                    src="{{ block.settings.image | image_url: width: 400 }}"
+                    alt="{{ block.settings.image.alt | default: block.settings.title | escape }}"
+                    width="400"
+                    height="{{ 400 | divided_by: block.settings.image.aspect_ratio | round }}"
+                    loading="lazy"
+                  >
+                {%- else -%}
+                  {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+                {%- endif -%}
+              </div>
             </a>
             <div class="collection-list-card__item-content">
               {%- if block.settings.title != blank -%}
@@ -184,7 +203,9 @@
         {%- else -%}
           {%- for i in (1..4) -%}
             <div class="collection-list-card__item">
-              {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+              <div class="collection-list-card__item-image-wrapper">
+                {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+              </div>
               <div class="collection-list-card__item-content">
                 <h3 class="collection-list-card__item-title">Collection Title</h3>
                 <a href="#" class="collection-list-card__item-link">Shop The Looks</a>

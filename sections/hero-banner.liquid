@@ -4,6 +4,8 @@
   assign mobile_display_mode = section.settings.mobile_display_mode
   assign color_scheme = section.settings.color_scheme
   assign bg_image = section.settings.background_image
+  assign bg_image_2 = section.settings.background_image_2
+  assign image_layout = section.settings.image_layout
 
   assign heading = section.settings.heading
   assign text = section.settings.text
@@ -35,10 +37,36 @@
     display: flex;
     padding: 4rem;
     width: 100%;
-    height: 730px;
+    aspect-ratio: {% if bg_image_2 != blank %}3/2{% else %}16/9{% endif %};
+    min-height: 730px;
     background-size: cover;
     background-position: center;
     position: relative; 
+  }
+
+  /* Dual image layout styles */
+  .hero-banner__images-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    z-index: 0;
+  }
+
+  .hero-banner__image-half {
+    flex: 1;
+    background-size: cover;
+    background-position: center;
+  }
+
+  .hero-banner__images-container--vertical {
+    flex-direction: column;
+  }
+
+  .hero-banner--has-dual-images .hero-banner__content-wrapper {
+    background-image: none !important;
   }
 
   .hero-banner__text-block {
@@ -71,9 +99,9 @@
 
   .hero-banner__button {
     align-items: center;
-    padding-bottom: 13px;
-    padding-top: 13px;
     font-size: 14px;
+    line-height: 100%;
+    padding:17px 20px;
   }
 
   /* Mobile css */
@@ -82,6 +110,10 @@
       height: auto;
       min-height: 450px;
       padding: 1.5rem;
+    }
+
+    .hero-banner__images-container {
+      flex-direction: column;
     }
 
     .hero-banner h2.hero-banner__heading,
@@ -122,7 +154,6 @@
       width: 100%;
       font-size: 14px;
       letter-spacing: 0.03em;
-      line-height: 100%;
     }
     
     .hero-banner:not(.hero-banner--mobile-separate) .hero-banner__content-wrapper::after {
@@ -138,7 +169,7 @@
   }
 </style>
 
-<section class="color-{{ color_scheme }} hero-banner {% if mobile_display_mode == 'separate' %}hero-banner--mobile-separate{% endif %}">
+<section class="color-{{ color_scheme }} hero-banner {% if mobile_display_mode == 'separate' %}hero-banner--mobile-separate{% endif %} {% if bg_image != blank and bg_image_2 != blank %}hero-banner--has-dual-images{% endif %}">
 
   {%- if mobile_display_mode == 'separate' and bg_image != blank -%}
     <img
@@ -154,11 +185,26 @@
   <div
     class="hero-banner__content-wrapper"
     style="
-      {% if bg_image != blank %}background-image: url('{{ bg_image | image_url: width: 2000 }}');{% endif %}
+      {% if bg_image != blank and bg_image_2 == blank %}background-image: url('{{ bg_image | image_url: width: 2000 }}');{% endif %}
       justify-content: {{ justify_content_value }};
       align-items: {{ align_items_value }};
     "
   >
+    {%- if bg_image != blank and bg_image_2 != blank -%}
+      <div class="hero-banner__images-container {% if image_layout == 'vertical' %}hero-banner__images-container--vertical{% endif %}">
+        <div 
+          class="hero-banner__image-half"
+          style="background-image: url('{{ bg_image | image_url: width: 1200 }}');"
+        ></div>
+        <div 
+          class="hero-banner__image-half"
+          style="background-image: url('{{ bg_image_2 | image_url: width: 1200 }}');"
+          role="img"
+         aria-label="{{ bg_image.alt | default: 'Hero banner background image 1' | escape }}"
+          
+        ></div>
+      </div>
+    {%- endif -%}
     <div
       class="hero-banner__text-block"
       style="
@@ -193,6 +239,23 @@
       "type": "image_picker",
       "id": "background_image",
       "label": "Background Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image_2",
+      "label": "Background Image 2",
+            "info": "Optional second image. If added, both images will be displayed using the selected layout below."
+      },
+    {
+      "type": "select",
+      "id": "image_layout",
+      "label": "Image Layout (when using 2 images)",
+      "options": [
+        { "value": "horizontal", "label": "Side by Side" },
+        { "value": "vertical", "label": "Top and Bottom" }
+      ],
+      "default": "horizontal",
+      "info": "Only applies when two images are selected"
     },
     {
       "type": "select",

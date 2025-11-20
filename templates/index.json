@@ -13,7 +13,9 @@
       "type": "hero-banner",
       "name": "Hero Banner",
       "settings": {
-        "background_image": "shopify://shop_images/SkiCampaign_2331_1_71ad0a07-017e-4b7a-a131-080c3d3c0356.jpg",
+        "background_image": "shopify://shop_images/BernoCampaign27610_be4524ad-760a-4a20-b68a-7e13515dbeee.jpg",
+        "background_image_2": "shopify://shop_images/BernoCampaign28054.jpg",
+        "image_layout": "horizontal",
         "text_position": "bottom_left",
         "text_alignment": "left",
         "color_scheme": "scheme-29b537e4-7cca-4424-a65b-16f8c67d1027",
@@ -44,8 +46,8 @@
         "page_padding": 80,
         "page_padding_top": 40,
         "page_padding_bottom": 50,
-        "page_padding_mobile_top": 50,
-        "page_padding_mobile_bottom": 50,
+        "page_padding_mobile_top": 20,
+        "page_padding_mobile_bottom": 10,
         "background_color": "#fafaf8",
         "products_per_row_mobile": "2"
       }
@@ -123,6 +125,7 @@
       "name": "Hero Banner",
       "settings": {
         "background_image": "shopify://shop_images/190491358046_190491358343_29380_2.png",
+        "image_layout": "horizontal",
         "text_position": "bottom_left",
         "text_alignment": "left",
         "color_scheme": "scheme-29b537e4-7cca-4424-a65b-16f8c67d1027",

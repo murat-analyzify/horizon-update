@@ -27,7 +27,7 @@
             "thumbnail_position": "right",
             "thumbnail_width": 44,
             "aspect_ratio": "1/1.25",
-            "media_radius": 11,
+            "media_radius": 0,
             "extend_media": true,
             "constrain_to_viewport": false,
             "zoom": true,

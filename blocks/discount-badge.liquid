@@ -11,17 +11,49 @@
   .sale-discount-badge.hidden {
     display: none;
   }
+  
+  .discount-badge-wrapper:empty {
+    visibility: hidden;
+    height: 0;
+    min-height: 0;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+  }
 {% endstylesheet %}
 
 {% liquid
   assign product = block.settings.product | default: closest.product
   assign variant_sale = block.settings.variant_sale | default: false
   assign allproducts_sale = block.settings.allproducts_sale | default: false
+  
+  # Check if discount badge will have content
+  assign all_collection_handles = product.collections | map: 'handle'
+  assign has_discount_content = false
+  
+  # Check for metaobject discount badges
+  for count in (3..8)
+    capture meta_handle
+      echo count
+    endcapture
+    if all_collection_handles contains shop.metaobjects.discount_badge[meta_handle].badge_handle
+      assign has_discount_content = true
+      break
+    endif
+  endfor
+  
+  # Check for variant sale discount
+  if variant_sale == true and all_collection_handles contains 'extra20'
+    assign has_discount_content = true
+  endif
+  
+  # Check for all products sale discount
+  if allproducts_sale == true
+    assign has_discount_content = true
+  endif
 %}
 
-<div class="discount-badge-wrapper" {{ block.shopify_attributes }}>
-  {% render 'discount-badge', product: product, variant_sale: variant_sale, allproducts_sale: allproducts_sale %}
-</div>
+{% if has_discount_content %}<div class="discount-badge-wrapper" {{ block.shopify_attributes }}>{% render 'discount-badge', product: product, variant_sale: variant_sale, allproducts_sale: allproducts_sale %}</div>{% endif %}
 
 {% schema %}
 {
@@ -55,4 +87,34 @@
   ]
 }
 {% endschema %}
+
+{% javascript %}
+  // Hide empty discount badge blocks to prevent flexbox gap from creating space
+  function hideEmptyDiscountBadges() {
+    const discountBlocks = document.querySelectorAll('.shopify-block[id*="discount_badge"]');
+    discountBlocks.forEach(function(block) {
+      // Check if block only has whitespace (no actual elements)
+      if (block.children.length === 0 && block.textContent.trim() === '') {
+        // Use display: none to remove from flexbox flow (prevents gap from applying)
+        block.style.display = 'none';
+      } else {
+        // If block has content, make sure it's visible
+        block.style.display = '';
+      }
+    });
+  }
+  
+  // Run on page load
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', hideEmptyDiscountBadges);
+  } else {
+    hideEmptyDiscountBadges();
+  }
+  
+  // Re-run when variants change (to handle dynamic content)
+  document.addEventListener('variant:update', function() {
+    // Small delay to let Shopify update the DOM
+    setTimeout(hideEmptyDiscountBadges, 50);
+  });
+{% endjavascript %}
 

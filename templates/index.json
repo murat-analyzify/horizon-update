@@ -58,10 +58,10 @@
         "image_card_mBbfCV": {
           "type": "image_card",
           "settings": {
-            "image": "shopify://shop_images/SkiCampaign_888_1.jpg",
+            "image": "shopify://shop_images/SkiCampaign_848_1.png",
             "title": "SKI FOR HER",
             "subtitle": "Shop Now",
-            "subtitle_link_url": "shopify://collections"
+            "subtitle_link_url": "https://www.saintbernard.com/collections/no-index-womens-ski-snowboarda"
           }
         },
         "image_card_PjVKEV": {

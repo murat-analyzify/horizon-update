@@ -498,37 +498,6 @@
     watchForVariantChanges();
   }
 
-  /**
-   * Get the actual height of a block, accounting for content inside app blocks
-   * For app blocks, measure the actual rendered content rather than container
-   */
-  function getActualBlockHeight(block) {
-    // For app blocks, check if there's actual content inside
-    if (block.classList.contains('shopify-app-block')) {
-      // Look for actual content wrappers (most app blocks have a wrapper div)
-      const contentWrappers = block.querySelectorAll(':scope > div, :scope > section, :scope > article');
-      
-      if (contentWrappers.length > 0) {
-        let maxHeight = 0;
-        contentWrappers.forEach(wrapper => {
-          const wrapperHeight = wrapper.offsetHeight;
-          const wrapperStyle = getComputedStyle(wrapper);
-          const marginBottom = parseFloat(wrapperStyle.marginBottom) || 0;
-          const marginTop = parseFloat(wrapperStyle.marginTop) || 0;
-          const totalHeight = wrapperHeight + marginBottom + marginTop;
-          maxHeight = Math.max(maxHeight, totalHeight);
-        });
-        
-        if (maxHeight > 0) {
-          return Math.ceil(maxHeight);
-        }
-      }
-    }
-    
-    // For other blocks or if no content found, use offsetHeight
-    return block.offsetHeight;
-  }
-
   async function processContainer() {
     // Target the product details container specifically
     const container = document.querySelector('.product-details');
@@ -540,13 +509,13 @@
     // STEP 1: Measure current state
     // ==========================================
 
-    const blocks = container.querySelectorAll('.shopify-app-block, #shipping-sale-policy-caption, .shopify-block[id*="discount_badge"]');
+    const blocks = container.querySelectorAll('.shopify-app-block, #shipping-sale-policy-caption');
     
     blocks.forEach(block => {
       const blockId = block.id;
       if (!blockId) return;
 
-      const currentHeight = getActualBlockHeight(block);
+      const currentHeight = block.offsetHeight;
       if (currentHeight > 0) {
         const previousHeight = heights[blockId] || 0;
         heights[blockId] = Math.max(currentHeight, previousHeight);
@@ -705,17 +674,14 @@
       temp.innerHTML = html;
       document.body.appendChild(temp);
 
-      // Wait a brief moment for any inline scripts to initialize
-      await new Promise(resolve => setTimeout(resolve, 50));
-
       const measuredHeights = {};
 
-      // Measure ALL app blocks, conditional elements, and discount badge blocks
-      const blocks = temp.querySelectorAll('.shopify-app-block, #shipping-sale-policy-caption, .shopify-block[id*="discount_badge"]');
+      // Measure ALL app blocks and conditional elements
+      const blocks = temp.querySelectorAll('.shopify-app-block, #shipping-sale-policy-caption');
       blocks.forEach(block => {
         const blockId = block.id;
         if (blockId) {
-          const height = getActualBlockHeight(block);
+          const height = block.offsetHeight;
           if (height > 0) {
             measuredHeights[blockId] = height;
           }

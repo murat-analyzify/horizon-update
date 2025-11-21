@@ -67,19 +67,19 @@
         "image_card_PjVKEV": {
           "type": "image_card",
           "settings": {
-            "image": "shopify://shop_images/SkiCampaign_1361_1.png",
+            "image": "shopify://shop_images/SkiCampaign_665_2.jpg",
             "title": "SKI FOR HIM",
             "subtitle": "Shop Now",
-            "subtitle_link_url": "shopify://collections"
+            "subtitle_link_url": "https://www.saintbernard.com/collections/no-index-mens-ski-snowboard"
           }
         },
         "image_card_dMCxra": {
           "type": "image_card",
           "settings": {
-            "image": "shopify://shop_images/SkiCampaign_1622_1.jpg",
+            "image": "shopify://shop_images/SkiCampaign_1685_1.jpg",
             "title": "Ski For Kids",
             "subtitle": "Shop Now",
-            "subtitle_link_url": "shopify://collections"
+            "subtitle_link_url": "https://www.saintbernard.com/collections/shop?tag=kids-ski"
           }
         }
       },

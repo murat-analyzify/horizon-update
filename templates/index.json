@@ -143,21 +143,22 @@
       "settings": {
         "section_title": "",
         "products": [
-          "timeless-pearly-bead-chain-heart-necklace",
-          "francie-b-pear-ruby-ring",
-          "ef-collection-triple-mini-cherry-blossom-necklace",
-          "ef-collection-channel-set-diamond-baguette-huggie-earrings"
+          "peter-millar-crown-crafted-mens-featherweight-suede-vest",
+          "velvet-womens-electra-sleeveless-sweater",
+          "hunter-bell-womens-mabel-pant-3",
+          "francie-b-diamond-link-bracelet",
+          "schutz-womens-farrah-leather-boot"
         ],
         "link_text": "",
         "link_color": "#180405",
         "link_hover_color": "#9b0910",
         "link_url": "shopify://collections",
         "show_variant_picker": true,
-        "page_padding": 80,
-        "page_padding_top": 60,
+        "page_padding": 30,
+        "page_padding_top": 20,
         "page_padding_bottom": 20,
-        "page_padding_mobile_top": 50,
-        "page_padding_mobile_bottom": 50,
+        "page_padding_mobile_top": 10,
+        "page_padding_mobile_bottom": 10,
         "background_color": "#ffffff",
         "products_per_row_mobile": "2"
       }

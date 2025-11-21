@@ -163,6 +163,30 @@
         "products_per_row_mobile": "2"
       }
     },
+    "split_banner_Cacpi8": {
+      "type": "split-banner",
+      "name": "Split Banner",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "heading": "ST.B HOLIDAY GIFT GUIDES",
+        "eyebrow": "",
+        "subheading": "<p>Whether you're shopping for your best friend or your boyfriend, your brother or your dad, your mother-in-law or your niece—it’s not the “To:” that matters when the “From:” is Saint Bernard. Fill your suitcase, your stocking, and your shopping list, all at ST.B.</p>",
+        "button_text": "Explore Now",
+        "button_url": "https://www.saintbernard.com/pages/gift-guide",
+        "layout_type": "image_text",
+        "layout_ratio": "1:1",
+        "text_alignment": "right",
+        "image_side": "left",
+        "content_position": "center-right",
+        "image_1": "shopify://shop_images/gift-guide.hp.png",
+        "overlay_1_enable": false,
+        "overlay_1_color": "#000000",
+        "overlay_1_opacity": 0.3,
+        "overlay_2_enable": false,
+        "overlay_2_color": "#000000",
+        "overlay_2_opacity": 0.3
+      }
+    },
     "multi_column_promo_sections_BLdCtw": {
       "type": "multi-column-promo-sections",
       "blocks": {
@@ -242,30 +266,6 @@
         "link_text": "",
         "link_url": ""
       }
-    },
-    "split_banner_Cacpi8": {
-      "type": "split-banner",
-      "name": "Split Banner",
-      "settings": {
-        "color_scheme": "scheme-1",
-        "heading": "Anna Quan",
-        "eyebrow": "Brand Spotlight",
-        "subheading": "<p>Elevate your skiing experience with our sophisticated Ski Collection. Discover comfort and elegance in every descent.</p>",
-        "button_text": "Shop The Brand",
-        "button_url": "shopify://collections",
-        "layout_type": "image_text",
-        "layout_ratio": "2:1",
-        "text_alignment": "left",
-        "image_side": "left",
-        "content_position": "center-right",
-        "image_1": "shopify://shop_images/anna_quan.jpg",
-        "overlay_1_enable": false,
-        "overlay_1_color": "#000000",
-        "overlay_1_opacity": 0.3,
-        "overlay_2_enable": false,
-        "overlay_2_color": "#000000",
-        "overlay_2_opacity": 0.3
-      }
     }
   },
   "order": [
@@ -275,8 +275,8 @@
     "split_banner_qr8qh9",
     "hero_banner_qeBM9G",
     "product_highlights_BCAVgd",
+    "split_banner_Cacpi8",
     "multi_column_promo_sections_BLdCtw",
-    "collection_list_card_jC3NgC",
-    "split_banner_Cacpi8"
+    "collection_list_card_jC3NgC"
   ]
 }

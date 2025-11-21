@@ -213,6 +213,7 @@
         "image_card_EMhXYB",
         "image_card_pKPetQ"
       ],
+      "disabled": true,
       "name": "Multi Column Promo",
       "settings": {
         "columns_on_mobile": "1",
@@ -226,19 +227,19 @@
         "collection_card_yfWUGX": {
           "type": "collection_card",
           "settings": {
-            "image": "shopify://shop_images/2631STBCountry2_84716233-221f-4d88-82c2-d3675b40e843.png",
-            "title": "Outerwear For all",
+            "image": "shopify://shop_images/STBHoliday25359_1.jpg",
+            "title": "Holiday Events",
             "link_text": "Shop The Edit",
-            "link_url": "shopify://collections"
+            "link_url": "https://www.saintbernard.com/collections/shop?tag=holiday-events"
           }
         },
         "collection_card_VCgdRD": {
           "type": "collection_card",
           "settings": {
-            "image": "shopify://shop_images/5478STBCountry2_1.png",
-            "title": "Game Day",
+            "image": "shopify://shop_images/STBHoliday2572_1.jpg",
+            "title": "Sweater Weather",
             "link_text": "Shop The Edit",
-            "link_url": "shopify://collections"
+            "link_url": "https://www.saintbernard.com/collections/no-index-womens-clothing-sweaters"
           }
         },
         "collection_card_jCQ8CL": {

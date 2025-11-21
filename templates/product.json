@@ -19,7 +19,7 @@
             "product": "{{ closest.product }}",
             "media_presentation": "grid",
             "media_columns": "two",
-            "image_gap": 0,
+            "image_gap": 4,
             "large_first_image": false,
             "icons_style": "none",
             "slideshow_controls_style": "counter",

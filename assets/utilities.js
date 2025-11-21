@@ -31,19 +31,32 @@ const viewTransitionTypes = {
       document.querySelectorAll('.product-grid .product-grid__item')
     );
     if (!productCards.length) return;
+    
+    // Only animate cards in/near viewport (performance optimization)
+    // Reduced buffer from 1000px to 200px - only cards user can actually see
     const visibleProductCards = await getIntersectingElements(productCards, {
-      rootMargin: `0px 0px 1000px 0px`,
+      rootMargin: `200px 0px`,
     });
 
-    visibleProductCards.forEach((card) => {
+    // Limit to max 20 cards to prevent performance issues on large grids
+    // Users won't notice transitions on cards they can't see anyway
+    const cardsToAnimate = visibleProductCards.slice(0, 20);
+
+    cardsToAnimate.forEach((card) => {
       // Use both productId and variantId to ensure uniqueness for show_multiple_colors products
       const productId = card.dataset.productId;
       const variantId = card.dataset.variantId;
       const transitionName = variantId ? `product-card-${productId}-${variantId}` : `product-card-${productId}`;
       card.style.setProperty('view-transition-name', transitionName);
+      
+      // Add will-change hint for better performance
+      card.style.setProperty('will-change', 'opacity, transform');
     });
 
-    return () => visibleProductCards.forEach((card) => card.style.removeProperty('view-transition-name'));
+    return () => cardsToAnimate.forEach((card) => {
+      card.style.removeProperty('view-transition-name');
+      card.style.removeProperty('will-change');
+    });
   },
 };
 
@@ -153,6 +166,66 @@ export function debounce(fn, wait) {
   };
 
   return /** @type {T & { cancel(): void }} */ (debounced);
+}
+
+/**
+ * Creates an adaptive debounced function that adjusts delay based on user behavior.
+ * Rapid successive calls get a longer delay, deliberate calls get a shorter delay.
+ *
+ * @template {(...args: any[]) => any} T
+ * @param {T} fn The function to debounce
+ * @param {Object} [delays] Delay configuration
+ * @param {number} [delays.min=150] Minimum delay for deliberate actions
+ * @param {number} [delays.max=500] Maximum delay for rapid actions
+ * @param {number} [delays.threshold=1000] Time threshold to detect rapid clicks
+ * @returns {T & { cancel(): void, flush(): void }} Debounced function with cancel and flush methods
+ */
+export function adaptiveDebounce(fn, delays = {}) {
+  const { min = 150, max = 500, threshold = 1000 } = delays;
+  
+  /** @type {number | undefined} */
+  let timeout;
+  let lastCall = 0;
+  /** @type {any} */
+  let lastArgs;
+  /** @type {any} */
+  let lastThis;
+
+  /** @param {...any} args */
+  function debounced(...args) {
+    const now = Date.now();
+    const timeSinceLastCall = now - lastCall;
+    
+    // Adaptive: More rapid clicks = longer debounce
+    const delay = timeSinceLastCall < threshold 
+      ? max  // User is rapidly clicking
+      : min; // User made deliberate click
+    
+    lastArgs = args;
+    lastThis = this;
+    
+    clearTimeout(timeout);
+    timeout = setTimeout(() => {
+      fn.apply(lastThis, lastArgs);
+    }, delay);
+    
+    lastCall = now;
+  }
+
+  // Cancel pending execution
+  debounced.cancel = () => {
+    clearTimeout(timeout);
+  };
+  
+  // Execute immediately
+  debounced.flush = () => {
+    clearTimeout(timeout);
+    if (lastArgs) {
+      fn.apply(lastThis, lastArgs);
+    }
+  };
+
+  return /** @type {T & { cancel(): void, flush(): void }} */ (debounced);
 }
 
 /**

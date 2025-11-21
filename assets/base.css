@@ -3727,6 +3727,8 @@ slideshow-controls:has(.slideshow-controls__dots) {
 .slideshow-controls__counter {
   &:only-child {
     margin-inline: auto;
+    display: flex;
+    flex-wrap: wrap;
   }
 }
 

@@ -135,6 +135,9 @@
       renderProducts(products) {
         let productsHtml = '';
         const showVariants = this.dataset.showVariants === 'true';
+        const imageWidth = 250;
+
+        const getImageUrl = (src, w) => src ? `${src.split('?')[0]}?width=${w}` : '';
 
         products.forEach(product => {
           const price = new Intl.NumberFormat(Shopify.locale, { style: 'currency', currency: Shopify.currency.active }).format(product.price / 100);
@@ -167,9 +170,10 @@
             
             Object.values(uniqueColors).slice(0, swatchLimit).forEach((variant, index) => {
               const isActive = index === 0 ? 'product-card__swatch--active' : '';
-              const mainImageUrl = variant.featured_image ? variant.featured_image.src : product.featured_image;
+              const mainImageUrlRaw = variant.featured_image ? variant.featured_image.src : product.featured_image;
+              const mainImageUrl = getImageUrl(mainImageUrlRaw, imageWidth);
               
-              let hoverImageUrlForSwatch = mainImageUrl;
+              let hoverImageUrlForSwatch = mainImageUrlRaw;
               const mainMediaObject = product.media.find(m => m.id === variant.featured_media?.id);
               if (mainMediaObject) {
                   const mainImagePosition = mainMediaObject.position;
@@ -178,6 +182,7 @@
                       hoverImageUrlForSwatch = nextMedia.src;
                   }
               }
+              const hoverImageUrlForSwatchWithWidth = getImageUrl(hoverImageUrlForSwatch, imageWidth);
 
               const variantPrice = new Intl.NumberFormat(Shopify.locale, { style: 'currency', currency: Shopify.currency.active }).format(variant.price / 100);
               const variantCompareAtPrice = variant.compare_at_price ? new Intl.NumberFormat(Shopify.locale, { style: 'currency', currency: Shopify.currency.active }).format(variant.compare_at_price / 100) : '';
@@ -188,7 +193,7 @@
                   data-variant-id="${variant.id}"
                   data-media-id="${variant.featured_media?.id}"
                   data-image-url="${mainImageUrl}"
-                  data-hover-image-url="${hoverImageUrlForSwatch}"
+                  data-hover-image-url="${hoverImageUrlForSwatchWithWidth}"
                   data-color="${variant.options[colorOption.position - 1]}"
                   data-price="${variantPrice}"
                   data-compare-price="${variantCompareAtPrice}"
@@ -225,8 +230,8 @@
               <product-card class="product-card" data-product-variants-size="${product.variants.length}" data-section-name="customer-also-bought">
                 <a href="${product.url}" ref="productCardLink" class="layout-panel-flex layout-panel-flex--column product-card__link product-grid__link spacing-style border-style gap-style" style="--product-card-gap: 16px;">
                   <div class="product-card__gallery">
-                    <img src="${product.featured_image}" alt="${product.title.replace(/"/g, '&quot;')}" loading="lazy" class="product-card__image">
-                    <img src="${initialHoverImage}" alt="" loading="lazy" class="product-card__image product-card__image--hover" aria-hidden="true">
+                    <img src="${getImageUrl(product.featured_image, imageWidth)}" alt="${product.title.replace(/"/g, '&quot;')}" loading="lazy" class="product-card__image">
+                    <img src="${getImageUrl(initialHoverImage, imageWidth)}" alt="" loading="lazy" class="product-card__image product-card__image--hover" aria-hidden="true">
                     ${saleBadgeHtml}
                   </div>
                   <div class="product-card__info">

@@ -13,6 +13,7 @@
   }
   
   .discount-badge-wrapper:empty {
+    display: none;
     visibility: hidden;
     height: 0;
     min-height: 0;
@@ -87,34 +88,3 @@
   ]
 }
 {% endschema %}
-
-{% javascript %}
-  // Hide empty discount badge blocks to prevent flexbox gap from creating space
-  function hideEmptyDiscountBadges() {
-    const discountBlocks = document.querySelectorAll('.shopify-block[id*="discount_badge"]');
-    discountBlocks.forEach(function(block) {
-      // Check if block only has whitespace (no actual elements)
-      if (block.children.length === 0 && block.textContent.trim() === '') {
-        // Use display: none to remove from flexbox flow (prevents gap from applying)
-        block.style.display = 'none';
-      } else {
-        // If block has content, make sure it's visible
-        block.style.display = '';
-      }
-    });
-  }
-  
-  // Run on page load
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', hideEmptyDiscountBadges);
-  } else {
-    hideEmptyDiscountBadges();
-  }
-  
-  // Re-run when variants change (to handle dynamic content)
-  document.addEventListener('variant:update', function() {
-    // Small delay to let Shopify update the DOM
-    setTimeout(hideEmptyDiscountBadges, 50);
-  });
-{% endjavascript %}
-

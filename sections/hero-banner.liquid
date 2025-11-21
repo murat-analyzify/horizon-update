@@ -108,14 +108,23 @@
   @media (max-width: 768px) {
     .hero-banner__content-wrapper {
       height: auto;
-      min-height: 450px;
+      min-height: 550px;
+      aspect-ratio: auto;
       padding: 1.5rem;
+      padding-bottom: 1.5rem;
     }
 
     .hero-banner__images-container {
       flex-direction: column;
     }
 
+    /* Hide second image on mobile - only show first image */
+    .hero-banner__image-half:nth-child(2) {
+      display: none;
+    }
+
+    /* Make image appear more zoomed out on mobile - show from further away */
+ 
     .hero-banner h2.hero-banner__heading,
     .hero-banner__heading {
       font-size: 24px;
@@ -131,6 +140,7 @@
 
     .hero-banner--mobile-separate .hero-banner__content-wrapper {
       background-image: none !important;
+      background-color: var(--color-background);
       min-height: auto;
       align-items: center;
       justify-content: center;
@@ -138,12 +148,20 @@
       flex-shrink: 0;
     }
 
+    /* Hide image halves when mobile separate mode is active */
+    .hero-banner--mobile-separate .hero-banner__images-container,
+    .hero-banner--mobile-separate .hero-banner__image-half {
+      display: none !important;
+    }
+
     .hero-banner--mobile-separate .hero-banner__mobile-image {
       display: block;
       width: 100%;
       flex-grow: 1; 
       object-fit: cover;
+      object-position: center;
       min-height: 0; 
+      overflow: hidden;
     }
 
     .hero-banner--mobile-separate .hero-banner__text-block {

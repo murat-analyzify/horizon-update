@@ -45,7 +45,7 @@
         "show_variant_picker": true,
         "page_padding": 80,
         "page_padding_top": 40,
-        "page_padding_bottom": 50,
+        "page_padding_bottom": 10,
         "page_padding_mobile_top": 20,
         "page_padding_mobile_bottom": 10,
         "background_color": "#fafaf8",

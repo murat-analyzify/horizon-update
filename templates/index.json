@@ -124,16 +124,17 @@
       "type": "hero-banner",
       "name": "Hero Banner",
       "settings": {
-        "background_image": "shopify://shop_images/190491358046_190491358343_29380_2.png",
+        "background_image": "shopify://shop_images/Holiday23260_2.jpg",
+        "background_image_2": "shopify://shop_images/STBHoliday25442.png",
         "image_layout": "horizontal",
         "text_position": "bottom_left",
         "text_alignment": "left",
         "color_scheme": "scheme-29b537e4-7cca-4424-a65b-16f8c67d1027",
         "mobile_display_mode": "background",
-        "heading": "LITTLE LUXURIES",
-        "text": "<p>Everyone deserves a little something sparkly.</p>",
-        "button_label": "SHOP THE JEWELRY",
-        "button_link": "shopify://collections/accessories-womens"
+        "heading": "NEW ARRIVALS",
+        "text": "",
+        "button_label": "SHOP NOW",
+        "button_link": "https://www.saintbernard.com/collections/new-arrivals-at-saint-bernard"
       }
     },
     "product_highlights_BCAVgd": {

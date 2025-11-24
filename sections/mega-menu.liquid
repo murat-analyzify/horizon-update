@@ -273,6 +273,9 @@
                                     </button>
                                   </div>
                                   <ul class="mega-menu-mobile__submenu-list">
+                                    <li class="mega-menu-mobile__submenu-item">
+                                      <a href="{{ childlink.url }}">Shop All</a>
+                                    </li>
                                     {% for grandchildlink in childlink.links %}
                                       <li class="mega-menu-mobile__submenu-item">
                                         <a href="{{ grandchildlink.url }}">{{ grandchildlink.title }}</a>
@@ -881,7 +884,6 @@
     transition: transform 0.1s ease-in-out;
     display: flex;
     flex-direction: column;
-    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
     overflow: hidden;
   }
   .mobile-drawer.is-open {
@@ -930,7 +932,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 15px 20px;
+    padding: 12px 20px;
     text-decoration: none;
     color: inherit;
     text-transform: uppercase;
@@ -1055,6 +1057,12 @@
   .mega-menu__item:last-of-type .mega-menu__item-title {
   color:#C92028;
 }
+
+  /* Mobile menu last child color */
+  .mega-menu-mobile__list > .mega-menu-mobile__item:last-child > a,
+  .mega-menu-mobile__list > .mega-menu-mobile__item:last-child > details > summary {
+    color: #C92028;
+  }
 
 {% endstylesheet %}
 

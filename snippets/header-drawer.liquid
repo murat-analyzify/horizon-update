@@ -443,6 +443,12 @@
   .menu-drawer__utility-links ul {
     padding-block-start: var(--padding-xl);
   }
+  @media screen and (width <= 750px) {
+    .menu-drawer__utility-links ul{
+      display:grid;
+      gap:12px;
+    }
+  }
 
   .menu-drawer__account {
     display: inline-flex;

@@ -51,6 +51,16 @@
     content: var(--hover-image-url);
   }
 
+  /* Hide swatch inputs completely to prevent them from appearing on long press */
+  .customer-also-bought__product-card-item .product-card__swatch input {
+    position: absolute !important;
+    width: 0 !important;
+    height: 0 !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    overflow: hidden !important;
+  }
+
   @media (max-width: 768px) {
     #CustomerAlsoBought-{{ section.id }} .page-width { padding: 0 {{ page_padding_left }} }
     .customer-also-bought__header { flex-direction: column; align-items: flex-start; margin-bottom: {{ page_padding_left }}; gap: 4px; }
@@ -168,7 +178,17 @@
             const swatchLimit = isMobile ? 2 : 5;
             const totalSwatches = Object.values(uniqueColors).length;
             
+            // Store first variant ID for data-active-variant-id
+            let firstVariantId = null;
+            let firstColor = null;
+            
             Object.values(uniqueColors).slice(0, swatchLimit).forEach((variant, index) => {
+              // Store first variant ID and color for active state
+              if (index === 0) {
+                firstVariantId = variant.id;
+                firstColor = variant.options[colorOption.position - 1];
+              }
+              
               const isActive = index === 0 ? 'product-card__swatch--active' : '';
               const mainImageUrlRaw = variant.featured_image ? variant.featured_image.src : product.featured_image;
               const mainImageUrl = getImageUrl(mainImageUrlRaw, imageWidth);
@@ -218,7 +238,8 @@
             }
             
             if (colorSwatches) {
-              swatchesHtml = `<div class="product-card__swatches">${colorSwatches}</div>`;
+              // Add data-active-variant-id and data-active-color to help product-card.js initialize the correct active swatch
+              swatchesHtml = `<div class="product-card__swatches" data-active-variant-id="${firstVariantId}" data-active-color="${firstColor}">${colorSwatches}</div>`;
             }
           }
 

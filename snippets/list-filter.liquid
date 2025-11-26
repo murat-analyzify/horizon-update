@@ -414,10 +414,12 @@
           <facet-status-component
             class="facets__status facets__status--swatches"
             facet-type="swatches"
+            data-instant-update
           >
             <span
               class="facets__swatch-wrapper{% if active_value_count > 3 %} bubble facets__bubble{% endif %}"
               ref="facetStatus"
+              data-instant-update
             >
               {%- liquid
                 if active_value_count > 3
@@ -435,6 +437,7 @@
           <facet-status-component
             class="facets__status"
             facet-type="list"
+            data-instant-update
           >
             <span
               {% if active_value_count > 0 %}
@@ -442,6 +445,7 @@
               {% endif %}
               hide-when-empty
               ref="facetStatus"
+              data-instant-update
             >
               {%- liquid
                 if active_value_count > 0

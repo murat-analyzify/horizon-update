@@ -16,11 +16,7 @@
       "@theme/utilities": "{{ 'utilities.js' | asset_url }}",
       "@theme/variant-picker": "{{ 'variant-picker.js' | asset_url }}",
       "@theme/media-gallery": "{{ 'media-gallery.js' | asset_url }}",
-      "@theme/quick-add": "{{ 'quick-add.js' | asset_url }}",
-      "@theme/filter-request-manager": "{{ 'filter-request-manager.js' | asset_url }}",
-      "@theme/filter-state-manager": "{{ 'filter-state-manager.js' | asset_url }}",
-      "@theme/filter-section-renderer": "{{ 'filter-section-renderer.js' | asset_url }}",
-      "@theme/filter-loading-state": "{{ 'filter-loading-state.js' | asset_url }}"
+      "@theme/quick-add": "{{ 'quick-add.js' | asset_url }}"
     }
   }
 </script>
@@ -62,20 +58,12 @@
   >
   <link
     rel="modulepreload"
-    href="{{ 'filter-section-renderer.js' | asset_url }}"
+    href="{{ 'facets.js' | asset_url }}"
   >
-  <link
-    rel="modulepreload"
-    href="{{ 'filter-request-manager.js' | asset_url }}"
-  >
-  <link
-    rel="modulepreload"
-    href="{{ 'filter-state-manager.js' | asset_url }}"
-  >
-  <link
-    rel="modulepreload"
-    href="{{ 'filter-loading-state.js' | asset_url }}"
-  >
+  <script
+    src="{{ 'facets.js' | asset_url }}"
+    type="module"
+  ></script>
 {% endif %}
 
 <link

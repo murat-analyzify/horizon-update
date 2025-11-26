@@ -12,6 +12,11 @@
 
 
 {% stylesheet %}
+  /* Disabled state during filter loading */
+  sorting-filter-component[data-loading] {
+    opacity: 0.6;
+  }
+
   .sorting-filter__container {
     display: flex;
     align-items: center;
@@ -68,14 +73,14 @@
   .facets-mobile-wrapper .sorting-filter .facets__label { display: none; }
   .facets-mobile-wrapper .sorting-filter .facets__status { display: block; margin-inline-end: var(--margin-2xs); font-size: var(--font-paragraph--size); color: var(--color-foreground); font-weight: 400; }
   .facets-mobile-wrapper:has(> :nth-child(2)) .sorting-filter .sorting-filter__options { left: 0; right: unset; }
- 
+
   /*  Show selected sort option on desktop too */
   .sorting-filter .facets__status { display: block !important; margin-inline-end: var(--margin-2xs); font-size: var(--font-paragraph--size); color: var(--color-foreground); font-weight: 400; }
   .sorting-filter .facets__panel .facets__status { display: block !important; }
 
   .facets-mobile-wrapper .sorting-filter__options {
     border-radius: var(--style-border-radius-popover); position: absolute; top: 0; right: 0; width: max-content;
-    min-width: var(--facets-panel-min-width); max-width: var(--facets-panel-width); 
+    min-width: var(--facets-panel-min-width); max-width: var(--facets-panel-width);
     z-index: var(--facets-upper-z-index); box-shadow: var(--shadow-popover); border: var(--style-border-popover);
     background-color: var(--color-background);padding: var(--padding-sm); gap: var(--gap-sm);overflow-y: auto;
   }
@@ -119,14 +124,20 @@
     ÖNEMLİ:
     - Facet tarafında kategori filtresi AKTİF ise (has_active_cat_filter == true) form zaten bu paramı gönderir.
     - Bu durumda HİÇ hidden eklemiyoruz → ÇİFT parametre oluşmaz.
-    - Facet eklemiyorsa ve cat_val doluysa 1 adet hidden ekliyoruz.
+    - Facet eklemiyorsa ve cat_val doluysa hem mobile hem desktop form için hidden ekliyoruz.
   {%- endcomment -%}
   {%- if cat_val != blank and has_active_cat_filter == false -%}
     <input
       type="hidden"
       name="{{ cat_key }}"
       value="{{ cat_val | escape }}"
-      form="FacetFiltersForm--{{ section.id }}-{{ suffix }}"
+      form="FacetFiltersForm--{{ section.id }}-{{ suffix }}-mobile"
+    >
+    <input
+      type="hidden"
+      name="{{ cat_key }}"
+      value="{{ cat_val | escape }}"
+      form="FacetFiltersForm--{{ section.id }}-{{ suffix }}-desktop"
     >
   {%- endif -%}
 
@@ -138,7 +149,7 @@
         name="sort_by"
         class="sorting-filter__select"
         {% if should_use_select_on_mobile == false %}disabled{% endif %}
-        form="FacetFiltersForm--{{ section.id }}-{{ suffix }}"
+        form="FacetFiltersForm--{{ section.id }}-{{ suffix }}-mobile"
       >
         {% for option in results.sort_options %}
           <option value="{{ option.value }}"{% if option.value == sort_by %} selected{% endif %}>
@@ -167,7 +178,7 @@
       data-auto-close-details="desktop,mobile"
     >
       <summary class="facets__summary">
-        <span class="facets__status h6">{{- status -}}</span>
+        <span class="facets__status h6" data-instant-update>{{- status -}}</span>
         <span class="svg-wrapper icon-caret icon-animated">
           {{- 'icon-caret.svg' | inline_asset_content -}}
         </span>
@@ -179,7 +190,7 @@
             <input
               type="radio"
               name="sort_by"
-              form="FacetFiltersForm--{{ section.id }}-{{ suffix }}"
+              form="FacetFiltersForm--{{ section.id }}-{{ suffix }}-desktop"
               value="{{ option.value }}"
               class="sorting-filter__input"
               data-option-name="{{ option.name }}"

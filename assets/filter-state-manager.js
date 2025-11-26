@@ -52,7 +52,9 @@ export class FilterStateManager {
     // Only commit if version is newer or equal
     if (version === undefined || version >= this.#committedVersion) {
       this.#committedState = new URLSearchParams(newState);
-      this.#committedVersion = version || this.#committedVersion;
+      // FIX: Auto-increment version when undefined to maintain version sequence
+      // This prevents state/version mismatch and ensures isVersionStale() works correctly
+      this.#committedVersion = version !== undefined ? version : this.#committedVersion + 1;
       
       // Clear pending if this was the pending state
       if (version === this.#pendingVersion) {

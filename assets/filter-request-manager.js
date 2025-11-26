@@ -79,13 +79,15 @@ export class RequestManager {
    * @param {number} [options.timeout] - Override default timeout
    * @param {number} [options.version] - Request version for detecting stale responses
    * @param {boolean} [options.sequential=true] - Whether to process requests sequentially
+   * @param {'high'|'low'|'auto'} [options.priority] - Fetch priority hint (high for user actions, low for prefetch)
    * @returns {Promise<{data: string|null, version?: number}>} Response object with data and version
    */
   async execute(sectionId, url, options = {}) {
     const { 
       timeout = this.#timeout, 
       version,
-      sequential = true
+      sequential = true,
+      priority
     } = options;
     
     // Generate signature for deduplication
@@ -236,11 +238,12 @@ export class RequestManager {
    * @param {string} url - URL to fetch
    * @param {Object} [options] - Request options
    * @param {number} [options.timeout] - Timeout override
+   * @param {'high'|'low'|'auto'} [options.priority] - Fetch priority hint
    * @param {number} [version] - Request version
    * @returns {Promise<{data: string|null, version?: number}>} Response object
    */
   async #executeImmediate(sectionId, url, options = {}, version) {
-    const { timeout = this.#timeout } = options;
+    const { timeout = this.#timeout, priority } = options;
     
     // Cancel any existing request for this section
     this.#cancelActive(sectionId);
@@ -248,10 +251,11 @@ export class RequestManager {
     // Create new AbortController
     const controller = new AbortController();
     
-    // Create fetch promise with timeout
+    // Create fetch promise with timeout and priority
     const fetchPromise = this.#fetchWithRetry(url, {
       signal: controller.signal,
-      timeout
+      timeout,
+      priority
     }, 0);
     
     // Track active request with version
@@ -314,12 +318,12 @@ export class RequestManager {
    * Fetch with retry logic and exponential backoff
    * 
    * @param {string} url - URL to fetch
-   * @param {{signal: AbortSignal, timeout: number}} options - Fetch options including signal and timeout
+   * @param {{signal: AbortSignal, timeout: number, priority?: 'high'|'low'|'auto'}} options - Fetch options
    * @param {number} attempt - Current attempt number
    * @returns {Promise<string>} Response text
    */
   async #fetchWithRetry(url, options, attempt) {
-    const { signal, timeout } = options;
+    const { signal, timeout, priority } = options;
     
     try {
       // Create timeout promise
@@ -329,9 +333,15 @@ export class RequestManager {
         }, timeout);
       });
       
+      // Build fetch options with priority hint
+      const fetchOptions = { signal };
+      if (priority) {
+        fetchOptions.priority = priority;
+      }
+      
       // Race between fetch and timeout
       const response = await Promise.race([
-        fetch(url, { signal }),
+        fetch(url, fetchOptions),
         timeoutPromise
       ]);
       

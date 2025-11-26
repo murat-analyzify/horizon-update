@@ -407,7 +407,7 @@
 }
 {% endschema %}
 
-{% javascript %}
+<script>
   document.addEventListener('DOMContentLoaded', function() {
     // Tüm brand linklerini bul
     const brandLinks = document.querySelectorAll('a[href*="/collections/brand-"]');
@@ -424,8 +424,7 @@
       }
     });
   });
-{% endjavascript %}
-<script>
+
 /**
  * PDP Layout Stabilization
  * SMART: Always measures sale variants to capture maximum heights across ALL blocks

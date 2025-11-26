@@ -288,15 +288,25 @@ export class MegaMenuHoverEvent extends Event {
 
 /** Event class for facet filtering updates */
 export class FilterUpdateEvent extends Event {
-  /** @param {URLSearchParams} queryParams */
-  constructor(queryParams) {
+  /**
+   * @param {URLSearchParams} queryParams
+   * @param {Object} [filterState] - Additional filter state for instant UI updates
+   * @param {Object} [filterState.activeFilters] - Map of active filter values by param name
+   * @param {string} [filterState.sortBy] - Current sort option
+   */
+  constructor(queryParams, filterState = {}) {
     super(ThemeEvents.FilterUpdate, { bubbles: true });
     this.detail = {
       queryParams,
+      filterState,
     };
   }
 
   shouldShowClearAll() {
-    return [...this.detail.queryParams.entries()].filter(([key]) => key.startsWith('filter.')).length > 0;
+    return (
+      [...this.detail.queryParams.entries()].filter(([key]) =>
+        key.startsWith("filter."),
+      ).length > 0
+    );
   }
 }

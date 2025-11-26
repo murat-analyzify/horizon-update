@@ -276,8 +276,8 @@
       --variant-picker-swatch-width: 26px;
       --variant-picker-swatch-height: 26px;
     }
-    
-  
+
+
 
     display: flex;
     justify-content: space-between;
@@ -289,7 +289,7 @@
   @media screen and (width < 750px) {
       .facets-toggle .facets__summary {
         width: 150px;
-      } 
+      }
 }
   .facets--drawer .facets__filters-wrapper{
     border-top: 1px solid var(--color-border);
@@ -703,9 +703,9 @@
     left: 0;
     right: 0;
     height: 2px;
-    background: linear-gradient(90deg, 
-      transparent 0%, 
-      var(--color-primary, currentColor) 50%, 
+    background: linear-gradient(90deg,
+      transparent 0%,
+      var(--color-primary, currentColor) 50%,
       transparent 100%
     );
     animation: loading-sweep 1.5s ease-in-out infinite;
@@ -713,15 +713,15 @@
   }
 
   @keyframes loading-sweep {
-    0% { 
-      transform: translateX(-100%); 
+    0% {
+      transform: translateX(-100%);
       opacity: 0;
     }
     50% {
       opacity: 1;
     }
-    100% { 
-      transform: translateX(200%); 
+    100% {
+      transform: translateX(200%);
       opacity: 0;
     }
   }
@@ -907,6 +907,7 @@
           class="facets__form-wrapper"
           section-id="{{ section.id }}"
           form-style="{{ block.settings.filter_style }}"
+          id="FacetFiltersFormComponent--{{ section.id }}-desktop"
         >
           <form
             action="{{ results_url }}"
@@ -919,7 +920,9 @@
                 filters: filters,
                 results_url: results_url,
                 show_filter_label: block.settings.show_filter_label,
-                should_show_clear_all: true
+                should_show_clear_all: true,
+                suffix: 'desktop',
+                sectionId: section.id
               %}
             {% endunless %}
 
@@ -983,13 +986,15 @@
                     more-attributes: more_attributes,
                     minimum-items: 2
                   %}
-                  
+
                   {% comment %} Remove buttons for horizontal filters {% endcomment %}
                   {% render 'filter-remove-buttons',
                     filters: filters,
                     results_url: results_url,
                     show_filter_label: block.settings.show_filter_label,
-                    should_show_clear_all: true
+                    should_show_clear_all: true,
+                    suffix: 'desktop',
+                    sectionId: section.id
                   %}
                 {% else %}
                   {{ rendered_filters }}
@@ -1001,7 +1006,8 @@
                   results_url: results_url,
                   is_active: is_active,
                   products_count: products_count,
-                  should_show_clear_all: should_show_vertical_clear_all
+                  should_show_clear_all: should_show_vertical_clear_all,
+                  form_component: 'FacetFiltersFormComponent--' | append: section.id | append: '-desktop'
                 %}
               {% endunless %}
             {% endif %}
@@ -1010,8 +1016,8 @@
                 <span title="{{ 'content.product_count' | t }}">
                   {{- 'content.item_count' | t: count: products_count -}}
                 </span>
-                
-            
+
+
               </div>
 
               {% if block.settings.enable_sorting %}
@@ -1076,6 +1082,7 @@
 
     <facets-form-component
       section-id="{{ section.id }}"
+      id="FacetFiltersFormComponent--{{ section.id }}-mobile"
     >
       <form
         action="{{ results_url }}"
@@ -1099,7 +1106,7 @@
               {% endif %}
           {% endcase %}
         {% endfor %}
-        
+
         <div class="products-count-wrapper">
           <span title="{{ 'content.product_count' | t }}">
             {{- 'content.item_count' | t: count: products_count -}}
@@ -1186,7 +1193,9 @@
               filters: filters,
               results_url: results_url,
               show_filter_label: block.settings.show_filter_label,
-              should_show_clear_all: false
+              should_show_clear_all: false,
+              suffix: 'overflow',
+              sectionId: section.id
             %}
 
             <div class="facets__filters-wrapper">
@@ -1305,7 +1314,9 @@
               filters: filters,
               results_url: results_url,
               show_filter_label: block.settings.show_filter_label,
-              should_show_clear_all: false
+              should_show_clear_all: false,
+              suffix: 'vertical',
+              sectionId: section.id
             %}
 
             <div class="facets__filters-wrapper">

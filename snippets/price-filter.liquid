@@ -102,13 +102,14 @@
   >
     <summary class="facets__summary" style="display:flex; align-items:center; width:100%;">
       <span class="facets__label">{{ filter.label }}</span>
-      <facet-status-component class="facets__status">
+      <facet-status-component class="facets__status" data-instant-update>
         <span
           class="hide-when-empty"
           ref="facetStatus"
           data-currency="{{ localization.country.currency.iso_code }}"
           data-money-format="{{ shop.money_format }}"
           data-range-max="{{ filter.range_max }}"
+          data-instant-update
         >
           {%- if filter.min_value.value != null or filter.max_value.value != null %}
             {%- if filter.min_value.value != null and filter.max_value.value != null %}

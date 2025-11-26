@@ -112,7 +112,7 @@
       - prefetch: Browser prefetches collection pages on hover (moderate for bandwidth efficiency)
       - eager: Prerender immediately for high-intent product pages
       - moderate: Prefetch on hover/viewport for lower-intent collection pages
-      - expects_no_vary_search: Allows caching across variant parameter changes
+      - expects_no_vary_search: Allows caching across parameter changes (variant, filters, sort)
       Supported by Chrome/Edge, gracefully ignored by others
     {%- endcomment -%}
     <script type="speculationrules">
@@ -131,7 +131,8 @@
         "where": {
           "href_matches": "/collections/*"
         },
-        "eagerness": "moderate"
+        "eagerness": "moderate",
+        "expects_no_vary_search": "params=(\"sort_by\" \"page\" \"filter.v.price.gte\" \"filter.v.price.lte\" \"filter.v.availability\" \"filter.p.product_type\" \"filter.p.vendor\" \"filter.p.tag\" \"filter.v.option.*\")"
       }]
     }
     </script>

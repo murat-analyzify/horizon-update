@@ -293,8 +293,17 @@
     assign has_mobile_quick_add = true
   endif
 
-  # Always use the first variant or the passed variant, regardless of stock status
-  # This ensures out-of-stock products still link to the product page
+  # DRY: Find color option once and reuse throughout the template
+  assign color_option = null
+  for option in product.options_with_values
+    assign option_name_lower = option.name | downcase
+    if option_name_lower contains 'color' or option_name_lower contains 'colour' or option_name_lower contains 'renk'
+      assign color_option = option
+      break
+    endif
+  endfor
+
+  # Initialize target_variant
   assign target_variant = variant | default: product.variants.first
   
   # If color_filter_group is provided, try to find matching variant by simple_color
@@ -324,6 +333,31 @@
           assign target_variant = check_variant
           break
         endif
+      endfor
+    endif
+  endif
+  
+  # If no color_filter_group and no variant parameter, find first available color's variant
+  # This ensures price shows the first available color, not the first size
+  if variant == null and color_filter_group == null
+    # If product has color variants, find first available color's variant
+    # Performance: Pre-filter available variants to reduce inner loop iterations (O(n*m) -> O(n*k) where k < m)
+    if color_option and color_option.values.size > 1
+      assign color_position = color_option.position | minus: 1
+      assign available_variants = product.variants | where: "available", true
+      assign found_target = false
+      
+      # Loop through colors in order to find first available one
+      for color_value in color_option.values
+        unless found_target
+          for variant_check in available_variants
+            if variant_check.options[color_position] == color_value
+              assign target_variant = variant_check
+              assign found_target = true
+              break
+            endif
+          endfor
+        endunless
       endfor
     endif
   endif
@@ -502,15 +536,7 @@
         -%}
 
         {% if should_show_variants %}
-          {% assign color_option = null %}
-          {% for option in product.options_with_values %}
-            {% assign option_name_lower = option.name | downcase %}
-            {% if option_name_lower contains 'color' or option_name_lower contains 'colour' or option_name_lower contains 'renk' %}
-              {% assign color_option = option %}
-              {% break %}
-            {% endif %}
-          {% endfor %}
-
+          {% comment %} DRY: color_option is already defined at the top of the template {% endcomment %}
           {% if color_option and color_option.values.size > 1 %}
             {% comment %} Determine active variant ID based on passed variant parameter, color filter, or first color {% endcomment %}
             {% assign active_variant_id = null %}
@@ -538,7 +564,28 @@
               {% endunless %}
             {% endif %}
             
-            {% comment %} Fallback: Use first available color's variant ID if no variant parameter, filter group, or no matching variant found {% endcomment %}
+            {% comment %} Third priority: Use variant that matches product's featured image {% endcomment %}
+            {% unless active_variant_id %}
+              {% if product.featured_image %}
+                {% for variant_check in product.variants %}
+                  {% if variant_check.featured_image.id == product.featured_image.id and variant_check.available %}
+                    {% assign active_variant_id = variant_check.id %}
+                    {% break %}
+                  {% endif %}
+                {% endfor %}
+                {% comment %} If no available variant with featured image, try any variant with featured image {% endcomment %}
+                {% unless active_variant_id %}
+                  {% for variant_check in product.variants %}
+                    {% if variant_check.featured_image.id == product.featured_image.id %}
+                      {% assign active_variant_id = variant_check.id %}
+                      {% break %}
+                    {% endif %}
+                  {% endfor %}
+                {% endunless %}
+              {% endif %}
+            {% endunless %}
+            
+            {% comment %} Fallback: Use first available color's variant ID if no variant parameter, filter group, or featured image match found {% endcomment %}
             {% unless active_variant_id %}
               {% assign color_position = color_option.position | minus: 1 %}
               

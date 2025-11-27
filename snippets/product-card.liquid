@@ -662,24 +662,60 @@
               {% assign color_position = color_option.position | minus: 1 %}
               {% assign available_color_variants = product.variants | where: "available", true %}
               
-              {% comment %} First, count total available swatches - only colors with stock {% endcomment %}
+              {% comment %} First, count total available swatches - only colors with stock AND featured image {% endcomment %}
+              {% assign valid_colors_array = '' %}
               {% for color_value in color_option.values %}
-                {% comment %} Check if this color has ANY variant with stock using pre-filtered array {% endcomment %}
-                {% assign color_has_stock = false %}
+                {% comment %} Check if this color has ANY variant with stock AND featured image {% endcomment %}
+                {% assign color_is_valid = false %}
                 {% for variant_check in available_color_variants %}
-                  {% if variant_check.options[color_position] == color_value %}
-                    {% assign color_has_stock = true %}
+                  {% if variant_check.options[color_position] == color_value and variant_check.featured_image %}
+                    {% assign color_is_valid = true %}
                     {% break %}
                   {% endif %}
                 {% endfor %}
                 
-                {% comment %} Only count colors that have stock {% endcomment %}
-                {% if color_has_stock %}
+                {% comment %} Only count colors that have stock AND featured image {% endcomment %}
+                {% if color_is_valid %}
                   {% assign total_swatches = total_swatches | plus: 1 %}
+                  {% comment %} Build array of valid colors for reordering {% endcomment %}
+                  {% if valid_colors_array == '' %}
+                    {% assign valid_colors_array = color_value %}
+                  {% else %}
+                    {% assign valid_colors_array = valid_colors_array | append: '|||' | append: color_value %}
+                  {% endif %}
                 {% endif %}
               {% endfor %}
               
-              {% for color_value in color_option.values %}
+              {% comment %} Convert string to array {% endcomment %}
+              {% assign valid_colors = valid_colors_array | split: '|||' %}
+              
+              {% comment %} 
+                For show_multiple_color products: If active color is not in first 6 swatches,
+                move it to the first position so it's visible
+              {% endcomment %}
+              {% assign reordered_colors = valid_colors %}
+              {% if variant and active_color_value %}
+                {% assign active_color_position = -1 %}
+                {% for color_val in valid_colors %}
+                  {% if color_val == active_color_value %}
+                    {% assign active_color_position = forloop.index0 %}
+                    {% break %}
+                  {% endif %}
+                {% endfor %}
+                
+                {% comment %} Only reorder if active color exists and is NOT in first swatch_limit positions {% endcomment %}
+                {% if active_color_position >= swatch_limit %}
+                  {% assign reordered_colors_string = active_color_value %}
+                  {% for color_val in valid_colors %}
+                    {% unless color_val == active_color_value %}
+                      {% assign reordered_colors_string = reordered_colors_string | append: '|||' | append: color_val %}
+                    {% endunless %}
+                  {% endfor %}
+                  {% assign reordered_colors = reordered_colors_string | split: '|||' %}
+                {% endif %}
+              {% endif %}
+              
+              {% for color_value in reordered_colors %}
                 {% if swatch_count >= swatch_limit %}
                   {% break %}
                 {% endif %}
@@ -713,17 +749,21 @@
                   {% endif %}
                 {% endfor %}
                 
-                {% comment %} Use available variant if it has featured image, otherwise use featured variant, fallback to any variant {% endcomment %}
-                {% if available_variant_for_color and available_variant_for_color.featured_image %}
-                  {% assign color_variant = available_variant_for_color %}
-                {% elsif featured_variant %}
-                  {% assign color_variant = featured_variant %}
-                {% elsif any_variant_for_color %}
-                  {% assign color_variant = any_variant_for_color %}
+                {% comment %} Use available variant with featured image, otherwise skip this color {% endcomment %}
+                {% assign valid_variant_for_color = null %}
+                {% for variant_check in product.variants %}
+                  {% if variant_check.options[color_position] == color_value and variant_check.available and variant_check.featured_image %}
+                    {% assign valid_variant_for_color = variant_check %}
+                    {% break %}
+                  {% endif %}
+                {% endfor %}
+                
+                {% if valid_variant_for_color %}
+                  {% assign color_variant = valid_variant_for_color %}
                 {% endif %}
 
-                {% comment %} Only show swatch if this color has stock in any size {% endcomment %}
-                {% if color_variant and has_available_variant %}
+                {% comment %} Only show swatch if this color has stock AND featured image {% endcomment %}
+                {% if color_variant and has_available_variant and color_variant.featured_image %}
                   {% comment %} Check if this is the active variant color {% endcomment %}
                   {% assign is_active_color = false %}
                   

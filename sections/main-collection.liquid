@@ -184,37 +184,54 @@
                     {% break %}
                   {% endif %}
                   
-                  {% comment %} Show all variants without stock filtering {% endcomment %}
-                  {% assign show_variant = true %}
+                  {% assign color_value = variant.options[color_position] %}
+                  {% assign color_check = '|' | append: color_value | append: '|' %}
+                  {% assign processed_check = '|' | append: processed_colors | append: '|' %}
                   
-                  {% if show_variant %}
-                    {% assign color_value = variant.options[color_position] %}
-                    {% assign color_check = '|' | append: color_value | append: '|' %}
-                    {% assign processed_check = '|' | append: processed_colors | append: '|' %}
-                    {% unless processed_check contains color_check %}
+                  {% comment %} Skip if this color has already been processed {% endcomment %}
+                  {% unless processed_check contains color_check %}
+                    {% comment %} Check if any variant with this color is available AND has a featured image {% endcomment %}
+                    {% assign color_has_valid_variant = false %}
+                    {% assign first_valid_variant_for_color = null %}
+                    {% for check_variant in product.variants %}
+                      {% if check_variant.options[color_position] == color_value and check_variant.available and check_variant.featured_image %}
+                        {% assign color_has_valid_variant = true %}
+                        {% unless first_valid_variant_for_color %}
+                          {% assign first_valid_variant_for_color = check_variant %}
+                        {% endunless %}
+                        {% break %}
+                      {% endif %}
+                    {% endfor %}
+                    
+                    {% comment %} Only show card if this color has at least one available variant with image {% endcomment %}
+                    {% if color_has_valid_variant %}
+                      {% comment %} Use the first valid variant for this color {% endcomment %}
+                      {% assign display_variant = first_valid_variant_for_color | default: variant %}
                       <li
-                        id="{{ section.id }}-{{ product.id }}-{{ variant.id }}"
+                        id="{{ section.id }}-{{ product.id }}-{{ display_variant.id }}"
                         class="product-grid__item product-grid__item--{{ global_card_index }}"
                         data-page="{{ paginate.current_page }}"
                         data-product-id="{{ product.id }}"
-                        data-variant-id="{{ variant.id }}"
+                        data-variant-id="{{ display_variant.id }}"
                         data-color="{{ color_value }}"
                         ref="cards[]"
                       >
                         {% # theme-check-disable %}
                         {%- comment -%}Performance: Pass card_index for progressive loading{%- endcomment -%}
-                        {% render 'product-card', product: product, variant: variant, card_index: global_card_index, color_filter_group: global_color_filter_group %}
+                        {% render 'product-card', product: product, variant: display_variant, card_index: global_card_index, color_filter_group: global_color_filter_group %}
                         {% # theme-check-enable %}
                       </li>
                       {% assign global_card_index = global_card_index | plus: 1 %}
                       {% assign cards_rendered = cards_rendered | plus: 1 %}
-                      {% if processed_colors == '' %}
-                        {% assign processed_colors = color_value %}
-                      {% else %}
-                        {% assign processed_colors = processed_colors | append: '|' | append: color_value %}
-                      {% endif %}
-                    {% endunless %}
-                  {% endif %}
+                    {% endif %}
+                    
+                    {% comment %} Mark this color as processed regardless of availability {% endcomment %}
+                    {% if processed_colors == '' %}
+                      {% assign processed_colors = color_value %}
+                    {% else %}
+                      {% assign processed_colors = processed_colors | append: '|' | append: color_value %}
+                    {% endif %}
+                  {% endunless %}
                 {% endfor %}
               {% else %}
                 {% comment %} If no color option found, show first variant only if we haven't reached limit {% endcomment %}

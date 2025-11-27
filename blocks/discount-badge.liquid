@@ -4,9 +4,9 @@
 {% endcomment %}
 
 {% stylesheet %}
- .variant-discount {
-  line-height: 1.44;
-}
+  .variant-discount {
+    line-height: 1.44;
+  }
 
   .sale-discount-badge.hidden {
     display: none;
@@ -20,6 +20,17 @@
     overflow: hidden;
     margin: 0;
     padding: 0;
+  }
+
+  /* Product page specific badge styles */
+  .discount-badge-wrapper .sale-discount-badge {
+    background: #f2f0f0;
+    padding: 10px 20px;
+    border-radius: 50px;
+  }
+
+  .discount-badge-wrapper .sale-discount-badge__code {
+    font-weight: 600;
   }
 {% endstylesheet %}
 
@@ -54,7 +65,7 @@
   endif
 %}
 
-{% if has_discount_content %}<div class="discount-badge-wrapper" {{ block.shopify_attributes }}>{% render 'discount-badge', product: product, variant_sale: variant_sale, allproducts_sale: allproducts_sale %}</div>{% endif %}
+{% if has_discount_content %}<div class="discount-badge-wrapper" {{ block.shopify_attributes }}>{% render 'discount-badge', product: product, variant_sale: variant_sale, allproducts_sale: allproducts_sale, use_alt_label: false %}</div>{% endif %}
 
 {% schema %}
 {

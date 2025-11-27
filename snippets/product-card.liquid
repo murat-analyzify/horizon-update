@@ -103,9 +103,30 @@
     letter-spacing: 0.02em;
   }
   .product-card .sale-discount-badge {
-    border:1px solid rgb(229, 225, 225);
+    border: 1px solid rgb(229, 225, 225);
     padding: 6px 8px;
-}
+    margin-top: auto;
+  }
+
+  /* Ensure all cards have same height and badge stays at bottom */
+  .product-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .product-card > a {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    height: 100%;
+  }
+
+  .product-card__info {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
 
 
 

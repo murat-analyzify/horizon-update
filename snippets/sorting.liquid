@@ -116,6 +116,10 @@
     for option in results.sort_options
       if option.value == sort_by
         assign status = option.name
+        # Custom label for "Newest"
+        if option.value == 'created-descending'
+          assign status = 'Newest'
+        endif
       endif
     endfor
   %}
@@ -152,8 +156,19 @@
         form="FacetFiltersForm--{{ section.id }}-{{ suffix }}-mobile"
       >
         {% for option in results.sort_options %}
+          {% comment %} Skip "Date, old to new" option {% endcomment %}
+          {% if option.value == 'created-ascending' %}
+            {% continue %}
+          {% endif %}
+
+          {% liquid
+            assign select_label = option.name
+            if option.value == 'created-descending'
+              assign select_label = 'Newest'
+            endif
+          %}
           <option value="{{ option.value }}"{% if option.value == sort_by %} selected{% endif %}>
-            {{ option.name }}
+            {{ select_label }}
           </option>
         {% endfor %}
       </select>
@@ -186,6 +201,19 @@
 
       <floating-panel-component class="sorting-filter__options color-{{ settings.popover_color_scheme }}">
         {% for option in results.sort_options %}
+          {% comment %} Skip "Date, old to new" option {% endcomment %}
+          {% if option.value == 'created-ascending' %}
+            {% continue %}
+          {% endif %}
+
+          {% comment %} Custom label for sorting options {% endcomment %}
+          {% liquid
+            assign custom_label = option.name
+            if option.value == 'created-descending'
+              assign custom_label = 'Newest'
+            endif
+          %}
+
           <label class="sorting-filter__option" id="{{ option.value }}">
             <input
               type="radio"
@@ -193,13 +221,13 @@
               form="FacetFiltersForm--{{ section.id }}-{{ suffix }}-desktop"
               value="{{ option.value }}"
               class="sorting-filter__input"
-              data-option-name="{{ option.name }}"
+              data-option-name="{{ custom_label }}"
               {% if option.value == sort_by %}checked{% endif %}
             >
             <span class="svg-wrapper icon-checkmark sorting-filter__checkmark">
               {{- 'icon-checkmark.svg' | inline_asset_content -}}
             </span>
-            <label class="sorting-filter__label">{{ option.name }}</label>
+            <label class="sorting-filter__label">{{ custom_label }}</label>
           </label>
         {% endfor %}
       </floating-panel-component>

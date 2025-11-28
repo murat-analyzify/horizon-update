@@ -747,6 +747,10 @@
                           if filter.label contains 'Size'
                             assign display_label = value.label
                           endif
+                          # For boolean filters, show filter name instead of "Yes"
+                          if filter.type == 'boolean'
+                            assign display_label = filter.label
+                          endif
                         -%}
                         <span class="facets__pill-label-text">{{- display_label }}{% if value.count != blank %} ({{ value.count }}){% endif %}</span>
                         {% if is_disabled %}
@@ -782,6 +786,11 @@
             {%- else -%}
               {%- for value in filter.values -%}
                 {% liquid
+                  # Skip "No" option for boolean filters (Sale Only, Just In, etc.)
+                  if filter.type == 'boolean' and value.value == '0'
+                    continue
+                  endif
+
                   assign input_id = 'Filter-' | append: filter.param_name | escape | append: '-' | append: forloop.index | replace: '.', '-' | append: '-' | append: filter_style | append: '-' | append: in_drawer
                   assign is_disabled = false
                   if value.count == 0 and value.active == false
@@ -963,6 +972,10 @@
                           if filter.label contains 'Size'
                             assign display_label = value.label
                           endif
+                          # For boolean filters, show filter name instead of "Yes"
+                          if filter.type == 'boolean'
+                            assign display_label = filter.label
+                          endif
                         -%}
                         <span class="facets__pill-label-text">{{- display_label }}{% if value.count != blank %} ({{ value.count }}){% endif %}</span>
                         {% if is_disabled %}
@@ -979,10 +992,17 @@
                       </label>
                     </div>
                   {% else %}
+                    {%- liquid
+                      # For boolean filters, show filter name instead of "Yes"
+                      assign checkbox_label = value.label
+                      if filter.type == 'boolean'
+                        assign checkbox_label = filter.label
+                      endif
+                    -%}
                     {% render 'checkbox',
                       name: value.param_name,
                       value: value.value,
-                      label: value.label,
+                      label: checkbox_label,
                       checked: value.active,
                       id: input_id,
                       disabled: is_disabled,

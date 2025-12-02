@@ -1,4 +1,4 @@
-{%- doc -%}
+{% doc %}
   Renders a swatch
 
   @param {object} swatch - a swatch object
@@ -7,21 +7,37 @@
 
   @example
   {% render 'swatch', swatch: swatch, variant_image: variant_image, mode: 'unscaled' %}
-{%- enddoc -%}
+{% enddoc %}
 
 {% liquid
   assign swatch_value = null
+  
+  # Priority 1: Variant image (if enabled and available)
   if settings.show_variant_image and variant_image
     assign swatch_image_width = settings.variant_swatch_width | times: 2
     assign swatch_image_url = variant_image | image_url: width: swatch_image_width
     assign swatch_value = 'url(' | append: swatch_image_url | append: ')'
+  
+  # Priority 2: Swatch metafield image
   elsif swatch.image
     assign swatch_image_url = swatch.image | image_url: width: 80
     assign swatch_value = 'url(' | append: swatch_image_url | append: ')'
+  
+  # Priority 3: Swatch metafield color
   elsif swatch.color
     assign swatch_value = 'rgb(' | append: swatch.color.rgb | append: ')'
+  
+  # Priority 4: Fallback to variant image even if show_variant_image is false
+  elsif variant_image
+    assign swatch_image_width = settings.variant_swatch_width | times: 2
+    assign swatch_image_url = variant_image | image_url: width: swatch_image_width
+    assign swatch_value = 'url(' | append: swatch_image_url | append: ')'
   endif
+%}
 
+
+{% liquid
+  assign classes =
   case mode
     when 'unscaled'
       assign extra_classes = ' swatch--unscaled'

@@ -3,93 +3,9 @@
 
   @param {string} [class] - custom class to define in addition to text-block classes
   @param {string} [fallback_text] - fallback text if settings.text does not exist
-  @param {object} [block] - The block object
   @param {string} [width] - width of the text block
+  @param {object} block - block object
 {%- enddoc -%}
-
-{% liquid
-  assign block_settings = block.settings
-  assign plain_text = block_settings.text | strip_newlines | strip_html | strip
-  assign text_width = width | default: block_settings.width
-
-  if block_settings.font_size contains 'heading-lg' or block_settings.font_size contains 'heading-xl'
-    assign type = 'display'
-  elsif block_settings.font_size contains 'heading'
-    assign type = 'heading'
-  else
-    assign type = 'body'
-  endif
-  if block_settings.type_preset == 'rte' or block_settings.type_preset == 'paragraph'
-    assign is_rte = true
-  endif
-
-  capture text_block_classes
-    if text_width == '100%'
-      echo 'text-block--align-' | append: block_settings.alignment
-      if block_settings.max_width == 'none'
-        echo ' text-block--full-width '
-      endif
-    endif
-    if block_settings.type_preset == 'custom'
-      echo ' custom-typography '
-      if block_settings.font_size != ''
-        echo ' custom-font-size '
-      endif
-      if block_settings.color != ''
-        echo ' custom-color '
-      endif
-    endif
-    if block_settings.background
-      echo ' text-block--background '
-    endif
-    if is_rte
-      echo ' rte '
-    endif
-  endcapture
-%}
-
-{% capture attributes %}
-  class="{{ class }} spacing-style text-block text-block--{{ block.id }} {{ block_settings.type_preset }}
-    {{ text_block_classes }}
-  "
-
-  style="
-    {% render 'spacing-padding', settings: block_settings %}
-    {% render 'typography-style', settings: block_settings %}
-    --width: {{ text_width }};
-    --max-width: var(--max-width--{{ type }}-{{ block_settings.max_width }});
-    {% if text_width == "100%" %}
-      --text-align: {{ block_settings.alignment }};
-    {% endif %}
-    {% if block_settings.background %}
-      --text-background-color: {{ block_settings.background_color | default: 'rgb(255 255 255 / 1.0)' }};
-      --text-corner-radius: {{ block_settings.corner_radius }}px;
-      --text-padding: max(var(--padding-2xs), calc((var(--text-corner-radius) + var(--padding-xs)) * (1 - cos(45deg))));
-    {% endif %}
-  "
-
-  {{ block.shopify_attributes }}
-{% endcapture %}
-{% liquid
-  # {{ attributes }} must be on the immediate HTML parent of the text to preserve
-  # the click-to-edit connection in the theme editor. Any break between the text,
-  # including if-statements, will break the connection.
-
-  assign element = 'div'
-  if is_rte
-    assign element = 'rte-formatter'
-  endif
-%}
-
-{% if fallback_text != blank and plain_text == blank %}
-  <div {{ attributes }}>
-    {{ fallback_text }}
-  </div>
-{% elsif plain_text != blank %}
-  <{{ element }} {{ attributes }}>
-    {{ block.settings.text }}
-  </{{ element }}>
-{% endif %}
 
 {% stylesheet %}
   :root {
@@ -215,4 +131,111 @@
   .custom-color > :is(h1, h2, h3, h4, h5, h6, p, *) {
     color: var(--color);
   }
+
+  .text-block.h4.custom-typography > * {
+    font-family: var(--font-family, 'ZalandoSansExpanded', var(--font-h4--family));
+    font-weight: var(--font-weight, 700);
+    font-size: var(--font-size, var(--font-h4--size));
+    line-height: var(--line-height, var(--font-h4--line-height));
+    letter-spacing: var(--letter-spacing, var(--font-h4--letter-spacing));
+    text-transform: var(--text-transform, none);
+  }
 {% endstylesheet %}
+
+{% liquid
+  assign plain_text = block.settings.text | strip_newlines | strip_html | strip
+  assign text_width = width | default: block.settings.width
+
+  if block.settings.font_size contains 'heading-lg' or block.settings.font_size contains 'heading-xl'
+    assign type = 'display'
+  elsif block.settings.font_size contains 'heading'
+    assign type = 'heading'
+  else
+    assign type = 'body'
+  endif
+  if block.settings.type_preset == 'rte' or block.settings.type_preset == 'paragraph'
+    assign is_rte = true
+  endif
+
+  capture text_block_classes
+    if text_width == '100%'
+      echo 'text-block--align-' | append: block.settings.alignment
+      if block.settings.max_width == 'none'
+        echo ' text-block--full-width '
+      endif
+    endif
+    if block.settings.type_preset == 'custom'
+      echo ' custom-typography '
+      if block.settings.font_size != ''
+        echo ' custom-font-size '
+      endif
+      if block.settings.color != ''
+        echo ' custom-color '
+      endif
+    endif
+    if block.settings.type_preset == 'h4'
+      echo ' custom-typography custom-color '
+    endif
+    if block.settings.background
+      echo ' text-block--background '
+    endif
+    if is_rte
+      echo ' rte '
+    endif
+  endcapture
+%}
+
+{% if block.settings.mobile_font_size != blank %}
+  {% style %}
+    @media screen and (max-width: 749px) {
+      .text-block--{{ block.id }},
+      .text-block--{{ block.id }} > * {
+        font-size: {{ block.settings.mobile_font_size }} !important;
+      }
+    }
+  {% endstyle %}
+{% endif %}
+
+{% capture attributes %}
+  class="{{ class }} spacing-style text-block text-block--{{ block.id }} {{ block.settings.type_preset }}
+    {{ text_block_classes }}
+    {% if block.settings.custom_class != blank %}{{ block.settings.custom_class }}{% endif %}
+  "
+
+  style="
+    {% render 'spacing-padding', settings: block.settings %}
+    {% render 'typography-style', settings: block.settings %}
+    --width: {{ text_width }};
+    --max-width: var(--max-width--{{ type }}-{{ block.settings.max_width }});
+    {% if text_width == "100%" %}
+      --text-align: {{ block.settings.alignment }};
+    {% endif %}
+    {% if block.settings.background %}
+      --text-background-color: {{ block.settings.background_color | default: 'rgb(255 255 255 / 1.0)' }};
+      --text-corner-radius: {{ block.settings.corner_radius }}px;
+      --text-padding: max(var(--padding-2xs), calc((var(--text-corner-radius) + var(--padding-xs)) * (1 - cos(45deg))));
+    {% endif %}
+  "
+
+  {{ block.shopify_attributes }}
+{% endcapture %}
+{% liquid
+  # {{ attributes }} must be on the immediate HTML parent of the text to preserve
+  # the click-to-edit connection in the theme editor. Any break between the text,
+  # including if-statements, will break the connection.
+
+  assign element = 'div'
+  if is_rte
+    assign element = 'rte-formatter'
+  endif
+%}
+
+{% if fallback_text != blank and plain_text == blank %}
+  <div {{ attributes }}>
+    {{ fallback_text }}
+  </div>
+{% elsif plain_text != blank %}
+  <{{ element }} {{ attributes }}>
+    {{ block.settings.text }}
+  </{{ element }}>
+{% endif %}

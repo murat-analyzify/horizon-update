@@ -8,20 +8,19 @@ import { ThemeEvents, CartUpdateEvent } from '@theme/events';
  * @typedef {object} Refs
  * @property {HTMLElement} cartBubble - The cart bubble element.
  * @property {HTMLElement} cartBubbleText - The cart bubble text element.
- * @property {HTMLElement} cartBubbleCount - The cart bubble count element.
  *
  * @extends {Component<Refs>}
  */
 class CartIcon extends Component {
-  requiredRefs = ['cartBubble', 'cartBubbleText', 'cartBubbleCount'];
+  requiredRefs = ['cartBubble', 'cartBubbleText'];
 
   /** @type {number} */
   get currentCartCount() {
-    return parseInt(this.refs.cartBubbleCount.textContent ?? '0', 10);
+    return parseInt(this.refs.cartBubbleText.textContent ?? '0', 10);
   }
 
   set currentCartCount(value) {
-    this.refs.cartBubbleCount.textContent = value < 100 ? String(value) : '';
+    this.refs.cartBubbleText.textContent = value < 100 ? String(value) : '';
   }
 
   connectedCallback() {
@@ -55,11 +54,8 @@ class CartIcon extends Component {
    */
   renderCartBubble = async (itemCount, comingFromProductForm, animate = true) => {
     // If the cart update is coming from the product form, we add to the current cart count, otherwise we set the new cart count
-
-    this.refs.cartBubbleCount.classList.toggle('hidden', itemCount === 0);
     this.refs.cartBubble.classList.toggle('visually-hidden', itemCount === 0);
     this.refs.cartBubble.classList.toggle('cart-bubble--animating', itemCount > 0 && animate);
-
     this.currentCartCount = comingFromProductForm ? this.currentCartCount + itemCount : itemCount;
 
     this.classList.toggle('header-actions__cart-icon--has-cart', itemCount > 0);
@@ -83,8 +79,7 @@ class CartIcon extends Component {
    */
   ensureCartBubbleIsCorrect = () => {
     const sessionStorageCount = sessionStorage.getItem('cart-count');
-    const visibleCount = this.refs.cartBubbleCount.textContent;
-
+    const visibleCount = this.refs.cartBubbleText.textContent;
     if (sessionStorageCount === visibleCount || sessionStorageCount === null) return;
 
     try {
@@ -105,4 +100,44 @@ class CartIcon extends Component {
 
 if (!customElements.get('cart-icon')) {
   customElements.define('cart-icon', CartIcon);
+}
+
+/**
+ * Header actions component that handles cart drawer toggle
+ */
+class HeaderActionsComponent extends HTMLElement {
+  connectedCallback() {
+    // Only setup if cart drawer exists
+    if (document.querySelector('cart-drawer-component')) {
+      this.#setupCartDrawerToggle();
+    }
+  }
+
+  #setupCartDrawerToggle() {
+    const cartButton = /** @type {HTMLElement & { _cartDrawerHandler?: (e: Event) => void }} */ (
+      this.querySelector('.js-cart-drawer-toggle')
+    );
+    if (!cartButton) return;
+
+    // Use event handler stored on element to prevent duplicates
+    if (cartButton._cartDrawerHandler) return;
+
+    /** @param {Event} e */
+    const handler = (e) => {
+      e.preventDefault();
+      const cartDrawer = /** @type {HTMLElement & { open: () => void }} */ (
+        document.querySelector('cart-drawer-component')
+      );
+      if (cartDrawer) {
+        cartDrawer.open();
+      }
+    };
+
+    cartButton._cartDrawerHandler = handler;
+    cartButton.addEventListener('click', handler);
+  }
+}
+
+if (!customElements.get('header-actions')) {
+  customElements.define('header-actions', HeaderActionsComponent);
 }

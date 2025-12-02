@@ -1,6 +1,190 @@
-{% assign block_settings = block.settings %}
 
-{%- if block_settings.zoom -%}
+
+{% stylesheet %}
+  .dialog-zoomed-gallery {
+    cursor: zoom-out;
+  }
+
+  .dialog--preloading {
+    opacity: 0;
+  }
+
+  .product-media__drag-zoom-wrapper {
+    aspect-ratio: inherit;
+    min-height: inherit;
+    min-width: inherit;
+    display: inherit;
+    flex: inherit;
+  }
+
+  @media screen and (width < 750px) {
+    .dialog-zoomed-gallery {
+      /* Prevent scroll wheel or swipe scrolling */
+      overscroll-behavior: none;
+      scrollbar-width: none;
+      display: flex;
+      scroll-snap-type: x mandatory;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      height: 100%;
+      gap: 16px;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+    }
+
+    /* Center vertically when only one image is visible after filtering */
+    .media-gallery--single-media .dialog-zoomed-gallery {
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dialog-zoomed-gallery .product-media-container {
+      scroll-snap-align: start;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .media-gallery--single-media .dialog-zoomed-gallery .product-media-container {
+      flex: 0 0 auto;
+    }
+
+    .dialog-zoomed-gallery .product-media-container--image .product-media {
+      aspect-ratio: auto;
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dialog-zoomed-gallery .product-media-container--video,
+    .dialog-zoomed-gallery .product-media-container--external_video {
+      align-content: center;
+    }
+
+    .dialog-zoomed-gallery
+      :is(.product-media-container--video, .product-media-container--external_video, .product-media-container--model)
+      .product-media {
+      aspect-ratio: auto;
+      align-items: center;
+      height: 100%;
+
+      .product-media__image {
+        height: 100%;
+      }
+    }
+
+    .product-media__drag-zoom-wrapper {
+      display: flex;
+      aspect-ratio: auto;
+      height: 100%;
+      width: 100vw;
+      overflow: scroll;
+      scrollbar-width: none;
+      justify-content: center;
+      align-items: center;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+    }
+
+    .product-media__drag-zoom-wrapper .product-media__image {
+      --product-media-fit: contain;
+      overflow: hidden;
+      max-width: 100%;
+      max-height: 100vh;
+      width: auto;
+      height: auto;
+      margin: auto;
+      transform:scale(var(--drag-zoom-scale)) translate(var(--drag-zoom-translate-x, 0), var(--drag-zoom-translate-y, 0));
+    }
+
+    .media-gallery--hint {
+      --slideshow-gap: var(--gap-2xs);
+
+      :not(.dialog-zoomed-gallery) > .product-media-container:not(:only-child) {
+        width: 90%;
+
+        .product-media img {
+          object-fit: cover;
+        }
+      }
+    }
+  }
+
+  @media screen and (width >= 750px) {
+    .dialog-zoomed-gallery {
+      gap: 24px;
+    }
+
+    .dialog-zoomed-gallery .product-media-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+
+    /* Center vertically when only one image is visible after filtering */
+    .media-gallery--single-media .dialog-zoomed-gallery {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+    }
+
+    .media-gallery--single-media .dialog-zoomed-gallery .product-media-container {
+      margin-bottom: 0;
+    }
+
+    .dialog-zoomed-gallery .product-media__image {
+      max-width: 90vw;
+      max-height: 90vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      margin: auto;
+      display: block;
+    }
+  }
+
+  .dialog-zoomed-gallery__close-button {
+    border-radius: 50%;
+    color: white;
+    mix-blend-mode: difference;
+    z-index: var(--layer-raised);
+  }
+
+  .media-gallery__mobile-controls {
+    grid-area: auto;
+  }
+
+  .dialog-zoomed-gallery .product-media-container--zoomable.product-media-container--image {
+    cursor: zoom-out;
+  }
+
+  .product-media-container--zoomable.product-media-container--image {
+    cursor: zoom-in;
+  }
+
+  .dialog-zoomed-gallery .product-media-container--video deferred-media,
+  .dialog-zoomed-gallery .product-media-container--external_video deferred-media {
+    height: auto;
+    aspect-ratio: var(--ratio);
+  }
+
+  .dialog-zoomed-gallery .product-media-container--model .product-media__image {
+    /* Make the height match the height of the model-viewer */
+    height: 100vh;
+  }
+{% endstylesheet %}
+
+{%- if block.settings.zoom -%}
   <script
     src="{{ 'zoom-dialog.js' | asset_url }}"
     type="module"
@@ -8,15 +192,15 @@
 {%- endif -%}
 
 {%- liquid
-  assign selected_product = closest.product
+  assign selected_product = block.settings.product
   assign selected_variant_media = selected_product.selected_or_first_available_variant.featured_media
   assign first_3d_model = selected_product.media | where: 'media_type', 'model' | first
 
-  if block_settings.hide_variants
-    assign variant_images = selected_product.images | where: 'attached_to_variant?', true | map: 'src'
+  if block.settings.hide_variants
+    assign variant_images = product.images | where: 'attached_to_variant?', true | map: 'src'
   endif
 
-  if block_settings.slideshow_controls_style == 'thumbnails'
+  if block.settings.slideshow_controls_style == 'thumbnails' or block.settings.slideshow_controls_style == 'counter'
     assign controls_on_media = false
   else
     assign controls_on_media = true
@@ -24,21 +208,21 @@
 
   assign render_slideshow_controls = false
 
-  if block_settings.media_presentation == 'carousel' or block_settings.slideshow_controls_style == block_settings.slideshow_mobile_controls_style
+  if block.settings.media_presentation == 'carousel' or block.settings.slideshow_controls_style == block.settings.slideshow_mobile_controls_style
     assign render_slideshow_controls = true
   endif
 
   assign render_mobile_slideshow_controls = false
 
-  if block_settings.slideshow_controls_style != block_settings.slideshow_mobile_controls_style
+  if block.settings.slideshow_controls_style != block.settings.slideshow_mobile_controls_style
     assign slideshow_controls_class = 'mobile:hidden'
 
-    if block_settings.slideshow_mobile_controls_style != 'hint'
+    if block.settings.slideshow_mobile_controls_style != 'hint'
       assign render_mobile_slideshow_controls = true
     endif
   endif
 
-  assign slideshow_controls_style = block_settings.slideshow_controls_style
+  assign slideshow_controls_style = block.settings.slideshow_controls_style
   # Use a counter instead of dots when there are many images to avoid cropping/overflow.
   if slideshow_controls_style == 'dots' and selected_product.media.size > 15
     assign slideshow_controls_style = 'counter'
@@ -51,13 +235,13 @@
   else
     assign slideshow_class = ''
 
-    if block_settings.media_presentation == 'carousel'
+    if block.settings.media_presentation == 'carousel'
       assign render_slideshow_arrows = true
     endif
   endif
 
   if slideshow_controls_style == 'thumbnails'
-    assign pagination_position = block_settings.thumbnail_position
+    assign pagination_position = block.settings.thumbnail_position
   else
     assign pagination_position = 'center'
   endif
@@ -70,7 +254,7 @@
   assign icons_position = 'center'
 
   # Put the icons on the opposite side of the pagination controls
-  if block_settings.slideshow_controls_position == 'on_media'
+  if block.settings.slideshow_controls_position == 'on_media'
     if pagination_position == 'left'
       assign icons_position = 'right'
     elsif pagination_position == 'right'
@@ -79,52 +263,120 @@
   endif
 -%}
 
+{%- comment -%}
+  This is very inefficient because:
+  - we iterate product.media for each `| where` clause inside of a `for media in media` loop
+  - we also iterate `variant_images` inside of a `for media in media` loop if hiding other variant images
+
+  I'm doing this because we can/should use it to demonstrate that we should improve the liquid api by either adding this as a new filter to product.media OR by adding functionality to add objects to arrays in liquid.
+{%- endcomment -%}
 {%- liquid
   assign sorted_media = '' | split: ','
-  if selected_variant_media
-    assign sorted_media = sorted_media | concat: selected_product.media | where: 'id', selected_variant_media.id
-
+  assign selected_variant = selected_product.selected_or_first_available_variant
+  
+  # Seçilen varyantın color option değerini bul
+  assign selected_color = ''
+  for option in selected_variant.options
+    assign option_name = selected_product.options[forloop.index0] | downcase
+    if option_name contains 'color' or option_name contains 'colour' or option_name contains 'renk'
+      # Varyant adındaki boşlukları, /, & ve - karakterlerini kaldır ve büyük harfe çevir
+      assign selected_color = option | upcase | replace: ' ', '' | replace: '/', '' | replace: '&', '' | replace: '-', ''
+      break
+    endif
+  endfor
+  
+  # Eğer color varyantı bulunduysa, sadece adında bu rengi içeren medyaları filtrele
+  if selected_color != blank
+    # Step 1: Add the featured_media (Primary image) - Shopify's official primary
+    if selected_variant_media
+      assign sorted_media = sorted_media | concat: selected_product.media | where: 'id', selected_variant_media.id
+    endif
+    
+    # Step 2: Add ALL Alt images that match the color (no deduplication on Alts)
     for media in selected_product.media
-      if block_settings.hide_variants and variant_images contains media.src and sorted_media.size > 0
+      # Skip if it's the featured_media (already added in Step 1)
+      if media.id == selected_variant_media.id
         continue
       endif
-
-      if media.id != selected_variant_media.id
-        assign found_media = selected_product.media | where: 'id', media.id
-        assign sorted_media = sorted_media | concat: found_media
+      
+      # Extract filename from URL
+      assign media_url = media.src
+      assign media_filename_parts = media_url | split: '/'
+      assign media_filename = media_filename_parts.last
+      assign media_filename_upper = media_filename | upcase
+      
+      # Skip images without color markers in filename (e.g., generic images)
+      assign has_color_marker = false
+      assign filename_x_count = 0
+      assign filename_check_parts = media_filename | split: 'x'
+      assign filename_x_count = filename_check_parts.size
+      if filename_x_count >= 2
+        assign has_color_marker = true
       endif
+      
+      unless has_color_marker
+        continue
+      endunless
+      
+      # Check if filename OR alt text contains the color
+      assign media_alt_upper = media.alt | upcase
+      assign color_matches = false
+      
+      if media_filename_upper contains selected_color or media_alt_upper contains selected_color
+        assign color_matches = true
+      endif
+      
+      # Skip if color doesn't match
+      unless color_matches
+        continue
+      endunless
+      
+      # Color matches - check if it's a non-featured Primary image
+      assign is_primary = false
+      if media_filename_upper contains 'PRIMARY'
+        assign is_primary = true
+      endif
+      
+      # Skip non-featured Primary images (only the featured_media Primary should show)
+      if is_primary
+        continue
+      endif
+      
+      # It's an Alt image - add it (no deduplication needed)
+      assign found_media = selected_product.media | where: 'id', media.id
+      assign sorted_media = sorted_media | concat: found_media
     endfor
+    
+    # FALLBACK: If no media is found based on the color-based filtering,
+    #only display the variant's thumbnail image.
+    if sorted_media.size == 0
+      if selected_variant_media
+        assign sorted_media = sorted_media | concat: selected_product.media | where: 'id', selected_variant_media.id
+      elsif selected_product.featured_media
+        assign sorted_media = sorted_media | concat: selected_product.media | where: 'id', selected_product.featured_media.id
+      endif
+    endif
   else
-    assign sorted_media = selected_product.media
+    # Color varyantı yoksa orijinal mantığı kullan
+    if selected_variant_media
+      assign sorted_media = sorted_media | concat: selected_product.media | where: 'id', selected_variant_media.id
+
+      for media in selected_product.media
+        if block.settings.hide_variants and variant_images contains media.src and sorted_media.size > 0
+          continue
+        endif
+
+        if media.id != selected_variant_media.id
+          assign found_media = selected_product.media | where: 'id', media.id
+          assign sorted_media = sorted_media | concat: found_media
+        endif
+      endfor
+    else
+      assign sorted_media = selected_product.media
+    endif
   endif
+  
   assign has_image_drop = sorted_media | has: 'media_type', 'image'
-
-  # Determine if we're in single column mode (carousel or grid with one column)
-  assign is_single_column = false
-  if block_settings.media_presentation == 'carousel' or sorted_media.size == 1 or block_settings.media_presentation == 'grid' and block_settings.media_columns == 'one'
-    assign is_single_column = true
-  endif
-
-  # Check if we need both sizes (for large first image in two-column grid)
-  assign needs_both_sizes = false
-  if block_settings.media_presentation == 'grid' and block_settings.media_columns == 'two' and block_settings.large_first_image
-    assign needs_both_sizes = true
-  endif
-
-  # Calculate sizes using utility snippet
-  if needs_both_sizes
-    # Calculate sizes for single column (first image)
-    capture sizes_single
-      render 'util-product-media-sizes-attr', block: block, section: section, settings: settings, is_first_image: true, is_single_column: true, needs_both_sizes: true
-    endcapture
-    assign sizes_single = sizes_single | strip
-  endif
-
-  # Calculate sizes value for regular grid/carousel items
-  capture sizes
-    render 'util-product-media-sizes-attr', block: block, section: section, settings: settings, is_first_image: false, is_single_column: is_single_column, needs_both_sizes: needs_both_sizes
-  endcapture
-  assign sizes = sizes | strip
 -%}
 {%- if has_image_drop -%}
   <script
@@ -134,203 +386,92 @@
 {%- endif -%}
 
 {% style %}
-  {% unless block_settings.aspect_ratio == 'adapt' %}
+  {% unless block.settings.aspect_ratio == 'adapt' %}
     .product-media-container {
-      --media-preview-ratio: {{ block_settings.aspect_ratio }};
-    }
-
-    {% if block_settings.constrain_to_viewport %}
-      .product-media-container.constrain-height {
-        background-color: var(--color-background);
-      }
-
-      .product-media-container.constrain-height:has(.product-media-constraint-wrapper) {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-      }
-
-      /* Mobile constraint wrapper sizing - use width-based approach since max-height is disabled */
-      .product-media-constraint-wrapper {
-        width: 100%;
-        max-width: 100%;
-        flex-shrink: 0;
-      }
-
-      /* Desktop constraint wrapper sizing */
-      @media screen and (min-width: 750px) {
-        .product-media-constraint-wrapper {
-          width: min(100%, calc(var(--constrained-height) * {{ block_settings.aspect_ratio }}));
-        }
-      }
-    {% endif %}
-
-    /* Constrain all deferred-media content to parent bounds when specific aspect ratio is set */
-    .product-media-container:not(.dialog-zoomed-gallery *) .product-media deferred-media,
-    .product-media-container:not(.dialog-zoomed-gallery *) .product-media product-model {
-      width: 100%;
-      height: 100%;
-      top: 0;
-      left: 0;
-    }
-
-    /* Ensure video and iframe elements respect container aspect ratio */
-    .product-media-container:not(.dialog-zoomed-gallery *) .product-media deferred-media video,
-    .product-media-container:not(.dialog-zoomed-gallery *) .product-media deferred-media iframe {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    /* 3D models need special handling since they don't support object-fit */
-    .product-media-container:not(.dialog-zoomed-gallery *) .product-media product-model model-viewer {
-      width: 100%;
-      height: 100%;
-    }
-
-    /* Clear gallery aspect ratio for zoom dialog - let media display at natural aspect ratios */
-    .dialog-zoomed-gallery .product-media {
-      --gallery-aspect-ratio: var(--ratio);
+      --media-preview-ratio: {{ block.settings.aspect_ratio }};
     }
   {% endunless %}
-
-  {% if block_settings.aspect_ratio == 'adapt' and block_settings.constrain_to_viewport %}
-    .media-fit-{{ block_settings.media_fit }} {
-      --product-media-fit: {{ block_settings.media_fit }};
-    }
-
-    /* Media fit for all media elements */
-    .media-fit-{{ block_settings.media_fit }} :is(img, video, iframe, .deferred-media__poster-image) {
-      object-fit: {{ block_settings.media_fit }};
-      width: 100%;
-      height: 100%;
-    }
-
-    /* 3D Models (no object-fit support, just sizing) */
-    .media-fit-{{ block_settings.media_fit }} model-viewer {
-      width: 100%;
-      height: 100%;
-    }
-  {% endif %}
-
-  {% unless block_settings.aspect_ratio == 'adapt' and block_settings.constrain_to_viewport %}
-    .media-fit-cover {
-      --product-media-fit: cover;
-    }
-
-    /* Media fit for all media elements - default to cover */
-    .media-fit-cover :is(img, video, iframe, .deferred-media__poster-image) {
-      object-fit: cover;
-      width: 100%;
-      height: 100%;
-    }
-
-    /* 3D Models (no object-fit support, just sizing) */
-    .media-fit-cover model-viewer {
-      width: 100%;
-      height: 100%;
-    }
-  {% endunless %}
-
-  /* Add background color so carousel arrows' mix-blend-mode works correctly even on transparent areas. */
-  {% if block_settings.media_fit == 'contain' %}
-    .media-fit-contain :is(img, .deferred-media__poster-image) {
-      background-color: var(--color-background);
-    }
-  {% endif %}
 {% endstyle %}
-
-{% liquid
-  assign product_media_container_class = 'product-media-container'
-  if block_settings.constrain_to_viewport
-    assign product_media_container_class = product_media_container_class | append: ' constrain-height'
-  endif
-  if block_settings.aspect_ratio != 'adapt'
-    assign product_media_container_class = product_media_container_class | append: ' media-fit-cover'
-  elsif block_settings.constrain_to_viewport
-    assign product_media_container_class = product_media_container_class | append: ' media-fit-' | append: block_settings.media_fit
-  else
-    assign product_media_container_class = product_media_container_class | append: ' media-fit-contain'
-  endif
-
-  if block.settings.aspect_ratio == 'adapt'
-    assign lowest_aspect_ratio = 50
-    assign lowest_aspect_ratio_index = 0
-
-    for media in sorted_media
-      # Find the media with the lowest aspect ratio (tallest)
-
-      if media.preview_image and media.preview_image.aspect_ratio
-        if media.preview_image.aspect_ratio < lowest_aspect_ratio
-          assign lowest_aspect_ratio = media.preview_image.aspect_ratio
-          assign lowest_aspect_ratio_index = forloop.index0
-        endif
-      endif
-    endfor
-  endif
-%}
 
 <media-gallery
   class="
     spacing-style
     sticky-content
-    {% if block_settings.media_presentation == 'grid' %}
-      media-gallery--{{ block_settings.media_columns }}-column
-      {% if block_settings.media_columns == "two" and block_settings.large_first_image%}media-gallery--large-first-image{% endif %}
+    {% if block.settings.media_presentation == 'grid' %}
+      media-gallery--{{ block.settings.media_columns }}-column
+      {% if block.settings.media_columns == "two" and block.settings.large_first_image%}media-gallery--large-first-image{% endif %}
     {% endif %}
-    media-gallery--{{ block_settings.media_presentation }}
-    {% if block_settings.slideshow_mobile_controls_style == 'hint' %}
+    media-gallery--{{ block.settings.media_presentation }}
+    {% if block.settings.slideshow_mobile_controls_style == 'hint' %}
       media-gallery--hint
     {% endif %}
-    {% if block_settings.extend_media %}
+    {% if block.settings.extend_media %}
       media-gallery--extend
     {% endif %}
   "
-  style="{% render 'spacing-style', settings: block_settings %} --thumbnail-width: {{ block_settings.thumbnail_width }}px; --media-radius: {{ block_settings.media_radius }}px;{% if block_settings.icons_style contains 'large' %} --slideshow-icon-padding: 0px;{% endif %}--image-gap: {{ block_settings.image_gap }}px;{% unless block_settings.aspect_ratio == 'adapt' %} --gallery-aspect-ratio: {{ block_settings.aspect_ratio }};{% endunless %}"
-  data-presentation="{{ block_settings.media_presentation }}"
+  style="{% render 'spacing-style', settings: block.settings %} --thumbnail-width: {{ block.settings.thumbnail_width }}px; --media-radius: {{ block.settings.media_radius }}px;{% if block.settings.icons_style contains 'large' %} --slideshow-icon-padding: 0;{% endif %}--image-gap: {{ block.settings.image_gap }}px;"
+  data-presentation="{{ block.settings.media_presentation }}"
   {{ block.shopify_attributes }}
 >
+  {%- comment -%}
+    TODO skiplink
+
+    TODO add preview icon https://github.com/Shopify/dawn/blob/3f4284a1284c7c2bf3708a2f9f3c5a3bd69d0597/snippets/product-thumbnail.liquid#L60-L74
+
+    TODO Dawn had a spinner here, why? https://github.com/Shopify/dawn/blob/3f4284a1284c7c2bf3708a2f9f3c5a3bd69d0597/snippets/product-thumbnail.liquid#L75
+
+    TODO lightbox opener
+
+    Look at slideshow.liquid for additional classes and data attributes to support autoplay, fixed heights, full width
+  {%- endcomment -%}
   {% capture slides %}
-    {% for media in sorted_media %}
+    {% if sorted_media.size == 0 %}
       {% capture children %}
-        {%- liquid
-            if needs_both_sizes and forloop.first
-              assign media_sizes = sizes_single
-            else
-              assign media_sizes = sizes
-            endif
-        -%}
-        {% if block_settings.aspect_ratio != 'adapt' and block_settings.constrain_to_viewport %}
-          <div class="product-media-constraint-wrapper">
-            {%- render 'product-media', media: media, sizes: media_sizes, is_main_product_media: forloop.first -%}
-          </div>
-        {% else %}
-          {%- render 'product-media', media: media, sizes: media_sizes, is_main_product_media: forloop.first -%}
-        {% endif %}
+        <div class="product-media" style="--ratio: 1">
+          {{ 'product-1' | placeholder_svg_tag: 'product-media__image placeholder-svg' }}
+        </div>
       {% endcapture %}
       {% capture class %}
-        {{ product_media_container_class }} product-media-container--{{ media.media_type }}{% if block.settings.zoom %} product-media-container--zoomable{% endif %}{% if forloop.index0 == lowest_aspect_ratio_index and block.settings.aspect_ratio == 'adapt' %} product-media-container--tallest{% endif %}
+        product-media-container product-media-container--image{% if block.settings.constrain_to_viewport %} constrain-height{% endif %}{% if block.settings.aspect_ratio != 'adapt' %} media-fit{% endif %}
       {% endcapture %}
-      {% if block_settings.aspect_ratio == 'adapt' %}
-        {% capture style %}
-          --media-preview-ratio: {{ media.preview_image.aspect_ratio | default: 1.0 }};
-        {% endcapture %}
-      {% endif %}
-      {% if block_settings.zoom and media.media_type == 'model' %}
-        {%- capture attributes -%}"{% if settings.transition_to_main_product and forloop.first %} data-view-transition-type="product-image-transition"{% endif %}{% endcapture -%}
-      {% elsif block_settings.zoom %}
-        {%- capture attributes -%}on:click="#zoom-dialog-{{ block.id }}/open/{{ forloop.index0 }}"{% if settings.transition_to_main_product and forloop.first %} data-view-transition-type="product-image-transition"{% endif %}{% endcapture -%}
-      {% endif %}
-
+      {% capture style %}
+        --media-preview-ratio: 1.0;
+      {% endcapture %}
       {% render 'slideshow-slide',
-        index: forloop.index0,
+        index: 1,
         children: children,
         class: class,
-        style: style,
-        attributes: attributes,
-        media_fit: block_settings.media_fit,
+        style: style
       %}
-    {% endfor %}
+    {% else %}
+      {% for media in sorted_media %}
+        {% capture children %}
+          {%- comment -%}Pass media_index for LCP optimization{%- endcomment -%}
+          {%- render 'product-media', media: media, media_index: forloop.index0 -%}
+        {% endcapture %}
+        {% capture class %}
+          product-media-container product-media-container--{{ media.media_type }}{% if block.settings.constrain_to_viewport %} constrain-height{% endif %}{% if block.settings.aspect_ratio != 'adapt' %} media-fit{% endif %}{% if block.settings.zoom %} product-media-container--zoomable{% endif %}
+        {% endcapture %}
+        {% if block.settings.aspect_ratio == 'adapt' %}
+          {% capture style %}
+            --media-preview-ratio: {{ media.preview_image.aspect_ratio | default: 1.0 }};
+          {% endcapture %}
+        {% endif %}
+        {% if block.settings.zoom and media.media_type == 'model' %}
+          {%- capture attributes -%}"{% if settings.transition_to_main_product and forloop.first %} data-view-transition-type="product-image-transition"{% endif %}{% endcapture -%}
+        {% elsif block.settings.zoom %}
+          {%- capture attributes -%}on:click="#zoom-dialog-{{ block.id }}/open/{{ forloop.index0 }}"{% if settings.transition_to_main_product and forloop.first %} data-view-transition-type="product-image-transition"{% endif %}{% endcapture -%}
+        {% endif %}
+
+        {% render 'slideshow-slide',
+          index: forloop.index,
+          children: children,
+          class: class,
+          style: style,
+          attributes: attributes,
+        %}
+      {% endfor %}
+    {% endif %}
   {% endcapture %}
 
   {% if sorted_media.size > 1 %}
@@ -341,19 +482,22 @@
           style: slideshow_controls_style,
           item_count: sorted_media.size,
           thumbnails: sorted_media,
+          arrows_on_media: icons_on_media,
           controls_on_media: controls_on_media,
           pagination_position: pagination_position,
-          aspect_ratio: block_settings.aspect_ratio
+          default_slide_index: 1,
+          aspect_ratio: block.settings.aspect_ratio
         -%}
       {% endif %}
 
       {% if render_mobile_slideshow_controls %}
         {%- render 'slideshow-controls',
           class: 'desktop:hidden media-gallery__mobile-controls',
-          style: block_settings.slideshow_mobile_controls_style,
+          style: block.settings.slideshow_mobile_controls_style,
           item_count: sorted_media.size,
           controls_on_media: true,
           pagination_position: 'center',
+          default_slide_index: 1
         -%}
       {% endif %}
     {% endcapture %}
@@ -361,64 +505,98 @@
 
   {% if render_slideshow_arrows %}
     {% capture slideshow_arrows %}
-      {% render 'slideshow-arrows', class: 'mobile:hidden', icon_style: block_settings.icons_style %}
+      {% render 'slideshow-arrows', class: 'mobile:hidden', icon_style: block.settings.icons_style, icon_shape: settings.icons_shape %}
     {% endcapture %}
   {% endif %}
 
+  {% liquid
+    assign slide_count = sorted_media.size
+    if sorted_media.size == 0
+      assign slide_count = 1
+    endif
+  %}
+  
   {% render 'slideshow',
     ref: 'slideshow',
     class: slideshow_class,
     slides: slides,
-    slide_count: sorted_media.size,
+    slide_count: slide_count,
     slideshow_arrows: slideshow_arrows,
     arrows_position: icons_position,
     controls: controls
   %}
 
-  {% if block_settings.media_presentation == 'grid' %}
+  {% if block.settings.media_presentation == 'grid' %}
     <ul
-      class="media-gallery__grid list-unstyled"
+      class="media-gallery__grid list-unstyled{% if sorted_media.size == 0 %} media-gallery__grid--placeholder{% endif %}"
       data-testid="media-gallery-grid"
     >
-      {% for media in sorted_media %}
+      {% if sorted_media.size == 0 %}
         <li
           ref="media[]"
-          class="{{ product_media_container_class }} product-media-container--{{ media.media_type }}"
-          style="{% if block_settings.aspect_ratio == 'adapt' %} --media-preview-ratio: {{ media.preview_image.aspect_ratio | default: 1.0 }};{% endif %}"
-          {% if settings.transition_to_main_product and forloop.first %}
-            data-view-transition-type="product-image-transition"
-          {% endif %}
+          class="
+            product-media-container
+            product-media-container--image
+            {%- if block.settings.constrain_to_viewport %} constrain-height{% endif %}
+            {%- if block.settings.aspect_ratio != 'adapt' %} media-fit{% endif %}
+          "
+          style="--media-preview-ratio: 1.0;"
+          data-view-transition-type="product-image-transition"
         >
-          {%- if block_settings.zoom and media.media_type == 'image' -%}
-            <button
-              type="button"
-              class="button button-unstyled product-media-container__zoom-button"
-              aria-label="{{ 'actions.zoom' | t }}"
-              on:click="/zoom/{{ forloop.index0 }}"
-            >
-              <span class="visually-hidden">{{ 'actions.open_image_in_full_screen' | t }}</span>
-            </button>
-          {%- endif -%}
+          <div class="product-media" style="--ratio: 1">
+            {{ 'product-1' | placeholder_svg_tag: 'product-media__placeholder-svg' }}
+          </div>
+        </li>
+      {% else %}
+        {% for media in sorted_media %}
           {%- liquid
-            if needs_both_sizes and forloop.first
-              assign media_sizes = sizes_single
+            # Extract color from filename for client-side filtering fallback
+            # Pattern: 25071xSTONExPrimary_144793426.jpg -> STONE
+            assign media_filename_parts = media.src | split: '/'
+            assign media_filename = media_filename_parts.last
+            assign filename_color_parts = media_filename | split: 'x'
+            if filename_color_parts.size > 1
+              assign media_color = filename_color_parts[1]
             else
-              assign media_sizes = sizes
+              assign media_color = ''
             endif
           -%}
-          {% if block_settings.aspect_ratio != 'adapt' and block_settings.constrain_to_viewport %}
-            <div class="product-media-constraint-wrapper">
-              {%- render 'product-media', media: media, sizes: media_sizes, is_main_product_media: forloop.first -%}
-            </div>
-          {% else %}
-            {%- render 'product-media', media: media, sizes: media_sizes, is_main_product_media: forloop.first -%}
-          {% endif %}
-        </li>
-      {% endfor %}
+          <li
+            ref="media[]"
+            data-media-color="{{ media_color }}"
+            class="
+              product-media-container
+              product-media-container--{{ media.media_type }}
+              {%- if block.settings.constrain_to_viewport %} constrain-height{% endif %}
+              {%- if block.settings.aspect_ratio != 'adapt' %} media-fit{% endif %}
+            "
+            style="{% if block.settings.aspect_ratio == 'adapt' %} --media-preview-ratio: {{ media.preview_image.aspect_ratio | default: 1.0 }};{% endif %}"
+            {% if settings.transition_to_main_product and forloop.first %}
+              data-view-transition-type="product-image-transition"
+            {% endif %}
+          >
+            {%- if block.settings.zoom and media.media_type == 'image' -%}
+              <button
+                type="button"
+                class="button button-unstyled product-media-container__zoom-button"
+                aria-label="{{ 'actions.zoom' | t }}"
+                on:click="/zoom/{{ forloop.index0 }}"
+              >
+                <span class="visually-hidden">{{ 'actions.open_image_in_full_screen' | t }}</span>
+              </button>
+            {%- endif -%}
+            {%- comment -%}
+              TODO aria-hidden should only be applied if we are on a mobile view for Grid, or always for a carousel
+            {%- endcomment -%}
+            {%- comment -%}Pass media_index for LCP optimization{%- endcomment -%}
+            {%- render 'product-media', media: media, media_index: forloop.index0 -%}
+          </li>
+        {% endfor %}
+      {% endif %}
     </ul>
   {% endif %}
 
-  {%- if block_settings.zoom -%}
+  {%- if block.settings.zoom -%}
     <zoom-dialog
       ref="zoomDialogComponent"
       id="zoom-dialog-{{ block.id }}"
@@ -445,8 +623,8 @@
             {% if sorted_media.size > 1 %}
               {%- for media in sorted_media -%}
                 {% liquid
-                  assign aspect_ratio = block_settings.aspect_ratio
-                  if block_settings.aspect_ratio == 'adapt'
+                  assign aspect_ratio = block.settings.aspect_ratio
+                  if block.settings.aspect_ratio == 'adapt'
                     assign aspect_ratio = media.preview_image.aspect_ratio | default: 1.0
                   endif
                 %}
@@ -461,21 +639,14 @@
                     aria-selected="true"
                   {% endif %}
                 >
-                  {% liquid
-                    assign focal_point_style = ''
-                    if media.presentation.focal_point != blank
-                      assign focal_point_style = 'object-position: ' | append: media.presentation.focal_point | append: ';'
-                    endif
-                  %}
                   {{
                     media.preview_image
                     | image_url: width: 1024
                     | image_tag:
                       loading: 'lazy',
                       sizes: 'auto, 110, (min-width: 750px) 160',
-                      widths: '240, 352, 832, 1200',
-                      alt: media.alt,
-                      style: focal_point_style
+                      widths: '300, 375, 450, 525, 600, 675, 750, 768, 850, 900, 1024',
+                      alt: media.alt
                     | escape
                   }}
                 </button>
@@ -487,31 +658,41 @@
           class="dialog-zoomed-gallery list-unstyled"
         >
           {%- for media in sorted_media -%}
+            {%- liquid
+              # Extract color from filename for client-side filtering fallback
+              assign media_filename_parts = media.src | split: '/'
+              assign media_filename = media_filename_parts.last
+              assign filename_color_parts = media_filename | split: 'x'
+              if filename_color_parts.size > 1
+                assign media_color = filename_color_parts[1]
+              else
+                assign media_color = ''
+              endif
+            -%}
             <li
               id="product-{{ media.id}}-{{ forloop.index }}"
-              class="{{ product_media_container_class | remove: 'media-fit-cover' }} product-media-container--{{ media.media_type }}{% if media.media_type == 'image' %} product-media-container--zoomable{% endif %}"
-              style="{% if block_settings.aspect_ratio == 'adapt' %} --media-preview-ratio: {{ media.preview_image.aspect_ratio | default: 1.0 }};{% endif %}"
+              class="
+                product-media-container
+                product-media-container--{{ media.media_type }}
+                {% if block.settings.constrain_to_viewport %} constrain-height{% endif %}
+                {% if block.settings.aspect_ratio != 'adapt' %} media-fit{% endif %}
+                {% if media.media_type == 'image' %} product-media-container--zoomable{% endif %}
+              "
+              style="{% if block.settings.aspect_ratio == 'adapt' %} --media-preview-ratio: {{ media.preview_image.aspect_ratio | default: 1.0 }};{% endif %}"
               ref="media[]"
+              data-media-color="{{ media_color }}"
               {% if media.media_type == 'image' %}
                 on:click="/close"
               {% endif %}
             >
+              {% # TODO aria-hidden should only be applied if we are on a mobile view for Grid, or always for a carousel %}
+              {%- comment -%}Pass media_index for LCP optimization{%- endcomment -%}
               {% if media.media_type == 'image' %}
                 <drag-zoom-wrapper class="product-media__drag-zoom-wrapper">
-                  {%- render 'product-media',
-                    media: media,
-                    sizes: '100vw',
-                    loading: 'lazy',
-                    is_main_product_media: forloop.first
-                  -%}
+                  {%- render 'product-media', media: media, media_index: forloop.index0 -%}
                 </drag-zoom-wrapper>
               {% else %}
-                {%- render 'product-media',
-                  media: media,
-                  sizes: '100vw',
-                  loading: 'lazy',
-                  is_main_product_media: forloop.first
-                -%}
+                {%- render 'product-media', media: media, media_index: forloop.index0 -%}
               {% endif %}
             </li>
           {%- endfor -%}
@@ -561,140 +742,16 @@
   {%- endif -%}
 </media-gallery>
 
-{% stylesheet %}
-  .dialog-zoomed-gallery {
-    cursor: zoom-out;
-  }
-
-  .dialog--preloading {
-    opacity: 0;
-  }
-
-  .product-media__drag-zoom-wrapper {
-    aspect-ratio: inherit;
-    min-height: inherit;
-    min-width: inherit;
-    display: inherit;
-    flex: inherit;
-  }
-
-  @media screen and (max-width: 749px) {
-    .dialog-zoomed-gallery {
-      /* Prevent scroll wheel or swipe scrolling */
-      overscroll-behavior: none;
-      scrollbar-width: none;
-      display: flex;
-      scroll-snap-type: x mandatory;
-      overflow-x: hidden;
-      scroll-behavior: smooth;
-      height: 100%;
-
-      &::-webkit-scrollbar {
-        display: none;
-      }
-    }
-
-    .dialog-zoomed-gallery .product-media-container {
-      flex: 0 0 100%;
-      scroll-snap-align: start;
-      position: relative;
-    }
-
-    .dialog-zoomed-gallery .product-media-container--image .product-media {
-      aspect-ratio: auto;
-      height: 100%;
-      width: 100%;
-      overflow: hidden;
-    }
-
-    .dialog-zoomed-gallery .product-media-container--video,
-    .dialog-zoomed-gallery .product-media-container--external_video {
-      align-content: center;
-    }
-
-    .dialog-zoomed-gallery
-      :is(.product-media-container--video, .product-media-container--external_video, .product-media-container--model)
-      .product-media {
-      aspect-ratio: auto;
-      align-items: center;
-      height: 100%;
-
-      .product-media__image {
-        height: 100%;
-      }
-    }
-
-    .product-media__drag-zoom-wrapper {
-      display: flex;
-      aspect-ratio: auto;
-      height: 100%;
-      width: 100%;
-      overflow: scroll;
-      scrollbar-width: none;
-      justify-content: center;
-
-      &::-webkit-scrollbar {
-        display: none;
-      }
-    }
-
-    .product-media__drag-zoom-wrapper .product-media__image {
-      --product-media-fit: contain;
-
-      object-fit: var(--product-media-fit);
-      overflow: hidden;
-      transform: scale(var(--drag-zoom-scale))
-        translate(var(--drag-zoom-translate-x, 0), var(--drag-zoom-translate-y, 0));
-    }
-
-    .media-gallery--hint {
-      --slideshow-gap: var(--gap-2xs);
-
-      :not(.dialog-zoomed-gallery) > .product-media-container:not(:only-child) {
-        width: 90%;
-
-        .product-media img {
-          object-fit: cover;
-        }
-      }
-    }
-  }
-
-  .dialog-zoomed-gallery__close-button {
-    color: #fff;
-    mix-blend-mode: difference;
-    z-index: var(--layer-raised);
-  }
-
-  .media-gallery__mobile-controls {
-    grid-area: auto;
-  }
-
-  .dialog-zoomed-gallery .product-media-container--zoomable.product-media-container--image {
-    cursor: zoom-out;
-  }
-
-  .product-media-container--zoomable.product-media-container--image {
-    cursor: zoom-in;
-  }
-
-  .dialog-zoomed-gallery .product-media-container--video deferred-media,
-  .dialog-zoomed-gallery .product-media-container--external_video deferred-media {
-    height: auto;
-    aspect-ratio: var(--ratio);
-  }
-
-  .dialog-zoomed-gallery .product-media-container--model .product-media__image {
-    /* Make the height match the height of the model-viewer */
-    height: 100vh;
-  }
-{% endstylesheet %}
-
 {% schema %}
 {
   "name": "t:names.product_media",
   "tag": null,
   "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "t:settings.product"
+    },
     {
       "type": "select",
       "id": "media_presentation",
@@ -868,11 +925,7 @@
       "options": [
         {
           "value": "adapt",
-          "label": "t:options.auto"
-        },
-        {
-          "value": "1/1.25",
-          "label": "t:options.portrait"
+          "label": "t:options.adapt_to_image"
         },
         {
           "value": "1",
@@ -881,32 +934,13 @@
         {
           "value": "2/1",
           "label": "t:options.landscape"
+        },
+        {
+          "value": "1/1.25",
+          "label": "t:options.portrait"
         }
       ],
       "default": "adapt"
-    },
-    {
-      "type": "checkbox",
-      "id": "constrain_to_viewport",
-      "label": "t:settings.limit_media_to_screen_height",
-      "default": false
-    },
-    {
-      "type": "select",
-      "id": "media_fit",
-      "label": "t:settings.media_fit",
-      "options": [
-        {
-          "value": "cover",
-          "label": "t:options.cover"
-        },
-        {
-          "value": "contain",
-          "label": "t:options.contain"
-        }
-      ],
-      "default": "cover",
-      "visible_if": "{{ block.settings.aspect_ratio == 'adapt' and block.settings.constrain_to_viewport == true }}"
     },
     {
       "type": "range",
@@ -924,6 +958,12 @@
       "label": "t:settings.extend_media_to_screen_edge",
       "default": true,
       "visible_if": "{{ section.settings.content_width == 'content-center-aligned' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "constrain_to_viewport",
+      "label": "t:settings.limit_media_to_screen_height",
+      "default": false
     },
     {
       "type": "checkbox",
@@ -990,7 +1030,10 @@
   ],
   "presets": [
     {
-      "name": "t:names.product_media"
+      "name": "t:names.product_media",
+      "settings": {
+        "product": "{{ closest.product }}"
+      }
     }
   ]
 }

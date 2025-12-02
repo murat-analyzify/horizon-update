@@ -1,48 +1,4 @@
-{% assign block_settings = block.settings %}
 
-<script
-  src="{{ 'dialog.js' | asset_url }}"
-  type="module"
-></script>
-
-<dialog-component
-  class="popup-link"
-  {{ block.shopify_attributes }}
->
-  <button
-    on:click="/showDialog"
-    class="button button-unstyled popup-link__button text-left spacing-style {{ block_settings.type_preset }}"
-    style="{% render 'spacing-style', settings: block_settings %}"
-  >
-    {{- block_settings.heading }}
-    {{- 'icon-external.svg' | inline_asset_content -}}
-  </button>
-
-  <dialog
-    ref="dialog"
-    class="popup-link__content dialog-modal color-{{ settings.popover_color_scheme }}{% if block_settings.behavior == 'drawer' %} popup-link__content--drawer dialog-drawer{% endif %}"
-    scroll-lock
-    aria-labelledby="popup-dialog-heading"
-  >
-    <h2
-      id="popup-dialog-heading"
-      class="visually-hidden"
-    >
-      {{ block_settings.heading }}
-    </h2>
-    <div class="popup-link__inner">
-      {% content_for 'blocks' %}
-    </div>
-    <button
-      ref="closeButton"
-      on:click="/closeDialog"
-      class="button button-unstyled close-button popup-link__close"
-      aria-label="{{ 'accessibility.close_dialog' | t }}"
-    >
-      {{- 'icon-close.svg' | inline_asset_content -}}
-    </button>
-  </dialog>
-</dialog-component>
 
 {% stylesheet %}
   .popup-link__button svg {
@@ -88,12 +44,66 @@
   }
 
   .popup-link__close {
+    position: absolute;
     top: var(--margin-2xs);
     right: var(--margin-2xs);
+    width: var(--minimum-touch-target);
+    height: var(--minimum-touch-target);
+    color: var(--color-foreground);
+    background-color: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .popup-link__close {
+    background-color: transparent;
     opacity: 0.8;
-    animation: none;
+  }
+
+  .popup-link__close svg {
+    width: var(--icon-size-xs);
+    height: var(--icon-size-xs);
   }
 {% endstylesheet %}
+
+<script
+  src="{{ 'dialog.js' | asset_url }}"
+  type="module"
+></script>
+
+<dialog-component
+  class="popup-link"
+  {{ block.shopify_attributes }}
+>
+  <button
+    on:click="/showDialog"
+    class="button button-unstyled popup-link__button text-left spacing-style {{ block.settings.type_preset }}"
+    style="{% render 'spacing-style', settings: block.settings %}"
+  >
+    {{- block.settings.heading }}
+    {{- 'icon-external.svg' | inline_asset_content -}}
+  </button>
+
+  <dialog
+    ref="dialog"
+    class="popup-link__content dialog-modal color-{{ settings.popover_color_scheme }}{% if block.settings.behavior == 'drawer' %} popup-link__content--drawer dialog-drawer{% endif %}"
+    scroll-lock
+  >
+    <div class="popup-link__inner">
+      {% content_for 'blocks' %}
+    </div>
+    <button
+      ref="closeButton"
+      on:click="/closeDialog"
+      class="button popup-link__close"
+      aria-label="{{ 'accessibility.close_dialog' | t }}"
+    >
+      {{- 'icon-close.svg' | inline_asset_content -}}
+    </button>
+  </dialog>
+</dialog-component>
 
 {% schema %}
 {
@@ -229,13 +239,13 @@
       "name": "t:names.popup_link",
       "category": "t:categories.links",
       "settings": {
-        "heading": "t:text_defaults.learn_more"
+        "heading": "Learn more"
       },
       "blocks": {
         "text_pexwUk": {
           "type": "text",
           "settings": {
-            "text": "t:html_defaults.return_policy",
+            "text": "<h2>What is the return policy?</h2>",
             "alignment": "left",
             "padding-block-end": 16
           }
@@ -243,7 +253,7 @@
         "text_g7mEh7": {
           "type": "text",
           "settings": {
-            "text": "t:html_defaults.goal_for_every_customer",
+            "text": "<p>Our goal is for every customer to be totally satisfied with their purchase. If this isn’t the case, let us know and we’ll do our best to work with you to make it right.</p>",
             "alignment": "left"
           }
         }

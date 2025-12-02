@@ -1,0 +1,785 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "blocks": {
+        "heading": {
+          "type": "text",
+          "name": "Title",
+          "settings": {
+            "text": "<h1>{{ closest.page.title }}</h1>"
+          }
+        },
+        "page-content": {
+          "type": "page-content",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "heading",
+        "page-content"
+      ],
+      "settings": {
+        "padding_top": 36,
+        "padding_bottom": 36,
+        "custom_mobile_padding": false,
+        "mobile_padding_top": 20,
+        "mobile_padding_bottom": 20,
+        "subheading": "",
+        "additional_info": "",
+        "hide_page_title": false,
+        "custom_css": ""
+      }
+    },
+    "rich_text_kFhHN9": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_MKjcE8": {
+          "type": "heading",
+          "settings": {
+            "heading": "Free 2-Day Delivery",
+            "font_size": 36,
+            "mobile_font_size": 24,
+            "heading_alignment": "center",
+            "margin_top": 0,
+            "mobile_margin_top": 0
+          }
+        },
+        "caption_DnAVC7": {
+          "type": "caption",
+          "settings": {
+            "caption": "On most orders over $199",
+            "font_size": 16,
+            "mobile_font_size": 12,
+            "text_uppercase": true,
+            "caption_alignment": "center",
+            "margin_top": 0,
+            "mobile_margin_top": 0
+          }
+        },
+        "text_XJdbtc": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>*As of 6/10/2025: Sale items will no longer be calculated towards the $199 subtotal needed in the shopping cart for free shipping. Only full priced items will count towards the $199.</strong></p>",
+            "font_size": 18,
+            "mobile_font_size": 14,
+            "text_color": "",
+            "text_alignment": "left",
+            "margin_top": 0,
+            "mobile_margin_top": 16
+          }
+        },
+        "text_wyTJLd": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Eligible orders will arrive two business days from the date of shipment. Simply select the “2-Day Free Delivery” option at Checkout. Orders placed on weekdays before 2 pm (CST) typically ship the same day. Orders placed over the weekend or on a Holiday will ship the following business day.</p>",
+            "font_size": 16,
+            "mobile_font_size": 14,
+            "text_color": "",
+            "text_alignment": "left",
+            "margin_top": 0,
+            "mobile_margin_top": 16
+          }
+        },
+        "text_MCfwmw": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>*Free 2-Day Delivery offer excludes:</strong><br/></p><ul><li>Skis, Snowboards, Ski & Snowboard Boots, select Footwear, Helmets, Luggage, Coolers, and Blankets, Ski Poles, Books, as well as midweight & bulky/heavy items. Other exclusions may apply.</li><li>Orders shipping via SmartPost and USPS, including PO Box addresses.</li></ul><p></p><ul><li>Obermeyer items that directly ship from Obermeyer and may need additional processing time.</li></ul>",
+            "font_size": 16,
+            "mobile_font_size": 14,
+            "text_color": "",
+            "text_alignment": "left",
+            "margin_top": 0,
+            "mobile_margin_top": 16
+          }
+        },
+        "text_RFQfKT": {
+          "type": "text",
+          "settings": {
+            "text": "<p>You will receive an order confirmation email within 15 minutes after your order is placed. Once shipped you will receive another email with tracking information.</p>",
+            "font_size": 16,
+            "mobile_font_size": 14,
+            "text_color": "",
+            "text_alignment": "left",
+            "margin_top": 0,
+            "mobile_margin_top": 16
+          }
+        },
+        "text_edr7XM": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Have questions? Call <a href=\"tel:+18004614450\">1.800.461.4450</a> or Email <a href=\"mailto:info@saintbernard.com\">info@saintbernard.com</a></p>",
+            "font_size": 16,
+            "mobile_font_size": 14,
+            "text_color": "",
+            "text_alignment": "center",
+            "margin_top": 0,
+            "mobile_margin_top": 16
+          }
+        },
+        "divider_NpPFaR": {
+          "type": "divider",
+          "settings": {
+            "margin_top": 8,
+            "mobile_margin_top": 12
+          }
+        }
+      },
+      "block_order": [
+        "heading_MKjcE8",
+        "caption_DnAVC7",
+        "text_XJdbtc",
+        "text_wyTJLd",
+        "text_MCfwmw",
+        "text_RFQfKT",
+        "text_edr7XM",
+        "divider_NpPFaR"
+      ],
+      "custom_css": [
+        ".rich-text__text {margin-top: 6px;}"
+      ],
+      "name": "Rich text",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "",
+        "padding_top": 0,
+        "padding_bottom": 20,
+        "custom_mobile_padding": false,
+        "mobile_padding_top": 42,
+        "mobile_padding_bottom": 60
+      }
+    },
+    "multicolumn_qKRCk9": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_rMaLqa": {
+          "type": "column",
+          "settings": {
+            "image_display_mode": "full",
+            "full_width_image_height": 0,
+            "force_square_images": false,
+            "enable_hover_effect": true,
+            "heading": "<strong>Economy</strong>",
+            "text": "",
+            "html_description": "<div>\n<p>Cost</p>\n<p><b>$14.00</b></p>\n</div>\n<div>\n<p>Expected Arrival</p>\n<p><b>2 - 7 Business Days</b></p>\n</div>",
+            "link_label": "",
+            "link": "",
+            "isColumnURL": false,
+            "second_link_label": "",
+            "second_link": ""
+          }
+        },
+        "column_Rcxewe": {
+          "type": "column",
+          "settings": {
+            "image_display_mode": "full",
+            "full_width_image_height": 0,
+            "force_square_images": false,
+            "enable_hover_effect": true,
+            "heading": "<strong>2-Day</strong>",
+            "text": "",
+            "html_description": "<div>\n<p>Cost</p>\n<p><b>$20.00</b></p>\n</div>\n<div>\n<p>Expected Arrival</p>\n<p><b>2 Business Days</b></p>\n</div>",
+            "link_label": "",
+            "link": "",
+            "isColumnURL": false,
+            "second_link_label": "",
+            "second_link": ""
+          }
+        },
+        "column_t7k8MB": {
+          "type": "column",
+          "settings": {
+            "image_display_mode": "full",
+            "full_width_image_height": 0,
+            "force_square_images": false,
+            "enable_hover_effect": true,
+            "heading": "<strong>Overnight</strong>",
+            "text": "",
+            "html_description": "<div>\n<p>Cost</p>\n<p><b>$49.50+</b></p>\n</div>\n<div>\n<p>Expected Arrival</p>\n<p><b>Next Business Day</b></p>\n</div>",
+            "link_label": "",
+            "link": "",
+            "isColumnURL": false,
+            "second_link_label": "",
+            "second_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_rMaLqa",
+        "column_Rcxewe",
+        "column_t7k8MB"
+      ],
+      "name": "Multicolumn",
+      "settings": {
+        "heading": "Orders Less Than $199",
+        "heading_size": 32,
+        "mobile_heading_size": 24,
+        "content_alignment": "center",
+        "description": "",
+        "header_margin_bottom": 30,
+        "number_of_columns_on_desktop": 3,
+        "single_column_alignment": "center",
+        "single_column_max_width": 720,
+        "column_padding_size": 40,
+        "column_alignment": "center",
+        "secondary_background": "none",
+        "column_border": true,
+        "button_label": "",
+        "button_link": "",
+        "color_scheme": "",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 20,
+        "padding_bottom": 32,
+        "mobile_padding_top": 20,
+        "mobile_padding_bottom": 24,
+        "grid_gap_size": 30,
+        "show_section_divider": false
+      }
+    },
+    "multicolumn_UnpckA": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_qpcWhQ": {
+          "type": "column",
+          "settings": {
+            "image_display_mode": "full",
+            "full_width_image_height": 0,
+            "force_square_images": false,
+            "enable_hover_effect": true,
+            "heading": "<strong>Overnight Shipping</strong>",
+            "text": "",
+            "html_description": "<div>\n<p>Cost</p>\n<p><b>$36.00+</b></p>\n</div>\n<div>\n<p>Expected Arrival</p>\n<p><b>Next Business Day</b></p>\n</div>",
+            "link_label": "",
+            "link": "",
+            "isColumnURL": false,
+            "second_link_label": "",
+            "second_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_qpcWhQ"
+      ],
+      "name": "Multicolumn",
+      "settings": {
+        "heading": "Overnight for Orders More Than $199",
+        "heading_size": 32,
+        "mobile_heading_size": 24,
+        "content_alignment": "center",
+        "description": "",
+        "header_margin_bottom": 52,
+        "number_of_columns_on_desktop": 1,
+        "single_column_alignment": "center",
+        "single_column_max_width": 400,
+        "column_padding_size": 40,
+        "column_alignment": "center",
+        "secondary_background": "none",
+        "column_border": true,
+        "button_label": "",
+        "button_link": "",
+        "color_scheme": "",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 32,
+        "padding_bottom": 32,
+        "mobile_padding_top": 16,
+        "mobile_padding_bottom": 24,
+        "grid_gap_size": 30,
+        "show_section_divider": false
+      }
+    },
+    "multicolumn_rqFUcq": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_m9ww6X": {
+          "type": "column",
+          "settings": {
+            "image_display_mode": "full",
+            "full_width_image_height": 0,
+            "force_square_images": false,
+            "enable_hover_effect": true,
+            "heading": "<strong>Ground</strong>",
+            "text": "",
+            "html_description": "<div>\n<p>Cost</p>\n<p><b>FREE</b></p>\n</div>\n<div>\n<p>Expected Arrival</p>\n<p><b>Up to 5 Business Days</b></p>\n</div>",
+            "link_label": "",
+            "link": "",
+            "isColumnURL": false,
+            "second_link_label": "",
+            "second_link": ""
+          }
+        },
+        "column_h94dCQ": {
+          "type": "column",
+          "settings": {
+            "image_display_mode": "full",
+            "full_width_image_height": 0,
+            "force_square_images": false,
+            "enable_hover_effect": true,
+            "heading": "<strong>2-Day</strong>",
+            "text": "",
+            "html_description": "<div>\n<p>Cost</p>\n<p><b>$65+</b></p>\n</div>\n<div>\n<p>Expected Arrival</p>\n<p><b>2 Business Days</b></p>\n</div>",
+            "link_label": "",
+            "link": "",
+            "isColumnURL": false,
+            "second_link_label": "",
+            "second_link": ""
+          }
+        },
+        "column_Q8TTQi": {
+          "type": "column",
+          "settings": {
+            "image_display_mode": "full",
+            "full_width_image_height": 0,
+            "force_square_images": false,
+            "enable_hover_effect": true,
+            "heading": "<strong>Overnight</strong>",
+            "text": "",
+            "html_description": "<div>\n<p>Cost</p>\n<p><b>$119+</b></p>\n</div>\n<div>\n<p>Expected Arrival</p>\n<p><b>Next Business Day</b></p>\n</div>",
+            "link_label": "",
+            "link": "",
+            "isColumnURL": false,
+            "second_link_label": "",
+            "second_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_m9ww6X",
+        "column_h94dCQ",
+        "column_Q8TTQi"
+      ],
+      "name": "Multicolumn",
+      "settings": {
+        "heading": "Midweight and Bulky",
+        "heading_size": 32,
+        "mobile_heading_size": 24,
+        "content_alignment": "center",
+        "description": "<p>Includes footwear, small equipment, books,blankets. Other exclusions may apply.</p>",
+        "header_margin_bottom": 60,
+        "number_of_columns_on_desktop": 3,
+        "single_column_alignment": "center",
+        "single_column_max_width": 720,
+        "column_padding_size": 40,
+        "column_alignment": "center",
+        "secondary_background": "none",
+        "column_border": true,
+        "button_label": "",
+        "button_link": "",
+        "color_scheme": "",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 32,
+        "padding_bottom": 32,
+        "mobile_padding_top": 20,
+        "mobile_padding_bottom": 24,
+        "grid_gap_size": 30,
+        "show_section_divider": false
+      }
+    },
+    "multicolumn_QYkcYp": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_HfPTJe": {
+          "type": "column",
+          "settings": {
+            "image_display_mode": "full",
+            "full_width_image_height": 0,
+            "force_square_images": false,
+            "enable_hover_effect": true,
+            "heading": "<strong>Ground</strong>",
+            "text": "",
+            "html_description": "<div>\n<p>Cost</p>\n<p><b>FREE</b></p>\n</div>\n<div>\n\n<p>Expected Arrival</p>\n<p><b>Up to 5 Business Days</b></p>\n</div>",
+            "link_label": "",
+            "link": "",
+            "isColumnURL": false,
+            "second_link_label": "",
+            "second_link": ""
+          }
+        },
+        "column_x7cMMB": {
+          "type": "column",
+          "settings": {
+            "image_display_mode": "full",
+            "full_width_image_height": 0,
+            "force_square_images": false,
+            "enable_hover_effect": true,
+            "heading": "<strong>2-Day</strong>",
+            "text": "",
+            "html_description": "<div>\n<p>Cost</p>\n<p><b>$75+</b></p>\n</div>\n<div>\n<p>Expected Arrival</p>\n<p><b>2 Business Days</b></p>\n</div>",
+            "link_label": "",
+            "link": "",
+            "isColumnURL": false,
+            "second_link_label": "",
+            "second_link": ""
+          }
+        },
+        "column_d9Yf3c": {
+          "type": "column",
+          "settings": {
+            "image_display_mode": "full",
+            "full_width_image_height": 0,
+            "force_square_images": false,
+            "enable_hover_effect": true,
+            "heading": "<strong>Overnight</strong>",
+            "text": "",
+            "html_description": "<div>\n<p>Cost</p>\n<p><b>$165+</b></p>\n</div>\n<div>\n\n<p>Expected Arrival</p>\n<p><b>Next Business Day</b></p>\n</div>",
+            "link_label": "",
+            "link": "",
+            "isColumnURL": false,
+            "second_link_label": "",
+            "second_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_HfPTJe",
+        "column_x7cMMB",
+        "column_d9Yf3c"
+      ],
+      "name": "Multicolumn",
+      "settings": {
+        "heading": "Heavy Orders",
+        "heading_size": 32,
+        "mobile_heading_size": 24,
+        "content_alignment": "center",
+        "description": "<p>Includes skis, snowboards, ski & snowboard boots, helmets, luggage, coolers. Other exclusions may apply.</p>",
+        "header_margin_bottom": 60,
+        "number_of_columns_on_desktop": 3,
+        "single_column_alignment": "center",
+        "single_column_max_width": 720,
+        "column_padding_size": 40,
+        "column_alignment": "center",
+        "secondary_background": "none",
+        "column_border": true,
+        "button_label": "",
+        "button_link": "",
+        "color_scheme": "",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 32,
+        "padding_bottom": 32,
+        "mobile_padding_top": 20,
+        "mobile_padding_bottom": 24,
+        "grid_gap_size": 30,
+        "show_section_divider": false
+      }
+    },
+    "multicolumn_iAirQX": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_fBXcUi": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/drop-shipped.png",
+            "image_display_mode": "icon",
+            "full_width_image_height": 0,
+            "force_square_images": false,
+            "enable_hover_effect": true,
+            "heading": "<strong>Drop-Shipped & Third Party Shipping</strong>",
+            "text": "<p>Some Obermeyer items maybe drop-shipped, please allow one additional business day for order processing before these orders ship. Saint Bernard is not liable for canceled or damaged items from drop-shipped or third party shipped orders. Orders using third party shipping for drop-shipped orders maybe canceled.</p>",
+            "html_description": "",
+            "link_label": "",
+            "link": "",
+            "isColumnURL": false,
+            "second_link_label": "",
+            "second_link": ""
+          }
+        },
+        "column_krMrFA": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/delivery.png",
+            "image_display_mode": "icon",
+            "full_width_image_height": 0,
+            "force_square_images": false,
+            "enable_hover_effect": true,
+            "heading": "<strong>Shipping Carriers</strong>",
+            "text": "<p>Your order will be shipped via FEDEX or USPS or UPS depending on lowest cost and shortest in-transit time to your address.</p>",
+            "html_description": "",
+            "link_label": "",
+            "link": "",
+            "isColumnURL": false,
+            "second_link_label": "",
+            "second_link": ""
+          }
+        },
+        "column_PfLGa4": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/returns.png",
+            "image_display_mode": "icon",
+            "full_width_image_height": 0,
+            "force_square_images": false,
+            "enable_hover_effect": true,
+            "heading": "<strong>Returns</strong>",
+            "text": "<p>St. Bernard will only accept returns that are unworn and in \"new\" condition and with all original packaging and hang tags.  $20 fee will apply if the product box (including shoe, boots or binding boxes) is missing or damaged. Do not place return label on product boxes.</p>",
+            "html_description": "",
+            "link_label": "",
+            "link": "",
+            "isColumnURL": false,
+            "second_link_label": "",
+            "second_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_fBXcUi",
+        "column_krMrFA",
+        "column_PfLGa4"
+      ],
+      "name": "Multicolumn",
+      "settings": {
+        "heading": "",
+        "heading_size": 20,
+        "mobile_heading_size": 24,
+        "content_alignment": "center",
+        "description": "",
+        "header_margin_bottom": 0,
+        "number_of_columns_on_desktop": 3,
+        "single_column_alignment": "center",
+        "single_column_max_width": 720,
+        "column_padding_size": 40,
+        "column_alignment": "center",
+        "secondary_background": "none",
+        "column_border": false,
+        "button_label": "",
+        "button_link": "",
+        "color_scheme": "",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 32,
+        "padding_bottom": 16,
+        "mobile_padding_top": 16,
+        "mobile_padding_bottom": 16,
+        "grid_gap_size": 30,
+        "show_section_divider": false
+      }
+    },
+    "rich_text_mJfxb4": {
+      "type": "rich-text",
+      "blocks": {
+        "divider_k6FDkx": {
+          "type": "divider",
+          "settings": {
+            "margin_top": 0,
+            "mobile_margin_top": 0
+          }
+        },
+        "heading_RdWfXB": {
+          "type": "heading",
+          "settings": {
+            "heading": "Mail All Returns To:",
+            "font_size": 36,
+            "mobile_font_size": 24,
+            "heading_alignment": "center",
+            "margin_top": 32,
+            "mobile_margin_top": 24
+          }
+        },
+        "text_he9rpH": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Saint Bernard<br/>ATTN: RETURNS<br/>8700 Ambassador Row<br/>Dallas, TX 75247</p>",
+            "font_size": 16,
+            "mobile_font_size": 14,
+            "text_color": "",
+            "text_alignment": "center",
+            "margin_top": 24,
+            "mobile_margin_top": 16
+          }
+        },
+        "text_RHEkji": {
+          "type": "text",
+          "settings": {
+            "text": "<p>We provide free return shipping for the majority of purchased within the continental United States (excluding only skis, snowboards, ski & snowboard boots, luggage and coolers). <strong>A restocking fee of $10 incurs after 15 days. After 45 days your order is only redeemable for store credit.</strong>*All dates are based on the date you received your order. $20 fee will apply if the product box (including shoe or binding boxes) is missing or damaged. <br/>Please use the return label that came with your shipment and drop your return off at the appropriate carrier.</p>",
+            "font_size": 16,
+            "mobile_font_size": 14,
+            "text_color": "",
+            "text_alignment": "center",
+            "margin_top": 24,
+            "mobile_margin_top": 16
+          }
+        },
+        "divider_RjpcA9": {
+          "type": "divider",
+          "settings": {
+            "margin_top": 24,
+            "mobile_margin_top": 16
+          }
+        }
+      },
+      "block_order": [
+        "divider_k6FDkx",
+        "heading_RdWfXB",
+        "text_he9rpH",
+        "text_RHEkji",
+        "divider_RjpcA9"
+      ],
+      "name": "Rich text",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "",
+        "padding_top": 16,
+        "padding_bottom": 16,
+        "custom_mobile_padding": false,
+        "mobile_padding_top": 42,
+        "mobile_padding_bottom": 60
+      }
+    },
+    "collapsible_content_YrEKc7": {
+      "type": "collapsible-content",
+      "blocks": {
+        "collapsible_row_gmYWjd": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How to Return an Order",
+            "row_content": "<ol><li>Pack the item(s) and pack slip in the original shipping material or a plain cardboard box.</li><li>Affix the provided prepaid return label to the outside of the parcel.</li><li>Visit a UPS or FedEx staffed location to drop off or pick up your packages. Drop off your package at any carrier's store or simply schedule a FedEx pickup at <a href=\"https://www.fedex.com/\" target=\"_blank\" title=\"https://www.fedex.com/\">FedEx.com</a></li><li>When your return is processed, it may take up to 10 business days for the refund to appear on your statement.</li></ol>"
+          }
+        },
+        "collapsible_row_MQKpRf": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What is Final Sale?",
+            "row_content": "<p>Final Sale means no returns or exchanges. We unfortunately are unable to accept items that are labeled Final Sale back for return or exchange.<br/>Our regular Sale items are <strong>not </strong>Final Sale. The Final Sale policy is only in place if the item specifically reads \"<strong>FINAL SALE</strong>\", which will be visible on the product page and at checkout.<br/>If you've received a damaged or defective item, please contact us and we can help you find the best solution!<br/><br/>No Hassle Ways to Contact Us<br/>Email us at <a href=\"mailto:info@saintbernard.com?Subject=Help%20With%20A%20Final%20Sale%20Return\"><strong>info@saintbernard.com</strong></a><strong> </strong>or give us a ring at <a href=\"tel:+18004614450\"><strong>1.800.461.4450</strong></a> from 9AM-5PM CST Monday-Friday. Closed most major Holidays.</p>"
+          }
+        },
+        "collapsible_row_bxgQMd": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Order Changes and Cancellations",
+            "row_content": "<p>Once an order is submitted, we can't change or modify it, but we might be able to cancel it. Contact us as soon as possible to see how we can help!</p>"
+          }
+        },
+        "collapsible_row_ygiCmg": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Who Am I Ordering From?",
+            "row_content": "<p>Saint Bernard is a family-owned and operated business since 1978. With retail stores in the Dallas and Austin areas, our goal is to provide our customers with the highest quality merchandise, fast shipping and great customer service. Our headquarters is in Dallas, TX.</p>"
+          }
+        },
+        "collapsible_row_98jBtn": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How Can I Contact You?",
+            "row_content": "<p>You may call our customer service line toll-free at <a href=\"tel:1-800-461-4450\" title=\"tel:1-800-461-4450\"><strong>1-800-461-4450</strong></a> during business hours, or email us at <a href=\"mailto:info@saintbernard.com\" title=\"mailto:info@saintbernard.com\"><strong>info@saintbernard.com</strong></a> with any questions.</p><p>Or, if you prefer, here is our mailing address:<br/><strong>Saint Bernard:</strong> 8700 AMBASSADOR ROW, DALLAS TX - 75247</p>"
+          }
+        },
+        "collapsible_row_PBNjWB": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How Can I Pay for My Order?",
+            "row_content": "<p>We accept major credit cards (Visa, Mastercard, American Express, Discover). For fast service, be sure include your billing address and telephone number with your order. Your credit card will be authorized when your order is placed, although it will not be charged until your order ships.</p><p>We also accept PayPal</p>"
+          }
+        },
+        "collapsible_row_RLnRHx": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Do I Have to Pay Sales Tax on My Order?",
+            "row_content": "<p>Since we are based in Texas, only Texas customers are required to pay sales tax.</p>"
+          }
+        },
+        "collapsible_row_jPdtdD": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "When Will My Package Arrive?",
+            "row_content": "<p>When the order is shipped, you will receive tracking information from either UPS or USPS or FedEx in an email shortly after your package ships.</p>"
+          }
+        },
+        "collapsible_row_bT7gTF": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How Do I Check the Status of My Order?",
+            "row_content": "<p>You will receive a confirmation email with a tracking number when you place your order. Keep your order number for future reference. If you created an account, you can check the status of your order by logging into the “<strong>My Account</strong>” section of our website. You will receive a shipping confirmation once your order has shipped. If you have any questions or concerns, please contact us.</p>"
+          }
+        },
+        "collapsible_row_gbc3mc": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "I Didn't Receive an Order Confirmation Email",
+            "row_content": "<p>Please contact us at <a href=\"tel:1-800-461-4450\" title=\"tel:1-800-461-4450\"><strong>1-800-461-4450</strong></a><strong> </strong>during business hours, or email us at <a href=\"mailto:info@saintbernard.com\" title=\"mailto:info@saintbernard.com\"><strong>info@saintbernard.com</strong></a><strong> </strong>to request a copy of your receipt be sent to you.</p>"
+          }
+        },
+        "collapsible_row_6TGmLH": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "I Forgot or Need to Change Something on My Order",
+            "row_content": "<p>If you need to change or alter your order, please contact us as soon as possible. Most orders are processed and shipped on the same day.</p>"
+          }
+        },
+        "collapsible_row_8kEXij": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "This Item Isn't What I Wanted. Can I Return It?",
+            "row_content": "<p>Absolutely. Returned orders are eligible for refunds within 45 days of purchase. Returns received within 15 days of purchase will be refunded in full to original form of payment. Orders returned after the 15 day mark will incur a <strong>$7.00 restocking fee</strong> deducted from the refund. Returns received after 45 days from purchase are eligible for store credit.</p><p>Please contact Customer Support to inquire about any purchases older than 6 months. The item must be <strong>UNWORN</strong> and in <strong>\"NEW\" CONDITION</strong>, with <strong>ALL ORIGINAL PACKAGING AND HANG TAGS</strong>.</p>"
+          }
+        },
+        "collapsible_row_Nrkq8P": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Where Do You Ship Orders?",
+            "row_content": "<p>We currently only ship orders within the contiguous US and are temporarily unable to ship items to Army Post Office (APO) or Fleet Post Office (FPO) addresses. We apologize for any inconvenience.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "collapsible_row_gmYWjd",
+        "collapsible_row_MQKpRf",
+        "collapsible_row_bxgQMd",
+        "collapsible_row_ygiCmg",
+        "collapsible_row_98jBtn",
+        "collapsible_row_PBNjWB",
+        "collapsible_row_RLnRHx",
+        "collapsible_row_jPdtdD",
+        "collapsible_row_bT7gTF",
+        "collapsible_row_gbc3mc",
+        "collapsible_row_6TGmLH",
+        "collapsible_row_8kEXij",
+        "collapsible_row_Nrkq8P"
+      ],
+      "name": "Collapsible content",
+      "settings": {
+        "caption": "",
+        "heading": "Returns FAQ",
+        "heading_size": 32,
+        "mobile_heading_size": 24,
+        "heading_alignment": "center",
+        "layout": "none",
+        "color_scheme": "",
+        "container_color_scheme": "",
+        "open_first_collapsible_row": true,
+        "mobile_row_heading_size": 16,
+        "mobile_row_content_size": 14,
+        "mobile_row_spacing": 24,
+        "padding_top": 16,
+        "padding_bottom": 16,
+        "custom_mobile_padding": false,
+        "mobile_padding_top": 20,
+        "mobile_padding_bottom": 20,
+        "show_section_divider": false
+      }
+    }
+  },
+  "order": [
+    "main",
+    "rich_text_kFhHN9",
+    "multicolumn_qKRCk9",
+    "multicolumn_UnpckA",
+    "multicolumn_rqFUcq",
+    "multicolumn_QYkcYp",
+    "multicolumn_iAirQX",
+    "rich_text_mJfxb4",
+    "collapsible_content_YrEKc7"
+  ]
+}

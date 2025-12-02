@@ -1,11 +1,11 @@
+
 {% liquid
-  assign block_settings = block.settings
-  assign product = closest.product
+  assign product = block.settings.product
   if request.visual_preview_mode and product == blank
     assign product = collections.all.products.first
   endif
 
-  assign variant = closest.product.selected_or_first_available_variant
+  assign variant = block.settings.product.selected_or_first_available_variant
   assign inventory_quantity = variant.inventory_quantity
   assign inventory_policy = variant.inventory_policy
 
@@ -13,7 +13,7 @@
     assign inventory_managed = true
   endif
 
-  if variant.quantity_rule.min > variant.inventory_quantity and inventory_managed and inventory_policy == 'deny'
+  if variant.quantity_rule.min > variant.inventory_quantity and inventory_managed
     assign quantity_rule_soldout = true
   endif
 
@@ -26,7 +26,7 @@
       assign add_to_cart_text = 'products.product.add_to_cart' | t
     endif
   else
-    if closest.product.selected_or_first_available_variant != null
+    if block.settings.product.selected_or_first_available_variant != null
       assign can_add_to_cart = true
       assign add_to_cart_text = 'products.product.add_to_cart' | t
     else
@@ -36,239 +36,6 @@
   endif
 %}
 
-<span
-  class="buy-buttons-block buy-buttons-block--{{ block.id }}"
-  {{ block.shopify_attributes }}
->
-  {%- if product != blank -%}
-    {%- assign product_form_id = 'BuyButtons-ProductForm-' | append: section.id -%}
-    <product-form-component
-      data-section-id="{{ section.id }}"
-      data-product-id="{{ product.id }}"
-      data-product-url="{{ product.url }}"
-      on:submit="/handleSubmit"
-      data-quantity-default="{% if product.selected_or_first_available_variant.quantity_rule.min %}{{ product.selected_or_first_available_variant.quantity_rule.min }}{% else %}1{% endif %}"
-      data-quantity-error-max="{{ 'products.product.quantity_error_max' | t }}"
-    >
-      <div
-        class="visually-hidden"
-        aria-live="assertive"
-        role="status"
-        aria-atomic="true"
-        ref="liveRegion"
-      ></div>
-      {%- form 'product', product, id: product_form_id, data-type: 'add-to-cart-form' -%}
-        <input
-          type="hidden"
-          name="id"
-          ref="variantId"
-          value="{{ product.selected_or_first_available_variant.id }}"
-        >
-        {%- if block_settings.gift_card_form and product.gift_card? -%}
-          {%- render 'gift-card-recipient-form', product: product, form: form, section: section, block: block -%}
-        {%- endif -%}
-        <div
-          class="product-form-buttons spacing-style{% if block_settings.stacking %} product-form-buttons--stacked{% endif %}"
-          style="{% render 'spacing-style', settings: block_settings %}"
-          ref="productFormButtons"
-        >
-          {%- liquid
-            assign has_quantity_rules = false
-            if variant.quantity_rule.min > 1 or variant.quantity_rule.increment > 1 or variant.quantity_rule.max != null
-              assign has_quantity_rules = true
-            endif
-          -%}
-
-          {%- if has_quantity_rules -%}
-            {%- assign cart_quantity = cart | item_count_for_variant: variant.id -%}
-            <div class="quantity-label">
-              {{ 'products.product.quantity' | t }}
-              <span
-                class="quantity-label__cart-count{% if cart_quantity == 0 %} hidden{% endif %}"
-                ref="quantityLabelCartCount"
-                >({{ cart_quantity }}
-                {{ 'products.product.in_cart' | t }})</span
-              >
-            </div>
-          {%- endif -%}
-
-          {% content_for 'block', type: 'quantity', id: 'quantity' %}
-
-          {%- if has_quantity_rules -%}
-            <div
-              class="quantity-rules"
-              ref="quantityRules"
-            >
-              {%- if variant.quantity_rule.increment > 1 -%}
-                <span class="quantity-rules__item">
-                  {{ 'products.product.quantity_increments' | t: increment: variant.quantity_rule.increment }}
-                </span>
-              {%- endif -%}
-              {%- if variant.quantity_rule.min > 1 -%}
-                <span class="quantity-rules__item">
-                  {{ 'products.product.quantity_minimum' | t: minimum: variant.quantity_rule.min }}
-                </span>
-              {%- endif -%}
-              {%- if variant.quantity_rule.max != null -%}
-                <span class="quantity-rules__item">
-                  {{ 'products.product.quantity_maximum' | t: maximum: variant.quantity_rule.max }}
-                </span>
-              {%- endif -%}
-            </div>
-          {%- endif -%}
-
-          {%- unless block_settings.gift_card_form and product.gift_card? -%}
-            <span
-              class="product-form-text__error hidden"
-              ref="addToCartTextError"
-            >
-              <span class="svg-wrapper product-form-icon--error">
-                {{- 'icon-error.svg' | inline_asset_content -}}
-              </span>
-            </span>
-          {%- endunless -%}
-
-          {% content_for 'block',
-            type: 'add-to-cart',
-            id: 'add-to-cart',
-            can_add_to_cart: can_add_to_cart,
-            add_to_cart_text: add_to_cart_text
-          %}
-
-          {% content_for 'block',
-            type: 'accelerated-checkout',
-            id: 'accelerated-checkout',
-            can_add_to_cart: can_add_to_cart,
-            form_obj: form
-          %}
-        </div>
-      {%- endform -%}
-    </product-form-component>
-  {%- else -%}
-    <div class="product-form-buttons">
-      <button
-        type="submit"
-        name="add"
-        class="button"
-        disabled
-      >
-        {{ 'blocks.sold_out' | t }}
-      </button>
-    </div>
-  {%- endif -%}
-</span>
-
-{% if block_settings.show_pickup_availability %}
-  <script
-    src="{{ 'local-pickup.js' | asset_url }}"
-    type="module"
-  ></script>
-
-  {%- assign pick_up_availabilities = closest.product.selected_or_first_available_variant.store_availabilities
-    | where: 'pick_up_enabled', true
-  -%}
-
-  <local-pickup
-    class="spacing-style product__pickup-availabilities"
-    {% if pick_up_availabilities.size == 0 %}
-      hidden
-    {% endif %}
-    data-section-id="{{ section.id }}"
-    data-product-url="{{ closest.product.url }}"
-    data-variant-id="{{ closest.product.selected_or_first_available_variant.id }}"
-    style="{% render 'spacing-style', settings: block_settings %}"
-    ref="localPickupButton"
-  >
-    {% if can_add_to_cart %}
-      <dialog-component>
-        <div class="pickup-availability__row">
-          <div class="pickup-availability__column">
-            <span class="svg-wrapper">
-              {% if pick_up_availabilities.first.available %}
-                {{- 'icon-available.svg' | inline_asset_content -}}
-              {% else %}
-                {{- 'icon-unavailable.svg' | inline_asset_content -}}
-              {% endif %}
-            </span>
-          </div>
-          <div class="pickup-availability__column">
-            {% if pick_up_availabilities.first.available %}
-              <p class="pickup-location__text-sm">
-                {{ 'content.pickup_available_at_html' | t: location: pick_up_availabilities.first.location.name }}
-              </p>
-              <p class="pickup-location__text-xs">
-                {{ 'content.pickup_ready_in' | t: pickup_time: pick_up_availabilities.first.pick_up_time }}
-              </p>
-            {% else %}
-              <p class="pickup-location__text-sm">
-                {{ 'content.pickup_not_available' | t }}
-              </p>
-            {% endif %}
-            <button
-              on:click="/showDialog"
-              class="button-unstyled pickup-location__button"
-            >
-              {{ 'actions.view_store_information' | t }}
-            </button>
-          </div>
-        </div>
-        <dialog
-          ref="dialog"
-          class="dialog-modal dialog-drawer pickup-location__dialog color-{{ settings.drawer_color_scheme }}"
-          scroll-lock
-          aria-labelledby="pickup-dialog-heading"
-        >
-          <h2
-            id="pickup-dialog-heading"
-            class="visually-hidden"
-          >
-            {{ 'actions.view_store_information' | t }}
-          </h2>
-          <div class="pickup-availability__dialog-row pickup-availability__header-container">
-            <div class="pickup-availability__column">
-              <h4 class="pickup-location__h4">{{ closest.product.title }}</h4>
-              <p class="pickup-location__text-sm">
-                {{ closest.product.selected_or_first_available_variant.title }}
-              </p>
-            </div>
-            <button
-              ref="closeButton"
-              on:click="/closeDialog"
-              class="button button-unstyled close-button pickup-location__close-button"
-              aria-label="{{ 'actions.close_dialog' | t }}"
-            >
-              <span class="svg-wrapper">
-                {{- 'icon-close.svg' | inline_asset_content -}}
-              </span>
-            </button>
-          </div>
-          {% for pick_up_availability in pick_up_availabilities %}
-            <div class="pickup-location__wrapper">
-              <p class="pickup-location__text-bold">{{ pick_up_availability.location.name }}</p>
-              <div class="pickup-location__address-wrapper">
-                <span class="pickup-location__availability-wrapper">
-                  {% if pick_up_availability.available %}
-                    {{- 'icon-available.svg' | inline_asset_content -}}
-                    {% assign pickup_time = pick_up_availability.pick_up_time | downcase %}
-                    {{ 'content.pickup_available_in' | t: pickup_time: pickup_time }}
-                  {% else %}
-                    {{- 'icon-unavailable.svg' | inline_asset_content -}}
-                    {{ 'content.pickup_not_available' | t }}
-                  {% endif %}
-                </span>
-                <address class="pickup-location__address">
-                  {{ pick_up_availability.location.address | format_address }}
-                  {{ pick_up_availability.location.address.phone }}
-                </address>
-              </div>
-            </div>
-          {% endfor %}
-        </dialog>
-      </dialog-component>
-    {% endif %}
-  </local-pickup>
-{% endif %}
-
 {% stylesheet %}
   .buy-buttons-block {
     width: 100%;
@@ -277,23 +44,26 @@
   .product-form-buttons {
     display: flex;
     flex-wrap: wrap;
-  }
-
-  .product-form-buttons:not(:has(.quantity-rules)) {
     gap: calc(var(--gap-sm) / 2);
+    justify-content: center;
 
-    @media screen and (min-width: 750px) {
-      gap: var(--gap-sm);
+    @media screen and (width >= 750px) {
+      gap: var(--gap-lg);
+      margin: 8px 0;
     }
   }
 
-  .product-form-buttons > *:not(.quantity-selector, .quantity-rules, .quantity-label) {
-    flex: 1 1 185px;
-    min-width: fit-content;
+  .product-form-buttons > *:not(.quantity-selector) {
+    flex: 1;
+    min-width: 185px;
   }
 
-  .product-form-buttons--stacked > *:not(.quantity-selector, .quantity-rules, .quantity-label) {
+  .product-form-buttons--stacked > *:not(.quantity-selector) {
     flex-basis: 51%; /* Force the buttons to be on separate rows */
+  }
+
+  .quantity-selector {
+    flex-grow: 0;
   }
 
   .product-form-buttons button {
@@ -302,23 +72,7 @@
     padding-block: var(--padding-lg);
   }
 
-  .quantity-selector {
-    flex-grow: 0;
-    flex-shrink: 0;
-    height: var(--height-buy-buttons);
-  }
-
-  .product-form-buttons:has(.quantity-rules) .quantity-selector {
-    margin-inline-end: var(--gap-sm);
-    margin-block-end: var(--gap-sm);
-  }
-
-  .quantity-selector:has(+ .quantity-rules) {
-    margin-block-end: 0;
-  }
-
   .add-to-cart-button {
-    height: var(--height-buy-buttons);
     text-transform: var(--button-text-case-primary);
   }
 
@@ -331,55 +85,8 @@
     min-height: var(--minimum-touch-target);
   }
 
-  .product-form-text__error {
-    display: flex;
-    align-items: flex-start;
-    gap: var(--gap-xs);
-    margin-block-end: var(--gap-xs);
-  }
-
-  .quantity-label {
-    flex: 1 0 100%;
-    width: 100%;
-    font-size: var(--font-size--sm);
-    margin-block-end: var(--gap-xs);
-  }
-
-  .quantity-label__cart-count {
-    color: var(--color-foreground-secondary);
-  }
-
-  .quantity-rules {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0;
-    row-gap: calc(var(--gap-xs) / 2);
-    flex: 1 0 100%;
-    width: 100%;
-    font-size: var(--font-size--xs);
-    color: var(--color-foreground-secondary);
-    margin-block-start: var(--gap-xs);
-    margin-block-end: var(--gap-2xl);
-  }
-
-  .quantity-rules__item {
-    position: relative;
-    display: inline-block;
-  }
-
-  .quantity-rules__item:not(:last-child) {
-    padding-right: var(--padding-xl);
-    margin-right: var(--margin-2xs);
-  }
-
-  .quantity-rules__item:not(:last-child)::after {
-    content: '•';
-    position: absolute;
-    inset-inline-end: 0.5rem;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 0.5em;
-    line-height: 0;
+  .quantity-selector {
+    height: var(--height-buy-buttons) !important;
   }
 
   .product__pickup-availabilities {
@@ -448,6 +155,14 @@
     margin: 0;
   }
 
+  .product-form-text__error {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--gap-xs);
+    font-size: 12px;
+    color: var(--color-error);
+  }
+
   .pickup-location__button {
     width: fit-content;
     color: var(--color-primary);
@@ -484,10 +199,203 @@
   }
 
   .pickup-location__close-button {
+    position: absolute;
     top: calc(var(--padding-2xl) - (var(--icon-size-xs) / 2));
     right: calc(var(--padding-2xl) - var(--icon-size-xs));
+    height: var(--minimum-touch-target);
+    width: var(--minimum-touch-target);
+  }
+
+  .pickup-location__close-button svg {
+    width: var(--icon-size-xs);
+    height: var(--icon-size-xs);
   }
 {% endstylesheet %}
+
+<span
+  class="buy-buttons-block buy-buttons-block--{{ block.id }}"
+  {{ block.shopify_attributes }}
+>
+{%- if product != blank -%}
+    {%- liquid
+      assign gift_card_recipient_feature_active = false
+     
+      
+      if product.gift_card? or product.handle == 'e-gift-card'
+          assign gift_card_recipient_feature_active = true
+      endif
+
+      assign show_dynamic_checkout = false
+      if block.settings.show_dynamic_checkout and gift_card_recipient_feature_active == false
+        assign show_dynamic_checkout = true
+      endif
+
+      unless product.gift_card? or product.handle == 'e-gift-card'
+        assign novalidate = 'novalidate'
+      else
+        assign novalidate = false
+      endunless
+    -%}
+  {%- assign product_form_id = 'BuyButtons-ProductForm-' | append: block.id -%}
+    <product-form-component
+      data-section-id="{{ section.id }}"
+      data-product-id="{{ product.id }}"
+      data-product-url="{{ product.url }}"
+      data-product-vendor="{{ product.vendor }}"
+      on:submit="/handleSubmit"
+    >
+      <div
+        class="visually-hidden"
+        aria-live="assertive"
+        role="status"
+        aria-atomic="true"
+        ref="liveRegion"
+      ></div>
+      {%- form 'product', product, id: product_form_id, novalidate: novalidate, data-type: 'add-to-cart-form' -%}
+        <input
+          type="hidden"
+          name="id"
+          ref="variantId"
+          value="{{ product.selected_or_first_available_variant.id }}"
+        >
+        {%- if gift_card_recipient_feature_active -%}
+          {% render 'custom-gift-card-recipient-form' %}
+        {%- endif -%}
+        <div
+          class="product-form-buttons spacing-style{% if block.settings.stacking %} product-form-buttons--stacked{% endif %}"
+          style="{% render 'spacing-style', settings: block.settings %}"
+        >
+          {% content_for 'block', type: 'quantity', id: 'quantity' %}
+          {% content_for 'block',
+            type: 'add-to-cart',
+            id: 'add-to-cart',
+            can_add_to_cart: can_add_to_cart,
+            add_to_cart_text: add_to_cart_text
+          %}
+          <span
+            class="product-form-text__error hidden"
+            ref="addToCartTextError"
+          >
+            <span class="svg-wrapper product-form-icon--error">
+              {{- 'icon-error.svg' | inline_asset_content -}}
+            </span>
+          </span>
+          {% assign weight = product.selected_or_first_available_variant.weight_in_unit %}
+          {% render 'pickup-availability-select-legacy', weight: weight %}
+          {% content_for 'block',
+            type: 'accelerated-checkout',
+            id: 'accelerated-checkout',
+            can_add_to_cart: can_add_to_cart
+          %}
+        </div>
+      {%- endform -%}
+    </product-form-component>
+</span>
+
+{% if block.settings.show_pickup_availability %}
+  <script
+    src="{{ 'local-pickup.js' | asset_url }}"
+    type="module"
+  ></script>
+
+  {%- assign pick_up_availabilities = block.settings.product.selected_or_first_available_variant.store_availabilities
+    | where: 'pick_up_enabled', true
+  -%}
+
+  <local-pickup
+    class="spacing-style product__pickup-availabilities"
+    {% if pick_up_availabilities.size == 0 %}
+      hidden
+    {% endif %}
+    data-section-id="{{ section.id }}"
+    data-product-url="{{ block.settings.product.url }}"
+    data-variant-id="{{ block.settings.product.selected_or_first_available_variant.id }}"
+    style="{% render 'spacing-style', settings: block.settings %}"
+    ref="localPickupButton"
+  >
+    {% if can_add_to_cart %}
+      <dialog-component>
+        <div class="pickup-availability__row">
+          <div class="pickup-availability__column">
+            <span class="svg-wrapper">
+              {% if pick_up_availabilities.first.available %}
+                {{- 'icon-available.svg' | inline_asset_content -}}
+              {% else %}
+                {{- 'icon-unavailable.svg' | inline_asset_content -}}
+              {% endif %}
+            </span>
+          </div>
+          <div class="pickup-availability__column">
+            {% if pick_up_availabilities.first.available %}
+              <p class="pickup-location__text-sm">
+                {{ 'content.pickup_available_at_html' | t: location: pick_up_availabilities.first.location.name }}
+              </p>
+              <p class="pickup-location__text-xs">
+                {{ 'content.pickup_ready_in' | t: pickup_time: pick_up_availabilities.first.pick_up_time }}
+              </p>
+            {% else %}
+              <p class="pickup-location__text-sm">
+                {{ 'content.pickup_not_available' | t }}
+              </p>
+            {% endif %}
+            <button
+              on:click="/showDialog"
+              class="button-unstyled pickup-location__button"
+            >
+              {{ 'actions.view_store_information' | t }}
+            </button>
+          </div>
+        </div>
+        <dialog
+          ref="dialog"
+          class="dialog-modal dialog-drawer pickup-location__dialog color-{{ settings.drawer_color_scheme }}"
+          scroll-lock
+        >
+          <div class="pickup-availability__dialog-row pickup-availability__header-container">
+            <div class="pickup-availability__column">
+              <h4 class="pickup-location__h4">{{ block.settings.product.title }}</h4>
+              <p class="pickup-location__text-sm">
+                {{ block.settings.product.selected_or_first_available_variant.title }}
+              </p>
+            </div>
+            <button
+              ref="closeButton"
+              on:click="/closeDialog"
+              class="button button-unstyled pickup-location__close-button"
+              aria-label="{{ 'actions.close_dialog' | t }}"
+            >
+              <span class="svg-wrapper">
+                {{- 'icon-close.svg' | inline_asset_content -}}
+              </span>
+            </button>
+          </div>
+          {% for pick_up_availability in pick_up_availabilities %}
+            <div class="pickup-location__wrapper">
+              <p class="pickup-location__text-bold">{{ pick_up_availability.location.name }}</p>
+              <div class="pickup-location__address-wrapper">
+                <span class="pickup-location__availability-wrapper">
+                  {% if pick_up_availability.available %}
+                    {{- 'icon-available.svg' | inline_asset_content -}}
+                    {% assign pickup_time = pick_up_availability.pick_up_time | downcase %}
+                    {{ 'content.pickup_available_in' | t: pickup_time: pickup_time }}
+                  {% else %}
+                    {{- 'icon-unavailable.svg' | inline_asset_content -}}
+                    {{ 'content.pickup_not_available' | t }}
+                  {% endif %}
+                </span>
+                <address class="pickup-location__address">
+                  {{ pick_up_availability.location.address | format_address }}
+                  {{ pick_up_availability.location.address.phone }}
+                </address>
+              </div>
+            </div>
+          {% endfor %}
+        </dialog>
+      </dialog-component>
+    {% endif %}
+  </local-pickup>
+{% endif %}
+{%- endif -%}
 
 {% schema %}
 {
@@ -495,8 +403,9 @@
   "tag": null,
   "settings": [
     {
-      "type": "paragraph",
-      "content": "t:content.resource_reference_product"
+      "type": "product",
+      "id": "product",
+      "label": "t:settings.product"
     },
     {
       "type": "checkbox",
@@ -509,16 +418,6 @@
       "id": "show_pickup_availability",
       "label": "t:settings.show_pickup_availability",
       "default": true
-    },
-    {
-      "type": "checkbox",
-      "id": "gift_card_form",
-      "label": "t:settings.gift_card_form",
-      "default": true
-    },
-    {
-      "type": "paragraph",
-      "content": "t:content.gift_card_form_description"
     },
     {
       "type": "header",
@@ -569,21 +468,31 @@
     {
       "name": "t:names.product_buy_buttons",
       "category": "t:categories.product",
+      "settings": {
+        "product": "{{  closest.product }}"
+      },
       "blocks": {
         "quantity": {
           "type": "quantity",
-          "static": true
+          "static": true,
+          "settings": {
+            "product": "{{ closest.product }}"
+          }
         },
         "add-to-cart": {
           "type": "add-to-cart",
           "static": true,
           "settings": {
+            "product": "{{ closest.product }}",
             "style_class": "button-secondary"
           }
         },
         "accelerated-checkout": {
           "type": "accelerated-checkout",
-          "static": true
+          "static": true,
+          "settings": {
+            "product": "{{ closest.product }}"
+          }
         }
       }
     }

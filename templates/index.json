@@ -7,282 +7,277 @@
  * made to this file may be overwritten.
  * ------------------------------------------------------------
  */
- {
+{
   "sections": {
-    "hero_jVaWmY": {
-      "type": "hero",
+    "hero_banner_NNTVXa": {
+      "type": "hero-banner",
+      "name": "Hero Banner",
+      "settings": {
+        "background_image": "shopify://shop_images/BernoCampaign27610_be4524ad-760a-4a20-b68a-7e13515dbeee.jpg",
+        "background_image_2": "shopify://shop_images/BernoCampaign28054.jpg",
+        "image_layout": "horizontal",
+        "text_position": "bottom_left",
+        "text_alignment": "left",
+        "color_scheme": "scheme-29b537e4-7cca-4424-a65b-16f8c67d1027",
+        "mobile_display_mode": "background",
+        "heading": "BERNO IS HERE!",
+        "text": "<p>Meet Berno, Saint Bernard’s debut in-house ski brand, created for women who want performance without compromising style.</p>",
+        "button_label": "SHOP THE BRAND",
+        "button_link": "https://www.saintbernard.com/collections/brand-berno"
+      }
+    },
+    "product_highlights_LhGHmH": {
+      "type": "product-highlights",
+      "name": "Product Highlights",
+      "settings": {
+        "section_title": "",
+        "products": [
+          "berno-womens-barely-base-layer-pant",
+          "berno-womens-barely-base-layer-top",
+          "berno-womens-cloud-zip-fleece-pullover",
+          "berno-womens-the-suzy-chapstick-ski-jacket",
+          "berno-womens-the-snowbird-sweater"
+        ],
+        "link_text": "",
+        "link_color": "#180405",
+        "link_hover_color": "#444444",
+        "link_url": "",
+        "show_variant_picker": true,
+        "page_padding": 80,
+        "page_padding_top": 40,
+        "page_padding_bottom": 10,
+        "page_padding_mobile_top": 20,
+        "page_padding_mobile_bottom": 10,
+        "background_color": "#fafaf8",
+        "products_per_row_mobile": "2"
+      }
+    },
+    "multi_column_promo_sections_G7GcRd": {
+      "type": "multi-column-promo-sections",
       "blocks": {
-        "text_YLPk4p": {
-          "type": "text",
-          "name": "t:names.heading",
+        "image_card_mBbfCV": {
+          "type": "image_card",
           "settings": {
-            "text": "<p>Browse our latest products</p>",
-            "width": "fit-content",
-            "max_width": "normal",
-            "alignment": "left",
-            "type_preset": "h2",
-            "font": "var(--font-body--family)",
-            "font_size": "1rem",
-            "line_height": "normal",
-            "letter_spacing": "normal",
-            "case": "none",
-            "wrap": "pretty",
-            "color": "var(--color-foreground-heading)",
-            "background": false,
-            "background_color": "#00000026",
-            "corner_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
+            "image": "shopify://shop_images/SkiCampaign_848_1.png",
+            "title": "SKI FOR HER",
+            "subtitle": "Shop Now",
+            "subtitle_link_url": "https://www.saintbernard.com/collections/no-index-womens-ski-snowboarda"
+          }
         },
-        "button_H9gpTf": {
-          "type": "button",
-          "name": "t:names.button",
+        "image_card_PjVKEV": {
+          "type": "image_card",
           "settings": {
-            "label": "Shop all",
-            "link": "shopify://collections/all",
-            "open_in_new_tab": false,
-            "style_class": "button-secondary",
-            "width": "fit-content",
-            "custom_width": 100,
-            "width_mobile": "fit-content",
-            "custom_width_mobile": 100
-          },
-          "blocks": {}
+            "image": "shopify://shop_images/SkiCampaign_665_2.jpg",
+            "title": "SKI FOR HIM",
+            "subtitle": "Shop Now",
+            "subtitle_link_url": "https://www.saintbernard.com/collections/no-index-mens-ski-snowboard"
+          }
+        },
+        "image_card_dMCxra": {
+          "type": "image_card",
+          "settings": {
+            "image": "shopify://shop_images/SkiCampaign_1685_1.jpg",
+            "title": "Ski For Kids",
+            "subtitle": "Shop Now",
+            "subtitle_link_url": "https://www.saintbernard.com/collections/shop?tag=kids-ski"
+          }
         }
       },
       "block_order": [
-        "text_YLPk4p",
-        "button_H9gpTf"
+        "image_card_mBbfCV",
+        "image_card_PjVKEV",
+        "image_card_dMCxra"
       ],
-      "name": "t:names.hero",
+      "name": "Multi Column Promo",
       "settings": {
-        "media_type_1": "image",
-        "media_type_2": "image",
-        "link": "",
-        "open_in_new_tab": false,
-        "content_direction": "column",
-        "vertical_on_mobile": true,
-        "horizontal_alignment": "space-between",
-        "vertical_alignment": "flex-end",
-        "align_baseline": true,
-        "horizontal_alignment_flex_direction_column": "center",
-        "vertical_alignment_flex_direction_column": "flex-end",
-        "gap": 24,
-        "section_width": "page-width",
-        "section_height": "medium",
-        "section_height_custom": 50,
-        "color_scheme": "scheme-6",
-        "toggle_overlay": true,
-        "overlay_color": "#12121266",
-        "overlay_style": "solid",
-        "gradient_direction": "to bottom",
-        "blurred_reflection": false,
-        "reflection_opacity": 75,
-        "padding-block-start": 100,
-        "padding-block-end": 72
+        "columns_on_mobile": "1",
+        "padding_top": 30,
+        "padding_bottom": 30
       }
     },
-    "product_list_fa6P9H": {
-      "type": "product-list",
+    "split_banner_qr8qh9": {
+      "type": "split-banner",
+      "disabled": true,
+      "name": "Split Banner",
+      "settings": {
+        "color_scheme": "scheme-9140c477-e8d0-48ef-9aa0-a3699b83dfcb",
+        "heading": "New For Him",
+        "eyebrow": "",
+        "subheading": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>",
+        "button_text": "Shop the Collection",
+        "button_url": "shopify://collections",
+        "layout_type": "image_text",
+        "layout_ratio": "1:1",
+        "text_alignment": "left",
+        "image_side": "left",
+        "content_position": "bottom-left",
+        "image_1": "shopify://shop_images/190491358046_190491358343_29380_2.png",
+        "overlay_1_enable": false,
+        "overlay_1_color": "#000000",
+        "overlay_1_opacity": 0.3,
+        "overlay_2_enable": false,
+        "overlay_2_color": "#000000",
+        "overlay_2_opacity": 0.3
+      }
+    },
+    "hero_banner_qeBM9G": {
+      "type": "hero-banner",
+      "name": "Hero Banner",
+      "settings": {
+        "background_image": "shopify://shop_images/Holiday23260_2.jpg",
+        "background_image_2": "shopify://shop_images/STBHoliday25442.png",
+        "image_layout": "horizontal",
+        "text_position": "bottom_left",
+        "text_alignment": "left",
+        "color_scheme": "scheme-29b537e4-7cca-4424-a65b-16f8c67d1027",
+        "mobile_display_mode": "background",
+        "heading": "NEW ARRIVALS",
+        "text": "",
+        "button_label": "SHOP NOW",
+        "button_link": "https://www.saintbernard.com/collections/new-arrivals-at-saint-bernard"
+      }
+    },
+    "product_highlights_BCAVgd": {
+      "type": "product-highlights",
+      "name": "Product Highlights",
+      "settings": {
+        "section_title": "",
+        "products": [
+          "peter-millar-crown-crafted-mens-featherweight-suede-vest",
+          "velvet-womens-electra-sleeveless-sweater",
+          "hunter-bell-womens-mabel-pant-3",
+          "francie-b-diamond-link-bracelet",
+          "schutz-womens-farrah-leather-boot"
+        ],
+        "link_text": "",
+        "link_color": "#180405",
+        "link_hover_color": "#9b0910",
+        "link_url": "shopify://collections",
+        "show_variant_picker": true,
+        "page_padding": 30,
+        "page_padding_top": 20,
+        "page_padding_bottom": 20,
+        "page_padding_mobile_top": 10,
+        "page_padding_mobile_bottom": 10,
+        "background_color": "#ffffff",
+        "products_per_row_mobile": "2"
+      }
+    },
+    "split_banner_Cacpi8": {
+      "type": "split-banner",
+      "name": "Split Banner",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "heading": "ST.B HOLIDAY GIFT GUIDES",
+        "eyebrow": "",
+        "subheading": "<p>Whether you're shopping for your best friend or your boyfriend, your brother or your dad, your mother-in-law or your niece—it’s not the “To:” that matters when the “From:” is Saint Bernard. Fill your suitcase, your stocking, and your shopping list, all at ST.B.</p>",
+        "button_text": "Explore Now",
+        "button_url": "https://www.saintbernard.com/pages/gift-guide",
+        "layout_type": "image_text",
+        "layout_ratio": "1:1",
+        "text_alignment": "right",
+        "image_side": "left",
+        "content_position": "center-right",
+        "image_1": "shopify://shop_images/gift-guide.hp.png",
+        "overlay_1_enable": false,
+        "overlay_1_color": "#000000",
+        "overlay_1_opacity": 0.3,
+        "overlay_2_enable": false,
+        "overlay_2_color": "#000000",
+        "overlay_2_opacity": 0.3
+      }
+    },
+    "multi_column_promo_sections_BLdCtw": {
+      "type": "multi-column-promo-sections",
       "blocks": {
-        "static-header": {
-          "type": "_product-list-content",
-          "name": "t:names.header",
-          "static": true,
+        "image_card_EMhXYB": {
+          "type": "image_card",
           "settings": {
-            "content_direction": "row",
-            "vertical_on_mobile": false,
-            "horizontal_alignment": "space-between",
-            "vertical_alignment": "flex-end",
-            "align_baseline": true,
-            "horizontal_alignment_flex_direction_column": "flex-start",
-            "vertical_alignment_flex_direction_column": "center",
-            "gap": 12,
-            "width": "fill",
-            "custom_width": 100,
-            "width_mobile": "fill",
-            "custom_width_mobile": 100,
-            "height": "fit",
-            "custom_height": 100,
-            "inherit_color_scheme": true,
-            "color_scheme": "",
-            "background_media": "none",
-            "video_position": "cover",
-            "background_image_position": "cover",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {
-            "product_list_text_YFtzcL": {
-              "type": "_product-list-text",
-              "name": "t:names.collection_title",
-              "settings": {
-                "text": "<h3>{{ closest.collection.title }}</h3>",
-                "width": "fit-content",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "h4",
-                "font": "var(--font-body--family)",
-                "font_size": "",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "color": "var(--color-foreground)",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "product_list_button_MWeP9V": {
-              "type": "_product-list-button",
-              "name": "t:names.product_list_button",
-              "settings": {
-                "label": "View all",
-                "open_in_new_tab": false,
-                "style_class": "link",
-                "width": "fit-content",
-                "custom_width": 100,
-                "width_mobile": "fit-content",
-                "custom_width_mobile": 100
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "product_list_text_YFtzcL",
-            "product_list_button_MWeP9V"
-          ]
+            "image": "shopify://shop_images/761A9997_1_1.png",
+            "title": "New For Her",
+            "subtitle": "Shop Now",
+            "subtitle_link_url": "shopify://collections"
+          }
         },
-        "static-product-card": {
-          "type": "_product-card",
-          "name": "t:names.product_card",
-          "static": true,
+        "image_card_pKPetQ": {
+          "type": "image_card",
           "settings": {
-            "product_card_gap": 4,
-            "inherit_color_scheme": true,
-            "color_scheme": "",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {
-            "product_card_gallery_677WP3": {
-              "type": "_product-card-gallery",
-              "name": "t:names.product_card_media",
-              "settings": {
-                "image_ratio": "adapt",
-                "border": "none",
-                "border_width": 1,
-                "border_opacity": 100,
-                "border_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "product_title_YXxMTj": {
-              "type": "product-title",
-              "name": "t:names.product_title",
-              "settings": {
-                "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "rte",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "color": "var(--color-foreground)",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 4,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "price_JQzVV4": {
-              "type": "price",
-              "name": "t:names.product_price",
-              "settings": {
-                "show_sale_price_first": true,
-                "show_installments": false,
-                "show_tax_info": false,
-                "type_preset": "h6",
-                "width": "100%",
-                "alignment": "left",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "color": "var(--color-foreground)",
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "product_card_gallery_677WP3",
-            "product_title_YXxMTj",
-            "price_JQzVV4"
-          ]
+            "image": "shopify://shop_images/761A0080_2.png",
+            "title": "New For Him",
+            "subtitle": "Shop Now",
+            "subtitle_link_url": "shopify://collections"
+          }
         }
       },
-      "name": "t:names.featured_collection",
+      "block_order": [
+        "image_card_EMhXYB",
+        "image_card_pKPetQ"
+      ],
+      "disabled": true,
+      "name": "Multi Column Promo",
       "settings": {
-        "collection": "all",
-        "layout_type": "grid",
-        "carousel_on_mobile": false,
-        "max_products": 8,
-        "columns": 4,
-        "mobile_columns": "2",
-        "mobile_card_size": "60cqw",
-        "columns_gap": 8,
-        "rows_gap": 24,
-        "icons_style": "arrow",
-        "icons_shape": "none",
-        "section_width": "page-width",
-        "horizontal_alignment": "flex-start",
-        "gap": 28,
-        "color_scheme": "scheme-1",
-        "padding-block-start": 48,
-        "padding-block-end": 48
+        "columns_on_mobile": "1",
+        "padding_top": 30,
+        "padding_bottom": 30
+      }
+    },
+    "collection_list_card_jC3NgC": {
+      "type": "collection-list-card",
+      "blocks": {
+        "collection_card_yfWUGX": {
+          "type": "collection_card",
+          "settings": {
+            "image": "shopify://shop_images/STBHoliday25359_1.jpg",
+            "title": "Holiday Events",
+            "link_text": "Shop The Edit",
+            "link_url": "https://www.saintbernard.com/collections/shop?tag=holiday-events"
+          }
+        },
+        "collection_card_VCgdRD": {
+          "type": "collection_card",
+          "settings": {
+            "image": "shopify://shop_images/STBHoliday2572_1.jpg",
+            "title": "Sweater Weather",
+            "link_text": "Shop The Edit",
+            "link_url": "https://www.saintbernard.com/collections/no-index-womens-clothing-sweaters"
+          }
+        },
+        "collection_card_jCQ8CL": {
+          "type": "collection_card",
+          "settings": {
+            "image": "shopify://shop_images/Holiday24548.jpg",
+            "title": "PJ SHOP",
+            "link_text": "Shop The Edit",
+            "link_url": "https://www.saintbernard.com/collections/shop?tag=the-pj-shop"
+          }
+        }
+      },
+      "block_order": [
+        "collection_card_yfWUGX",
+        "collection_card_VCgdRD",
+        "collection_card_jCQ8CL"
+      ],
+      "name": "Collection List (Cards)",
+      "settings": {
+        "color_scheme": "scheme-0f00f6e2-fc2f-4c7f-ab12-2eb44ea55d45",
+        "text_alignment": "center",
+        "section_title": "Curated For You",
+        "section_subtitle": "",
+        "columns_on_mobile_collection": "1",
+        "link_text": "",
+        "link_url": ""
       }
     }
   },
   "order": [
-    "hero_jVaWmY",
-    "product_list_fa6P9H"
+    "hero_banner_NNTVXa",
+    "product_highlights_LhGHmH",
+    "multi_column_promo_sections_G7GcRd",
+    "split_banner_qr8qh9",
+    "hero_banner_qeBM9G",
+    "product_highlights_BCAVgd",
+    "split_banner_Cacpi8",
+    "multi_column_promo_sections_BLdCtw",
+    "collection_list_card_jC3NgC"
   ]
 }

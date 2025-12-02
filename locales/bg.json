@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "blocks": {
     "load_video": "Зареждане на видео: {{ description }}",
@@ -16,6 +25,47 @@
       "comment": "Коментар",
       "post_success": "Благодарим, че се свързахте с нас. Ще се свържем с вас възможно най-скоро.",
       "error_heading": "Коригирайте следното:"
+    },
+    "unit_price": {
+      "per_item": {
+        "single": "{{price}} за всеки артикул",
+        "one": "{{price}} на {{count}} артикула",
+        "other": "{{price}} на {{count}} артикул"
+      },
+      "per_unit": {
+        "single": "{{price}}/{{unit}}",
+        "one": "{{price}}/{{count}} {{unit}}",
+        "other": "{{price}}/{{count}} {{unit}}"
+      },
+      "per_unit_accessibility": {
+        "single": "{{price}} за {{unit}}",
+        "one": "{{price}} за {{count}} {{unit}}",
+        "other": "{{price}} за {{count}} {{unit}}"
+      },
+      "unit": {
+        "mg": "мг",
+        "g": "гр",
+        "kg": "кг",
+        "ml": "мл",
+        "cl": "сл",
+        "l": "л",
+        "m3": "м³",
+        "mm": "мм",
+        "cm": "см",
+        "m": "м",
+        "m2": "м²",
+        "oz": "унция",
+        "lb": "фунт",
+        "floz": "течна унция",
+        "pt": "пинта",
+        "qt": "кварта",
+        "gal": "галон",
+        "in": "инч",
+        "ft": "фут",
+        "yd": "ярд",
+        "ft2": "фут²",
+        "item": "артикул"
+      }
     }
   },
   "accessibility": {
@@ -51,16 +101,9 @@
     "loading_product_recommendations": "Зареждане на препоръчани продукти.",
     "discount": "Прилагане на код за отстъпка",
     "discount_applied": "Приложен код за отстъпка: {{ code }}",
+    "open_cart_drawer": "Отвори панела с количката",
     "inventory_status": "Статус на стоковите запаси",
-    "pause_video": "Пауза на видеоклипа",
-    "find_country": "Търсене на държава",
-    "localization_region_and_language": "Инструмент за избор на регион и език",
-    "decrease_quantity": "Намаляване на количеството",
-    "increase_quantity": "Увеличаване на количеството",
-    "quantity": "Количество",
-    "rating": "Оценката за този продукт е {{ rating }} от 5",
-    "nested_product": "{{ product_title }} за {{ parent_title }}",
-    "discount_menu": "Кодове за отстъпка"
+    "pause_video": "Пауза на видеоклипа"
   },
   "actions": {
     "add_to_cart": "Добавяне към количката",
@@ -97,10 +140,7 @@
     "apply": "Приложи",
     "sign_up": "Регистриране",
     "sign_in_options": "Други опции за влизане",
-    "open_image_in_full_screen": "Отваряне на изображението на цял екран",
-    "sort": "Сортиране",
-    "show_all_options": "Показване на всички опции",
-    "open": "Отваряне"
+    "open_image_in_full_screen": "Отваряне на изображението на цял екран"
   },
   "content": {
     "reviews": "мнения",
@@ -117,7 +157,6 @@
     "seller_note": "Специални инструкции",
     "cart_subtotal": "Междинна сума",
     "discounts": "Отстъпки",
-    "discount": "Отстъпка",
     "duties_and_taxes_included_shipping_at_checkout_with_policy_html": "С включено мито и данъци. Отстъпките и <a href=\"{{ link }}\">доставката</a> се изчисляват при плащане.",
     "duties_and_taxes_included_shipping_at_checkout_without_policy": "С включено мито и данъци. Отстъпките и доставката се изчисляват при плащане.",
     "taxes_included_shipping_at_checkout_with_policy_html": "С включени данъци. Отстъпките и <a href=\"{{ link }}\">доставката</a> се изчисляват при плащане.",
@@ -176,7 +215,7 @@
     "filters": "Филтри",
     "no_products_found": "Не са открити продукти.",
     "price_from": "От {{ price }}",
-    "price_filter_html": "Най-високата цена е {{ price }}",
+    "price_filter": "Най-високата цена е {{ price }}",
     "use_fewer_filters_html": "Опитайте да използвате по-малко филтри или <a class=\"{{ class }}\" href=\"{{ link }}\">изчистете всички филтри</a>.",
     "blog_details_separator": "|",
     "read_more": "Прочетете повече...",
@@ -209,31 +248,7 @@
       "one": "Оставаща стойност: {{ count }}",
       "other": "Оставаща стойност: {{ count }}"
     },
-    "shipping_policy": "Доставката се изчислява при плащане.",
-    "discount_code_error": "Кодът за отстъпка не може да бъде приложен към вашата количка",
-    "shipping_discount_error": "Отстъпките от доставката се показват при преминаването към плащане след добавяне на адрес",
-    "powered_by": "Този магазин ще се поддържа от",
-    "store_owner_link_html": "Вие ли сте собственикът на магазина? <a href=\"{{ link }}\">Влезте тук</a>",
-    "recipient_form_send_to": "Изпращане до",
-    "recipient_form_email_label": "Имейл на получателя",
-    "recipient_form_email_label_my_email": "Моят имейл",
-    "recipient_form_email_address": "Имейл адрес на получателя",
-    "recipient_form_name_label": "Име на получателя (незадължително)",
-    "recipient_form_message": "Съобщение (незадължително)",
-    "recipient_form_characters_used": "{{ used_chars }}/{{ max_chars }} използвани знака",
-    "recipient_form_send_on": "ГГГГ-ММ-ДД",
-    "recipient_form_send_on_label": "Дата на изпращане (незадължително)",
-    "recipient_form_fields_visible": "Полетата във формуляра за получателя вече са видими",
-    "recipient_form_fields_hidden": "Полетата във формуляра за получателя вече са скрити",
-    "recipient_form_error": "Възникна грешка при подаването на формуляра",
-    "product_custom_property_character_count": "Използвани знаци: {{ used_chars }}/{{ max_chars }}",
-    "terms_and_policies": "Правила и условия",
-    "pagination": {
-      "nav_label": "Навигиране в странирането",
-      "previous": "Предишна",
-      "next": "Следваща",
-      "page": "Страница {{ page }}"
-    }
+    "shipping_policy": "Доставката се изчислява при плащане."
   },
   "gift_cards": {
     "issued": {
@@ -253,12 +268,7 @@
     "password": "Парола",
     "search": "Търсене",
     "product_title": "Название на продукта",
-    "collection_title": "Название на колекцията",
-    "blog_posts": "Публикации в блогове",
-    "blog_post_title": "Заглавие",
-    "blog_post_author": "Автор",
-    "blog_post_date": "Дата",
-    "blog_post_description": "Откъс от съдържанието на Вашата публикация в блога"
+    "collection_title": "Название на колекцията"
   },
   "products": {
     "product": {
@@ -267,13 +277,7 @@
       "added_to_cart": "Добавено в количката",
       "add_to_cart_error": "Грешка при добавянето в количката",
       "sold_out": "Изчерпано",
-      "unavailable": "Неналично",
-      "quantity_error_max": "За този артикул има максимум от {{ maximum }}",
-      "quantity": "Количество",
-      "quantity_increments": "Стъпки от {{ increment }}",
-      "quantity_minimum": "Минимум: {{ minimum }}",
-      "quantity_maximum": "Максимум: {{ maximum }}",
-      "in_cart": "в количката"
+      "unavailable": "Неналично"
     }
   },
   "fields": {

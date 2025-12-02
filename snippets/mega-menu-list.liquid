@@ -1,19 +1,15 @@
-{%- doc -%}
+{% comment %}
   Renders mega menu list markup and optional featured content.
 
-  @param {object} parent_link - The linklist to render.
-  @param {string} id - Unique ID to assign to the `<ul>` element.
-  @param {number} [grid_columns_count] - Number of grid columns for the mega menu.
-  @param {number} [grid_columns_count_tablet] - Number of grid columns for the mega menu on tablets.
-  @param {number} [grid_columns_count_collection_images] - Number of grid columns when `menu_content_type` is 'collection_images'.
-  @param {string} [menu_content_type] - Type of content: 'featured_products', 'featured_collections', 'collection_images', or 'text'.
-  @param {number} [content_aspect_ratio] - Aspect ratio for content images.
-  @param {number} [image_border_radius] - Border radius for content images.
-  @param {object} [section] - The section object.
-
-  @example
-  {% render 'mega-menu-list', parent_link: link, id: 'MegaMenuList-1', grid_columns_count: 6, menu_content_type: 'featured_products' %}
-{%- enddoc -%}
+  Accepts:
+  - parent_link {linklist}: The linklist to render
+  - id {string}: Unique ID to assign ul in markup
+  - grid_columns_count {number}: Number of grid columns to display in the mega menu
+  - grid_columns_count_collection_images {number}: Number of grid columns to display in the mega menu when menu_content_type is 'collection_images'
+  - menu_content_type {string}: The type of content to render, options: ['featured_products', 'featured_collections', 'collection_images', 'text'] (default: 'text')
+  - content_aspect_ratio {number}: The aspect ratio to display the content images if applicable (optional)
+  - image_border_radius {number}: The border radius used for the content images (optional)
+{% endcomment %}
 
 {% liquid
   comment
@@ -26,25 +22,9 @@
   assign max_menu_columns = grid_columns_count | default: 6
   assign max_menu_columns_tablet = grid_columns_count_tablet | default: 4
 
-  ##
-  # We only eager load heavy elements of the page when rendering this template
-  # through the Section Rendering API.
-  #
-  # This keeps the initial render lightweight, minimizing the impact on TTFB.
-  # The second render then refreshes the page with additional content.
-  #
-  # At the moment, we check if the Section Rendering API is being used by
-  # checking if section.index is blank.
-  assign eager_loading = false
-  if section.index == blank
-    assign eager_loading = true
-  endif
-
   if menu_content_type == 'collection_images'
     assign collection_links = parent_link.links | where: 'type', 'collection_link'
-    assign catalog_links = parent_link.links | where: 'type', 'catalog_link'
-    assign collection_list_links = parent_link.links | where: 'type', 'collections_link'
-    if collection_links.size == 0 and catalog_links.size == 0 and collection_list_links.size == 0
+    if collection_links.size != parent_link.links.size
       assign menu_content_type = 'text'
     endif
   endif
@@ -52,8 +32,6 @@
   if menu_content_type == 'featured_collections'
     if parent_link.type == 'collection_link'
       assign collection_handles = parent_link.object.handle | append: ','
-    elsif parent_link.type == 'catalog_link' or parent_link.type == 'collections_link'
-      assign collection_handles = 'all' | append: ','
     endif
     assign collection_links = parent_link.links | where: 'type', 'collection_link'
     for collection_link in collection_links
@@ -64,8 +42,6 @@
   if menu_content_type == 'featured_products'
     if parent_link.type == 'collection_link'
       assign collection_object = parent_link.object
-    elsif parent_link.type == 'catalog_link' or parent_link.type == 'collections_link'
-      assign collection_object = collections.all
     else
       assign menu_content_type = 'text'
     endif
@@ -74,6 +50,7 @@
 <ul
   data-menu-list-id="{{ id }}"
   class="mega-menu__list list-unstyled"
+  role="menu"
   style="--menu-image-border-radius: {{ image_border_radius }}px;"
 >
   {% for link in parent_link.links %}
@@ -91,49 +68,32 @@
         assign column_span = link.links.size | divided_by: break_after_float | ceil | at_least: 1
         assign column_count = column_count | plus: column_span
         assign should_break_columns = true
-
+        assign span_class = 'mega-menu__column mega-menu__column--span-' | append: column_span
         if menu_content_type == 'collection_images'
           assign should_break_columns = false
-          # For collection image mode, we have an 8-column grid when 4 or fewer parent links are used. Set column span to 2 in that case, otherwise use 1 column
-          if parent_link.links.size <= 4
-            assign span_class = 'mega-menu__column--wide-collection-image'
-          else
-            assign span_class = 'mega-menu__column--span-1'
+          # temporary fix to use 8 column grid (spanning 2) when fewer than 5 collection image links
+          if parent_link.links.size < 5
+            assign span_class = span_class | append: ' mega-menu__column--collection-image'
           endif
-        else
-          # For all other modes, column span is determined by the number of links in the parent link
-          assign span_class = 'mega-menu__column--span-' | append: column_span
         endif
-        echo '<li class="mega-menu__column ' | append: span_class | append: '">'
+        echo '<span class="' | append: span_class | append: '">'
       endif
     %}
-    <div>
+    <li>
       <a
         href="{{ link.url }}"
         class="mega-menu__link {% if link.links != blank %}mega-menu__link--parent{% endif %}"
+        role="menuitem"
       >
         {% if menu_content_type == 'collection_images' %}
-          {%- capture collection_image_sizes -%}
-            {%- if parent_link.links.size <= 4 -%}
-              {%- assign columns_per_item = 2 -%}
-            {%- else -%}
-              {%- assign columns_per_item = 1 -%}
-            {%- endif -%}
-            {%- render 'util-mega-menu-img-sizes-attr',
-              menu_content_type: 'collection_images',
-              settings: settings,
-              grid_columns: grid_columns_count,
-              grid_columns_tablet: grid_columns_count_tablet,
-              grid_columns_collection_images: grid_columns_count_collection_images,
-              parent_links_size: parent_link.links.size,
-              columns_per_item: columns_per_item
-            -%}
-          {%- endcapture -%}
-
-          {% render 'link-featured-image', link: link, class: 'mega-menu__link-image', sizes: collection_image_sizes %}
+          {{
+            link.object.featured_image
+            | image_url: width: 1024
+            | image_tag: loading: 'lazy', class: 'mega-menu__link-image', sizes: 'auto'
+          }}
         {% endif %}
         <span
-          class="mega-menu__link-title wrap-text"
+          class="mega-menu__link-title"
         >
           {{- link.title -}}
         </span>
@@ -144,6 +104,7 @@
           {% if should_break_columns %}
             style="column-count: {{ column_span }};"
           {% endif %}
+          role="menu"
         >
           {% for childLink in link.links %}
             {% assign break_after_modulo = forloop.index | modulo: links_before_wrap %}
@@ -155,14 +116,15 @@
               <a
                 href="{{ childLink.url }}"
                 class="mega-menu__link"
+                role="menuitem"
               >
-                <span class="mega-menu__link-title wrap-text">{{- childLink.title -}}</span>
+                <span class="mega-menu__link-title">{{- childLink.title -}}</span>
               </a>
             </li>
           {% endfor %}
         </ul>
       {% endif %}
-    </div>
+    </li>
 
     {% liquid
       # Check conditions for closing the span at the end of each iteration, then close the span if needed
@@ -179,7 +141,7 @@
       endif
 
       if open_column_span == false
-        echo '</li>'
+        echo '</span>'
       endif
     %}
   {% endfor %}
@@ -204,11 +166,7 @@
       assign max_product_columns = max_menu_columns | minus: column_count | at_most: max_products
     endif
 
-    if eager_loading
-      assign max_product_columns = max_product_columns | at_most: collection_object.products_count
-    else
-      assign max_product_columns = 0
-    endif
+    assign max_product_columns = max_product_columns | at_most: collection_object.products.size
 
     assign max_featured_products = max_product_columns
     assign max_menu_columns = max_menu_columns | minus: max_product_columns
@@ -222,7 +180,7 @@
       assign max_product_columns_tablet = max_menu_columns_tablet | minus: column_count | at_most: max_products_tablet
     endif
 
-    assign max_product_columns_tablet = max_product_columns_tablet | at_most: max_product_columns
+    assign max_product_columns_tablet = max_product_columns_tablet | at_most: collection_object.products.size
 
     assign max_featured_products_tablet = max_product_columns_tablet
     assign max_menu_columns_tablet = max_menu_columns_tablet | minus: max_product_columns_tablet
@@ -249,7 +207,7 @@
   endif
 %}
 
-{% style %}
+<style>
   [data-menu-grid-id="{{ id }}"] {
     {% if menu_content_type == 'collection_images' and parent_link.links.size < 5 %}
       --menu-columns-desktop: {{ grid_columns_count_collection_images }};
@@ -269,80 +227,56 @@
       --menu-columns-tablet: {{ max_menu_columns_tablet }};
     {% endif %}
   }
-{% endstyle %}
+</style>
 
 {% case menu_content_type %}
   {% when 'featured_products' %}
-    {%- capture image_sizes -%}
-      {%- render 'util-mega-menu-img-sizes-attr',
-        menu_content_type: 'featured_products',
-        settings: settings,
-        grid_columns: grid_columns_count,
-        grid_columns_tablet: grid_columns_count_tablet
-      -%}
-    {%- endcapture -%}
-
-    <span
-      class="mega-menu__content"
+    <ul
+      class="mega-menu__content-list list-unstyled"
       style="--menu-content-columns-desktop: {{ max_product_columns }}; --menu-content-columns-tablet: {{ max_product_columns_tablet }}; --resource-card-corner-radius: {{ image_border_radius }}px;"
     >
-      <ul
-        class="mega-menu__content-list mega-menu__content-list--products list-unstyled"
+      <span
+        class="mega-menu__content-column mega-menu__content-column--products"
       >
-        {% if eager_loading %}
-          {% paginate collection_object.products by max_featured_products %}
-            {% for item in collection_object.products %}
-              <li class="mega-menu__content-list-item {% if forloop.index > max_featured_products_tablet %} mega-menu__content-list-item--hidden-tablet{% endif %}">
-                {% render 'resource-card',
-                  resource: item,
-                  resource_type: 'product',
-                  image_hover: true,
-                  image_aspect_ratio: content_aspect_ratio,
-                  image_sizes: image_sizes
-                %}
-              </li>
-            {% endfor %}
-          {% endpaginate %}
-        {% endif %}
-      </ul>
-    </span>
+        {% paginate collection_object.products by max_featured_products %}
+          {% for item in collection_object.products %}
+            {% if item.available %}
+            <li class="mega-menu__content-list-item {% if forloop.index > max_featured_products_tablet %} mega-menu__content-list-item--hidden-tablet{% endif %}">
+              {% render 'resource-card',
+                resource: item,
+                resource_type: 'product',
+                image_hover: true,
+                image_width: 300,
+                image_aspect_ratio: content_aspect_ratio
+              %}
+            </li>
+            {% endif %}
+          {% endfor %}
+        {% endpaginate %}
+      </span>
+    </ul>
   {% when 'featured_collections' %}
     {% assign collection_handles = collection_handles | split: ',' | uniq %}
-    {%- capture image_sizes -%}
-      {%- render 'util-mega-menu-img-sizes-attr',
-        menu_content_type: 'featured_collections',
-        settings: settings
-      -%}
-    {%- endcapture -%}
-
-    {% if collection_handles.size == 1 %}
-      {% assign max_featured_collections = 1 %}
-    {% endif %}
-
-    <span
-      class="mega-menu__content"
+    <ul
+      class="mega-menu__content-list list-unstyled"
       style="--menu-content-columns-desktop: {{ max_collection_columns }}; --menu-content-columns-tablet: {{ max_collection_columns_tablet }}; --resource-card-corner-radius: {{ image_border_radius }}px;"
     >
-      <ul
-        class="mega-menu__content-list mega-menu__content-list--collections list-unstyled"
+      <span
+        class="mega-menu__content-column mega-menu__content-column--collections"
         style="--menu-content-columns-desktop: {{ max_featured_collections }}; --menu-content-columns-tablet: {{ max_featured_collections_tablet }};"
       >
         {% for handle in collection_handles limit: max_featured_collections %}
-          {% if handle == 'all' %}
-            {% assign collection_object = collections.all %}
-          {% else %}
-            {% assign collection_object = collections[handle] %}
-          {% endif %}
+          {% # todo: ensure the hidden iamge assets don't get lazy loaded initially %}
           <li class="mega-menu__content-list-item{% if forloop.index > max_featured_collections_tablet %} mega-menu__content-list-item--hidden-tablet{% endif %}">
             {% render 'resource-card',
-              resource: collection_object,
+              resource: collections[handle],
               resource_type: 'collection',
               style: 'overlay',
-              image_aspect_ratio: content_aspect_ratio,
-              image_sizes: image_sizes
+              image_width: 600,
+              image_aspect_ratio: content_aspect_ratio
             %}
           </li>
         {% endfor %}
-      </ul>
-    </span>
+      </span>
+    </ul>
 {% endcase %}

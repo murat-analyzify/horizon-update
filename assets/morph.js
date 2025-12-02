@@ -41,7 +41,7 @@ const MORPH_OPTIONS = {
   },
   onBeforeUpdate(oldNode, newNode) {
     if (oldNode instanceof Element && newNode instanceof Element) {
-      const attributes = ['product-grid-view', 'data-current-checked', 'data-previous-checked'];
+      const attributes = ['product-grid-view'];
 
       for (const attribute of attributes) {
         const oldValue = oldNode.getAttribute(attribute);
@@ -53,18 +53,13 @@ const MORPH_OPTIONS = {
       }
 
       // Special case for elements that need to keep their style
-      const elements = ['floating-panel-component', 'fieldset.variant-option'];
-      const ids = ['account-popover'];
+      const elements = ['floating-panel-component'];
 
       for (const element of elements) {
-        if (oldNode.matches(element) && newNode.matches(element)) {
+        const tagName = element.toUpperCase();
+        if (oldNode.tagName === tagName && newNode.tagName === tagName) {
           const oldStyle = oldNode.getAttribute('style');
-          if (oldStyle) newNode.setAttribute('style', oldStyle);
-        }
-      }
-      for (const id of ids) {
-        if (oldNode.id === id && newNode.id === id) {
-          const oldStyle = oldNode.getAttribute('style');
+
           if (oldStyle) newNode.setAttribute('style', oldStyle);
         }
       }
@@ -152,6 +147,22 @@ function walk(newNode, oldNode, options) {
   ) {
     // This is a special case where we don't want to morph the node, but we want to morph the children
     updateChildren(newNode, oldNode, options);
+  } else if (
+    oldNode instanceof Element &&
+    oldNode.hasAttribute("data-instant-update") &&
+    newNode instanceof Element &&
+    newNode.hasAttribute("data-instant-update")
+  ) {
+    // Preserve optimistic UI updates - don't morph elements with data-instant-update
+    // These elements update instantly via FilterUpdateEvent and should not be overwritten by server response
+    // Only preserve the content, still allow attribute updates (except for content-related attributes)
+
+    // Copy non-content attributes from newNode to oldNode
+    copyAttributes(newNode, oldNode);
+
+    // Keep oldNode's content (optimistic update) instead of replacing with server content
+    // This prevents the "flash" where optimistic UI is replaced by server response
+    return oldNode;
   } else {
     updateNode(newNode, oldNode, options);
     updateChildren(newNode, oldNode, options);

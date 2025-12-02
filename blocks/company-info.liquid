@@ -1,0 +1,474 @@
+{% doc %}
+  Renders a company information block with contact details and social media links.
+  Includes company info, store locations, contact details and social media icons.
+
+  @example
+  {% content_for 'block', type: 'company-info', id: 'company-info' %}
+{% enddoc %}
+
+<div class="company-info-block" {{ block.shopify_attributes }}>
+  <div class="company-info-block__content">
+    
+    <!-- Company Info Column -->
+    <div class="company-info-block__column">
+      <h4 class="company-info-block__heading">{{ block.settings.company_title | default: 'Company Info' }}</h4>
+      <ul class="company-info-block__links">
+        {% if block.settings.show_store_locations %}
+          <li>
+            <a href="{{ block.settings.store_locations_link | default: '#' }}" {% if request.path == block.settings.store_locations_link %}class="active"{% endif %}>
+              {{ block.settings.store_locations_text | default: 'Store Locations' }}
+            </a>
+          </li>
+        {% endif %}
+        {% if block.settings.show_snow_shops %}
+          <li>
+            <a href="{{ block.settings.snow_shops_link | default: '#' }}" {% if request.path == block.settings.snow_shops_link %}class="active"{% endif %}>
+              {{ block.settings.snow_shops_text | default: 'Snow Shops' }}
+            </a>
+          </li>
+        {% endif %}
+      </ul>
+      {% if block.settings.contact_email %}
+        <div class="company-info-block__contact-item">
+          {% render 'icon-email' %}
+          <a href="mailto:{{ block.settings.contact_email }}">{{ block.settings.contact_email }}</a>
+        </div>
+      {% endif %}
+      {% if block.settings.contact_phone %}
+        <div class="company-info-block__contact-item">
+          {% render 'icon-phone-new' stroke_width: 1 %}
+          <div class="company-info-block__phone">
+            <a href="tel:{{ block.settings.contact_phone | replace: ' ', '' | replace: '(', '' | replace: ')', '' | replace: '-', '' }}">{{ block.settings.contact_phone }}</a>
+            {% if block.settings.phone_hours %}
+              <span class="company-info-block__phone-hours">({{ block.settings.phone_hours }})</span>
+            {% endif %}
+          </div>
+        </div>
+      {% endif %}
+      {% if block.settings.facebook_url or block.settings.instagram_url %}
+        <div class="company-info-block__social-icons">
+          {% if block.settings.facebook_url %}
+            <a href="{{ block.settings.facebook_url }}" class="company-info-block__social-link" target="_blank" aria-label="Facebook">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M21.1875 0H2.8125C1.26169 0 0 1.26169 0 2.8125V21.1875C0 22.7383 1.26169 24 2.8125 24H21.1875C22.7383 24 24 22.7383 24 21.1875V2.8125C24 1.26169 22.7383 0 21.1875 0ZM22.125 21.1875C22.125 21.7044 21.7044 22.125 21.1875 22.125H15.8438V14.4844H18.7402L19.2188 11.5781H15.8438V9.5625C15.8438 8.7668 16.4543 8.15625 17.25 8.15625H19.1719V5.25H17.25C14.863 5.25 12.9385 7.18359 12.9385 9.57066V11.5781H10.125V14.4844H12.9385V22.125H2.8125C2.29556 22.125 1.875 21.7044 1.875 21.1875V2.8125C1.875 2.29556 2.29556 1.875 2.8125 1.875H21.1875C21.7044 1.875 22.125 2.29556 22.125 2.8125V21.1875Z" fill="#180405"/>
+              </svg>
+            </a>
+          {% endif %}
+          {% if block.settings.instagram_url %}
+            <a href="{{ block.settings.instagram_url }}" class="company-info-block__social-link" target="_blank" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.439s-.644-1.44-1.439-1.44z"/>
+              </svg>
+            </a>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+
+    <!-- Contact Info Section -->
+  
+    </div>
+
+ 
+</div>
+
+{% stylesheet %}
+  .company-info-block {
+    width: 100%;
+  }
+
+  .company-info-block__content {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 2rem;
+  }
+
+  .company-info-block__column {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 0 0 auto;
+  }
+
+  .company-info-block__contact-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .company-info-block__heading {
+    font-size: 16px;
+    text-transform: uppercase;
+    color: var(--color-foreground);
+    margin: 0;
+  }
+
+  .company-info-block__links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top:6px;
+  }
+
+  .company-info-block__links a {
+    color: var(--color-foreground);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: text-decoration 0.2s ease;
+  }
+
+  .company-info-block__links a:hover {
+    text-decoration: underline;
+  }
+
+  .company-info-block__links a.active {
+    text-decoration: underline;
+  }
+
+  .company-info-block__contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    font-size: 0.875rem;
+  }
+
+  .company-info-block__icon,
+  .company-info-block__contact-item .icon {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex-shrink: 0;
+    margin-top: calc(0.1rem + 1px);
+  }
+
+  .company-info-block__contact-item a {
+    color: var(--color-foreground);
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+  }
+
+  .company-info-block__contact-item a:hover {
+    opacity: 0.7;
+  }
+
+  .company-info-block__phone {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .company-info-block__social-icons {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .company-info-block__social-link {
+    width: 1.5rem;
+    height: 1.5rem;
+    color: var(--color-foreground);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .company-info-block__social-link:hover {
+    opacity: 0.7;
+    transform: translateY(-2px);
+  }
+
+  .company-info-block__social-link svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Mobile responsive */
+  @media (max-width: 768px) {
+    .company-info-block__content {
+      text-align: center;
+    }
+
+    .company-info-block__contact-section {
+      align-items: center;
+    }
+
+    .company-info-block__social-icons {
+      justify-content: center;
+    }
+
+    .company-info-block__contact-item {
+      justify-content: center;
+    }
+  }
+  div#shopify-section-sections--18704709091382__section_b8iBbP h4 {
+    font-size: 16px!important;
+    text-transform: uppercase!important;
+    color:#180405!important;
+  }
+  
+@media (max-width: 768px) {
+  .company-info-block__phone {
+    align-items: flex-start;
+  }
+}
+  @media (max-width: 480px) {
+    .company-info-block__content {
+      gap: 1.5rem;
+    }
+  }
+  #shopify-section-sections--18704709091382__footer .spacing-style.layout-panel-flex.layout-panel-flex--column.section-content-wrapper.mobile-column{
+    gap: 0!important;
+
+  }
+  .divider.divider-AY3BoaDUyYURwUkVTZ__divider_hFm3am.spacing-style {
+margin-top:56px
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Company Info",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Company Information"
+    },
+    {
+      "type": "text",
+      "id": "company_title",
+      "label": "Company title",
+      "default": "Company Info"
+    },
+    {
+      "type": "header",
+      "content": "Company Title Typography"
+    },
+    {
+      "type": "select",
+      "id": "title_font_size",
+      "label": "Font Size",
+      "options": [
+        {
+          "value": "",
+          "label": "Default"
+        },
+        {
+          "value": "0.875rem",
+          "label": "14px"
+        },
+        {
+          "value": "1rem",
+          "label": "16px"
+        },
+        {
+          "value": "1.125rem",
+          "label": "18px"
+        },
+        {
+          "value": "1.25rem",
+          "label": "20px"
+        },
+        {
+          "value": "1.5rem",
+          "label": "24px"
+        },
+        {
+          "value": "2rem",
+          "label": "32px"
+        }
+      ],
+      "default": ""
+    },
+    {
+      "type": "select",
+      "id": "title_font_weight",
+      "label": "Font Weight",
+      "options": [
+        {
+          "value": "400",
+          "label": "Normal (400)"
+        },
+        {
+          "value": "600",
+          "label": "Semi Bold (600)"
+        },
+        {
+          "value": "700",
+          "label": "Bold (700)"
+        },
+        {
+          "value": "900",
+          "label": "Black (900)"
+        }
+      ],
+      "default": "600"
+    },
+    {
+      "type": "select",
+      "id": "title_text_transform",
+      "label": "Text Transform",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "uppercase",
+          "label": "Uppercase"
+        },
+        {
+          "value": "lowercase",
+          "label": "Lowercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "Capitalize"
+        }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "color",
+      "id": "title_text_color",
+      "label": "Text Color",
+      "default": "#000000"
+    },
+    {
+      "type": "select",
+      "id": "title_line_height",
+      "label": "Line Height",
+      "options": [
+        {
+          "value": "",
+          "label": "Default"
+        },
+        {
+          "value": "1.2",
+          "label": "Tight (1.2)"
+        },
+        {
+          "value": "1.5",
+          "label": "Normal (1.5)"
+        },
+        {
+          "value": "1.8",
+          "label": "Loose (1.8)"
+        }
+      ],
+      "default": ""
+    },
+    {
+      "type": "select",
+      "id": "title_letter_spacing",
+      "label": "Letter Spacing",
+      "options": [
+        {
+          "value": "",
+          "label": "Default"
+        },
+        {
+          "value": "-0.02em",
+          "label": "Tight"
+        },
+        {
+          "value": "0",
+          "label": "Normal"
+        },
+        {
+          "value": "0.05em",
+          "label": "Loose"
+        }
+      ],
+      "default": ""
+    },
+    {
+      "type": "checkbox",
+      "id": "show_store_locations",
+      "label": "Show store locations link",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "store_locations_text",
+      "label": "Store locations text",
+      "default": "Store Locations"
+    },
+    {
+      "type": "url",
+      "id": "store_locations_link",
+      "label": "Store locations URL"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_snow_shops",
+      "label": "Show snow shops link",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "snow_shops_text",
+      "label": "Snow shops text",
+      "default": "Snow Shops"
+    },
+    {
+      "type": "url",
+      "id": "snow_shops_link",
+      "label": "Snow shops URL"
+    },
+    {
+      "type": "header",
+      "content": "Contact Information"
+    },
+    {
+      "type": "text",
+      "id": "contact_email",
+      "label": "Contact email",
+      "default": "info@saintbernard.com"
+    },
+    {
+      "type": "text",
+      "id": "contact_phone",
+      "label": "Contact phone",
+      "default": "1 800.461.4450"
+    },
+    {
+      "type": "text",
+      "id": "phone_hours",
+      "label": "Phone hours",
+      "default": "Mon-Fri: 9am-5pm cst"
+    },
+    {
+      "type": "header",
+      "content": "Social Media"
+    },
+    {
+      "type": "url",
+      "id": "facebook_url",
+      "label": "Facebook URL"
+    },
+    {
+      "type": "url",
+      "id": "instagram_url",
+      "label": "Instagram URL"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Company Info",
+      "settings": {
+        "company_title": "Company Info",
+        "show_store_locations": true,
+        "store_locations_text": "Store Locations",
+        "show_snow_shops": true,
+        "snow_shops_text": "Snow Shops",
+        "contact_email": "info@saintbernard.com",
+        "contact_phone": "1 800.461.4450",
+        "phone_hours": "Mon-Fri: 9am-5pm cst"
+      }
+    }
+  ]
+}
+{% endschema %}

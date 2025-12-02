@@ -1,44 +1,9 @@
+
+
 <script
   src="{{ 'blog-posts-list.js' | asset_url }}"
   type="module"
-  fetchpriority="low"
 ></script>
-
-<blog-posts-list section-id="{{ section.id }}">
-  <div class="section-background color-{{ section.settings.color_scheme }}"></div>
-  <div
-    class="
-      section
-      color-{{ section.settings.color_scheme }}
-      blog-posts
-      spacing-style
-      size-style
-    "
-    style="{% render 'spacing-style', settings: section.settings %}"
-  >
-    {% content_for 'blocks' %}
-
-    {%- paginate blog.articles by 12 -%}
-      <span ref="viewMorePrevious"></span>
-      <div
-        ref="grid"
-        class="blog-posts-container"
-        data-last-page="{{ paginate.pages }}"
-      >
-        {% for article in blog.articles %}
-          <div
-            class="blog-post-item"
-            ref="cards[]"
-            data-page="{{ paginate.current_page }}"
-          >
-            {% content_for 'block', id: 'static-blog-post-card', type: '_blog-post-card', article: article %}
-          </div>
-        {% endfor %}
-      </div>
-      <span ref="viewMoreNext"></span>
-    {%- endpaginate -%}
-  </div>
-</blog-posts-list>
 
 {% stylesheet %}
   /**
@@ -50,7 +15,6 @@
     --columns-gap: 36px;
     --rows-gap: 36px;
   }
-
   .blog-posts-container {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
@@ -70,14 +34,12 @@
    * +------------+------------+-------------+
    */
   .blog-post-item {
+    grid-column: span 2;
     --blog-post-card-scale: 0.6;
 
-    grid-column: span 2;
-
-    @media screen and (max-width: 749px) {
-      --blog-post-card-scale: 0.5;
-
+    @media screen and (width < 750px) {
       grid-column: span 6;
+      --blog-post-card-scale: 0.5;
     }
   }
 
@@ -91,14 +53,12 @@
    */
   .blog-post-item:nth-child(2),
   .blog-post-item:nth-child(3) {
+    grid-column: span 3;
     --blog-post-card-scale: 0.8;
 
-    grid-column: span 3;
-
-    @media screen and (max-width: 749px) {
-      --blog-post-card-scale: 0.5;
-
+    @media screen and (width < 750px) {
       grid-column: span 6;
+      --blog-post-card-scale: 0.5;
     }
   }
 
@@ -111,24 +71,58 @@
    * +---------------------------------------+
    */
   .blog-post-item:first-child {
-    --blog-post-card-scale: 1;
-
     grid-column: span 6;
+    --blog-post-card-scale: 1;
   }
 
   /**
    * When there's no image, the blog post item has a border.
    */
   .blog-post-item {
-    border: 1px solid rgb(var(--color-foreground-rgb) / var(--opacity-20));
+    border: 1px solid rgba(from var(--color-foreground) r g b / 0.2);
     padding: 0 1rem 1rem;
   }
-
   .blog-post-item:has(.blog-post-card__image-container) {
     border: none;
     padding: 0;
   }
 {% endstylesheet %}
+
+<blog-posts-list section-id="{{ section.id }}">
+  <div class="section-background color-{{ section.settings.color_scheme }}"></div>
+  <div
+    class="
+      section
+      color-{{ section.settings.color_scheme }}
+      blog-posts
+      spacing-style
+      size-style
+    "
+    style="{% render 'spacing-style', settings: section.settings %}"
+  >
+    {% content_for 'blocks' %}
+
+    {%- paginate blog.articles by 12 -%}
+      <span ref="viewMorePrevious"></span>
+      <div
+        ref="grid"
+        last-page="{{ paginate.pages }}"
+        class="blog-posts-container"
+      >
+        {% for article in blog.articles %}
+          <div
+            class="blog-post-item"
+            ref="cards[]"
+            data-page="{{ paginate.current_page }}"
+          >
+            {% content_for 'block', id: 'static-blog-post-card', type: '_blog-post-card', article: article %}
+          </div>
+        {% endfor %}
+      </div>
+      <span ref="viewMoreNext"></span>
+    {%- endpaginate -%}
+  </div>
+</blog-posts-list>
 
 {% schema %}
 {

@@ -1,6 +1,60 @@
+
+
+{% stylesheet %}
+  .rating-wrapper {
+    width: 100%;
+    gap: var(--gap-xs);
+    flex-wrap: wrap;
+  }
+
+  .rating-color--primary {
+    --star-fill-color: var(--color-primary);
+  }
+
+  .rating-color--foreground {
+    --star-fill-color: var(--color-foreground);
+  }
+
+  .rating-wrapper,
+  .rating {
+    display: flex;
+    align-items: center;
+  }
+
+  .rating-wrapper.justify-right {
+    flex-direction: row-reverse;
+  }
+
+  .rating {
+    gap: var(--gap-3xs);
+  }
+
+  .rating-wrapper .rating-text,
+  .rating-wrapper .rating-count,
+  .rating-wrapper .rating-count-separator {
+    color: var(--star-fill-color);
+    margin: 0;
+    white-space: nowrap;
+  }
+
+  .rating-count-separator {
+    opacity: 0.2;
+    padding-left: calc(var(--padding-xs) / 2);
+    padding-right: var(--padding-xs);
+  }
+
+  .stars {
+    height: var(--star-size);
+    fill: var(--empty-star-fill-color);
+  }
+
+  .filled-star {
+    fill: var(--star-fill-color);
+  }
+{% endstylesheet %}
+
 {% liquid
-  assign block_settings = block.settings
-  assign product = closest.product
+  assign product = block.settings.product
   assign rating = product.metafields.reviews.rating.value.rating
   assign scale_max = product.metafields.reviews.rating.value.scale_max
   assign rating_count = product.metafields.reviews.rating_count
@@ -32,7 +86,7 @@
   %}
 
   <div
-    class="rating-wrapper justify-{{ block_settings.alignment }} rating-color--{{ block_settings.rating_color }}"
+    class="rating-wrapper justify-{{ block.settings.alignment }} rating-color--{{ block.settings.rating_color }}"
     {{ block.shopify_attributes }}
   >
     <svg
@@ -40,12 +94,11 @@
       style="width: 0; height: 0;"
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 32 32"
-      role="presentation"
     >
       <defs>
         <linearGradient id="half" x1="0" x2="100%" y1="0" y2="0">
           <stop offset="50%" stop-color="var(--star-fill-color)"></stop>
-          <stop offset="50%" stop-color="{% if block_settings.stars_style == "outline" %}transparent{% else %}rgb(var(--star-fill-color-rgb) / var(--opacity-20){% endif %}"></stop>
+          <stop offset="50%" stop-color="{% if block.settings.stars_style == "outline" %}transparent{% else %}rgb(from var(--star-fill-color) r g b/ 0.2){% endif %}"></stop>
         </linearGradient>
 
         <symbol xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" id="star">
@@ -55,15 +108,14 @@
     </svg>
     <div
       class="rating"
-      style="--star-size: calc(var(--font-{{ block_settings.type_preset }}--size) * 1.1);"
-      aria-label="{{ 'accessibility.rating' | t: rating: rating }}"
+      style="--star-size: calc(var(--font-{{ block.settings.type_preset }}--size) * 1.1);"
+      aria-label="Rating of this product is {{ rating }} out of 5"
     >
-      {% if block_settings.stars_style == 'single' %}
+      {% if block.settings.stars_style == 'single' %}
         <svg
           class="stars {% if svg_filled_stars > 0 %}filled-star{% endif %}"
           viewBox="0 0 32 32"
-          style="--empty-star-fill-color: rgb(var(--star-fill-color-rgb) / var(--opacity-20)"
-          role="presentation"
+          style="--empty-star-fill-color:rgb(from var(--star-fill-color) r g b/ 0.2)"
         >
           <use xlink:href="#star"></use>
         </svg>
@@ -72,11 +124,10 @@
           <svg
             class="stars {% if star <= svg_filled_stars %}filled-star{% endif %}"
             viewBox="0 0 32 32"
-            style="--empty-star-fill-color:{% if block_settings.stars_style == 'outline' %}transparent{% else %}rgb(var(--star-fill-color-rgb) / var(--opacity-20){% endif %}"
-            role="presentation"
+            style="--empty-star-fill-color:{% if block.settings.stars_style == 'outline' %}transparent{% else %}rgb(from var(--star-fill-color) r g b/ 0.2){% endif %}"
           >
             <use xlink:href="#star"{% if decimal_rating == 0.5 and star == svg_filled_stars %} fill="url(#half)"{% endif %}></use>
-            {% if block_settings.stars_style == "outline" %}
+            {% if block.settings.stars_style == "outline" %}
               <use xlink:href="#star" fill="none" stroke="var(--star-fill-color)" stroke-width="var(--icon-stroke-width)"></use>
             {% endif %}
           </svg>
@@ -84,15 +135,15 @@
       {% endif %}
     </div>
 
-    {%- if block_settings.show_number or block_settings.stars_style == 'single' -%}
-      <p class="rating-count {{ block_settings.type_preset }}">
-        {%- if block_settings.stars_style == 'single' -%}
-          <span aria-hidden="true">{{- rating | round: 1 }}</span>
+    {%- if block.settings.show_number or block.settings.stars_style == 'single' -%}
+      <p class="rating-count {{ block.settings.type_preset }}">
+        {%- if block.settings.stars_style == 'single' -%}
+          {{- rating | round: 1 }}
         {%- endif -%}
-        {%- if block_settings.stars_style == 'single' and block_settings.show_number -%}
+        {%- if block.settings.stars_style == 'single' and block.settings.show_number -%}
           <span class="rating-count-separator">|</span>
         {%- endif -%}
-        {%- if block_settings.show_number -%}
+        {%- if block.settings.show_number -%}
           {{- rating_count }}
           {{ 'content.reviews' | t }}
         {%- endif -%}
@@ -101,73 +152,15 @@
   </div>
 {%- endif -%}
 
-{% stylesheet %}
-  .rating-wrapper {
-    width: 100%;
-    gap: var(--gap-xs);
-    flex-wrap: wrap;
-  }
-
-  .rating-color--primary {
-    --star-fill-color: var(--color-primary);
-    --star-fill-color-rgb: var(--color-primary-rgb);
-  }
-
-  .rating-color--foreground {
-    --star-fill-color: var(--color-foreground);
-    --star-fill-color-rgb: var(--color-foreground-rgb);
-  }
-
-  .rating-wrapper,
-  .rating {
-    display: flex;
-    align-items: center;
-  }
-
-  .rating-wrapper.justify-right {
-    flex-direction: row-reverse;
-  }
-
-  .rating {
-    gap: var(--gap-3xs);
-  }
-
-  .rating-wrapper .rating-text,
-  .rating-wrapper .rating-count,
-  .rating-wrapper .rating-count-separator {
-    color: var(--star-fill-color);
-    margin: 0;
-    white-space: nowrap;
-  }
-
-  .rating-count-separator {
-    opacity: var(--opacity-20);
-    padding-left: calc(var(--padding-xs) / 2);
-    padding-right: var(--padding-xs);
-  }
-
-  .stars {
-    height: var(--star-size);
-    fill: var(--empty-star-fill-color);
-  }
-
-  .filled-star {
-    fill: var(--star-fill-color);
-  }
-{% endstylesheet %}
-
 {% schema %}
 {
   "name": "t:names.product_review_stars",
   "tag": null,
   "settings": [
     {
-      "type": "paragraph",
-      "content": "t:content.resource_reference_product_review"
-    },
-    {
-      "type": "paragraph",
-      "content": "t:content.app_required_for_ratings"
+      "type": "product",
+      "id": "product",
+      "label": "t:settings.product"
     },
     {
       "type": "select",
@@ -261,7 +254,10 @@
   "presets": [
     {
       "name": "t:names.product_review_stars",
-      "category": "t:categories.product"
+      "category": "t:categories.product",
+      "settings": {
+        "product": "{{ closest.product }}"
+      }
     }
   ]
 }

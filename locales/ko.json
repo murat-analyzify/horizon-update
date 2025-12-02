@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "blocks": {
     "load_video": "동영상 로드: {{ description }}",
@@ -16,6 +25,47 @@
       "comment": "댓글",
       "post_success": "문의해 주셔서 감사합니다. 최대한 빨리 답변드리겠습니다.",
       "error_heading": "다음을 조정하세요."
+    },
+    "unit_price": {
+      "per_item": {
+        "single": "각각 {{price}}",
+        "one": "{{count}}개 품목당 {{price}}",
+        "other": "{{count}}개 품목당 {{price}}"
+      },
+      "per_unit": {
+        "single": "{{price}}/{{unit}}",
+        "one": "{{price}}/{{count}}{{unit}}",
+        "other": "{{price}}/{{count}}{{unit}}"
+      },
+      "per_unit_accessibility": {
+        "single": "{{unit}}당 {{price}}",
+        "one": "{{count}}{{unit}}당 {{price}}",
+        "other": "{{count}}{{unit}}당 {{price}}"
+      },
+      "unit": {
+        "mg": "mg",
+        "g": "g",
+        "kg": "kg",
+        "ml": "ml",
+        "cl": "cl",
+        "l": "L",
+        "m3": "m³",
+        "mm": "mm",
+        "cm": "cm",
+        "m": "m",
+        "m2": "m²",
+        "oz": "oz",
+        "lb": "lb",
+        "floz": "fl oz",
+        "pt": "pt",
+        "qt": "qt",
+        "gal": "gal",
+        "in": "in",
+        "ft": "ft",
+        "yd": "yd",
+        "ft2": "ft²",
+        "item": "품목"
+      }
     }
   },
   "accessibility": {
@@ -50,17 +100,9 @@
     "scroll_to": "{{ title }}(으)로 스크롤",
     "loading_product_recommendations": "제품 추천 로드 중",
     "discount": "할인 코드 적용",
-    "discount_menu": "할인 코드",
     "discount_applied": "적용된 할인 코드: {{ code }}",
-    "pause_video": "동영상 일시 중지",
-    "inventory_status": "재고 상태",
-    "find_country": "국가 찾기",
-    "localization_region_and_language": "지역 및 언어 선택기",
-    "decrease_quantity": "수량 감소",
-    "increase_quantity": "수량 증가",
-    "quantity": "수량",
-    "rating": "이 제품의 평점은 5점 만점에 {{ rating }}점입니다",
-    "nested_product": "{{ parent_title }}용 {{ product_title }}"
+    "open_cart_drawer": "카트 서랍 열기",
+    "pause_video": "동영상 일시 중지"
   },
   "actions": {
     "add_to_cart": "카트에 추가",
@@ -95,12 +137,7 @@
     "log_in": "로그인",
     "log_out": "로그아웃",
     "apply": "적용",
-    "open_image_in_full_screen": "전체 화면으로 이미지 열기",
-    "sign_in_options": "기타 로그인 옵션",
-    "sign_up": "가입하기",
-    "sort": "정렬",
-    "show_all_options": "모든 옵션 보기",
-    "open": "열기"
+    "open_image_in_full_screen": "전체 화면으로 이미지 열기"
   },
   "content": {
     "reviews": "리뷰",
@@ -117,7 +154,6 @@
     "seller_note": "특별 지침",
     "cart_subtotal": "소계",
     "discounts": "할인",
-    "discount": "할인",
     "duties_and_taxes_included_shipping_at_checkout_with_policy_html": "관세 및 세금이 포함된 가격입니다. 결제 시 할인 및 <a href=\"{{ link }}\">배송료</a>가 계산됩니다.",
     "duties_and_taxes_included_shipping_at_checkout_without_policy": "관세 및 세금이 포함된 가격입니다. 결제 시 할인 및 배송료가 계산됩니다.",
     "taxes_included_shipping_at_checkout_with_policy_html": "세금이 포함된 가격입니다. 결제 시 할인 및 <a href=\"{{ link }}\">배송료</a>가 계산됩니다.",
@@ -175,7 +211,7 @@
     "filters": "필터",
     "no_products_found": "제품을 찾을 수 없습니다.",
     "price_from": "{{ price }}부터",
-    "price_filter_html": "최고가는 {{ price }}입니다",
+    "price_filter": "최고가는 {{ price }}입니다",
     "use_fewer_filters_html": "필터 수를 줄여보거나 <a class=\"{{ class }}\" href=\"{{ link }}\">모든 필터를 지워보세요</a>.",
     "featured_products": "추천 제품",
     "blog_details_separator": "|",
@@ -198,42 +234,7 @@
     "taxes_at_checkout_shipping_at_checkout_without_policy_without_discounts": "세금 및 배송료는 결제 시 계산됩니다.",
     "taxes_included_shipping_at_checkout_with_policy_without_discounts_html": "세금이 포함된 가격입니다. 배송료는 결제 시 계산됩니다.",
     "taxes_included_shipping_at_checkout_without_policy_without_discounts": "세금이 포함된 가격입니다. 배송료는 결제 시 계산됩니다.",
-    "view_more_details": "더 많은 세부 정보 보기",
-    "powered_by": "상점 제공:",
-    "store_owner_link_html": "스토어 소유자이신가요? <a href=\"{{ link }}\">여기에서 로그인</a>하세요.",
-    "shipping_discount_error": "배송 요금 할인은 결제 단계에서 주소를 추가한 후에 표시됩니다.",
-    "discount_code_error": "카트에 할인 코드를 적용할 수 없습니다",
-    "inventory_low_stock": "재고 부족",
-    "inventory_in_stock": "재고 있음",
-    "inventory_out_of_stock": "품절",
-    "page_placeholder_title": "페이지 제목",
-    "page_placeholder_content": "해당 콘텐츠를 표시할 페이지를 선택합니다.",
-    "placeholder_image": "플레이스 홀더 이미지",
-    "shipping_policy": "결제 시 배송료 계산됨.",
-    "inventory_low_stock_show_count": {
-      "one": "{{ count }}개 남음",
-      "other": "{{ count }}개 남음"
-    },
-    "recipient_form_send_to": "전송 대상:",
-    "recipient_form_email_label": "수신자 이메일",
-    "recipient_form_email_label_my_email": "내 이메일",
-    "recipient_form_email_address": "수신자 이메일 주소",
-    "recipient_form_name_label": "수신자 이름(선택 사항)",
-    "recipient_form_characters_used": "{{ used_chars }}/{{ max_chars }}자 입력함",
-    "recipient_form_send_on": "YYYY-MM-DD",
-    "recipient_form_send_on_label": "전송 날짜(선택 사항)",
-    "recipient_form_message": "메시지(선택 사항)",
-    "recipient_form_fields_visible": "이제 수취인 양식 필드가 표시됩니다.",
-    "recipient_form_fields_hidden": "이제 수취인 양식 필드가 숨겨집니다.",
-    "recipient_form_error": "양식 제출과 관련하여 오류가 발생했습니다.",
-    "product_custom_property_character_count": "{{ used_chars }}/{{ max_chars }}자 입력함",
-    "terms_and_policies": "약관 및 정책",
-    "pagination": {
-      "nav_label": "페이지 탐색",
-      "previous": "이전",
-      "next": "다음",
-      "page": "{{ page }}페이지"
-    }
+    "view_more_details": "더 많은 세부 정보 보기"
   },
   "gift_cards": {
     "issued": {
@@ -251,29 +252,14 @@
   },
   "placeholders": {
     "password": "비밀번호",
-    "search": "검색",
-    "product_title": "제품명",
-    "collection_title": "컬렉션 제목",
-    "blog_posts": "블로그 게시물",
-    "blog_post_title": "제목",
-    "blog_post_author": "작성자",
-    "blog_post_date": "날짜",
-    "blog_post_description": "블로그 게시물 콘텐츠의 요약"
+    "search": "검색"
   },
   "products": {
     "product": {
       "add_to_cart": "카트에 추가",
       "added_to_cart": "카트에 추가됨",
       "adding_to_cart": "추가 중...",
-      "add_to_cart_error": "카트에 추가하는 중 오류 발생",
-      "sold_out": "품절",
-      "unavailable": "사용할 수 없음",
-      "quantity_error_max": "이 상품의 최대 수량은 {{ maximum }}개입니다",
-      "quantity": "수량",
-      "quantity_increments": "{{ increment }}씩 증가",
-      "quantity_minimum": "최소 {{ minimum }}개",
-      "quantity_maximum": "최대 {{ maximum }}개",
-      "in_cart": "장바구니에"
+      "add_to_cart_error": "카트에 추가하는 중 오류 발생"
     }
   },
   "fields": {

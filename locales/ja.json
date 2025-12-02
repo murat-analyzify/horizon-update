@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "blocks": {
     "load_video": "ビデオを読み込む: {{ description }}",
@@ -16,6 +25,47 @@
       "comment": "コメント",
       "post_success": "お問い合わせいただきありがとうございます。早急に返信いたします。",
       "error_heading": "以下を確認してください。"
+    },
+    "unit_price": {
+      "per_item": {
+        "single": "各アイテムにつき{{price}}",
+        "one": "{{count}}点のアイテムにつき{{price}}",
+        "other": "{{count}}点のアイテムにつき{{price}}"
+      },
+      "per_unit": {
+        "single": "{{price}}/{{unit}}",
+        "one": "{{price}}/{{count}}{{unit}}",
+        "other": "{{price}}/{{count}}{{unit}}"
+      },
+      "per_unit_accessibility": {
+        "single": "{{unit}}あたり{{price}}",
+        "one": "{{price}}あたり{{count}}{{unit}}",
+        "other": "{{price}}あたり{{count}}{{unit}}"
+      },
+      "unit": {
+        "mg": "ミリグラム",
+        "g": "グラム",
+        "kg": "キログラム",
+        "ml": "ミリリットル",
+        "cl": "センチリットル",
+        "l": "リットル",
+        "m3": "立方メートル",
+        "mm": "ミリメートル",
+        "cm": "センチメートル",
+        "m": "メートル",
+        "m2": "平方メートル",
+        "oz": "オンス",
+        "lb": "ポンド",
+        "floz": "液量オンス",
+        "pt": "パイント",
+        "qt": "クォート",
+        "gal": "ガロン",
+        "in": "インチ",
+        "ft": "フィート",
+        "yd": "ヤード",
+        "ft2": "平方フィート",
+        "item": "アイテム"
+      }
     }
   },
   "accessibility": {
@@ -50,17 +100,9 @@
     "scroll_to": "{{ title }}までスクロール",
     "loading_product_recommendations": "商品のおすすめを読み込んでいます",
     "discount": "クーポンコードを適用する",
-    "discount_menu": "ディスカウントコード",
     "discount_applied": "適用クーポンコード:{{ code }}",
-    "pause_video": "動画を一時停止",
-    "inventory_status": "在庫ステータス",
-    "find_country": "国を探す",
-    "localization_region_and_language": "地域と言語セレクター",
-    "decrease_quantity": "数量を減らす",
-    "increase_quantity": "数量を増やす",
-    "quantity": "数量",
-    "rating": "この商品の評価は、5段階中{{ rating }}です",
-    "nested_product": "{{ parent_title }}向けの{{ product_title }}"
+    "open_cart_drawer": "カートドロワーを開く",
+    "pause_video": "動画を一時停止"
   },
   "actions": {
     "add_to_cart": "カートに追加",
@@ -95,12 +137,7 @@
     "enter_password": "パスワードを入力する",
     "view_store_information": "ストア情報を表示する",
     "apply": "適用",
-    "open_image_in_full_screen": "画像を全画面で表示",
-    "sign_in_options": "その他のログインオプション",
-    "sign_up": "サインアップする",
-    "sort": "並び替え",
-    "show_all_options": "すべてのオプションを表示する",
-    "open": "オープン"
+    "open_image_in_full_screen": "画像を全画面で表示"
   },
   "content": {
     "reviews": "レビュー",
@@ -117,7 +154,6 @@
     "seller_note": "特別な指示",
     "cart_subtotal": "小計",
     "discounts": "ディスカウント",
-    "discount": "ディスカウント",
     "duties_and_taxes_included_shipping_at_checkout_with_policy_html": "関税と税金が含まれます。ディスカウントと<a href=\"{{ link }}\">配送料</a>はチェックアウト時に計算されます。",
     "duties_and_taxes_included_shipping_at_checkout_without_policy": "関税と税金が含まれます。ディスカウントと配送料はチェックアウト時に計算されます。",
     "taxes_included_shipping_at_checkout_with_policy_html": "税込。ディスカウントと<a href=\"{{ link }}\">配送料</a>はチェックアウト時に計算されます。",
@@ -177,7 +213,7 @@
     "price_from": "{{ price }}から",
     "use_fewer_filters_html": "フィルターの数を減らしたり、<a class=\"{{ class }}\" href=\"{{ link }}\">すべてのフィルターをクリア</a>したりしてみてください。",
     "filters": "絞り込み",
-    "price_filter_html": "最高価格は{{ price }}です",
+    "price_filter": "最高価格は{{ price }}です",
     "blog_details_separator": "|",
     "read_more": "続きを読む...",
     "account_title": "アカウント",
@@ -198,42 +234,7 @@
     "taxes_included_shipping_at_checkout_with_policy_without_discounts_html": "税込。送料はチェックアウト時に計算されます。",
     "taxes_included_shipping_at_checkout_without_policy_without_discounts": "税込。送料はチェックアウト時に計算されます。",
     "view_more_details": "詳細を表示する",
-    "wrong_password": "パスワードが正しくありません。",
-    "powered_by": "このお店は次を使用しています",
-    "store_owner_link_html": "あなたはストアオーナーですか?<a href=\"{{ link }}\">こちらからログインする</a>",
-    "shipping_discount_error": "配送料の割引は、住所を追加した後のチェックアウト時に表示されます",
-    "discount_code_error": "クーポンコードはあなたのカートには適用できません。",
-    "inventory_low_stock": "低在庫",
-    "inventory_in_stock": "在庫あり",
-    "inventory_out_of_stock": "在庫切れ",
-    "page_placeholder_title": "ページタイトル",
-    "page_placeholder_content": "ページを選択して、そのコンテンツを表示します。",
-    "placeholder_image": "プレースホルダーの画像",
-    "shipping_policy": "配送料はチェックアウト時に計算されます。",
-    "inventory_low_stock_show_count": {
-      "one": "残り{{ count }}利用できます",
-      "other": "残り{{ count }}利用できます"
-    },
-    "recipient_form_send_to": "送信先",
-    "recipient_form_email_label": "受信者のメール",
-    "recipient_form_email_label_my_email": "私のメール",
-    "recipient_form_email_address": "受信者のメールアドレス",
-    "recipient_form_name_label": "受信者の名前 (任意）",
-    "recipient_form_message": "メッセージ (任意)",
-    "recipient_form_characters_used": "{{ used_chars }}/{{ max_chars }}文字使用",
-    "recipient_form_send_on": "年/月/日",
-    "recipient_form_send_on_label": "送信日 (任意)",
-    "recipient_form_fields_visible": "受信者フォームフィールドが表示されました",
-    "recipient_form_fields_hidden": "受信者フォームフィールドが非表示になりました",
-    "recipient_form_error": "フォームの送信の際にエラーが発生しました",
-    "product_custom_property_character_count": "{{ used_chars }}/{{ max_chars }}文字使用",
-    "terms_and_policies": "利用規約",
-    "pagination": {
-      "nav_label": "ページネーションメニュー",
-      "previous": "前へ",
-      "next": "次へ",
-      "page": "{{ page }}ページ"
-    }
+    "wrong_password": "パスワードが正しくありません。"
   },
   "gift_cards": {
     "issued": {
@@ -251,29 +252,14 @@
   },
   "placeholders": {
     "password": "パスワード",
-    "search": "検索",
-    "product_title": "商品名",
-    "collection_title": "コレクションのタイトル",
-    "blog_posts": "ブログ記事",
-    "blog_post_title": "タイトル",
-    "blog_post_author": "作成者",
-    "blog_post_date": "日付",
-    "blog_post_description": "ブログ記事の内容の抜粋"
+    "search": "検索"
   },
   "products": {
     "product": {
       "add_to_cart": "カートに追加する",
       "added_to_cart": "カートに追加済み",
       "adding_to_cart": "追加中...",
-      "add_to_cart_error": "カートに追加する際にエラーが発生しました",
-      "sold_out": "売り切れ",
-      "unavailable": "利用できません",
-      "quantity_error_max": "このアイテムの最大値は{{ maximum }}です",
-      "quantity": "個数",
-      "quantity_increments": "{{ increment }}の増分",
-      "quantity_minimum": "最小{{ minimum }}",
-      "quantity_maximum": "最大{{ maximum }}",
-      "in_cart": "カート内"
+      "add_to_cart_error": "カートに追加する際にエラーが発生しました"
     }
   },
   "fields": {

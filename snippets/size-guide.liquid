@@ -1,0 +1,47 @@
+
+{% comment %}
+  Renders product size chart
+
+  Accepts:
+  - size_chart_page_handle: handle of the page containing size chart
+  Usage:
+  {% render 'size_guide', size_chart_page_handle: size_chart_page_handle %}
+{% endcomment %}
+
+<div class="size-guide">
+  <dialog-component class="no-js-hidden">
+    <button
+      id="ProductPopup-size-guide"
+      class="link"
+      type="button"
+      aria-haspopup="dialog"
+      onclick="this.closest('dialog-component').showDialog()"
+    >
+      {{ 'products.product.size_chart' | t }}
+    </button>
+    <dialog 
+      ref="dialog" 
+      id="PopupModal-size-guide" 
+      class="product-popup-modal"
+      scroll-lock
+      onclick="this.closest('dialog-component').closeDialog()"
+    >
+      <div class="product-popup-modal__content" onclick="event.stopPropagation()">
+        <button
+          id="ModalClose-size-guide"
+          type="button"
+          class="product-popup-modal__toggle"
+          aria-label="{{ 'accessibility.close' | t }}"
+          onclick="this.closest('dialog-component').closeDialog()"
+        >
+          {% render 'icon-close' %}
+        </button>
+        <div class="size-guide__content">
+          <h5 class="center page-title">{{ pages[size_chart_page_handle].title }}</h5>
+          <div class="page-width"><hr></div>
+          <div class="size-guide__content--page">{{ pages[size_chart_page_handle].content }}</div>
+        </div>
+      </div>
+    </dialog>
+  </dialog-component>
+</div>

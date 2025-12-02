@@ -1,4 +1,3 @@
-import { DeclarativeShadowElement } from '@theme/critical';
 import { requestIdleCallback } from '@theme/utilities';
 
 /**
@@ -230,9 +229,7 @@ function registerEventListeners() {
         const value = element.getAttribute(attribute) ?? '';
         let [selector, method] = value.split('/');
         // Extract the last segment of the attribute value delimited by `?` or `/`
-        // Do not use lookback for Safari 16.0 compatibility
-        const matches = value.match(/([\/\?][^\/\?]+)([\/\?][^\/\?]+)$/);
-        const data = matches ? matches[2] : null;
+        const data = value.match(/(?<=[\/\?][^\/\?]+)[\/\?][^\/\?]+$/)?.[0];
         const instance = selector
           ? selector.startsWith('#')
             ? document.querySelector(selector)

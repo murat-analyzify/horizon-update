@@ -5,7 +5,7 @@
     has_discounts_enabled: {boolean} - whether discounts are enabled
 {%- endcomment -%}
 
-<small>
+<small style="margin-bottom: 14px; display: block;">
   {%- if cart.duties_included and cart.taxes_included -%}
     {%- if shop.shipping_policy.body == blank -%}
       {%- if has_discounts_enabled -%}
@@ -68,7 +68,7 @@
       {%- if has_discounts_enabled -%}
         {{ 'content.taxes_at_checkout_shipping_at_checkout_without_policy_without_discounts' | t }}
       {%- else -%}
-        {{ 'content.taxes_at_checkout_shipping_at_checkout_without_policy' | t }}
+        {{ 'products.product.shipping_sale_info' | t }}
       {%- endif -%}
     {%- else -%}
       {%- if has_discounts_enabled -%}

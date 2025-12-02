@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "blocks": {
     "load_video": "載入影片：{{ description }}",
@@ -16,6 +25,47 @@
       "comment": "留言",
       "post_success": "感謝您聯絡我們。我們會盡快回覆您。",
       "error_heading": "請調整以下內容："
+    },
+    "unit_price": {
+      "per_item": {
+        "single": "每個品項 {{price}}",
+        "one": "每 {{count}} 個品項 {{price}}",
+        "other": "每 {{count}} 個品項 {{price}}"
+      },
+      "per_unit": {
+        "single": "{{price}}/{{unit}}",
+        "one": "{{price}}/{{count}} {{unit}}",
+        "other": "{{price}}/{{count}} {{unit}}"
+      },
+      "per_unit_accessibility": {
+        "single": "{{price}} (每 {{unit}})",
+        "one": "{{price}} (每 {{count}} {{unit}})",
+        "other": "{{price}} (每 {{count}} {{unit}})"
+      },
+      "unit": {
+        "mg": "毫克",
+        "g": "克",
+        "kg": "公斤",
+        "ml": "毫升",
+        "cl": "厘升",
+        "l": "公升",
+        "m3": "立方公尺",
+        "mm": "公釐",
+        "cm": "公分",
+        "m": "公尺",
+        "m2": "平方公尺",
+        "oz": "盎司",
+        "lb": "磅",
+        "floz": "液量盎司",
+        "pt": "品脫",
+        "qt": "夸脫",
+        "gal": "加侖",
+        "in": "英寸",
+        "ft": "英尺",
+        "yd": "碼",
+        "ft2": "平方英尺",
+        "item": "品項"
+      }
     }
   },
   "accessibility": {
@@ -50,17 +100,10 @@
     "scroll_to": "捲動至 {{ title }}",
     "loading_product_recommendations": "正在載入商品推薦",
     "discount": "套用折扣代碼",
-    "discount_menu": "折扣代碼",
     "discount_applied": "套用的折扣代碼：{{ code }}",
+    "open_cart_drawer": "開啟購物車",
     "inventory_status": "庫存狀態",
-    "pause_video": "暫停影片",
-    "find_country": "尋找國家/地區",
-    "localization_region_and_language": "地區和語言選擇器",
-    "decrease_quantity": "減少數量",
-    "increase_quantity": "增加數量",
-    "quantity": "數量",
-    "rating": "本商品的評分為 {{ rating }}/5",
-    "nested_product": "適用於 {{ parent_title }} 的 {{ product_title }}"
+    "pause_video": "暫停影片"
   },
   "actions": {
     "add_to_cart": "加入購物車",
@@ -96,11 +139,7 @@
     "enter_password": "輸入密碼",
     "view_store_information": "檢視商店資訊",
     "sign_in_options": "其他登入選項",
-    "open_image_in_full_screen": "全螢幕開啟圖片",
-    "sign_up": "註冊",
-    "sort": "排序",
-    "show_all_options": "顯示所有選項",
-    "open": "開啟"
+    "open_image_in_full_screen": "全螢幕開啟圖片"
   },
   "content": {
     "reviews": "評論",
@@ -113,7 +152,6 @@
     "seller_note": "特別指示",
     "cart_subtotal": "小計",
     "discounts": "折扣",
-    "discount": "折扣",
     "duties_and_taxes_included_shipping_at_checkout_with_policy_html": "已包含關稅和稅額。結帳時計算折扣和<a href=\"{{ link }}\">運費</a>。",
     "duties_and_taxes_included_shipping_at_checkout_without_policy": "已包含關稅和稅額。結帳時計算折扣和運費。",
     "taxes_included_shipping_at_checkout_with_policy_html": "已包含稅額。結帳時計算折扣和<a href=\"{{ link }}\">運費</a>。",
@@ -176,7 +214,7 @@
     "price_from": "從 {{ price }} 起",
     "filters": "篩選條件",
     "no_products_found": "找不到任何商品。",
-    "price_filter_html": "最高價格為 {{ price }}",
+    "price_filter": "最高價格為 {{ price }}",
     "use_fewer_filters_html": "嘗試使用較少的篩選條件，或<a class=\"{{ class }}\" href=\"{{ link }}\">清除所有篩選條件</a>。",
     "blog_details_separator": "|",
     "account_title": "帳號",
@@ -205,34 +243,6 @@
     "inventory_low_stock_show_count": {
       "one": "尚餘 {{ count }}",
       "other": "尚餘 {{ count }}"
-    },
-    "powered_by": "本商店技術支援來自",
-    "store_owner_link_html": "您是商店擁有人嗎？<a href=\"{{ link }}\">請在此登入</a>",
-    "shipping_discount_error": "新增地址後，結帳時將顯示運費折扣",
-    "discount_code_error": "折扣代碼無法套用至您的購物車",
-    "page_placeholder_title": "頁面標題",
-    "page_placeholder_content": "選取一個頁面，即可顯示其內容。",
-    "placeholder_image": "佔位符圖片",
-    "shipping_policy": "結帳時計算運費。",
-    "recipient_form_send_to": "傳送至",
-    "recipient_form_email_label": "收件者電子郵件",
-    "recipient_form_email_label_my_email": "我的電子郵件",
-    "recipient_form_email_address": "收件者電子郵件地址",
-    "recipient_form_name_label": "收件者姓名 (選填)",
-    "recipient_form_characters_used": "已使用 {{ used_chars }} 個字元/上限 {{ max_chars }} 個字元",
-    "recipient_form_send_on": "YYYY-MM-DD",
-    "recipient_form_send_on_label": "傳送時間 (選填)",
-    "recipient_form_message": "訊息 (選填)",
-    "recipient_form_fields_visible": "收件人表單欄位現已可見",
-    "recipient_form_fields_hidden": "收件人表單欄位現已隱藏",
-    "recipient_form_error": "提交表單時發生錯誤",
-    "product_custom_property_character_count": "已使用 {{ used_chars }} 個字元/上限 {{ max_chars }} 個字元",
-    "terms_and_policies": "條款及政策",
-    "pagination": {
-      "nav_label": "分頁導覽",
-      "previous": "上一頁",
-      "next": "下一頁",
-      "page": "第 {{ page }} 頁"
     }
   },
   "gift_cards": {
@@ -251,29 +261,14 @@
   },
   "placeholders": {
     "password": "密碼",
-    "search": "搜尋",
-    "product_title": "產品名稱",
-    "collection_title": "商品系列標題",
-    "blog_posts": "部落格貼文",
-    "blog_post_title": "標題",
-    "blog_post_author": "作者",
-    "blog_post_date": "日期",
-    "blog_post_description": "您部落格貼文的內容摘錄"
+    "search": "搜尋"
   },
   "products": {
     "product": {
       "add_to_cart": "加入購物車",
       "added_to_cart": "已放入購物車",
       "adding_to_cart": "正在新增…",
-      "add_to_cart_error": "加入購物車時發生錯誤",
-      "sold_out": "售罄",
-      "unavailable": "無可用資料",
-      "quantity_error_max": "此商品最大數量為 {{ maximum }}",
-      "quantity": "數量",
-      "quantity_increments": "以 {{ increment }} 為增量",
-      "quantity_minimum": "最少 {{ minimum }}",
-      "quantity_maximum": "最多 {{ maximum }}",
-      "in_cart": "在購物車中"
+      "add_to_cart_error": "加入購物車時發生錯誤"
     }
   },
   "fields": {

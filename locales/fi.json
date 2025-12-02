@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "blocks": {
     "load_video": "Lataa video: {{ description }}",
@@ -16,6 +25,47 @@
       "comment": "Kommentti",
       "post_success": "Kiitos yhteydenotostasi. Vastaamme sinulle mahdollisimman pian.",
       "error_heading": "Muokkaa seuraavia:"
+    },
+    "unit_price": {
+      "per_item": {
+        "single": "{{price}} per tuote",
+        "one": "{{price}} per {{count}} tuote",
+        "other": "{{price}} per {{count}} tuotetta"
+      },
+      "per_unit": {
+        "single": "{{price}}/{{unit}}",
+        "one": "{{price}}/{{count}} {{unit}}",
+        "other": "{{price}}/{{count}} {{unit}}"
+      },
+      "per_unit_accessibility": {
+        "single": "{{price}} per {{unit}}",
+        "one": "{{price}} per {{count}} {{unit}}",
+        "other": "{{price}} per {{count}} {{unit}}"
+      },
+      "unit": {
+        "mg": "mg",
+        "g": "g",
+        "kg": "kg",
+        "ml": "ml",
+        "cl": "cl",
+        "l": "l",
+        "m3": "m³",
+        "mm": "mm",
+        "cm": "cm",
+        "m": "m",
+        "m2": "m²",
+        "oz": "oz",
+        "lb": "lb",
+        "floz": "fl oz",
+        "pt": "pt",
+        "qt": "qt",
+        "gal": "gal",
+        "in": "in",
+        "ft": "ft",
+        "yd": "yd",
+        "ft2": "ft²",
+        "item": "tuote"
+      }
     }
   },
   "accessibility": {
@@ -50,17 +100,10 @@
     "scroll_to": "Vieritä kohtaan {{ title }}",
     "loading_product_recommendations": "Tuotesuositusten lataaminen",
     "discount": "Käytä alennuskoodia",
-    "discount_menu": "Alennuskoodit",
     "discount_applied": "Käytetty alennuskoodi: {{ code }}",
+    "open_cart_drawer": "Avaa veto-ostoskori",
     "inventory_status": "Varaston tila",
-    "pause_video": "Keskeytä video",
-    "find_country": "Etsi maa",
-    "localization_region_and_language": "Alue- ja kielivalitsin",
-    "decrease_quantity": "Pienennä määrää",
-    "increase_quantity": "Suurenna määrää",
-    "quantity": "Määrä",
-    "rating": "Tämän tuoteen tuotearvio on {{ rating }}/5",
-    "nested_product": "{{ product_title }} – {{ parent_title }}"
+    "pause_video": "Keskeytä video"
   },
   "actions": {
     "add_to_cart": "Lisää ostoskoriin",
@@ -97,10 +140,7 @@
     "apply": "Käytä",
     "sign_in_options": "Muut kirjautumisvaihtoehdot",
     "sign_up": "Rekisteröidy",
-    "open_image_in_full_screen": "Avaa kuva koko näytön tilassa",
-    "sort": "Lajittele",
-    "show_all_options": "Näytä kaikki vaihtoehdot",
-    "open": "Avaa"
+    "open_image_in_full_screen": "Avaa kuva koko näytön tilassa"
   },
   "content": {
     "reviews": "arvostelua",
@@ -117,7 +157,6 @@
     "seller_note": "Erityisohjeet",
     "cart_subtotal": "Välisumma",
     "discounts": "Alennukset",
-    "discount": "Alennus",
     "duties_and_taxes_included_shipping_at_checkout_with_policy_html": "Sisältää tullit ja verot. Alennukset ja <a href=\"{{ link }}\">toimituskulut</a> lasketaan kassalla.",
     "duties_and_taxes_included_shipping_at_checkout_without_policy": "Sisältää tullit ja verot. Alennukset ja toimituskulut lasketaan kassalla.",
     "taxes_included_shipping_at_checkout_with_policy_html": "Sisältää verot. Alennukset ja <a href=\"{{ link }}\">toimituskulut</a> lasketaan kassalla.",
@@ -176,7 +215,7 @@
     "price_from": "Alkaen {{ price }}",
     "filters": "Suodattimet",
     "no_products_found": "Tuotteita ei löytynyt.",
-    "price_filter_html": "Korkein hinta on {{ price }}",
+    "price_filter": "Korkein hinta on {{ price }}",
     "use_fewer_filters_html": "Käytä vähemmän suodattimia tai <a class=\"{{ class }}\" href=\"{{ link }}\">tyhjennä kaikki suodattimet</a>.",
     "read_more": "Lue lisää...",
     "blog_details_separator": "|",
@@ -208,31 +247,6 @@
     "inventory_low_stock_show_count": {
       "one": "{{ count }} jäljellä",
       "other": "{{ count }} jäljellä"
-    },
-    "powered_by": "Tämän kaupan alustana on",
-    "store_owner_link_html": "Oletko kaupan omistaja? <a href=\"{{ link }}\">Kirjaudu sisään tästä</a>",
-    "shipping_discount_error": "Toimitusalennukset näytetään kassalla osoitteen lisäämisen jälkeen",
-    "discount_code_error": "Alennuskoodin lisääminen ostoskoriisi ei onnistu",
-    "shipping_policy": "Toimituskulut lasketaan kassalla.",
-    "recipient_form_send_to": "Lähetä:",
-    "recipient_form_email_label": "Vastaanottajan sähköpostiosoite",
-    "recipient_form_email_label_my_email": "Oma sähköpostiosoite",
-    "recipient_form_email_address": "Vastaanottajan sähköpostiosoite",
-    "recipient_form_name_label": "Vastaanottajan sähköpostiosoite (valinnainen)",
-    "recipient_form_message": "Viesti (valinnainen)",
-    "recipient_form_characters_used": "{{ used_chars }}/{{ max_chars }} merkkiä käytetty",
-    "recipient_form_send_on": "VVVV-KK-PP",
-    "recipient_form_send_on_label": "Lähetysajankohta (valinnainen)",
-    "recipient_form_fields_visible": "Vastaanottajalomakekentät ovat nyt näkyvissä",
-    "recipient_form_fields_hidden": "Vastaanottajalomakekentät ovat nyt piilotettuja",
-    "recipient_form_error": "Lomakkeen lähettämisessä tapahtui virhe",
-    "product_custom_property_character_count": "{{ used_chars }}/{{ max_chars }} merkkiä käytetty",
-    "terms_and_policies": "Ehdot ja käytännöt",
-    "pagination": {
-      "nav_label": "Sivunumerointinavigointi",
-      "previous": "Edellinen",
-      "next": "Seuraava",
-      "page": "Sivu {{ page }}"
     }
   },
   "gift_cards": {
@@ -251,29 +265,14 @@
   },
   "placeholders": {
     "password": "Salasana",
-    "search": "Hae",
-    "product_title": "Tuotteen nimi",
-    "collection_title": "Kokoelman nimi",
-    "blog_posts": "Blogipostaukset",
-    "blog_post_title": "Otsikko",
-    "blog_post_author": "Tekijä",
-    "blog_post_date": "Päivämäärä",
-    "blog_post_description": "Ote blogipostauksesi sisällöstä"
+    "search": "Hae"
   },
   "products": {
     "product": {
       "add_to_cart": "Lisää ostoskoriin",
       "added_to_cart": "Lisätty ostoskoriin",
       "adding_to_cart": "Lisätään...",
-      "add_to_cart_error": "Ostoskoriin lisättäessä tapahtui virhe",
-      "sold_out": "Loppuunmyyty",
-      "unavailable": "Ei käytettävissä",
-      "quantity_error_max": "Tämän tuotteen enimmäismäärä on {{ maximum }}",
-      "quantity": "Määrä",
-      "quantity_increments": "Lisäysten koko: {{ increment }}",
-      "quantity_minimum": "Vähimmäismäärä {{ minimum }}",
-      "quantity_maximum": "Enimmäismäärä {{ maximum }}",
-      "in_cart": "ostoskorissa"
+      "add_to_cart_error": "Ostoskoriin lisättäessä tapahtui virhe"
     }
   },
   "fields": {

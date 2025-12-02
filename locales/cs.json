@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "blocks": {
     "load_video": "Načíst video: {{ description }}",
@@ -16,6 +25,53 @@
       "comment": "Komentář",
       "post_success": "Děkujeme, že jste nás kontaktovali. Ozveme se vám co možná nejdříve.",
       "error_heading": "Upravte prosím následující informace:"
+    },
+    "unit_price": {
+      "per_item": {
+        "single": "{{price}} za každou položku",
+        "one": "{{price}} za {{count}} položku",
+        "other": "{{price}} za tento počet položek: {{count}}",
+        "few": "{{price}} za tento počet položek: {{count}}",
+        "many": "{{price}} za tento počet položek: {{count}}"
+      },
+      "per_unit": {
+        "single": "{{price}}/{{unit}}",
+        "one": "{{price}}/{{count}} {{unit}}",
+        "other": "{{price}}/{{count}} {{unit}}",
+        "few": "{{price}}/{{count}} {{unit}}",
+        "many": "{{price}}/{{count}} {{unit}}"
+      },
+      "per_unit_accessibility": {
+        "single": "{{price}} za {{unit}}",
+        "one": "{{price}} za {{count}}{{unit}}",
+        "other": "{{price}} za {{count}}{{unit}}",
+        "few": "{{price}} za {{count}}{{unit}}",
+        "many": "{{price}} za {{count}}{{unit}}"
+      },
+      "unit": {
+        "mg": "mg",
+        "g": "g",
+        "kg": "kg",
+        "ml": "ml",
+        "cl": "cl",
+        "l": "l",
+        "m3": "m³",
+        "mm": "mm",
+        "cm": "cm",
+        "m": "m",
+        "m2": "m²",
+        "oz": "oz",
+        "lb": "lb",
+        "floz": "fl oz",
+        "pt": "pt",
+        "qt": "qt",
+        "gal": "gal",
+        "in": "in",
+        "ft": "ft",
+        "yd": "yd",
+        "ft2": "ft²",
+        "item": "položka"
+      }
     }
   },
   "accessibility": {
@@ -52,17 +108,10 @@
     "scroll_to": "Přejděte na {{ title }}",
     "loading_product_recommendations": "Načítají se doporučené produkty",
     "discount": "Použít slevový kód",
-    "discount_menu": "Slevové kódy",
     "discount_applied": "Uplatněný slevový kód: {{ code }}",
+    "open_cart_drawer": "Otevřít výsuvný košík",
     "inventory_status": "Stav skladových zásob",
-    "pause_video": "Pozastavit video",
-    "find_country": "Najít zemi",
-    "localization_region_and_language": "Výběr regionu a jazyka",
-    "decrease_quantity": "Snížit množství",
-    "increase_quantity": "Zvýšit množství",
-    "rating": "Hodnocení tohoto produktu je {{ rating }} z 5",
-    "quantity": "Množství",
-    "nested_product": "{{ product_title }} pro {{ parent_title }}"
+    "pause_video": "Pozastavit video"
   },
   "actions": {
     "add_to_cart": "Přidat do košíku",
@@ -101,10 +150,7 @@
     "apply": "Použít",
     "sign_in_options": "Další možnosti přihlášení",
     "sign_up": "Zaregistrovat se",
-    "open_image_in_full_screen": "Otevřít obrázek na celou obrazovku",
-    "sort": "Třídit",
-    "show_all_options": "Zobrazit všechny možnosti",
-    "open": "Otevřít"
+    "open_image_in_full_screen": "Otevřít obrázek na celou obrazovku"
   },
   "content": {
     "reviews": "recen.",
@@ -121,7 +167,6 @@
     "seller_note": "Zvláštní pokyny",
     "cart_subtotal": "Mezisoučet",
     "discounts": "Slevy",
-    "discount": "Sleva",
     "duties_and_taxes_included_shipping_at_checkout_with_policy_html": "Včetně cla a daní. Slevy a <a href=\"{{ link }}\">cena dopravy</a> se vypočítají na pokladně.",
     "duties_and_taxes_included_shipping_at_checkout_without_policy": "Včetně cla a daní. Slevy a cena dopravy se vypočítají na pokladně.",
     "taxes_included_shipping_at_checkout_with_policy_html": "Včetně daní. Slevy a <a href=\"{{ link }}\">cena dopravy</a> se vypočítají na pokladně.",
@@ -185,7 +230,7 @@
     "price_from": "Od {{ price }}",
     "use_fewer_filters_html": "Zkuste použít méně filtrů, nebo <a class=\"{{ class }}\" href=\"{{ link }}\">vymazat všechny filtry</a>.",
     "filters": "Filtry",
-    "price_filter_html": "Nejvyšší cena je {{ price }}",
+    "price_filter": "Nejvyšší cena je {{ price }}",
     "blog_details_separator": "|",
     "account_title": "Účet",
     "account_title_personalized": "Přihlášený uživatel: {{ first_name }}",
@@ -218,31 +263,6 @@
       "other": "Zbývá: {{ count }}",
       "few": "Zbývá: {{ count }}",
       "many": "Zbývá: {{ count }}"
-    },
-    "powered_by": "Obchod bude využívat platformu",
-    "store_owner_link_html": "Jste majitelem obchodu? <a href=\"{{ link }}\">Přihlaste se zde</a>",
-    "shipping_discount_error": "Slevy na dopravu se zobrazí při placení po přidání adresy.",
-    "discount_code_error": "Slevový kód nelze na váš košík uplatnit",
-    "shipping_policy": "Cena za dopravu se vypočítá u pokladny.",
-    "recipient_form_send_to": "Odeslat na",
-    "recipient_form_email_label": "E-mail příjemce",
-    "recipient_form_email_label_my_email": "Můj e-mail",
-    "recipient_form_email_address": "E-mailová adresa příjemce",
-    "recipient_form_name_label": "Jméno příjemce (volitelné)",
-    "recipient_form_message": "Zpráva (volitelné)",
-    "recipient_form_characters_used": "Použito {{ used_chars }}/{{ max_chars }} znaků",
-    "recipient_form_send_on": "RRRR-MM-DD",
-    "recipient_form_send_on_label": "Datum odeslání (volitelné)",
-    "recipient_form_fields_visible": "Pole formuláře příjemce jsou nyní viditelná",
-    "recipient_form_fields_hidden": "Pole formuláře příjemce jsou nyní skrytá",
-    "recipient_form_error": "Vyskytla se chyba při odesílání formuláře",
-    "product_custom_property_character_count": "Použito {{ used_chars }}/{{ max_chars }} znaků",
-    "terms_and_policies": "Podmínky a zásady",
-    "pagination": {
-      "nav_label": "Navigace stránkováním",
-      "previous": "Předchozí",
-      "next": "Další",
-      "page": "Strana {{ page }}"
     }
   },
   "gift_cards": {
@@ -263,12 +283,7 @@
     "password": "Heslo",
     "search": "Vyhledat",
     "product_title": "Název produktu",
-    "collection_title": "Název kolekce",
-    "blog_posts": "Blogové příspěvky",
-    "blog_post_title": "Název",
-    "blog_post_author": "Autor",
-    "blog_post_date": "Datum",
-    "blog_post_description": "Úryvek z obsahu vašeho blogového příspěvku"
+    "collection_title": "Název kolekce"
   },
   "products": {
     "product": {
@@ -277,13 +292,7 @@
       "added_to_cart": "Přidáno do košíku",
       "add_to_cart_error": "Chyba při přidávání do košíku",
       "sold_out": "Vyprodáno",
-      "unavailable": "Není k dispozici",
-      "quantity_error_max": "Tato položka má maximum {{ maximum }}",
-      "quantity": "Množství",
-      "quantity_increments": "Přírůstky po {{ increment }}",
-      "quantity_minimum": "Minimum {{ minimum }}",
-      "quantity_maximum": "Maximum {{ maximum }}",
-      "in_cart": "v košíku"
+      "unavailable": "Není k dispozici"
     }
   },
   "fields": {

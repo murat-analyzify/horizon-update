@@ -1,3 +1,5 @@
+
+
 {% render 'card-gallery' %}
 
 {% schema %}
@@ -6,8 +8,9 @@
   "tag": null,
   "settings": [
     {
-      "type": "paragraph",
-      "content": "t:content.resource_reference_product_media"
+      "type": "product",
+      "id": "product",
+      "label": "t:settings.product"
     },
     {
       "type": "select",
@@ -31,7 +34,7 @@
         }
       ],
       "default": "adapt",
-      "label": "t:settings.aspect_ratio"
+      "label": "t:settings.image_ratio"
     },
     {
       "type": "select",

@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "blocks": {
     "load_video": "Φόρτωση βίντεο: {{ description }}",
@@ -16,6 +25,47 @@
       "comment": "Σχόλιο",
       "post_success": "Ευχαριστούμε που επικοινωνήσατε μαζί μας. Θα σας απαντήσουμε το συντομότερο δυνατόν.",
       "error_heading": "Προσαρμόστε τα παρακάτω:"
+    },
+    "unit_price": {
+      "per_item": {
+        "single": "{{price}} το καθένα",
+        "one": "{{price}} ανά {{count}} προϊόν",
+        "other": "{{price}} από {{count}} στοιχεία"
+      },
+      "per_unit": {
+        "single": "{{price}}/{{unit}}",
+        "one": "{{price}}/{{count}}{{unit}}",
+        "other": "{{price}}/{{count}}{{unit}}"
+      },
+      "per_unit_accessibility": {
+        "single": "{{price}} ανά {{unit}}",
+        "one": "{{price}} ανά {{count}}{{unit}}",
+        "other": "{{price}} ανά {{count}}{{unit}}"
+      },
+      "unit": {
+        "mg": "mg",
+        "g": "g",
+        "kg": "kg",
+        "ml": "ml",
+        "cl": "cl",
+        "l": "L",
+        "m3": "m³",
+        "mm": "mm",
+        "cm": "cm",
+        "m": "m",
+        "m2": "m²",
+        "oz": "oz",
+        "lb": "lb",
+        "floz": "fl oz",
+        "pt": "pt",
+        "qt": "qt",
+        "gal": "gal",
+        "in": "in",
+        "ft": "ft",
+        "yd": "yd",
+        "ft2": "ft²",
+        "item": "στοιχείο"
+      }
     }
   },
   "accessibility": {
@@ -51,16 +101,9 @@
     "loading_product_recommendations": "Φόρτωση συστάσεων προϊόντων",
     "discount": "Εφαρμογή κωδικού έκπτωσης",
     "discount_applied": "Εφαρμόστηκε ο κωδικός έκπτωση: {{ code }}",
+    "open_cart_drawer": "Άνοιγμα cart drawer",
     "inventory_status": "Κατάσταση αποθέματος",
-    "pause_video": "Παύση του βίντεο",
-    "localization_region_and_language": "Επιλέξτε περιοχή και γλώσσα",
-    "find_country": "Εύρεση χώρας",
-    "decrease_quantity": "Μείωση ποσότητας",
-    "increase_quantity": "Αύξηση ποσότητας",
-    "quantity": "Ποσότητα",
-    "rating": "Η βαθμολογία αυτού του προϊόντος είναι {{ rating }} στα 5",
-    "nested_product": "{{ product_title }} για {{ parent_title }}",
-    "discount_menu": "Κωδικοί έκπτωσης"
+    "pause_video": "Παύση του βίντεο"
   },
   "actions": {
     "add_to_cart": "Προσθήκη στο καλάθι",
@@ -97,10 +140,7 @@
     "apply": "Εφαρμογή",
     "sign_in_options": "Άλλες επιλογές σύνδεσης",
     "sign_up": "Εγγραφή",
-    "open_image_in_full_screen": "Άνοιγμα εικόνας σε πλήρη οθόνη",
-    "sort": "Ταξινόμηση",
-    "show_all_options": "Εμφάνιση όλων των επιλογών",
-    "open": "Σε εξέλιξη"
+    "open_image_in_full_screen": "Άνοιγμα εικόνας σε πλήρη οθόνη"
   },
   "content": {
     "reviews": "κριτικές",
@@ -117,7 +157,6 @@
     "seller_note": "Ειδικές οδηγίες",
     "cart_subtotal": "Υποσύνολο",
     "discounts": "Εκπτώσεις",
-    "discount": "Έκπτωση",
     "duties_and_taxes_included_shipping_at_checkout_with_policy_html": "Οι δασμοί και οι φόροι συμπεριλαμβάνονται. Οι εκπτώσεις και τα έξοδα <a href=\"{{ link }}\">αποστολής</a> υπολογίζονται κατά την ολοκλήρωση της αγοράς.",
     "duties_and_taxes_included_shipping_at_checkout_without_policy": "Οι δασμοί και οι φόροι συμπεριλαμβάνονται. Οι εκπτώσεις και τα έξοδα αποστολής υπολογίζονται κατά την ολοκλήρωση της αγοράς.",
     "taxes_included_shipping_at_checkout_with_policy_html": "Οι φόροι συμπεριλαμβάνονται. Οι εκπτώσεις και τα έξοδα <a href=\"{{ link }}\">αποστολής</a> υπολογίζονται κατά την ολοκλήρωση της αγοράς.",
@@ -177,7 +216,7 @@
     "no_products_found": "Δεν βρέθηκαν προϊόντα.",
     "use_fewer_filters_html": "Δοκιμάστε να χρησιμοποιήσετε λιγότερα φίλτρα ή <a class=\"{{ class }}\" href=\"{{ link }}\">καταργήστε όλα τα φίλτρα</a>.",
     "filters": "Φίλτρα",
-    "price_filter_html": "Η υψηλότερη τιμή είναι {{ price }}",
+    "price_filter": "Η υψηλότερη τιμή είναι {{ price }}",
     "blog_details_separator": "|",
     "read_more": "Διαβάστε περισσότερα...",
     "wrong_password": "Λανθασμένος κωδικός πρόσβασης",
@@ -209,31 +248,7 @@
       "one": "{{ count }} ακόμη",
       "other": "{{ count }} ακόμη"
     },
-    "shipping_policy": "Τα έξοδα αποστολής υπολογίζονται κατά την ολοκλήρωση της αγοράς.",
-    "discount_code_error": "Ο κωδικός έκπτωσης δεν μπορεί να εφαρμοστεί στο καλάθι σας",
-    "powered_by": "Αυτό το κατάστημα θα υποστηρίζεται από το",
-    "store_owner_link_html": "Είστε ο ιδιοκτήτης του καταστήματος; <a href=\"{{ link }}\">Συνδεθείτε εδώ</a>",
-    "shipping_discount_error": "Οι εκπτώσεις αποστολής εμφανίζονται στην ολοκλήρωση αγοράς μετά την προσθήκη διεύθυνσης",
-    "recipient_form_send_to": "Αποστολή σε",
-    "recipient_form_email_label": "Email παραλήπτη",
-    "recipient_form_email_label_my_email": "Το email μου",
-    "recipient_form_email_address": "Διεύθυνση email παραλήπτη",
-    "recipient_form_name_label": "Όνομα παραλήπτη (προαιρετικά)",
-    "recipient_form_message": "Μήνυμα (προαιρετικά)",
-    "recipient_form_characters_used": "Χρησιμοποιήθηκαν {{ used_chars }}/{{ max_chars }} χαρακτήρες",
-    "recipient_form_send_on": "ΕΕΕΕ-ΜΜ-ΗΗ",
-    "recipient_form_send_on_label": "Ημερομηνία αποστολής (προαιρετικά)",
-    "recipient_form_fields_visible": "Τα πεδία της φόρμας παραλήπτη είναι πλέον ορατά",
-    "recipient_form_fields_hidden": "Τα πεδία της φόρμας παραλήπτη δεν είναι πλέον ορατά",
-    "recipient_form_error": "Προέκυψε σφάλμα κατά την υποβολή της φόρμας",
-    "product_custom_property_character_count": "Χρησιμοποιήθηκαν {{ used_chars }}/{{ max_chars }} χαρακτήρες",
-    "terms_and_policies": "Όροι και πολιτικές",
-    "pagination": {
-      "nav_label": "Πλοήγηση στη σελιδοποίηση",
-      "previous": "Προηγούμενη",
-      "next": "Επόμενη",
-      "page": "Σελίδα {{ page }}"
-    }
+    "shipping_policy": "Τα έξοδα αποστολής υπολογίζονται κατά την ολοκλήρωση της αγοράς."
   },
   "gift_cards": {
     "issued": {
@@ -253,12 +268,7 @@
     "password": "Κωδικός πρόσβασης",
     "search": "Αναζήτηση",
     "product_title": "Τίτλος προϊόντος",
-    "collection_title": "Τίτλος συλλογής",
-    "blog_posts": "Αναρτήσεις ιστολογίου",
-    "blog_post_title": "Τίτλος",
-    "blog_post_author": "Συντάκτης",
-    "blog_post_date": "Ημερομηνία",
-    "blog_post_description": "Απόσπασμα από το περιεχόμενο της ανάρτησης στο ιστολόγιό σας"
+    "collection_title": "Τίτλος συλλογής"
   },
   "products": {
     "product": {
@@ -267,13 +277,7 @@
       "adding_to_cart": "Προσθήκη...",
       "add_to_cart_error": "Παρουσιάστηκε σφάλμα κατά την προσθήκη στο καλάθι",
       "sold_out": "Εξαντλήθηκε",
-      "unavailable": "Μη διαθέσιμο",
-      "quantity_error_max": "Αυτό το προϊόν έχει μέγιστο όριο {{ maximum }}",
-      "quantity": "Ποσότητα",
-      "quantity_increments": "Ποσότητες των {{ increment }}",
-      "quantity_minimum": "Ελάχιστο όριο {{ minimum }}",
-      "quantity_maximum": "Μέγιστο όριο {{ maximum }}",
-      "in_cart": "στο καλάθι"
+      "unavailable": "Μη διαθέσιμο"
     }
   },
   "fields": {

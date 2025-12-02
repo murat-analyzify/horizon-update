@@ -8,9 +8,9 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: var(--overflow-list-alignment);
-  column-gap: 1rem;
+  column-gap: 4px;
 
-  @media (max-width: 749px) {
+  @media (width < 750px) {
     justify-content: var(--overflow-list-alignment-mobile);
   }
 }

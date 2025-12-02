@@ -1,15 +1,38 @@
-{%- doc -%}
-  Renders block content for all blocks that extend the group block.
+{% comment %}
+  Renders block content for all blocks that extends the group block.
 
-  @param {string} children - The DOM content of the group block.
-  @param {object} settings - The settings of the group block.
-  @param {string} shopify_attributes - String with Shopify attributes for the editor.
-  @param {string} [class] - Custom classes for the group block.
-  @param {string} [style] - Custom inline styles for the group block.
+  @param {object} children - The DOM content of the group block
+  @param {object} settings - The settings of the group block
+  @param {string} shopify_attributes - String with shopify attributes for the editor
+  @param {string} [class] - Custom classes of the group block
+  @param {string} [style] - Custom inline styles of the group block
+{% endcomment %}
+{% stylesheet %}
+  .group-block__link {
+    position: absolute;
+    inset: 0;
+  }
 
-  @example
-  {% render 'group', children: children, settings: block.settings, shopify_attributes: block.shopify_attributes %}
-{%- enddoc -%}
+  .group-block__link ~ :is(.group-block-content, .group-block__media-wrapper) {
+    pointer-events: none;
+    a,
+    button,
+    input,
+    textarea,
+    select {
+      pointer-events: auto;
+    }
+  }
+
+  /* Needs the .group-block__link ~ to be specific enough to take effect. */
+  .group-block__link ~ .group-block-content--design-mode {
+    pointer-events: auto;
+  }
+
+  .group-block .form__add-to-cart {
+    margin: 0.5rem 0;
+  }
+{% endstylesheet %}
 
 <div
   class="
@@ -20,6 +43,7 @@
     spacing-style
     size-style
     {% if settings.inherit_color_scheme == false %} color-{{ settings.color_scheme }}{% endif %}
+    {% if settings.custom_class != blank %}{{ settings.custom_class }}{% endif %}
     {{ class }}
   "
   style="
@@ -47,8 +71,7 @@
       background_video: settings.video,
       background_video_position: settings.video_position,
       background_image: settings.background_image,
-      background_image_position: settings.background_image_position,
-      placeholder: settings.placeholder
+      background_image_position: settings.background_image_position
     %}
     {% if settings.toggle_overlay %}
       {% render 'overlay', settings: settings, layer: '0' %}
@@ -67,24 +90,13 @@
   >
     {{- children -}}
   </div>
+  {%- if settings.custom_class == 'policies-block' and product and request.page_type == 'product' -%}
+    <div class="form__add-to-cart">
+      {%- assign product_form_installment_id = 'product-form-installment-' | append: section.id -%}
+      {%- form 'product', product, id: product_form_installment_id, class: 'installment caption-large' -%}
+        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+        {{ form | payment_terms }}
+      {%- endform -%}
+    </div>
+  {%- endif -%}
 </div>
-
-{% stylesheet %}
-  .group-block__link {
-    position: absolute;
-    inset: 0;
-  }
-
-  .group-block__link ~ :is(.group-block-content, .group-block__media-wrapper) {
-    pointer-events: none;
-
-    :is(a, button, input, textarea, select) {
-      pointer-events: auto;
-    }
-  }
-
-  /* Needs the .group-block__link ~ to be specific enough to take effect. */
-  .group-block__link ~ .group-block-content--design-mode {
-    pointer-events: auto;
-  }
-{% endstylesheet %}

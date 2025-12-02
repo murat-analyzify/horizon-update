@@ -1,0 +1,19 @@
+{% comment %}
+  Product PFID Component
+  Displays sbs.PFID metafield value if available
+{% endcomment %}
+
+{% if product.metafields.sbs.PFID %}
+  <div class="product-pfid">
+   Style: {{ product.metafields.sbs.PFID }}
+  </div>
+{% endif %}
+
+<style>
+  .product-pfid {
+    margin-top:-4px;
+    font-size: 0.875rem;
+    text-align: left;
+    color:#5D5758;
+  }
+</style>

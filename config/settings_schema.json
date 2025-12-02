@@ -2,7 +2,7 @@
   {
     "name": "theme_info",
     "theme_name": "Horizon",
-    "theme_version": "3.1.0",
+    "theme_version": "1.0.0",
     "theme_author": "Shopify",
     "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
     "theme_support_url": "https://support.shopify.com/"
@@ -10,10 +10,6 @@
   {
     "name": "t:names.logo_and_favicon",
     "settings": [
-      {
-        "type": "paragraph",
-        "content": "t:content.manage_store_name"
-      },
       {
         "type": "image_picker",
         "id": "logo",
@@ -24,30 +20,6 @@
         "id": "logo_inverse",
         "label": "t:settings.inverse_logo",
         "info": "t:content.inverse_logo_info"
-      },
-      {
-        "type": "range",
-        "id": "logo_height",
-        "label": "t:settings.desktop_height",
-        "min": 12,
-        "max": 100,
-        "step": 1,
-        "unit": "px",
-        "default": 36,
-        "visible_if": "{{ settings.logo != blank or settings.logo_inverse != blank }}",
-        "info": "t:info.logo_height"
-      },
-      {
-        "type": "range",
-        "id": "logo_height_mobile",
-        "label": "t:settings.mobile_height",
-        "min": 12,
-        "max": 100,
-        "step": 1,
-        "unit": "px",
-        "default": 28,
-        "visible_if": "{{ settings.logo != blank or settings.logo_inverse != blank }}",
-        "info": "t:info.logo_height"
       },
       {
         "type": "image_picker",
@@ -1398,12 +1370,6 @@
         "default": true
       },
       {
-        "type": "checkbox",
-        "id": "add_to_cart_animation",
-        "label": "t:settings.add_to_cart_animation",
-        "default": true
-      },
-      {
         "type": "select",
         "id": "card_hover_effect",
         "label": "t:settings.card_hover_effect",
@@ -1568,7 +1534,46 @@
         ],
         "default": "body"
       },
-
+      {
+        "type": "select",
+        "id": "button_font_weight_primary",
+        "label": "t:settings.button_text_weight",
+        "options": [
+          {
+            "value": "default",
+            "label": "t:options.default"
+          },
+          {
+            "value": "100",
+            "label": "t:options.thin"
+          },
+          {
+            "value": "300",
+            "label": "t:options.light"
+          },
+          {
+            "value": "400",
+            "label": "t:options.regular"
+          },
+          {
+            "value": "500",
+            "label": "t:options.medium"
+          },
+          {
+            "value": "600",
+            "label": "t:options.semibold"
+          },
+          {
+            "value": "700",
+            "label": "t:options.bold"
+          },
+          {
+            "value": "900",
+            "label": "t:options.black"
+          }
+        ],
+        "default": "default"
+      },
       {
         "type": "select",
         "id": "button_text_case_primary",
@@ -1625,7 +1630,46 @@
         ],
         "default": "body"
       },
-
+      {
+        "type": "select",
+        "id": "button_font_weight_secondary",
+        "label": "t:settings.button_text_weight",
+        "options": [
+          {
+            "value": "default",
+            "label": "t:options.default"
+          },
+          {
+            "value": "100",
+            "label": "t:options.thin"
+          },
+          {
+            "value": "300",
+            "label": "t:options.light"
+          },
+          {
+            "value": "400",
+            "label": "t:options.regular"
+          },
+          {
+            "value": "500",
+            "label": "t:options.medium"
+          },
+          {
+            "value": "600",
+            "label": "t:options.semibold"
+          },
+          {
+            "value": "700",
+            "label": "t:options.bold"
+          },
+          {
+            "value": "900",
+            "label": "t:options.black"
+          }
+        ],
+        "default": "default"
+      },
       {
         "type": "select",
         "id": "button_text_case_secondary",
@@ -1658,7 +1702,7 @@
         "max": 40,
         "step": 1,
         "unit": "px",
-        "default": 40
+        "default": 0
       }
     ]
   },
@@ -1703,23 +1747,19 @@
         "label": "t:settings.font_price",
         "options": [
           {
-            "value": "body",
+            "value": "primary",
             "label": "t:options.body"
           },
           {
-            "value": "subheading",
+            "value": "secondary",
             "label": "t:options.subheading"
           },
           {
-            "value": "heading",
-            "label": "t:options.heading"
-          },
-          {
-            "value": "accent",
-            "label": "t:options.accent"
+            "value": "tertiary",
+            "label": "t:options.tertiary"
           }
         ],
-        "default": "subheading"
+        "default": "secondary"
       },
       {
         "type": "checkbox",
@@ -1729,21 +1769,10 @@
         "visible_if": "{{ settings.cart_type == 'drawer' }}"
       },
       {
-        "type": "header",
-        "content": "t:content.cart_features"
-      },
-      {
         "type": "checkbox",
         "id": "show_cart_note",
         "label": "t:settings.seller_note",
-        "default": false
-      },
-      {
-        "type": "checkbox",
-        "id": "cart_note_open_by_default",
-        "label": "t:settings.seller_note_open_by_default",
-        "default": false,
-        "visible_if": "{{ settings.show_cart_note == true }}"
+        "default": true
       },
       {
         "type": "checkbox",
@@ -1755,73 +1784,14 @@
         "type": "checkbox",
         "id": "show_installments",
         "label": "t:settings.installments",
-        "default": true
+        "default": false
       },
       {
         "type": "checkbox",
         "id": "show_accelerated_checkout_buttons",
         "label": "t:settings.checkout_buttons",
         "info": "t:info.checkout_buttons",
-        "default": true
-      },
-
-      {
-        "type": "url",
-        "id": "empty_cart_button_link",
-        "label": "t:settings.empty_cart_button_link",
-        "default": "/collections/all"
-      },
-      {
-        "type": "header",
-        "content": "t:content.product_media"
-      },
-      {
-        "type": "select",
-        "id": "cart_thumbnail_border",
-        "label": "t:settings.style",
-        "options": [
-          {
-            "value": "none",
-            "label": "t:options.none"
-          },
-          {
-            "value": "solid",
-            "label": "t:options.solid"
-          }
-        ],
-        "default": "none"
-      },
-      {
-        "type": "range",
-        "id": "cart_thumbnail_border_width",
-        "min": 0,
-        "max": 10,
-        "step": 1,
-        "unit": "px",
-        "label": "t:settings.border_width",
-        "default": 1,
-        "visible_if": "{{ settings.cart_thumbnail_border != 'none' }}"
-      },
-      {
-        "type": "range",
-        "id": "cart_thumbnail_border_opacity",
-        "min": 0,
-        "max": 100,
-        "step": 1,
-        "unit": "%",
-        "label": "t:settings.border_opacity",
-        "default": 50,
-        "visible_if": "{{ settings.cart_thumbnail_border != 'none' }}"
-      },
-      {
-        "type": "range",
-        "id": "cart_thumbnail_border_radius",
-        "label": "t:settings.border_radius",
-        "min": 0,
-        "max": 100,
-        "step": 1,
-        "unit": "px",
-        "default": 0
+        "default": false
       }
     ]
   },
@@ -1971,7 +1941,7 @@
     ]
   },
   {
-    "name": "t:names.popovers_and_modals",
+    "name": "t:names.popovers",
     "settings": [
       {
         "type": "color_scheme",
@@ -2072,6 +2042,12 @@
     "name": "t:names.product_cards",
     "settings": [
       {
+        "type": "color_scheme",
+        "id": "quick_add_color_scheme",
+        "label": "t:settings.quick_add_colors",
+        "default": "scheme-1"
+      },
+      {
         "type": "checkbox",
         "id": "quick_add",
         "label": "t:settings.quick_add",
@@ -2083,29 +2059,6 @@
         "label": "t:settings.mobile_quick_add",
         "default": false,
         "visible_if": "{{ settings.quick_add == true }}"
-      },
-      {
-        "type": "color_scheme",
-        "id": "quick_add_color_scheme",
-        "label": "t:settings.quick_add_colors",
-        "default": "scheme-1",
-        "visible_if": "{{ settings.quick_add == true }}"
-      },
-      {
-        "type": "header",
-        "content": "t:settings.media"
-      },
-      {
-        "type": "checkbox",
-        "id": "show_second_image_on_hover",
-        "label": "t:settings.show_second_image_on_hover",
-        "default": true
-      },
-      {
-        "type": "checkbox",
-        "id": "product_card_carousel",
-        "label": "t:settings.product_card_carousel",
-        "default": true
       }
     ]
   },
@@ -2285,6 +2238,42 @@
           }
         ],
         "default": "equal-width-buttons"
+      }
+    ]
+  },
+  {
+    "name": "t:names.rewards",
+    "settings": [
+      {
+        "type": "number",
+        "id": "rewards_regular_item_multiplier",
+        "label": "Rewards multiplier for regular items",
+        "default": 5,
+        "info": "Percentage"
+      },
+      {
+        "type": "number",
+        "id": "rewards_discounted_item_multiplier",
+        "label": "Rewards multiplier for discounted items",
+        "default": 2,
+        "info": "Percentage"
+      },
+      {
+        "type": "header",
+        "content": "Settings of Extra Rewards Promo"
+      },
+      {
+        "type": "text",
+        "id": "extra_rewards_code",
+        "label": "Extra rewards code",
+        "info": "Type in the Discount code used for identifying enhanced rewards, E.g. DOUBLEREWARDS"
+      },
+      {
+        "type": "number",
+        "id": "extra_rewards_multiplier",
+        "label": "Extra rewards multiplier",
+        "info": "Value that rewards get multiplied by",
+        "default": 2
       }
     ]
   }

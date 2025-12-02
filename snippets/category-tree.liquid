@@ -1,0 +1,101 @@
+{%- comment -%}
+  Category Tree Component
+  Displays hierarchical category navigation with breadcrumbs
+  
+  Dependencies:
+  - assets/category-tree.css
+  - assets/category-tree.js
+{%- endcomment -%}
+
+{{ 'category-tree.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign cat_key = 'filter.p.m.custom.hierarchy_paths'
+  assign category_filter = collection.filters | where: 'param_name', cat_key | first
+-%}
+
+{%- if category_filter -%}
+  {%- comment -%} Data Processing {%- endcomment -%}
+  {%- liquid
+    assign active_value = category_filter.values | where: 'active', true | first
+    assign active_label = active_value.label | default: ''
+    
+    assign collection_hierarchy = collection.metafields.custom.hierarchy_paths.value | default: collection.metafields.hierarchy.path.value | default: ''
+    assign base_prefix = ''
+    
+    if collection_hierarchy != blank
+      assign base_prefix = collection_hierarchy
+    endif
+    
+    if base_prefix == blank and active_label == blank and collection.handle != blank
+      assign h = collection.handle | replace: 'no-index-', ''
+      assign h = h | replace: 'brand-', ''
+      assign matched_label = ''
+      
+      for v in category_filter.values
+        assign segs = v.label | split: '/'
+        assign slug_flat = ''
+        for s in segs
+          assign seg_slug = s | handleize
+          if slug_flat == ''
+            assign slug_flat = seg_slug
+          else
+            assign slug_flat = slug_flat | append: '-' | append: seg_slug
+          endif
+        endfor
+        
+        if slug_flat == h
+          assign matched_label = v.label
+          break
+        endif
+      endfor
+      
+      if matched_label != ''
+        assign base_prefix = matched_label
+      endif
+    endif
+    
+    if active_label == blank and base_prefix != blank
+      assign active_label = base_prefix
+    endif
+    
+    if active_label == blank
+      assign parent_prefix = ''
+    else
+      assign active_parts = active_label | split: '/'
+      assign parent_prefix = active_label
+    endif
+  -%}
+
+  <div
+    class="htree"
+    data-htree
+    data-cat-key="{{ cat_key }}"
+    data-base-prefix="{{ base_prefix }}"
+    data-section-id="{{ section.id }}"
+    data-results-section-id="{{ section.id }}">
+
+    {%- render 'category-tree-breadcrumb',
+      active_label: active_label
+    -%}
+
+    <ul class="htree__list">
+      {%- if base_prefix == blank and parent_prefix == blank -%}
+        {%- render 'category-tree-root-list',
+          category_filter: category_filter,
+          cat_key: cat_key
+        -%}
+      {%- else -%}
+        {%- render 'category-tree-child-list',
+          category_filter: category_filter,
+          cat_key: cat_key,
+          base_prefix: base_prefix,
+          parent_prefix: parent_prefix
+        -%}
+      {%- endif -%}
+    </ul>
+
+  </div>
+
+  <script src="{{ 'category-tree.js' | asset_url }}" defer></script>
+{%- endif -%}

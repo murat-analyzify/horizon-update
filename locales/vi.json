@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "blocks": {
     "load_video": "Tải video: {{ description }}",
@@ -16,6 +25,47 @@
       "comment": "Nhận xét",
       "post_success": "Cảm ơn bạn đã liên hệ với chúng tôi. Chúng tôi sẽ liên hệ lại với bạn trong thời gian sớm nhất.",
       "error_heading": "Vui lòng điều chỉnh các mục sau:"
+    },
+    "unit_price": {
+      "per_item": {
+        "single": "{{price}} mỗi mặt hàng",
+        "one": "{{price}} mỗi {{count}} mặt hàng",
+        "other": "{{price}} mỗi {{count}} mặt hàng"
+      },
+      "per_unit": {
+        "single": "{{price}}/{{unit}}",
+        "one": "{{price}}/{{count}} {{unit}}",
+        "other": "{{price}}/{{count}} {{unit}}"
+      },
+      "per_unit_accessibility": {
+        "single": "{{price}} mỗi {{unit}}",
+        "one": "{{price}} mỗi {{count}} {{unit}}",
+        "other": "{{price}} mỗi {{count}} {{unit}}"
+      },
+      "unit": {
+        "mg": "mg",
+        "g": "g",
+        "kg": "kg",
+        "ml": "ml",
+        "cl": "cl",
+        "l": "L",
+        "m3": "m³",
+        "mm": "mm",
+        "cm": "cm",
+        "m": "m",
+        "m2": "m²",
+        "oz": "oz",
+        "lb": "lb",
+        "floz": "fl oz",
+        "pt": "pt",
+        "qt": "qt",
+        "gal": "gal",
+        "in": "in",
+        "ft": "ft",
+        "yd": "yd",
+        "ft2": "ft²",
+        "item": "mặt hàng"
+      }
     }
   },
   "accessibility": {
@@ -51,16 +101,9 @@
     "loading_product_recommendations": "Đang tải đề xuất sản phẩm",
     "discount": "Áp dụng một mã giảm giá",
     "discount_applied": "Đã áp dụng mã giảm giá: {{ code }}",
+    "open_cart_drawer": "Mở ngăn giỏ hàng",
     "inventory_status": "Trạng thái hàng trong kho",
-    "pause_video": "Tạm dừng video",
-    "find_country": "Tìm quốc gia",
-    "localization_region_and_language": "Bộ chọn vùng và ngôn ngữ",
-    "decrease_quantity": "Giảm số lượng",
-    "increase_quantity": "Tăng số lượng",
-    "rating": "Sản phẩm này được đánh giá {{ rating }}/5",
-    "quantity": "Số lượng",
-    "nested_product": "{{ product_title }} cho {{ parent_title }}",
-    "discount_menu": "Mã giảm giá"
+    "pause_video": "Tạm dừng video"
   },
   "actions": {
     "add_to_cart": "Thêm vào giỏ hàng",
@@ -97,10 +140,7 @@
     "apply": "Áp dụng",
     "sign_in_options": "Các tùy chọn đăng nhập khác",
     "sign_up": "Đăng ký",
-    "open_image_in_full_screen": "Mở hình ảnh ở chế độ toàn màn hình",
-    "sort": "Sắp xếp",
-    "show_all_options": "Hiển thị tất cả tùy chọn",
-    "open": "Mở"
+    "open_image_in_full_screen": "Mở hình ảnh ở chế độ toàn màn hình"
   },
   "content": {
     "reviews": "đánh giá",
@@ -117,7 +157,6 @@
     "seller_note": "Hướng dẫn đặc biệt",
     "cart_subtotal": "Tổng phụ",
     "discounts": "Giảm giá",
-    "discount": "Giảm giá",
     "duties_and_taxes_included_shipping_at_checkout_with_policy_html": "Đã bao gồm thuế và thuế nhập khẩu. Ưu đãi giảm giá và <a href=\"{{ link }}\">phí vận chuyển</a> được tính khi thanh toán.",
     "duties_and_taxes_included_shipping_at_checkout_without_policy": "Đã bao gồm thuế và thuế nhập khẩu. Ưu đãi giảm giá và phí vận chuyển được tính khi thanh toán.",
     "taxes_included_shipping_at_checkout_with_policy_html": "Đã bao gồm thuế. Ưu đãi giảm giá và <a href=\"{{ link }}\">phí vận chuyển</a> được tính khi thanh toán.",
@@ -176,7 +215,7 @@
     "search_results_no_results_check_spelling": "Không tìm thấy kết quả cho \"{{ terms }}\". Hãy kiểm tra chính tả hoặc sử dụng một từ hoặc cụm từ khác.",
     "filters": "Bộ lọc",
     "no_products_found": "Không tìm thấy sản phẩm nào.",
-    "price_filter_html": "Giá cao nhất là {{ price }}",
+    "price_filter": "Giá cao nhất là {{ price }}",
     "use_fewer_filters_html": "Hãy thử sử dụng ít bộ lọc hơn hoặc <a class=\"{{ class }}\" href=\"{{ link }}\">xóa tất cả bộ lọc</a>.",
     "blog_details_separator": "|",
     "account_title": "Tài khoản",
@@ -208,31 +247,6 @@
     "inventory_low_stock_show_count": {
       "one": "Còn {{ count }}",
       "other": "Còn {{ count }}"
-    },
-    "powered_by": "Cửa hàng này sẽ được cung cấp bởi",
-    "store_owner_link_html": "Bạn có phải chủ cửa hàng không? <a href=\"{{ link }}\">Đăng nhập tại đây</a>",
-    "shipping_discount_error": "Ưu đãi giảm giá vận chuyển được hiển thị tại trang thanh toán sau khi thêm địa chỉ",
-    "discount_code_error": "Không thể áp dụng mã giảm giá cho giỏ hàng của bạn",
-    "shipping_policy": "Phí vận chuyển được tính khi thanh toán.",
-    "recipient_form_send_to": "Gửi đến",
-    "recipient_form_email_label": "Email của người nhận",
-    "recipient_form_email_label_my_email": "Email của tôi",
-    "recipient_form_email_address": "Địa chỉ email người nhận",
-    "recipient_form_name_label": "Tên người nhận (không bắt buộc)",
-    "recipient_form_message": "Tin nhắn (không bắt buộc)",
-    "recipient_form_characters_used": "Đã sử dụng {{ used_chars }}/{{ max_chars }} ký tự",
-    "recipient_form_send_on": "DD-MM-YYYY",
-    "recipient_form_send_on_label": "Ngày gửi (tùy chọn)",
-    "recipient_form_fields_visible": "Các trường biểu mẫu cho người nhận hiện đã được hiển thị",
-    "recipient_form_fields_hidden": "Các trường biểu mẫu cho người nhận hiện đã được ẩn",
-    "recipient_form_error": "Đã xảy ra lỗi khi gửi biểu mẫu",
-    "product_custom_property_character_count": "Đã sử dụng {{ used_chars }}/{{ max_chars }} ký tự",
-    "terms_and_policies": "Điều khoản và chính sách",
-    "pagination": {
-      "nav_label": "Điều hướng phân trang",
-      "previous": "Trước",
-      "next": "Tiếp",
-      "page": "Trang {{ page }}"
     }
   },
   "gift_cards": {
@@ -253,12 +267,7 @@
     "password": "Mật khẩu",
     "search": "Tìm kiếm",
     "product_title": "Tiêu đề sản phẩm",
-    "collection_title": "Tiêu đề bộ sưu tập",
-    "blog_posts": "Bài viết blog",
-    "blog_post_title": "Tiêu đề",
-    "blog_post_author": "Tác giả",
-    "blog_post_date": "Ngày",
-    "blog_post_description": "Một đoạn trích nội dung bài viết blog của bạn"
+    "collection_title": "Tiêu đề bộ sưu tập"
   },
   "products": {
     "product": {
@@ -267,13 +276,7 @@
       "adding_to_cart": "Đang thêm...",
       "add_to_cart_error": "Lỗi khi thêm vào giỏ hàng",
       "sold_out": "Hết hàng",
-      "unavailable": "Không khả dụng",
-      "quantity_error_max": "Mặt hàng này có tối đa {{ maximum }}",
-      "quantity": "Số lượng",
-      "quantity_increments": "Mức gia tăng {{ increment }}",
-      "quantity_minimum": "Tối thiểu {{ minimum }}",
-      "quantity_maximum": "Tối đa {{ maximum }}",
-      "in_cart": "trong giỏ hàng"
+      "unavailable": "Không khả dụng"
     }
   },
   "fields": {

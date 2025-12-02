@@ -7,22 +7,18 @@
   id="search-modal"
   class="search-modal"
   {{ block.shopify_attributes }}
+
 >
+  <div ref="backdrop" class="search-modal__backdrop"></div>
   <dialog
     ref="dialog"
     on:click="/closeDialogOnClickOutside"
     on:keydown="/closeDialogOnEscapePress"
     class="search-modal__content dialog-modal"
     scroll-lock
-    aria-labelledby="search-modal-heading"
   >
-    <h2
-      id="search-modal-heading"
-      class="visually-hidden"
-    >
-      {{ 'content.search' | t }}
-    </h2>
     {% render 'predictive-search',
+      search_style: 'modal',
       input_id: 'cmdk-input',
       search_test_id: 'search-component--modal',
       products_test_id: 'products-list-default--modal'
@@ -36,85 +32,114 @@
     --search-border-radius: var(--style-border-radius-popover);
     --search-border-width: var(--style-border-width);
   }
+  .search-modal .dialog-modal{
+    max-width: none;
 
+  } 
   .search-modal__button {
     display: flex;
     align-items: center;
     justify-content: center;
   }
 
+
+  /* Custom backdrop */
+  .search-modal__backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 200ms ease-out;
+    z-index: 9;
+  }
+
+  .search-modal__backdrop.backdrop-visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .search-modal__backdrop.backdrop-closing {
+    opacity: 0;
+  }
+
   .search-modal__content {
     /* Approx set the top so when the content is at max height, the modal is centered */
-    --modal-top-margin: calc(50dvh - var(--modal-max-height) / 2 - 2rem);
-    --modal-width: 66dvw;
+    --modal-top-margin:var(--header-height);
 
     padding: 0;
-    border: var(--style-border-popover);
+    position: fixed;
+    z-index: 1000;
+    overflow: hidden;
 
-    @media screen and (min-width: 750px) {
+    @media screen and (width >= 750px) {
       width: var(--modal-width);
       margin-block-start: var(--modal-top-margin);
-      overflow: hidden;
+    }
+    @media screen and (width < 990px) {
+      --modal-top-margin:var(--header-group-height);
+    }
+    
+    /* Mobil için overflow ayarları */
+    @media screen and (width < 750px) {
+      max-height: 100vh;
+      max-height: 100dvh;
     }
   }
 
-  /* Hide the default dialog backdrop on small screens */
-  @media screen and (max-width: 749px) {
-    .search-modal__content::backdrop {
-      display: none;
-    }
+  /* Hide the default dialog backdrop if it still appears */
+  .search-modal__content::backdrop {
+    display: none;
   }
 
   .dialog-modal[open].search-modal__content {
     transform-origin: bottom center;
     animation: search-element-slide-in-bottom 300ms var(--ease-out-quad) forwards;
-    border-radius: var(--search-border-radius);
-    box-shadow: var(--shadow-popover);
+    border-radius: 0;
+    top:-1px;
 
-    @media screen and (max-width: 749px) {
-      border-radius: 0;
-    }
+
   }
-
+  #search-modal .dialog-modal {
+    box-shadow:none;
+  } 
   .dialog-modal.search-modal__content.dialog-closing {
     animation: search-element-slide-out-bottom 200ms var(--ease-out-quad) forwards;
   }
 
   .search-modal__content[open] {
     display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .search-modal__content :is(.predictive-search-dropdown, .predictive-search-form__content-wrapper) {
     position: relative;
   }
 
-  .dialog-modal
-    .predictive-search-form__header:has(
-      .predictive-search__reset-button:not(.predictive-search__reset-button[hidden])
-    )::before {
-    content: '';
-    position: absolute;
-    right: calc(var(--padding-sm) + var(--minimum-touch-target));
-    top: 0;
-    bottom: 0;
-    width: var(--border-width-sm);
-    background-color: var(--color-border);
-  }
-
-  .dialog-modal
-    .predictive-search-form__header:has(.predictive-search__reset-button:not(.predictive-search__reset-button[hidden]))
-    > .predictive-search__close-modal-button {
-    &::before {
-      content: none;
-    }
-  }
-
-  @media screen and (min-width: 750px) {
+  /* Predictive search header tweaks for small screens */
+  @media screen and (width < 750px) {
     .dialog-modal
       .predictive-search-form__header:has(
         .predictive-search__reset-button:not(.predictive-search__reset-button[hidden])
       )::before {
-      right: calc(var(--padding-2xl) * 2);
+      content: '';
+      position: absolute;
+      right: calc(var(--padding-sm) + var(--minimum-touch-target));
+      top: 0;
+      bottom: 0;
+      width: var(--border-width-sm);
+      background-color: var(--color-border);
+    }
+
+    .dialog-modal
+      .predictive-search-form__header:has(
+        .predictive-search__reset-button:not(.predictive-search__reset-button[hidden])
+      )
+      > .predictive-search__close-modal-button {
+      &::before {
+        content: none;
+      }
     }
   }
 {% endstylesheet %}

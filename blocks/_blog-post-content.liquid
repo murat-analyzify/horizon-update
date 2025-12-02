@@ -1,8 +1,4 @@
-<div class="blog-post-content rte">
-  <rte-formatter>
-    {{ article.content }}
-  </rte-formatter>
-</div>
+
 
 {% stylesheet %}
   .blog-post-content {
@@ -10,6 +6,12 @@
     margin: 0 auto;
   }
 {% endstylesheet %}
+
+<div class="blog-post-content rte">
+  <rte-formatter>
+    {{ article.content }}
+  </rte-formatter>
+</div>
 
 {% schema %}
 {

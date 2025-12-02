@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "blocks": {
     "load_video": "Muat video: {{ description }}",
@@ -16,6 +25,47 @@
       "comment": "Komentar",
       "post_success": "Terima kasih sudah menghubungi kami. Kami akan segera menghubungi Anda.",
       "error_heading": "Mohon sesuaikan:"
+    },
+    "unit_price": {
+      "per_item": {
+        "single": "{{price}} setiap item",
+        "one": "{{price}} per {{count}} item",
+        "other": "{{price}} per {{count}} item"
+      },
+      "per_unit": {
+        "single": "{{price}}/{{unit}}",
+        "one": "{{price}}/{{count}}{{unit}}",
+        "other": "{{price}}/{{count}}{{unit}}"
+      },
+      "per_unit_accessibility": {
+        "single": "{{price}} per {{unit}}",
+        "one": "{{price}} per {{count}}{{unit}}",
+        "other": "{{price}} per {{count}}{{unit}}"
+      },
+      "unit": {
+        "mg": "mg",
+        "g": "g",
+        "kg": "kg",
+        "ml": "ml",
+        "cl": "cl",
+        "l": "L",
+        "m3": "m³",
+        "mm": "mm",
+        "cm": "cm",
+        "m": "m",
+        "m2": "m²",
+        "oz": "oz",
+        "lb": "lb",
+        "floz": "fl oz",
+        "pt": "pt",
+        "qt": "kuart",
+        "gal": "gal",
+        "in": "in",
+        "ft": "kaki",
+        "yd": "yd",
+        "ft2": "kaki²",
+        "item": "item"
+      }
     }
   },
   "accessibility": {
@@ -51,16 +101,9 @@
     "loading_product_recommendations": "Memuat rekomendasi produk",
     "discount": "Pakai kode diskon",
     "discount_applied": "Kode diskon yang dipakai: {{ code }}",
+    "open_cart_drawer": "Buka isi keranjang",
     "inventory_status": "Status Inventaris",
-    "pause_video": "Jeda video",
-    "find_country": "Temukan negara",
-    "localization_region_and_language": "Pemilih wilayah dan bahasa",
-    "decrease_quantity": "Kurangi jumlah",
-    "increase_quantity": "Tambah jumlah",
-    "quantity": "Jumlah",
-    "rating": "Peringkat produk ini adalah {{ rating }} dari 5",
-    "nested_product": "{{ product_title }} untuk {{ parent_title }}",
-    "discount_menu": "Kode Diskon"
+    "pause_video": "Jeda video"
   },
   "actions": {
     "add_to_cart": "Tambahkan ke keranjang",
@@ -96,11 +139,7 @@
     "log_out": "Logout",
     "apply": "Pakai",
     "sign_in_options": "Opsi masuk lainnya",
-    "open_image_in_full_screen": "Buka gambar dalam layar penuh",
-    "sign_up": "Daftar",
-    "sort": "Urutkan",
-    "show_all_options": "Tampilkan semua opsi",
-    "open": "Buka"
+    "open_image_in_full_screen": "Buka gambar dalam layar penuh"
   },
   "content": {
     "reviews": "ulasan",
@@ -117,7 +156,6 @@
     "seller_note": "Instruksi khusus",
     "cart_subtotal": "Subtotal",
     "discounts": "Diskon",
-    "discount": "Diskon",
     "duties_and_taxes_included_shipping_at_checkout_with_policy_html": "Termasuk bea cukai dan pajak. Diskon dan <a href=\"{{ link }}\">biaya pengiriman</a> dihitung saat checkout.",
     "duties_and_taxes_included_shipping_at_checkout_without_policy": "Termasuk bea cukai dan pajak. Diskon dan biaya pengiriman dihitung saat checkout.",
     "taxes_included_shipping_at_checkout_with_policy_html": "Termasuk pajak. Diskon dan <a href=\"{{ link }}\">biaya pengiriman</a> dihitung saat checkout.",
@@ -177,7 +215,7 @@
     "no_products_found": "Tidak ada produk yang ditemukan.",
     "use_fewer_filters_html": "Coba kurangi filter, atau <a class=\"{{ class }}\" href=\"{{ link }}\">hapus semua filter</a>.",
     "filters": "Filter",
-    "price_filter_html": "Harga tertingginya adalah {{ price }}",
+    "price_filter": "Harga tertinggi adalah {{ price }}",
     "blog_details_separator": "|",
     "read_more": "Baca selengkapnya...",
     "discount_code": "Kode diskon",
@@ -208,31 +246,6 @@
     "inventory_low_stock_show_count": {
       "one": "Tersisa {{ count }}",
       "other": "Tersisa {{ count }}"
-    },
-    "discount_code_error": "Kode diskon tidak dapat diterapkan ke keranjang Anda",
-    "shipping_policy": "Biaya pengiriman dihitung saat checkout.",
-    "shipping_discount_error": "Diskon biaya pengiriman akan ditampilkan saat checkout setelah menambahkan alamat",
-    "powered_by": "Toko ini didukung oleh",
-    "store_owner_link_html": "Anda pemilik toko? <a href=\"{{ link }}\">Login di sini</a>",
-    "recipient_form_send_to": "Kirim ke",
-    "recipient_form_email_label": "Email penerima",
-    "recipient_form_email_label_my_email": "Email saya",
-    "recipient_form_email_address": "Alamat email penerima",
-    "recipient_form_name_label": "Nama penerima (opsional)",
-    "recipient_form_message": "Pesan (opsional)",
-    "recipient_form_characters_used": "{{ used_chars }}/{{ max_chars }} karakter digunakan",
-    "recipient_form_send_on": "TTTT-BB-HH",
-    "recipient_form_send_on_label": "Kirim pada (opsional)",
-    "recipient_form_fields_visible": "Kolom formulir penerima sekarang ditampilkan",
-    "recipient_form_fields_hidden": "Kolom formulir penerima sekarang disembunyikan",
-    "recipient_form_error": "Terjadi kesalahan saat pengiriman formulir",
-    "product_custom_property_character_count": "{{ used_chars }}/{{ max_chars }} karakter digunakan",
-    "terms_and_policies": "Ketentuan dan Kebijakan",
-    "pagination": {
-      "nav_label": "Navigasi paginasi",
-      "previous": "Sebelumnya",
-      "next": "Berikutnya",
-      "page": "Halaman {{ page }}"
     }
   },
   "gift_cards": {
@@ -241,7 +254,7 @@
       "title": "Ini dia voucher senilai {{ value }} Anda untuk {{ shop }}!",
       "subtext": "Voucher Anda",
       "shop_link": "Kunjungi toko online",
-      "add_to_apple_wallet": "Tambahkan ke Dompet Apple",
+      "add_to_apple_wallet": "Tambahkan ke Apple Wallet",
       "qr_image_alt": "Kode QR — pindai untuk menukarkan voucher",
       "copy_code": "Salin kode voucher",
       "expiration_date": "Kedaluwarsa pada {{ expires_on }}",
@@ -251,29 +264,14 @@
   },
   "placeholders": {
     "password": "Sandi",
-    "search": "Cari",
-    "product_title": "Judul produk",
-    "collection_title": "Judul koleksi",
-    "blog_posts": "Postingan Blog",
-    "blog_post_title": "Judul",
-    "blog_post_author": "Penulis",
-    "blog_post_date": "Tanggal",
-    "blog_post_description": "Cuplikan dari konten postingan blog Anda"
+    "search": "Cari"
   },
   "products": {
     "product": {
       "add_to_cart": "Tambahkan ke keranjang",
       "added_to_cart": "Ditambahkan ke keranjang",
       "adding_to_cart": "Menambahkan...",
-      "add_to_cart_error": "Kesalahan saat menambahkan ke keranjang",
-      "sold_out": "Habis",
-      "unavailable": "Tidak Tersedia",
-      "quantity_error_max": "Item ini memiliki batas maksimum {{ maximum }}",
-      "quantity": "Jumlah",
-      "quantity_increments": "Nilai peningkatan {{ increment }}",
-      "quantity_minimum": "Minimum {{ minimum }}",
-      "quantity_maximum": "Maksimum {{ maximum }}",
-      "in_cart": "di keranjang"
+      "add_to_cart_error": "Kesalahan saat menambahkan ke keranjang"
     }
   },
   "fields": {

@@ -1,3 +1,5 @@
+// This file is not being used for the local pickup logic.
+// Check pickup-availability-select-legacy.liquid file.
 import { Component } from '@theme/component';
 import { morph } from '@theme/morph';
 import { ThemeEvents, VariantUpdateEvent } from '@theme/events';

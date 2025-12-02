@@ -1,4 +1,4 @@
-{%- doc -%}
+{% doc %}
   Renders a video element, from a video object (<video> element) or a video URL (<iframe> element)
 
   Shared parameters:
@@ -15,8 +15,6 @@
   @param {string} [video_type] - 'youtube' or 'vimeo'
   @param {boolean} [disable_controls] - Whether to disable controls. If true, only play/pause will be usable.
   @param {object} video - The Shopify video object or a string containing a YouTube ID or Vimeo ID
-  @param {string} section_id - The section ID
-  @param {object} [block] - The block object
 
   Video from URL:
 
@@ -24,20 +22,19 @@
   @param {string} [video_alt] - The video alt text
 
   @example
-  {% render 'video', video: section.settings.video, video_autoplay: true, video_loop: true, section_id: section.id %}
-{%- enddoc -%}
+  {% render 'video', video: section.settings.video, video_autoplay: true, video_loop: true %}
+{% enddoc %}
 
+{% assign video_alt = video_alt | default: video.alt %}
+{% assign alt = 'blocks.load_video' | t: description: video_alt | escape %}
+{% assign video_preview_image = video_preview_image | default: video.preview_image %}
+{% assign video_autoplay = video_autoplay | default: block.settings.video_autoplay %}
+{% assign video_loop = video_loop | default: block.settings.video_loop %}
 {% liquid
-  assign block_settings = block.settings
-  assign video_alt = video_alt | default: video.alt
-  assign alt = 'blocks.load_video' | t: description: video_alt | escape
-  assign video_preview_image = video_preview_image | default: video.preview_image
-  assign video_autoplay = video_autoplay | default: block_settings.video_autoplay
-  assign video_loop = video_loop | default: block_settings.video_loop
   assign media_width_desktop = 100 | divided_by: 2 | append: 'vw'
   assign media_width_mobile = '100vw'
   assign sizes = '(min-width: 750px) ' | append: media_width_desktop | append: ', ' | append: media_width_mobile
-  assign widths = '240, 352, 832, 1200, 1600, 1920, 2560, 3840'
+  assign widths = '450, 525, 600, 675, 750, 768, 850, 900, 1024, 1125, 1280, 1440, 1536, 1700, 1920, 2048, 2150, 2304, 2560, 2700, 2880, 3072, 3840, 4320, 5760'
 %}
 
 {% if video_from_url %}
@@ -106,19 +103,31 @@
       {{
         video
         | external_video_url: autoplay: true, loop: video_loop, playlist: video.external_id, mute: '1', controls: controls, enablejsapi: enable_js_api
-        | external_video_tag: data-video-type: 'youtube'
+        | external_video_tag: data-video-type: 'youtube', title: video_alt
       }}
     {% elsif video.host == 'vimeo' %}
       {{
         video
         | external_video_url: autoplay: true, loop: video_loop, muted: '1', controls: controls, api: enable_js_api
-        | external_video_tag: data-video-type: 'vimeo'
+        | external_video_tag: data-video-type: 'vimeo', title: video_alt
       }}
     {% else %}
       {{ video | video_tag: image_size: '2500x', autoplay: true, loop: video_loop, muted: true, controls: controls }}
     {% endif %}
   {% endcapture %}
 {% endif %}
+
+{% stylesheet %}
+  .video-interaction-hint {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: var(--layer-flat);
+  }
+
+  .video-interaction-hint:hover {
+    opacity: 1;
+  }
+{% endstylesheet %}
 
 {% if video != blank %}
   <deferred-media
@@ -140,7 +149,7 @@
       >
         {{
           video_preview_image
-          | image_url: width: 3840
+          | image_url: width: 1946
           | image_tag: widths: widths, sizes: sizes, loading: loading, class: 'deferred-media__poster-image'
         }}
 
@@ -189,12 +198,16 @@
   <div
     {{ additional_attributes }}
     class="{%- if video_class -%}{{ video_class }} {%- endif -%}video-placeholder-wrapper"
-    style="{%- if video_style -%}{{ video_style }} {%- endif -%}--video-placeholder-width: {{ block_settings.custom_width | default: 100 }}%;"
+    style="{%- if video_style -%}{{ video_style }} {%- endif -%}--video-placeholder-width: {{ block.settings.custom_width | default: 100 }}%;"
   >
     {% if video_preview_image != blank and video_autoplay == false %}
-      {{ video_preview_image | image_url: width: 3840 | image_tag: widths: widths, sizes: sizes, loading: loading }}
+      {{ video_preview_image | image_url: width: 1946 | image_tag: widths: widths, sizes: sizes, loading: loading }}
     {% else %}
-      {{ 'hero-apparel-3' | placeholder_svg_tag }}
+      <placeholder-image
+        class="placeholder-video"
+        data-block-id="{{ section.id }}-{{ block.id }}"
+        data-type="general"
+      ></placeholder-image>
     {% endif %}
     <span class="video-placeholder-wrapper__poster-icon icon-play">
       <span class="visually-hidden">{{ 'accessibility.play_video' | t }}</span>
@@ -202,15 +215,3 @@
     </span>
   </div>
 {% endif %}
-
-{% stylesheet %}
-  .video-interaction-hint {
-    opacity: 0;
-    transition: opacity 0.3s ease;
-    z-index: var(--layer-flat);
-  }
-
-  .video-interaction-hint:hover {
-    opacity: 1;
-  }
-{% endstylesheet %}

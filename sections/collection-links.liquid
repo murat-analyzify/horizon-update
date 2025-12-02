@@ -1,100 +1,5 @@
-{% liquid
-  assign collection_list = section.settings.collection_list
 
-  if collection_list == blank
-    assign limit = 4
 
-    for i in (1..4)
-      assign collection_list = collection_list | append: ', '
-    endfor
-
-    assign collection_list = collection_list | split: ','
-  endif
-
-  assign active_collection = collection_list | find: 'id', collection.id | default: collection_list.first
-%}
-
-<script
-  src="{{ 'collection-links.js' | asset_url }}"
-  type="module"
-  fetchpriority="low"
-></script>
-
-<div class="section-background color-{{ section.settings.color_scheme }}"></div>
-<div
-  class="section section--{{ section.settings.section_width }} color-{{ section.settings.color_scheme }} spacing-style"
-  style="{% render 'spacing-style', settings: section.settings %}"
-  data-testid="collection-links-{{ section.id }}"
->
-  <collection-links-component
-    layout="{{ section.settings.layout }}"
-    alignment="{{ section.settings.alignment }}"
-    {% if section.settings.image_position == 'left' %}
-      reverse
-    {% endif %}
-  >
-    <div
-      class="collection-links__container"
-      ref="container"
-    >
-      {% for collection in collection_list limit: limit %}
-        {% liquid
-          assign current = false
-
-          if collection.id == active_collection.id
-            assign current = true
-          endif
-        %}
-        {% content_for 'block',
-          type: '_collection-link',
-          id: 'link',
-          closest.collection: collection,
-          index: forloop.index0,
-          current: current
-        %}
-      {% endfor %}
-    </div>
-
-    {% case section.settings.layout %}
-      {% when 'spotlight' %}
-        {% capture slides %}
-          {% for collection in collection_list limit: limit %}
-          {% liquid
-            assign current = false
-
-            if collection.id == active_collection.id
-              assign current = true
-            endif
-          %}
-
-          {% capture slide %}
-            {% # theme-check-disable UniqueStaticBlockId %}
-            {% content_for 'block',
-              type: '_collection-link',
-              id: 'link',
-              closest.collection: collection,
-              index: forloop.index0,
-              current: current,
-              image_only: true
-            %}
-            {% # theme-check-enable UniqueStaticBlockId %}
-          {% endcapture %}
-
-          {% render 'slideshow-slide', children: slide, index: forloop.index0 %}
-        {% endfor %}
-      {% endcapture %}
-
-        {% render 'slideshow',
-          slides: slides,
-          slide_count: collection_list.size,
-          class: 'collection-links__images',
-          ref: 'slideshow'
-        %}
-    {% endcase %}
-  </collection-links-component>
-</div>
-
-{% # theme-check-disable ValidBlockTarget %}
 {% stylesheet %}
   collection-links-component {
     --alignment: flex-start;
@@ -136,18 +41,16 @@
       grid-template-columns: 1fr var(--template-column-ratio);
       grid-template-areas: 'text image';
 
-      @media (min-width: 749px) {
-        &[reverse] {
-          grid-template-areas: 'image text';
-          grid-template-columns: var(--template-column-ratio) 1fr;
-        }
+      &[reverse] {
+        grid-template-areas: 'image text';
+        grid-template-columns: var(--template-column-ratio) 1fr;
       }
 
       .collection-links__container {
         align-items: var(--alignment);
       }
 
-      @media (max-width: 749px) {
+      @media (width < 750px) {
         grid-template-columns: 1fr;
         grid-template-areas: 'text' 'image';
         grid-gap: var(--gap-2xl);
@@ -182,7 +85,7 @@
     overflow: hidden;
     grid-area: image;
 
-    @media (max-width: 749px) {
+    @media (width < 750px) {
       image-block {
         max-width: 100%;
       }
@@ -190,6 +93,106 @@
   }
 {% endstylesheet %}
 
+{% liquid
+  assign collection_list = section.settings.collection_list
+
+  if collection_list == blank
+    assign limit = 4
+
+    for i in (1..4)
+      assign collection_list = collection_list | append: ', '
+    endfor
+
+    assign collection_list = collection_list | split: ','
+  endif
+
+  assign active_collection = collection_list | find: 'id', collection.id | default: collection_list.first
+%}
+
+<script
+  src="{{ 'collection-links.js' | asset_url }}"
+  type="module"
+></script>
+
+<div class="section-background color-{{ section.settings.color_scheme }}"></div>
+<div
+  class="
+    section section--{{ section.settings.section_width }} color-{{ section.settings.color_scheme }} spacing-style
+    {% if section.settings.collection_list == blank and request.design_mode == false %}
+      in-onboarding-state
+    {% endif %}
+  "
+  style="{% render 'spacing-style', settings: section.settings %}"
+>
+  <collection-links-component
+    layout="{{ section.settings.layout }}"
+    alignment="{{ section.settings.alignment }}"
+    {% if section.settings.image_position == 'left' %}
+      reverse
+    {% endif %}
+  >
+    <div
+      class="collection-links__container"
+      ref="container"
+    >
+      {% for collection in collection_list limit: limit %}
+        {% liquid
+          assign selected = false
+
+          if collection.id == active_collection.id
+            assign selected = true
+          endif
+        %}
+        {% content_for 'block',
+          type: '_collection-link',
+          id: 'link',
+          closest.collection: collection,
+          index: forloop.index0,
+          selected: selected
+        %}
+      {% endfor %}
+    </div>
+
+    {% case section.settings.layout %}
+      {% when 'spotlight' %}
+        {% capture slides %}
+          {% for collection in collection_list limit: limit %}
+          {% liquid
+            assign selected = false
+
+            if collection.id == active_collection.id
+              assign selected = true
+            endif
+          %}
+
+          {% capture slide %}
+            {% # theme-check-disable UniqueStaticBlockId %}
+            {% content_for 'block',
+              type: '_collection-link',
+              id: 'link',
+              closest.collection: collection,
+              index: forloop.index0,
+              selected: selected,
+              image_only: true
+            %}
+            {% # theme-check-enable UniqueStaticBlockId %}
+          {% endcapture %}
+
+          {% render 'slideshow-slide', children: slide, index: forloop.index0, selected: selected %}
+        {% endfor %}
+      {% endcapture %}
+
+        {% render 'slideshow',
+          slides: slides,
+          slide_count: collection_list.size,
+          class: 'collection-links__images',
+          ref: 'slideshow'
+        %}
+    {% endcase %}
+  </collection-links-component>
+</div>
+
+{% # theme-check-disable ValidBlockTarget %}
 {% schema %}
 {
   "name": "t:names.collection_links",
@@ -314,12 +317,16 @@
         "link": {
           "type": "_collection-link",
           "static": true,
+          "settings": {
+            "collection": "{{ closest.collection }}"
+          },
           "blocks": {
             "title": {
               "type": "_inline-collection-title",
               "name": "t:names.title",
               "static": true,
               "settings": {
+                "collection": "{{ closest.collection }}",
                 "font": "var(--font-subheading--family)"
               }
             },
@@ -327,6 +334,7 @@
               "type": "_image",
               "static": true,
               "settings": {
+                "image": "{{ closest.collection.image }}",
                 "height": "large",
                 "ratio": "square"
               }
@@ -346,12 +354,16 @@
         "link": {
           "type": "_collection-link",
           "static": true,
+          "settings": {
+            "collection": "{{ closest.collection }}"
+          },
           "blocks": {
             "title": {
               "type": "_inline-collection-title",
               "name": "t:names.title",
               "static": true,
               "settings": {
+                "collection": "{{ closest.collection }}",
                 "font": "var(--font-subheading--family)"
               }
             },
@@ -359,6 +371,7 @@
               "type": "_image",
               "static": true,
               "settings": {
+                "image": "{{ closest.collection.image }}",
                 "height": "medium"
               }
             }

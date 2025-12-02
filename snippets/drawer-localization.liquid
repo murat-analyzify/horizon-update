@@ -1,26 +1,20 @@
-{%- doc -%}
-  Renders a localization component for the drawer.
+{% comment %}
   The <drawer-localization> component must be used inside a <header-drawer> component. It relies on event bindings from the parent <header-drawer>  component.
-
-  @param {boolean} [show_country] - Whether to show the country selector
-  @param {boolean} [show_language] - Whether to show the language selector
-  @param {boolean} [country_style] - Whether to show the country flag
-
-  @example
-  {% render 'drawer-localization', country_style: true %}
-{%- enddoc -%}
+{% endcomment %}
 
 {% liquid
   assign background_brightness = block.settings.color_scheme.settings.background | color_brightness
   if background_brightness < 64
+    assign shadow_opacity = 0.25
+    assign flag_shadow_opacity = 0.6
     assign flag_shadow_size = 4
   else
+    assign shadow_opacity = 0.1
+    assign flag_shadow_opacity = 0.3
     assign flag_shadow_size = 2
   endif
 
-  assign localization_font = '--menu-localization-font: var(--font-[localization_font]--family); ' | replace: '[localization_font]', section.settings.localization_font
-  assign color_shadow = '--color-shadow: rgb(var(--color-foreground-rgb) / var(--opacity-10-25));'
-  assign form_style = localization_font | append: color_shadow
+  assign form_style = '--color-shadow: rgb(from var(--color-foreground) r g b / ' | append: shadow_opacity | append: ');'
 %}
 
 {% if show_language and show_country == false %}
@@ -28,8 +22,8 @@
     {% render 'localization-form',
       show_country: show_country,
       show_language: show_language,
-      block_id: block.id,
-      form_style: form_style
+      country_style: country_style,
+      localization_style: 'dropdown'
     %}
   </div>
 {% else %}
@@ -44,7 +38,6 @@
         class="drawer-localization__button h3 link link--text focus-inset"
         aria-expanded="false"
         on:click="header-drawer/open"
-        style="{{ form_style }}"
       >
         <div class="drawer-localization__button--label h6">
           {%- if show_country -%}
@@ -55,7 +48,7 @@
                   style="
                     background-image: url({{- localization.country | image_url: width: 32 }});
                     --size-shadow: {{ flag_shadow_size }}px;
-                    --color-shadow: rgb(var(--color-foreground-rgb) / var(--opacity-30-60));
+                    --color-shadow: rgb(from var(--color-foreground) r g b / {{ flag_shadow_opacity }});
                   "
                 ></span>
               {%- endif -%}
@@ -101,7 +94,7 @@
             {{ 'content.localization_region_and_language' | t }}
           </button>
           <button
-            class="button close-button menu-drawer__close-button"
+            class="button menu-drawer__close-button"
             type="button"
             aria-label="{{ 'actions.close' | t }}"
             on:click="header-drawer/close"
@@ -115,9 +108,9 @@
         {% render 'localization-form',
           show_country: show_country,
           show_language: show_language,
+          country_style: section.settings.country_selector_style,
           localization_style: 'drawer',
-          form_style: form_style,
-          block_id: block.id
+          form_style: form_style
         %}
       </div>
     </details>

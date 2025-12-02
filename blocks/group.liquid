@@ -1,4 +1,6 @@
-{%- capture children %}
+
+
+{% capture children %}
   {% content_for 'blocks' %}
 {% endcapture %}
 
@@ -20,6 +22,17 @@
     }
   ],
   "settings": [
+    {
+      "type": "url",
+      "id": "link",
+      "label": "t:settings.link"
+    },
+    {
+      "type": "checkbox",
+      "id": "open_in_new_tab",
+      "label": "t:settings.open_new_tab",
+      "default": false
+    },
     {
       "type": "header",
       "content": "t:content.layout"
@@ -433,27 +446,6 @@
     },
     {
       "type": "header",
-      "content": "t:content.block_link"
-    },
-    {
-      "type": "url",
-      "id": "link",
-      "label": "t:settings.link"
-    },
-    {
-      "type": "checkbox",
-      "id": "open_in_new_tab",
-      "label": "t:settings.open_new_tab",
-      "default": false
-    },
-    {
-      "type": "text",
-      "id": "placeholder",
-      "label": "t:settings.image",
-      "visible_if": "{{ false }}"
-    },
-    {
-      "type": "header",
       "content": "t:content.padding"
     },
     {
@@ -495,6 +487,13 @@
       "step": 1,
       "unit": "px",
       "default": 0
+    },
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "Custom Class Name",
+      "info": "You can enter your custom CSS class name in this field. Example: my-custom-text, special-heading",
+      "placeholder": "my-custom-class"
     }
   ],
   "presets": [

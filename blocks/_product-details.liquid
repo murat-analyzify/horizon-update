@@ -1,37 +1,9 @@
-{%- assign block_settings = block.settings -%}
 
-<div
-  id="ProductInformation-{{ section.id }}"
-  class="
-    product-details
-    {% if block_settings.sticky_details_desktop %} sticky-content--desktop{% endif %}
-    {% if block_settings.height == 'fill' -%} full-height--desktop{% endif -%}
-  "
-  style="--details-position: {{ block_settings.details_position }};"
-  data-testid="product-information-details"
-  {% if settings.transition_to_main_product %}
-    data-view-transition-type="product-details"
-  {% endif %}
->
-  {% capture children %}
-    <div class="view-product-title">
-      <a
-        href="{{ product.selected_or_first_available_variant.url }}"
-        class="link"
-      >
-        {{- product.title }}
-      </a>
-    </div>
-    {% content_for 'blocks' %}
-  {% endcapture %}
-
-  {% render 'group', children: children, settings: block_settings, shopify_attributes: block.shopify_attributes %}
-</div>
 
 {% stylesheet %}
   /* Clear padding on mobile, if not full-width */
-  @media screen and (max-width: 749px) {
-    .product-information.section--page-width .product-details > .group-block {
+  @media screen and (width <= 749px) {
+    .product-information--page-width .product-details > .group-block {
       padding-inline: 0;
     }
   }
@@ -40,29 +12,58 @@
     display: none;
   }
 
-  /* Container styles */
-  .product-details {
-    display: flex;
-    align-self: start;
-    justify-content: center;
-  }
+  @media screen and (width >= 750px) {
+    /* Container styles */
+    .product-details {
+      display: flex;
+      align-self: start;
+      justify-content: center;
+    }
 
-  @media screen and (min-width: 750px) {
     .product-details > .group-block {
       height: min-content;
     }
-
-    .full-height--desktop {
-      height: 100%;
-      max-height: calc(100vh - var(--header-group-height, 0));
-      min-height: fit-content;
-    }
-
-    .full-height--desktop .group-block {
-      align-self: var(--details-position, 'flex-start');
-    }
   }
 {% endstylesheet %}
+
+<div
+  id="ProductInformation-{{ section.id }}"
+  class="product-details{% if block.settings.sticky_details_desktop %} sticky-content--desktop{% endif %}"
+  data-testid="product-information-details"
+  {% if settings.transition_to_main_product %}
+    data-view-transition-type="product-details"
+  {% endif %}
+>
+  <div class="view-product-title">
+    <a
+      href="{{ product.selected_or_first_available_variant.url }}"
+      class="link"
+    >
+      {% liquid
+        assign clean_title = product.title
+        if product.vendor and product.vendor != blank
+          assign vendor_upper = product.vendor | upcase
+          assign title_upper = product.title | upcase
+          if title_upper contains vendor_upper
+            assign vendor_length = vendor_upper.size
+            assign title_start = title_upper | slice: 0, vendor_length
+            if title_start == vendor_upper
+              assign clean_title = product.title | slice: vendor_length, product.title.size
+              assign clean_title = clean_title | strip
+            endif
+          endif
+        endif
+      %}
+      {{- clean_title }}
+    
+    </a>
+  </div>
+  {% capture children %}
+    {% content_for 'blocks' %}
+  {% endcapture %}
+
+  {% render 'group', children: children, settings: block.settings, shopify_attributes: block.shopify_attributes %}
+</div>
 
 {% schema %}
 {
@@ -126,11 +127,31 @@
       "type": "product-inventory"
     },
     {
-      "type": "product-custom-property"
+      "type": "product-sale-info"
     }
   ],
   "tag": null,
   "settings": [
+    {
+      "type": "header",
+      "content": "t:content.layout"
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "t:settings.gap",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "checkbox",
+      "id": "sticky_details_desktop",
+      "label": "t:settings.make_details_sticky_desktop",
+      "default": false
+    },
     {
       "type": "header",
       "content": "t:content.size"
@@ -196,63 +217,6 @@
       "unit": "%",
       "default": 100,
       "visible_if": "{{ block.settings.width_mobile == 'custom' }}"
-    },
-    {
-      "type": "select",
-      "id": "height",
-      "label": "t:settings.height",
-      "options": [
-        {
-          "value": "fit",
-          "label": "t:options.fit_content"
-        },
-        {
-          "value": "fill",
-          "label": "t:options.fill"
-        }
-      ],
-      "default": "fit"
-    },
-    {
-      "type": "header",
-      "content": "t:content.layout"
-    },
-    {
-      "type": "select",
-      "id": "details_position",
-      "label": "t:settings.position",
-      "options": [
-        {
-          "value": "flex-start",
-          "label": "t:options.top"
-        },
-        {
-          "value": "center",
-          "label": "t:options.center"
-        },
-        {
-          "value": "flex-end",
-          "label": "t:options.bottom"
-        }
-      ],
-      "default": "flex-start",
-      "visible_if": "{{ block.settings.height == \"fill\" }}"
-    },
-    {
-      "type": "range",
-      "id": "gap",
-      "label": "t:settings.gap",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "unit": "px",
-      "default": 12
-    },
-    {
-      "type": "checkbox",
-      "id": "sticky_details_desktop",
-      "label": "t:settings.make_details_sticky_desktop",
-      "default": false
     },
     {
       "type": "header",
@@ -453,7 +417,7 @@
         "text_TMtYp8": {
           "type": "text",
           "settings": {
-            "text": "t:html_defaults.home_to_shirts",
+            "text": "<p>Home → Shirts</p>",
             "alignment": "left",
             "padding-block-start": 16,
             "padding-inline-end": 0,
@@ -472,13 +436,14 @@
         "text_GMQR8L": {
           "type": "text",
           "settings": {
-            "text": "t:html_defaults.reviews",
+            "text": "<p>★★★★★ 368 Reviews</p>",
             "alignment": "left"
           }
         },
         "price_a7krng": {
           "type": "price",
           "settings": {
+            "product": "{{ closest.product }}",
             "show_tax_info": true,
             "type_preset": "h4",
             "alignment": "left"
@@ -487,6 +452,7 @@
         "variant_picker_R3rGDr": {
           "type": "variant-picker",
           "settings": {
+            "product": "{{ closest.product }}",
             "variant_style": "pills",
             "padding-block-start": 0,
             "padding-block-end": 8,
@@ -497,6 +463,7 @@
         "buy_buttons_eYQEYi": {
           "type": "buy-buttons",
           "settings": {
+            "product": "{{ closest.product }}",
             "padding-block-start": 0,
             "padding-block-end": 0,
             "padding-inline-start": 0,
@@ -507,12 +474,16 @@
               "type": "add-to-cart",
               "static": true,
               "settings": {
+                "product": "{{ closest.product }}",
                 "style_class": "button-secondary"
               }
             },
             "accelerated-checkout": {
               "type": "accelerated-checkout",
-              "static": true
+              "static": true,
+              "settings": {
+                "product": "{{ closest.product }}"
+              }
             }
           },
           "block_order": []
@@ -575,7 +546,7 @@
                 "text_83R7CQ": {
                   "type": "text",
                   "settings": {
-                    "text": "t:html_defaults.free_shipping_over",
+                    "text": "<p>Free shipping over $50</p>",
                     "alignment": "left",
                     "padding-block-start": 0,
                     "padding-block-end": 0,
@@ -620,7 +591,7 @@
                 "text_EmGGUV": {
                   "type": "text",
                   "settings": {
-                    "text": "t:html_defaults.free_returns",
+                    "text": "<p>Free 30-day returns</p>",
                     "alignment": "left",
                     "padding-block-start": 0,
                     "padding-block-end": 0,
@@ -641,7 +612,7 @@
             "accordion-row-1": {
               "type": "_accordion-row",
               "settings": {
-                "heading": "t:text_defaults.materials"
+                "heading": "Materials"
               },
               "blocks": {
                 "text": {
@@ -653,7 +624,7 @@
             "accordion-row-2": {
               "type": "_accordion-row",
               "settings": {
-                "heading": "t:text_defaults.care_instructions"
+                "heading": "Care instructions"
               },
               "blocks": {
                 "text": {
@@ -665,7 +636,7 @@
             "accordion-row-3": {
               "type": "_accordion-row",
               "settings": {
-                "heading": "t:text_defaults.fit"
+                "heading": "Fit"
               },
               "blocks": {
                 "text": {
@@ -680,13 +651,14 @@
         "complementary_products": {
           "type": "product-recommendations",
           "settings": {
+            "product": "{{ closest.product }}",
             "recommendation_type": "complementary"
           },
           "blocks": {
             "recommendations-header": {
               "type": "text",
               "settings": {
-                "text": "t:html_defaults.styled_with",
+                "text": "<h3>Styled with</h3>",
                 "type_preset": "h5"
               }
             }

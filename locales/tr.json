@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "blocks": {
     "load_video": "Videoyu yükle: {{ description }}",
@@ -16,6 +25,47 @@
       "comment": "Yorum",
       "post_success": "Bizimle iletişime geçtiğiniz için teşekkür ederiz. Mümkün olan en kısa sürede size dönüş yapacağız.",
       "error_heading": "Lütfen aşağıdakileri düzenleyin:"
+    },
+    "unit_price": {
+      "per_item": {
+        "single": "Her biri {{price}}",
+        "one": "{{count}} ürün {{price}}",
+        "other": "{{count}} ürün {{price}}"
+      },
+      "per_unit": {
+        "single": "{{price}}/{{unit}}",
+        "one": "{{price}}/{{count}}{{unit}}",
+        "other": "{{price}}/{{count}}{{unit}}"
+      },
+      "per_unit_accessibility": {
+        "single": "{{unit}} başına {{price}}",
+        "one": "{{count}}{{unit}} başına {{price}}",
+        "other": "{{count}}{{unit}} başına {{price}}"
+      },
+      "unit": {
+        "mg": "mg",
+        "g": "g",
+        "kg": "kg",
+        "ml": "ml",
+        "cl": "cl",
+        "l": "L",
+        "m3": "m³",
+        "mm": "mm",
+        "cm": "cm",
+        "m": "m",
+        "m2": "m²",
+        "oz": "oz",
+        "lb": "lb",
+        "floz": "fl oz",
+        "pt": "pt",
+        "qt": "qt",
+        "gal": "gal",
+        "in": "inç",
+        "ft": "ft",
+        "yd": "yd",
+        "ft2": "ft²",
+        "item": "ürün"
+      }
     }
   },
   "accessibility": {
@@ -50,17 +100,9 @@
     "scroll_to": "{{ title }} bölümüne git",
     "loading_product_recommendations": "Ürün önerileri yükleniyor",
     "discount": "İndirim kodu uygula",
-    "discount_menu": "İndirim Kodları",
     "discount_applied": "Uygulanan indirim kodu: {{ code }}",
-    "pause_video": "Videoyu duraklat",
-    "inventory_status": "Envanter durumu",
-    "find_country": "Ülke bul",
-    "localization_region_and_language": "Bölge ve dil seçici",
-    "decrease_quantity": "Adedi azalt",
-    "increase_quantity": "Adedi artır",
-    "quantity": "Adet",
-    "rating": "Bu ürünün puanı 5 üzerinden {{ rating }}",
-    "nested_product": "{{ parent_title }} için {{ product_title }}"
+    "open_cart_drawer": "Sepet çekmecesini aç",
+    "pause_video": "Videoyu duraklat"
   },
   "actions": {
     "add_to_cart": "Sepete ekle",
@@ -87,7 +129,7 @@
     "zoom": "Yakınlaştırma",
     "close_dialog": "İletişim kutusunu kapat",
     "back": "Geri",
-    "log_in": "Giriş yapın",
+    "log_in": "Oturum aç",
     "log_out": "Oturumu kapat",
     "remove_discount": "{{ code }} indirimini kaldır",
     "enter_using_password": "Parola kullanarak girin",
@@ -95,12 +137,7 @@
     "enter_password": "Parolayı girin",
     "view_store_information": "Mağaza bilgilerini görüntüle",
     "apply": "Uygula",
-    "open_image_in_full_screen": "Görseli tam ekranda aç",
-    "sign_in_options": "Diğer giriş yapma seçenekleri",
-    "sign_up": "Kaydol",
-    "sort": "Sırala",
-    "show_all_options": "Tüm seçenekleri göster",
-    "open": "Açık"
+    "open_image_in_full_screen": "Görseli tam ekranda aç"
   },
   "content": {
     "reviews": "değerlendirme",
@@ -117,7 +154,6 @@
     "seller_note": "Özel talimatlar",
     "cart_subtotal": "Alt toplam",
     "discounts": "İndirimler",
-    "discount": "İndirim",
     "duties_and_taxes_included_shipping_at_checkout_with_policy_html": "Vergiler ve gümrük vergileri dahil. Ödeme sayfasında hesaplanan indirimler ve <a href=\"{{ link }}\">kargo</a>.",
     "duties_and_taxes_included_shipping_at_checkout_without_policy": "Vergiler ve gümrük vergileri dahil. Ödeme sayfasında hesaplanan indirimler ve kargo.",
     "taxes_included_shipping_at_checkout_with_policy_html": "Vergiler dahil. Ödeme sayfasında hesaplanan indirimler ve <a href=\"{{ link }}\">kargo</a>.",
@@ -176,7 +212,7 @@
     "search_results_no_results_check_spelling": "\"{{ terms }}\" için sonuç bulunamadı. Yazım hatası olmadığını doğrulayın veya farklı bir kelime ya da ifade kullanın.",
     "filters": "Filtreler",
     "no_products_found": "Ürün bulunamadı.",
-    "price_filter_html": "En yüksek fiyat: {{ price }}",
+    "price_filter": "En yüksek fiyat: {{ price }}",
     "use_fewer_filters_html": "Daha az filtre kullanmayı veya <a class=\"{{ class }}\" href=\"{{ link }}\">tüm filtreleri kaldırmayı</a> deneyin.",
     "blog_details_separator": "|",
     "read_more": "Devamını oku...",
@@ -198,42 +234,7 @@
     "taxes_included_shipping_at_checkout_with_policy_without_discounts_html": "Vergiler dahil. Kargo, ödeme sayfasında hesaplanır.",
     "taxes_included_shipping_at_checkout_without_policy_without_discounts": "Vergiler dahil. Kargo, ödeme sayfasında hesaplanır.",
     "wrong_password": "Yanlış parola",
-    "view_more_details": "Daha fazla ayrıntı görüntüle",
-    "powered_by": "Bu mağaza için destek sağlayan:",
-    "store_owner_link_html": "Mağaza sahibi misiniz? <a href=\"{{ link }}\">Buradan oturum açın</a>",
-    "shipping_discount_error": "Kargo indirimleri, adres eklendikten sonra ödeme sayfasında gösterilir",
-    "discount_code_error": "Sepetinize indirim kodu uygulanamıyor",
-    "inventory_low_stock": "Stok düzeyi düşük",
-    "inventory_in_stock": "Stokta",
-    "inventory_out_of_stock": "Stokta yok",
-    "page_placeholder_title": "Sayfa başlığı",
-    "page_placeholder_content": "İçeriğini görüntülemek istediğiniz sayfayı seçin.",
-    "placeholder_image": "Yer tutucu görseli",
-    "shipping_policy": "Kargo, ödeme sayfasında hesaplanır.",
-    "inventory_low_stock_show_count": {
-      "one": "{{ count }} kaldı",
-      "other": "{{ count }} kaldı"
-    },
-    "recipient_form_send_to": "Şuraya gönder:",
-    "recipient_form_email_label": "Alıcının e-posta adresi",
-    "recipient_form_email_label_my_email": "E-posta adresim",
-    "recipient_form_email_address": "Alıcı e-posta adresi",
-    "recipient_form_name_label": "Alıcı adı (isteğe bağlı)",
-    "recipient_form_characters_used": "{{ used_chars }}/{{ max_chars }} karakter kullanıldı",
-    "recipient_form_send_on": "GG.AA.YYYY",
-    "recipient_form_send_on_label": "Şu tarihte gönder (isteğe bağlı)",
-    "recipient_form_message": "Mesaj (isteğe bağlı)",
-    "recipient_form_fields_visible": "Alıcı form alanları artık görünür",
-    "recipient_form_fields_hidden": "Alıcı form alanları artık gizli",
-    "recipient_form_error": "Form gönderimi ile ilgili bir hata oluştu",
-    "product_custom_property_character_count": "{{ used_chars }}/{{ max_chars }} karakter kullanıldı",
-    "terms_and_policies": "Şartlar ve Politikalar",
-    "pagination": {
-      "nav_label": "Sayfalara ayırma için gezinme",
-      "previous": "Önceki",
-      "next": "Sonraki",
-      "page": "Sayfa {{ page }}"
-    }
+    "view_more_details": "Daha fazla ayrıntı görüntüle"
   },
   "gift_cards": {
     "issued": {
@@ -251,29 +252,14 @@
   },
   "placeholders": {
     "password": "Parola",
-    "search": "Ara",
-    "product_title": "Ürün başlığı",
-    "collection_title": "Koleksiyon başlığı",
-    "blog_posts": "Blog Gönderileri",
-    "blog_post_title": "Başlık",
-    "blog_post_author": "Yazar",
-    "blog_post_date": "Tarih",
-    "blog_post_description": "Blog gönderinizin içeriğinden bir alıntı"
+    "search": "Ara"
   },
   "products": {
     "product": {
       "add_to_cart": "Sepete ekle",
       "added_to_cart": "Sepete eklendi",
       "adding_to_cart": "Ekleniyor...",
-      "add_to_cart_error": "Sepete eklenirken hata oluştu",
-      "sold_out": "Tükendi",
-      "unavailable": "Kullanılamıyor",
-      "quantity_error_max": "Bu ürün için maksimum değer: {{ maximum }}",
-      "quantity": "Adet",
-      "quantity_increments": "Artış değeri: {{ increment }}",
-      "quantity_minimum": "Minimum: {{ minimum }}",
-      "quantity_maximum": "Maksimum: {{ maximum }}",
-      "in_cart": "sepette"
+      "add_to_cart_error": "Sepete eklenirken hata oluştu"
     }
   },
   "fields": {

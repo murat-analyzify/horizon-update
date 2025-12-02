@@ -1,0 +1,51 @@
+{%- comment -%}
+  Category Tree Breadcrumb Navigation
+  
+  Parameters:
+  - active_label: Current active category path
+{%- endcomment -%}
+
+{%- comment -%}
+  Category Tree Breadcrumb Navigation
+  
+  Parameters:
+  - active_label: Current active category path
+{%- endcomment -%}
+
+{%- if active_label != blank -%}
+  <nav class="htree__breadcrumb" aria-label="Category breadcrumb">
+    {%- assign parts_for_filter = '' -%}
+    {%- assign active_parts = active_label | split: '/' -%}
+    {%- assign separator_shown = false -%}
+    
+    {%- for part in active_parts -%}
+      {%- if part != blank -%}
+        {%- if parts_for_filter == blank -%}
+          {%- assign parts_for_filter = part -%}
+        {%- else -%}
+          {%- assign parts_for_filter = parts_for_filter | append: '/' | append: part -%}
+        {%- endif -%}
+
+        {%- if separator_shown -%}
+        <span class="svg-wrapper icon-caret icon-caret--forward sep" aria-hidden="true">
+          {{- 'icon-caret.svg' | inline_asset_content -}}
+        </span>
+        {%- endif -%}
+
+        {%- if forloop.last -%}
+          <span class="htree__current">{{ part }}</span>
+        {%- else -%}
+          <button 
+            class="htree__crumb" 
+            type="button"
+            data-filter-value="{{ parts_for_filter }}"
+            aria-label="Filter breadcrumb: {{ part }}">
+            {{ part }}
+          </button>
+        {%- endif -%}
+        
+        {%- assign separator_shown = true -%}
+      {%- endif -%}
+    {%- endfor -%}
+  </nav>
+{%- endif -%}

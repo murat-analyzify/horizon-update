@@ -1,8 +1,8 @@
-{%- doc -%}
-  Renders a quick-add variant picker, used to display the variant picker in the quick-add modal.
+{% comment %}
+  This is a quick add variant picker. It is used to display the variant picker in the quick add modal.
 
-  @param {object} product_resource - The product object.
-{%- enddoc -%}
+  @param {product} product_resource
+{% endcomment %}
 
 <variant-picker
   data-product-id="{{ product_resource.id }}"
@@ -50,7 +50,7 @@
 
         <label
           data-media-id="{{ featured_media.id }}"
-          class="variant-option__button-label{% if variant_style == 'swatch' %} variant-option__button-label--has-swatch swatch-rounded{% endif %}"
+          class="variant-option__button-label{% if variant_style == 'swatch' %} variant-option__button-label--has-swatch{% endif %}"
           {% if variant_style == 'swatch' %}
             on:pointerenter="product-card/previewVariant/{{ featured_media.id }}"
             on:pointerleave="product-card/resetVariant"
@@ -78,7 +78,11 @@
             {% endif %}
           >
           {% if variant_style == 'swatch' %}
-            {% render 'swatch', swatch: product_option_value.swatch, variant_image: featured_media %}
+            {% render 'swatch',
+              swatch: product_option_value.swatch,
+              variant_image: featured_media,
+              show_variant_image: settings.show_variant_image
+            %}
           {% else %}
             <span>{{ product_option_value | escape }}</span>
           {% endif %}
@@ -86,11 +90,11 @@
         </label>
       {%- endfor -%}
       {% if option_id_attribute %}
-        {% style %}
+        <style>
           [data-option-id="{{ fieldset_id }}"] {
             --variant-ch: {{ longest_value }}ch;
           }
-        {% endstyle %}
+        </style>
       {% endif %}
     </fieldset>
   {%- endfor -%}

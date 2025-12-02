@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "blocks": {
     "load_video": "Ladda video: {{ description }}",
@@ -16,6 +25,47 @@
       "comment": "Kommentar",
       "post_success": "Tack för att du kontaktar oss. Vi återkommer till dig så snart som möjligt.",
       "error_heading": "Justera följande:"
+    },
+    "unit_price": {
+      "per_item": {
+        "single": "{{price}} vardera",
+        "one": "{{price}} per {{count}} artikel",
+        "other": "{{price}} per {{count}} artiklar"
+      },
+      "per_unit": {
+        "single": "{{price}}/{{unit}}",
+        "one": "{{price}}/{{count}}{{unit}}",
+        "other": "{{price}}/{{count}}{{unit}}"
+      },
+      "per_unit_accessibility": {
+        "single": "{{price}} per {{unit}}",
+        "one": "{{price}} per {{count}} {{unit}}",
+        "other": "{{price}} per {{count}} {{unit}}"
+      },
+      "unit": {
+        "mg": "mg",
+        "g": "g",
+        "kg": "kg",
+        "ml": "ml",
+        "cl": "cl",
+        "l": "l",
+        "m3": "m³",
+        "mm": "mm",
+        "cm": "cm",
+        "m": "m",
+        "m2": "m²",
+        "oz": "oz",
+        "lb": "lb",
+        "floz": "fl oz",
+        "pt": "pint",
+        "qt": "quart",
+        "gal": "gal",
+        "in": "tum",
+        "ft": "fot",
+        "yd": "yard",
+        "ft2": "fot²",
+        "item": "artikel"
+      }
     }
   },
   "accessibility": {
@@ -50,17 +100,9 @@
     "scroll_to": "Rulla till {{ title }}",
     "loading_product_recommendations": "Läser in produktrekommendationer",
     "discount": "Använd rabattkod",
-    "discount_menu": "Rabattkoder",
     "discount_applied": "Tillämpad rabattkod: {{ code }}",
-    "pause_video": "Pausa video",
-    "inventory_status": "Lagerstatus",
-    "find_country": "Hitta land",
-    "localization_region_and_language": "Region- och språkväljare",
-    "decrease_quantity": "Minska kvantitet",
-    "increase_quantity": "Öka kvantitet",
-    "quantity": "Kvantitet",
-    "rating": "Betyget för den här produkten är {{ rating }} av 5",
-    "nested_product": "{{ product_title }} för {{ parent_title }}"
+    "open_cart_drawer": "Öppna varukorgspanel",
+    "pause_video": "Pausa video"
   },
   "actions": {
     "add_to_cart": "Lägg till i varukorgen",
@@ -95,12 +137,7 @@
     "log_in": "Logga in",
     "log_out": "Logga ut",
     "apply": "Tillämpa",
-    "open_image_in_full_screen": "Öppna bilden i helskärm",
-    "sign_in_options": "Andra inloggningsalternativ",
-    "sign_up": "Registrera dig",
-    "sort": "Sortera",
-    "show_all_options": "Visa alla alternativ",
-    "open": "Öppna"
+    "open_image_in_full_screen": "Öppna bilden i helskärm"
   },
   "content": {
     "reviews": "recensioner",
@@ -117,7 +154,6 @@
     "seller_note": "Särskilda instruktioner",
     "cart_subtotal": "Delsumma",
     "discounts": "Rabatter",
-    "discount": "Rabatt",
     "duties_and_taxes_included_shipping_at_checkout_with_policy_html": "Tullavgifter och skatter ingår. Rabatter och <a href=\"{{ link }}\">fraktkostnad</a> beräknas i kassan.",
     "duties_and_taxes_included_shipping_at_checkout_without_policy": "Tullavgifter och skatter ingår. Rabatter och fraktkostnad beräknas i kassan.",
     "taxes_included_shipping_at_checkout_with_policy_html": "Skatter ingår. Rabatter och <a href=\"{{ link }}\">fraktkostnad</a> beräknas i kassan.",
@@ -176,7 +212,7 @@
     "featured_products": "Utvalda produkter",
     "filters": "Filter",
     "no_products_found": "Inga produkter hittades",
-    "price_filter_html": "Det högsta priset är {{ price }}",
+    "price_filter": "Det högsta priset är {{ price }}",
     "use_fewer_filters_html": "Prova att använda färre filter eller <a class=\"{{ class }}\" href=\"{{ link }}\">rensa alla filter</a>.",
     "blog_details_separator": "|",
     "read_more": "Läs mer ...",
@@ -201,39 +237,7 @@
     "view_more_details": "Visa fler uppgifter",
     "page_placeholder_title": "Sidrubrik",
     "page_placeholder_content": "Välj en sida om du vill visa dess innehåll.",
-    "placeholder_image": "Platshållarbild",
-    "powered_by": "Denna butik kommer att drivas av",
-    "store_owner_link_html": "Är du butiksägaren? <a href=\"{{ link }}\">Logga in här</a>",
-    "shipping_discount_error": "Leveransrabatter visas i kassan när du lägger till en adress",
-    "discount_code_error": "Rabattkoden kan inte tillämpas på din varukorg",
-    "inventory_low_stock": "Låg lagernivå",
-    "inventory_in_stock": "I lager",
-    "inventory_out_of_stock": "Slut i lager",
-    "shipping_policy": "Fraktkostnad beräknas i kassan.",
-    "inventory_low_stock_show_count": {
-      "one": "{{ count }} kvar",
-      "other": "{{ count }} kvar"
-    },
-    "recipient_form_send_to": "Skicka till",
-    "recipient_form_email_label": "Mottagarens e-postadress",
-    "recipient_form_email_label_my_email": "Min e-postadress",
-    "recipient_form_email_address": "Mottagarens e-postadress",
-    "recipient_form_name_label": "Mottagarens namn (valfritt)",
-    "recipient_form_message": "Meddelande (valfritt)",
-    "recipient_form_characters_used": "{{ used_chars }}/{{ max_chars }} tecken har använts",
-    "recipient_form_send_on": "ÅÅÅÅ-MM-DD",
-    "recipient_form_send_on_label": "Skicka den (valfritt)",
-    "recipient_form_fields_visible": "Formulärfälten för mottagare är nu synliga",
-    "recipient_form_fields_hidden": "Formulärfälten för mottagare är nu dolda",
-    "recipient_form_error": "Ett fel uppstod när formuläret skulle skickas in",
-    "product_custom_property_character_count": "{{ used_chars }}/{{ max_chars }} tecken har använts",
-    "terms_and_policies": "Villkor och policyer",
-    "pagination": {
-      "nav_label": "Navigering av paginering",
-      "previous": "Föregående",
-      "next": "Nästa",
-      "page": "Sidan {{ page }}"
-    }
+    "placeholder_image": "Platshållarbild"
   },
   "gift_cards": {
     "issued": {
@@ -251,29 +255,14 @@
   },
   "placeholders": {
     "password": "Lösenord",
-    "search": "Sök",
-    "product_title": "Produktnamn",
-    "collection_title": "Produktseriens namn",
-    "blog_posts": "Bloggposter",
-    "blog_post_title": "Titel",
-    "blog_post_author": "Författare",
-    "blog_post_date": "Datum",
-    "blog_post_description": "Ett utdrag ur bloggpostens innehåll"
+    "search": "Sök"
   },
   "products": {
     "product": {
       "add_to_cart": "Lägg till i varukorgen",
       "added_to_cart": "Tillagd i varukorgen",
       "adding_to_cart": "Lägger till ...",
-      "add_to_cart_error": "Det uppstod ett fel när artikeln skulle läggas till i varukorgen",
-      "sold_out": "Slutsåld",
-      "unavailable": "Inte tillgängliga",
-      "quantity_error_max": "Den här artikeln har max {{ maximum }}",
-      "quantity": "Kvantitet",
-      "quantity_increments": "Ökningar i steg om {{ increment }}",
-      "quantity_minimum": "Minimum {{ minimum }}",
-      "quantity_maximum": "Maximum {{ maximum }}",
-      "in_cart": "i varukorg"
+      "add_to_cart_error": "Det uppstod ett fel när artikeln skulle läggas till i varukorgen"
     }
   },
   "fields": {

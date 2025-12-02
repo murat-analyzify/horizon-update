@@ -1,0 +1,101 @@
+{% comment %}
+  Discount Badge Block
+  Renders the discount badge for products
+{% endcomment %}
+
+{% stylesheet %}
+  .variant-discount {
+    line-height: 1.44;
+  }
+
+  .sale-discount-badge.hidden {
+    display: none;
+  }
+  
+  .discount-badge-wrapper:empty {
+    display: none;
+    visibility: hidden;
+    height: 0;
+    min-height: 0;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Product page specific badge styles */
+  .discount-badge-wrapper .sale-discount-badge {
+    background: #f2f0f0;
+    padding: 10px 20px;
+    border-radius: 50px;
+  }
+
+  .discount-badge-wrapper .sale-discount-badge__code {
+    font-weight: 600;
+  }
+{% endstylesheet %}
+
+{% liquid
+  assign product = block.settings.product | default: closest.product
+  assign variant_sale = block.settings.variant_sale | default: false
+  assign allproducts_sale = block.settings.allproducts_sale | default: false
+  
+  # Check if discount badge will have content
+  assign all_collection_handles = product.collections | map: 'handle'
+  assign has_discount_content = false
+  
+  # Check for metaobject discount badges
+  for count in (3..8)
+    capture meta_handle
+      echo count
+    endcapture
+    if all_collection_handles contains shop.metaobjects.discount_badge[meta_handle].badge_handle
+      assign has_discount_content = true
+      break
+    endif
+  endfor
+  
+  # Check for variant sale discount
+  if variant_sale == true and all_collection_handles contains 'extra20'
+    assign has_discount_content = true
+  endif
+  
+  # Check for all products sale discount
+  if allproducts_sale == true
+    assign has_discount_content = true
+  endif
+%}
+
+{% if has_discount_content %}<div class="discount-badge-wrapper" {{ block.shopify_attributes }}>{% render 'discount-badge', product: product, variant_sale: variant_sale, allproducts_sale: allproducts_sale, use_alt_label: false %}</div>{% endif %}
+
+{% schema %}
+{
+  "name": "Discount Badge",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product",
+      "info": "Leave empty to use current product"
+    },
+    {
+      "type": "checkbox",
+      "id": "variant_sale",
+      "label": "Show variant sale discount",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "allproducts_sale",
+      "label": "Show all products sale discount",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "Discount Badge",
+      "category": "Product"
+    }
+  ]
+}
+{% endschema %}

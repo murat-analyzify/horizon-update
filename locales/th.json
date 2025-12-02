@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "blocks": {
     "load_video": "โหลดวิดีโอ: {{ description }}",
@@ -16,6 +25,47 @@
       "comment": "ความคิดเห็น",
       "post_success": "ขอบคุณที่ติดต่อเรา เราจะติดต่อกลับหาคุณโดยเร็วที่สุด",
       "error_heading": "โปรดแก้ไขข้อมูลดังต่อไปนี้"
+    },
+    "unit_price": {
+      "per_item": {
+        "single": "{{price}} ต่อรายการ",
+        "one": "{{price}} ต่อ {{count}} รายการ",
+        "other": "{{price}} ต่อ {{count}} รายการ"
+      },
+      "per_unit": {
+        "single": "{{price}}/{{unit}}",
+        "one": "{{price}}/{{count}}{{unit}}",
+        "other": "{{price}}/{{count}}{{unit}}"
+      },
+      "per_unit_accessibility": {
+        "single": "{{price}} ต่อ {{unit}}",
+        "one": "{{price}} ต่อ {{count}}{{unit}}",
+        "other": "{{price}} ต่อ {{count}}{{unit}}"
+      },
+      "unit": {
+        "mg": "มก.",
+        "g": "ก.",
+        "kg": "กก.",
+        "ml": "มล.",
+        "cl": "ซล.",
+        "l": "ล.",
+        "m3": "ลบ.ม.",
+        "mm": "มม.",
+        "cm": "ซม.",
+        "m": "ม.",
+        "m2": "ตร.ม.",
+        "oz": "ออนซ์",
+        "lb": "ปอนด์",
+        "floz": "ออนซ์ของเหลว",
+        "pt": "ไพนต์",
+        "qt": "ควอร์ต",
+        "gal": "แกลลอน",
+        "in": "นิ้ว",
+        "ft": "ฟุต",
+        "yd": "หลา",
+        "ft2": "ตร.ฟุต",
+        "item": "รายการ"
+      }
     }
   },
   "accessibility": {
@@ -50,17 +100,10 @@
     "scroll_to": "เลื่อนไปที่ {{ title }}",
     "loading_product_recommendations": "กำลังโหลดการแนะนำสินค้า",
     "discount": "ใช้รหัสส่วนลด",
-    "discount_menu": "รหัสส่วนลด",
     "discount_applied": "ใช้รหัสส่วนลดแล้ว: {{ code }}",
+    "open_cart_drawer": "เปิดตะกร้าสินค้าแบบเลื่อนด้านข้าง",
     "inventory_status": "สถานะสินค้าคงคลัง",
-    "pause_video": "หยุดวิดีโอชั่วคราว",
-    "find_country": "ค้นหาประเทศ",
-    "localization_region_and_language": "ตัวเลือกภูมิภาคและภาษา",
-    "decrease_quantity": "ลดจำนวน",
-    "increase_quantity": "เพิ่มจำนวน",
-    "quantity": "จำนวน",
-    "rating": "คะแนนสำหรับสินค้านี้คือ {{ rating }} จาก 5",
-    "nested_product": "{{ product_title }} สำหรับ {{ parent_title }}"
+    "pause_video": "หยุดวิดีโอชั่วคราว"
   },
   "actions": {
     "add_to_cart": "เพิ่มลงในตะกร้าสินค้า",
@@ -97,10 +140,7 @@
     "apply": "ใช้",
     "sign_in_options": "ตัวเลือกอื่นๆ ในการลงชื่อเข้าใช้",
     "sign_up": "ลงทะเบียน",
-    "open_image_in_full_screen": "เปิดรูปภาพแบบเต็มหน้าจอ",
-    "sort": "จัดเรียง",
-    "show_all_options": "แสดงตัวเลือกทั้งหมด",
-    "open": "เปิด"
+    "open_image_in_full_screen": "เปิดรูปภาพแบบเต็มหน้าจอ"
   },
   "content": {
     "reviews": "รีวิว",
@@ -117,7 +157,6 @@
     "seller_note": "คำแนะนำพิเศษ",
     "cart_subtotal": "ยอดรวมย่อย",
     "discounts": "ส่วนลด",
-    "discount": "ส่วนลด",
     "duties_and_taxes_included_shipping_at_checkout_with_policy_html": "รวมภาษีและอากรแล้ว ระบบจะคำนวณส่วนลดและ<a href=\"{{ link }}\">ค่าจัดส่ง</a>ในขั้นตอนการชำระเงิน",
     "duties_and_taxes_included_shipping_at_checkout_without_policy": "รวมภาษีและอากรแล้ว ระบบจะคำนวณส่วนลดและค่าจัดส่งในขั้นตอนการชำระเงิน",
     "taxes_included_shipping_at_checkout_with_policy_html": "รวมภาษีแล้ว ระบบจะคำนวณส่วนลดและ<a href=\"{{ link }}\">ค่าจัดส่ง</a>ในขั้นตอนการชำระเงิน",
@@ -177,7 +216,7 @@
     "search": "การค้นหา",
     "search_results_no_results_check_spelling": "ไม่พบผลลัพธ์สำหรับ “{{ terms }}” ตรวจสอบการสะกดคำหรือลองค้นหาคำหรือประโยคอื่น",
     "filters": "ตัวกรอง",
-    "price_filter_html": "ราคาสูงสุดคือ {{ price }}",
+    "price_filter": "ราคาสูงสุดคือ {{ price }}",
     "blog_details_separator": "|",
     "discount_code": "รหัสส่วนลด",
     "pickup_available_at_html": "รับสินค้าได้ที่ <b>{{ location }}</b>",
@@ -208,31 +247,6 @@
     "inventory_low_stock_show_count": {
       "one": "เหลือ {{ count }} รายการ",
       "other": "เหลือ {{ count }} รายการ"
-    },
-    "shipping_discount_error": "ส่วนลดค่าจัดส่งจะปรากฏในขั้นตอนชำระเงินหลังจากเพิ่มที่อยู่",
-    "discount_code_error": "ไม่สามารถใช้รหัสส่วนลดกับตะกร้าสินค้าของคุณได้",
-    "shipping_policy": "คำนวณค่าจัดส่งในขั้นตอนการชำระเงิน",
-    "powered_by": "ร้านค้านี้จะได้รับการสนับสนุนจาก",
-    "store_owner_link_html": "หากคุณเป็นเจ้าของร้าน <a href=\"{{ link }}\">เข้าสู่ระบบที่นี่</a>",
-    "recipient_form_send_to": "ส่งถึง",
-    "recipient_form_email_label": "อีเมลผู้รับ",
-    "recipient_form_email_label_my_email": "อีเมลของฉัน",
-    "recipient_form_email_address": "ที่อยู่อีเมลผู้รับ",
-    "recipient_form_name_label": "ชื่อผู้รับ (ไม่บังคับ)",
-    "recipient_form_message": "ข้อความ (ไม่บังคับ)",
-    "recipient_form_characters_used": "ใช้ไปแล้ว {{ used_chars }}/{{ max_chars }} อักขระ",
-    "recipient_form_send_on": "ปปปป-ดด-วว",
-    "recipient_form_send_on_label": "ส่งเมื่อ (ไม่บังคับ)",
-    "recipient_form_fields_visible": "แสดงช่องข้อมูลผู้รับในแบบฟอร์มแล้ว",
-    "recipient_form_fields_hidden": "ซ่อนช่องข้อมูลผู้รับในแบบฟอร์มแล้ว",
-    "recipient_form_error": "เกิดข้อผิดพลาดในการส่งแบบฟอร์ม",
-    "product_custom_property_character_count": "ใช้ไปแล้ว {{ used_chars }}/{{ max_chars }} อักขระ",
-    "terms_and_policies": "ข้อกำหนดและนโยบาย",
-    "pagination": {
-      "nav_label": "การนำทางไปที่การแบ่งหน้า",
-      "previous": "ก่อนหน้า",
-      "next": "ถัดไป",
-      "page": "หน้า {{ page }}"
     }
   },
   "gift_cards": {
@@ -253,12 +267,7 @@
     "password": "รหัสผ่าน",
     "search": "การค้นหา",
     "product_title": "ชื่อสินค้า",
-    "collection_title": "ชื่อคอลเลกชัน",
-    "blog_posts": "บล็อกโพสต์",
-    "blog_post_title": "ชื่อ",
-    "blog_post_author": "ผู้เขียน",
-    "blog_post_date": "วันที่",
-    "blog_post_description": "เนื้อหาบางส่วนจากเนื้อหาของบล็อกโพสต์"
+    "collection_title": "ชื่อคอลเลกชัน"
   },
   "products": {
     "product": {
@@ -267,13 +276,7 @@
       "adding_to_cart": "กำลังเพิ่ม...",
       "add_to_cart_error": "เกิดข้อผิดพลาดขณะเพิ่มสินค้าในตะกร้า",
       "sold_out": "ขายหมดแล้ว",
-      "unavailable": "ไม่พร้อมจำหน่าย",
-      "quantity_error_max": "สินค้านี้มีจำนวนสูงสุดที่ {{ maximum }} รายการ",
-      "quantity": "จำนวน",
-      "quantity_increments": "เพิ่มขึ้นได้ทีละ {{ increment }}",
-      "quantity_minimum": "จำนวนต่ำสุดคือ {{ minimum }}",
-      "quantity_maximum": "จำนวนสูงสุดคือ {{ maximum }}",
-      "in_cart": "ในตะกร้าสินค้า"
+      "unavailable": "ไม่พร้อมจำหน่าย"
     }
   },
   "fields": {

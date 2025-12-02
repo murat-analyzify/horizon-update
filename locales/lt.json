@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "blocks": {
     "load_video": "Įkelti vaizdo įrašą „{{ description }}“",
@@ -16,6 +25,53 @@
       "comment": "Komentaras",
       "post_success": "Dėkojame, kad kreipėtės. Atsakysime kaip galėdami greičiau.",
       "error_heading": "Pakoreguokite toliau pateiktą informaciją:"
+    },
+    "unit_price": {
+      "per_item": {
+        "single": "{{price}} už kiekvieną",
+        "one": "{{price}} už {{count}} prekę",
+        "other": "{{price}} už {{count}} prekę (-es/-ių)",
+        "few": "{{price}} už {{count}} prekę (-es/-ių)",
+        "many": "{{price}} už {{count}} prekę (-es/-ių)"
+      },
+      "per_unit": {
+        "single": "{{price}}/{{unit}}",
+        "one": "{{price}}/{{count}} {{unit}}",
+        "other": "{{price}}/{{count}} {{unit}}",
+        "few": "{{price}}/{{count}} {{unit}}",
+        "many": "{{price}}/{{count}} {{unit}}"
+      },
+      "per_unit_accessibility": {
+        "single": "{{price}} už {{unit}}",
+        "one": "{{price}} už {{count}} {{unit}}",
+        "other": "{{price}} už {{count}} {{unit}}",
+        "few": "{{price}} už {{count}} {{unit}}",
+        "many": "{{price}} už {{count}} {{unit}}"
+      },
+      "unit": {
+        "mg": "mg",
+        "g": "g",
+        "kg": "kg",
+        "ml": "ml",
+        "cl": "cl",
+        "l": "l",
+        "m3": "m³",
+        "mm": "mm",
+        "cm": "cm",
+        "m": "m",
+        "m2": "m²",
+        "oz": "unc.",
+        "lb": "sv.",
+        "floz": "sk. unc.",
+        "pt": "pint.",
+        "qt": "kvart.",
+        "gal": "gal.",
+        "in": "col.",
+        "ft": "pėd.",
+        "yd": "jard.",
+        "ft2": "pėd.²",
+        "item": "prekė"
+      }
     }
   },
   "accessibility": {
@@ -53,16 +109,9 @@
     "loading_product_recommendations": "Įkeliamos gaminių rekomendacijos",
     "discount": "Taikyti nuolaidos kodą",
     "discount_applied": "Pritaikytas nuolaidos kodas: {{ code }}",
+    "open_cart_drawer": "Atidaryti krepšelio skyrių",
     "inventory_status": "Atsargų būsena",
-    "pause_video": "Pristabdyti vaizdo įrašą",
-    "find_country": "Rasti šalį",
-    "localization_region_and_language": "Regiono ir kalbos parinkiklis",
-    "decrease_quantity": "Sumažinti kiekį",
-    "increase_quantity": "Padidinti kiekį",
-    "rating": "Šio produkto vertinimas: {{ rating }} iš 5",
-    "quantity": "Kiekis",
-    "nested_product": "{{ product_title }} ({{ parent_title }})",
-    "discount_menu": "Nuolaidų kodai"
+    "pause_video": "Pristabdyti vaizdo įrašą"
   },
   "actions": {
     "add_to_cart": "Įdėti į krepšelį",
@@ -101,10 +150,7 @@
     "apply": "Taikyti",
     "sign_in_options": "Kitos prisijungimo parinktys",
     "sign_up": "Prisiregistruoti",
-    "open_image_in_full_screen": "Atidaryti vaizdą per visą ekraną",
-    "sort": "Rūšiuoti",
-    "show_all_options": "Rodyti visus variantus",
-    "open": "Atidaryti"
+    "open_image_in_full_screen": "Atidaryti vaizdą per visą ekraną"
   },
   "content": {
     "reviews": "apžvalgos (-ų; -a)",
@@ -121,7 +167,6 @@
     "seller_note": "Specialūs nurodymai",
     "cart_subtotal": "Tarpinė suma",
     "discounts": "Nuolaidos",
-    "discount": "Nuolaida",
     "duties_and_taxes_included_shipping_at_checkout_with_policy_html": "Muito ir kiti mokesčiai įtraukti. Nuolaidos ir <a href=\"{{ link }}\">siuntimo išlaidos</a> apskaičiuojamos atsiskaitant.",
     "duties_and_taxes_included_shipping_at_checkout_without_policy": "Muito ir kiti mokesčiai įtraukti. Nuolaidos ir siuntimo išlaidos apskaičiuojamos atsiskaitant.",
     "taxes_included_shipping_at_checkout_with_policy_html": "Mokesčiai įtraukti. Nuolaidos ir <a href=\"{{ link }}\">siuntimo išlaidos</a> apskaičiuojamos atsiskaitant.",
@@ -182,7 +227,7 @@
     "featured_products": "Siūlomi gaminiai",
     "filters": "Filtrai",
     "no_products_found": "Nerasta jokių gaminių.",
-    "price_filter_html": "Didžiausia kaina yra {{ price }}",
+    "price_filter": "Didžiausia kaina yra {{ price }}",
     "use_fewer_filters_html": "Pabandykite naudoti mažiau filtrų arba <a class=\"{{ class }}\" href=\"{{ link }}\">išvalyti visus filtrus</a>.",
     "search": "Ieškoti",
     "search_results_no_results_check_spelling": "Jokių rezultatų pagal užklausą „{{ terms }}“. Patikrinkite rašybą arba vartokite kitą žodį ar frazę.",
@@ -218,31 +263,6 @@
       "other": "Liko {{ count }}",
       "few": "Liko {{ count }}",
       "many": "Liko {{ count }}"
-    },
-    "discount_code_error": "Jūsų krepšeliui nuolaidos kodo pritaikyti negalima",
-    "shipping_policy": "Siuntimo išlaidos apskaičiuojamos atsiskaitant.",
-    "shipping_discount_error": "Siuntimui taikomos nuolaidos rodomos atsiskaitant, įvedus adresą",
-    "powered_by": "Ši parduotuvė bus teikiama per platformą",
-    "store_owner_link_html": "Ar esate parduotuvės savininkas? <a href=\"{{ link }}\">Prisijunkite čia</a>",
-    "recipient_form_send_to": "Siųsti",
-    "recipient_form_email_label": "Gavėjo el. pašto adresas",
-    "recipient_form_email_label_my_email": "Mano el. pašto adresas",
-    "recipient_form_email_address": "Gavėjo el. pašto adresas",
-    "recipient_form_name_label": "Gavėjo vardas (pasirinktinai)",
-    "recipient_form_message": "Žinutė (pasirinktinai)",
-    "recipient_form_characters_used": "Panaudota {{ used_chars }}/{{ max_chars }} simbolių",
-    "recipient_form_send_on": "MMMM-MM-DD",
-    "recipient_form_send_on_label": "Išsiuntimo data (pasirinktinai)",
-    "recipient_form_fields_visible": "Dabar gavėjo formos laukai yra matomi",
-    "recipient_form_fields_hidden": "Dabar gavėjo formos laukai yra paslėpti",
-    "recipient_form_error": "Įvyko su formos pateikimu susijusi klaida",
-    "product_custom_property_character_count": "Panaudota {{ used_chars }}/{{ max_chars }} simbolių",
-    "terms_and_policies": "Sąlygos ir politika",
-    "pagination": {
-      "nav_label": "Skirstymo puslapiais navigacija",
-      "previous": "Ankstesnis",
-      "next": "Kitas",
-      "page": "{{ page }} puslapis"
     }
   },
   "gift_cards": {
@@ -263,12 +283,7 @@
     "password": "Slaptažodis",
     "search": "Ieškoti",
     "product_title": "Gaminio pavadinimas",
-    "collection_title": "Kolekcijos pavadinimas",
-    "blog_posts": "Tinklaraščio įrašai",
-    "blog_post_title": "Pavadinimas",
-    "blog_post_author": "Autorius",
-    "blog_post_date": "Data",
-    "blog_post_description": "Jūsų tinklaraščio įrašo turinio ištrauka"
+    "collection_title": "Kolekcijos pavadinimas"
   },
   "products": {
     "product": {
@@ -277,13 +292,7 @@
       "adding_to_cart": "Pridedama…",
       "add_to_cart_error": "Dedant į krepšelį įvyko klaida",
       "sold_out": "Išparduota",
-      "unavailable": "Nėra",
-      "quantity_error_max": "Nustatytas didžiausias šios prekės kiekis: {{ maximum }}",
-      "quantity": "Kiekis",
-      "quantity_increments": "Kiekis didėja kas {{ increment }}",
-      "quantity_minimum": "Mažiausiai {{ minimum }}",
-      "quantity_maximum": "Daugiausiai {{ maximum }}",
-      "in_cart": "krepšelyje"
+      "unavailable": "Nėra"
     }
   },
   "fields": {

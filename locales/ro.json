@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "blocks": {
     "load_video": "Încarcă clipul video: {{ description }}",
@@ -16,7 +25,51 @@
       "post_success": "Îți mulțumim că ne-ai contactat. Vom reveni cât mai curând posibil.",
       "error_heading": "Ajustează următoarele:"
     },
-    "payment_methods": "Metode de plată"
+    "payment_methods": "Metode de plată",
+    "unit_price": {
+      "per_item": {
+        "single": "{{price}} fiecare articol",
+        "one": "{{price}} pentru {{count}} articol",
+        "other": "{{price}} pentru {{count}} articole",
+        "few": "{{price}} pentru {{count}} articole"
+      },
+      "per_unit": {
+        "single": "{{price}}/{{unit}}",
+        "one": "{{price}}/{{count}}{{unit}}",
+        "other": "{{price}}/{{count}}{{unit}}",
+        "few": "{{price}}/{{count}}{{unit}}"
+      },
+      "per_unit_accessibility": {
+        "single": "{{price}} pentru {{unit}}",
+        "one": "{{price}} pentru {{count}}{{unit}}",
+        "other": "{{price}} pentru {{count}}{{unit}}",
+        "few": "{{price}} pentru {{count}}{{unit}}"
+      },
+      "unit": {
+        "mg": "mg",
+        "g": "g",
+        "kg": "kg",
+        "ml": "ml",
+        "cl": "cl",
+        "l": "l",
+        "m3": "m³",
+        "mm": "mm",
+        "cm": "cm",
+        "m": "m",
+        "m2": "m²",
+        "oz": "uncie",
+        "lb": "livră",
+        "floz": "uncie fluidă",
+        "pt": "pintă",
+        "qt": "sfert de galon",
+        "gal": "galon",
+        "in": "inch",
+        "ft": "picior",
+        "yd": "yard",
+        "ft2": "picior pătrat",
+        "item": "articol"
+      }
+    }
   },
   "accessibility": {
     "play_model": "Redă modelul 3D",
@@ -52,16 +105,8 @@
     "loading_product_recommendations": "Se încarcă recomandările de produse",
     "discount": "Aplică un cod de reducere",
     "discount_applied": "Cod de reducere aplicat: {{ code }}",
-    "pause_video": "Pune pe pauză videoclipul",
-    "inventory_status": "Stare inventar",
-    "find_country": "Găsește țara",
-    "localization_region_and_language": "Selectorul de regiune și de limbă",
-    "decrease_quantity": "Scade cantitatea",
-    "increase_quantity": "Crește cantitatea",
-    "quantity": "Cantitate",
-    "rating": "Evaluarea acestui produs este de {{ rating }} din 5",
-    "nested_product": "{{ product_title }} pentru {{ parent_title }}",
-    "discount_menu": "Coduri de reduceri"
+    "open_cart_drawer": "Deschide sertarul coșului",
+    "pause_video": "Pune pe pauză videoclipul"
   },
   "actions": {
     "add_to_cart": "Adaugă în coș",
@@ -97,12 +142,7 @@
     "back": "Înapoi",
     "log_in": "Conectează-te",
     "log_out": "Deconectează-te",
-    "open_image_in_full_screen": "Deschide imaginea în modul ecran complet",
-    "sign_in_options": "Alte opțiuni de conectare",
-    "sign_up": "Înscrie-te",
-    "sort": "Sortează",
-    "show_all_options": "Afișează toate opțiunile",
-    "open": "Deschidere"
+    "open_image_in_full_screen": "Deschide imaginea în modul ecran complet"
   },
   "content": {
     "reviews": "recenzii",
@@ -119,7 +159,6 @@
     "seller_note": "Instrucțiuni speciale",
     "cart_subtotal": "Subtotal",
     "discounts": "Reduceri",
-    "discount": "Reducere",
     "duties_and_taxes_included_shipping_at_checkout_with_policy_html": "Taxe și taxe vamale incluse. Reducerile și <a href=\"{{ link }}\">transportul</a> sunt calculate la finalizarea comenzii.",
     "duties_and_taxes_included_shipping_at_checkout_without_policy": "Taxe și taxe vamale incluse. Reducerile și transportul sunt calculate la finalizarea comenzii.",
     "taxes_included_shipping_at_checkout_with_policy_html": "Taxe incluse. Reducerile și <a href=\"{{ link }}\">transportul</a> sunt calculate la finalizarea comenzii.",
@@ -182,7 +221,7 @@
     "use_fewer_filters_html": "Încearcă să folosești mai puține filtre sau <a class=\"{{ class }}\" href=\"{{ link }}\">șterge toate filtrele</a>.",
     "blog_details_separator": "|",
     "filters": "Filtre",
-    "price_filter_html": "Cel mai mare preț este {{ price }}",
+    "price_filter": "Cel mai mare preț este {{ price }}",
     "discount_code": "Cod de reducere",
     "pickup_available_at_html": "Ridicare disponibilă la <b>{{ location }}</b>",
     "pickup_available_in": "Ridicare disponibilă, {{ pickup_time }}",
@@ -205,40 +244,7 @@
     "view_more_details": "Vezi mai multe detalii",
     "page_placeholder_title": "Titlul paginii",
     "page_placeholder_content": "Selectează o pagină pentru a afișa conținutul acesteia.",
-    "placeholder_image": "Imagine substituent",
-    "powered_by": "Acest magazin va fi oferit de",
-    "store_owner_link_html": "Ești proprietarul magazinului? <a href=\"{{ link }}\">Conectează-te aici</a>",
-    "shipping_discount_error": "Reducerile pentru transport sunt afișate pe pagina de efectuare a plății, după ce ai adăugat adresa",
-    "discount_code_error": "Codul de reducere nu poate fi aplicat coșului tău de cumpărături",
-    "inventory_low_stock": "Stoc redus",
-    "inventory_in_stock": "În stoc",
-    "inventory_out_of_stock": "Stoc epuizat",
-    "shipping_policy": "Transportul este calculat la momentul efectuării plății.",
-    "inventory_low_stock_show_count": {
-      "one": "{{ count }} rămas",
-      "other": "{{ count }} rămas",
-      "few": "{{ count }} rămas"
-    },
-    "recipient_form_send_to": "Destinatar",
-    "recipient_form_email_label": "Adresa de e-mail a destinatarului",
-    "recipient_form_email_label_my_email": "Adresa mea de e-mail",
-    "recipient_form_email_address": "Adresa de e-mail a destinatarului",
-    "recipient_form_name_label": "Numele destinatarului (opțional)",
-    "recipient_form_message": "Mesaj (opțional)",
-    "recipient_form_characters_used": "{{ used_chars }}/{{ max_chars }} caractere folosite",
-    "recipient_form_send_on": "AAAA-LL-ZZ",
-    "recipient_form_send_on_label": "Data trimiterii (opțional)",
-    "recipient_form_fields_visible": "Câmpurile formularului pentru destinatar sunt acum vizibile",
-    "recipient_form_fields_hidden": "Câmpurile formularului pentru destinatar sunt acum ascunse",
-    "recipient_form_error": "A apărut o eroare la trimiterea formularului",
-    "product_custom_property_character_count": "{{ used_chars }}/{{ max_chars }} caractere folosite",
-    "terms_and_policies": "Termeni și politici",
-    "pagination": {
-      "nav_label": "Navigare în paginare",
-      "previous": "Anteriorul",
-      "next": "Următorul",
-      "page": "Pagina {{ page }}"
-    }
+    "placeholder_image": "Imagine substituent"
   },
   "gift_cards": {
     "issued": {
@@ -256,29 +262,14 @@
   },
   "placeholders": {
     "password": "Parolă",
-    "search": "Caută",
-    "product_title": "Titlul produsului",
-    "collection_title": "Titlul colecției",
-    "blog_posts": "Postări pe blog",
-    "blog_post_title": "Titlu",
-    "blog_post_author": "Autor",
-    "blog_post_date": "Data",
-    "blog_post_description": "Un fragment din postarea pe blog"
+    "search": "Caută"
   },
   "products": {
     "product": {
       "add_to_cart": "Adaugă în coș",
       "added_to_cart": "Adăugat în coș",
       "adding_to_cart": "Se adaugă...",
-      "add_to_cart_error": "Eroare la adăugarea în coș",
-      "sold_out": "Stoc epuizat",
-      "unavailable": "Indisponibil",
-      "quantity_error_max": "Acest produs are un maxim de {{ maximum }}",
-      "quantity": "Cantitate",
-      "quantity_increments": "Incrementări de {{ increment }}",
-      "quantity_minimum": "Minim {{ minimum }}",
-      "quantity_maximum": "Maxim {{ maximum }}",
-      "in_cart": "în coș"
+      "add_to_cart_error": "Eroare la adăugarea în coș"
     }
   },
   "fields": {

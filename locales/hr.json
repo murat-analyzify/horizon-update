@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "blocks": {
     "load_video": "Učitaj videozapis: {{ description }}",
@@ -16,6 +25,50 @@
       "comment": "Komentar",
       "post_success": "Hvala vam na javljanju. Odgovorit ćemo vam u najkraćem mogućem roku.",
       "error_heading": "Prilagodite sljedeće:"
+    },
+    "unit_price": {
+      "per_item": {
+        "single": "{{price}} svaki",
+        "one": "{{price}} za sljedeći broj artikala: {{count}}",
+        "other": "{{price}} za sljedeći broj artikala: {{count}}",
+        "few": "{{price}} za sljedeći broj artikala: {{count}}"
+      },
+      "per_unit": {
+        "single": "{{price}}/{{unit}}",
+        "one": "{{price}}{{count}}{{unit}}",
+        "other": "{{price}}{{count}}{{unit}}",
+        "few": "{{price}}{{count}}{{unit}}"
+      },
+      "per_unit_accessibility": {
+        "single": "{{price}} za {{unit}}",
+        "one": "{{price}} za {{count}}{{unit}}",
+        "other": "{{price}} za {{count}}{{unit}}",
+        "few": "{{price}} za {{count}}{{unit}}"
+      },
+      "unit": {
+        "mg": "mg",
+        "g": "g",
+        "kg": "kg",
+        "ml": "ml",
+        "cl": "cl",
+        "l": "L",
+        "m3": "m³",
+        "mm": "mm",
+        "cm": "cm",
+        "m": "m",
+        "m2": "m²",
+        "oz": "oz",
+        "lb": "lb",
+        "floz": "fl oz",
+        "pt": "pt",
+        "qt": "qt",
+        "gal": "gal",
+        "in": "in",
+        "ft": "ft",
+        "yd": "yd",
+        "ft2": "ft²",
+        "item": "artikl"
+      }
     }
   },
   "accessibility": {
@@ -52,16 +105,9 @@
     "loading_product_recommendations": "Učitavanje preporuka proizvoda",
     "discount": "Primijeni kod za popust",
     "discount_applied": "Primijenjeni kod za popust: {{ code }}",
+    "open_cart_drawer": "Otvorite ladicu košarica",
     "inventory_status": "Status zaliha",
-    "pause_video": "Pauziraj videozapis",
-    "localization_region_and_language": "Izbornik regije i jezika",
-    "find_country": "Pronađi državu",
-    "decrease_quantity": "Smanji količinu",
-    "increase_quantity": "Povećaj količinu",
-    "quantity": "Količina",
-    "rating": "Ocjena ovog proizvoda je {{ rating }} od 5",
-    "nested_product": "{{ product_title }} za {{ parent_title }}",
-    "discount_menu": "Kodovi za popust"
+    "pause_video": "Pauziraj videozapis"
   },
   "actions": {
     "add_to_cart": "Dodaj u košaricu",
@@ -99,10 +145,7 @@
     "apply": "Primijeni",
     "sign_in_options": "Druge mogućnosti prijave",
     "sign_up": "Registrirajte se",
-    "open_image_in_full_screen": "Otvori sliku preko cijelog zaslona",
-    "sort": "Razvrstaj",
-    "show_all_options": "Prikaži sve opcije",
-    "open": "Otvori"
+    "open_image_in_full_screen": "Otvori sliku preko cijelog zaslona"
   },
   "content": {
     "reviews": "recenzije",
@@ -119,7 +162,6 @@
     "seller_note": "Posebne upute",
     "cart_subtotal": "Podzbroj",
     "discounts": "Popusti",
-    "discount": "Popust",
     "duties_and_taxes_included_shipping_at_checkout_with_policy_html": "Carina i porezi su uključeni. Popusti i <a href=\"{{ link }}\">poštarina</a> obračunavaju se prilikom plaćanja.",
     "duties_and_taxes_included_shipping_at_checkout_without_policy": "Carina i porezi su uključeni. Popusti i poštarina obračunavaju se prilikom plaćanja.",
     "taxes_included_shipping_at_checkout_with_policy_html": "Porezi su uključeni. Popusti i <a href=\"{{ link }}\">poštarina</a> obračunavaju se prilikom plaćanja.",
@@ -181,7 +223,7 @@
     "price_from": "Od {{ price }}",
     "use_fewer_filters_html": "Pokušaje upotrijebiti manje filtara ili <a class=\"{{ class }}\" href=\"{{ link }}\">očistite sve filtere</a>.",
     "filters": "Filtri",
-    "price_filter_html": "Najveća cijena iznosi {{ price }}",
+    "price_filter": "Najveća cijena iznosi {{ price }}",
     "blog_details_separator": "|",
     "read_more": "Pročitajte više...",
     "account_title": "Račun",
@@ -214,30 +256,6 @@
       "one": "preostalo: {{ count }}",
       "other": "preostalo: {{ count }}",
       "few": "preostalo: {{ count }}"
-    },
-    "discount_code_error": "Kod za popust se ne može primijeniti na Vašu košaricu",
-    "shipping_discount_error": "Popusti na dostavu prikazuju se na blagajni nakon dodavanja adrese",
-    "powered_by": "Ova trgovina koristi sustav",
-    "store_owner_link_html": "Jeste li vlasnik/vlasnica trgovine? <a href=\"{{ link }}\">Prijavite se ovdje</a>",
-    "recipient_form_send_to": "Pošalji na",
-    "recipient_form_email_label": "E-adresa primatelja",
-    "recipient_form_email_label_my_email": "Moju e-adresu",
-    "recipient_form_email_address": "E-adresu primatelja",
-    "recipient_form_name_label": "Ime primatelja (nije obavezno)",
-    "recipient_form_message": "Poruka (nije obavezno)",
-    "recipient_form_characters_used": "Upotrijebljeno znakova: {{ used_chars }}/{{ max_chars }}",
-    "recipient_form_send_on": "GGGG-MM-DD",
-    "recipient_form_send_on_label": "Datum slanja (nije obavezno)",
-    "recipient_form_fields_visible": "Polja obrasca primatelja sada su vidljiva",
-    "recipient_form_fields_hidden": "Polja obrasca primatelja sada su skrivena",
-    "recipient_form_error": "Došlo je do pogreške u slanju obrasca",
-    "product_custom_property_character_count": "Upotrijebljeno znakova: {{ used_chars }}/{{ max_chars }}",
-    "terms_and_policies": "Uvjeti i pravila",
-    "pagination": {
-      "nav_label": "Kretanje po stranicama",
-      "previous": "Prethodna",
-      "next": "Sljedeća",
-      "page": "Stranica {{ page }}"
     }
   },
   "gift_cards": {
@@ -258,12 +276,7 @@
     "password": "Lozinka",
     "search": "Pretraživanje",
     "product_title": "Naziv proizvoda",
-    "collection_title": "Naziv kolekcije",
-    "blog_posts": "Blogovi",
-    "blog_post_title": "Naslov",
-    "blog_post_author": "Autor",
-    "blog_post_date": "Datum",
-    "blog_post_description": "Izvadak sadržaja vašeg bloga"
+    "collection_title": "Naziv kolekcije"
   },
   "products": {
     "product": {
@@ -272,13 +285,7 @@
       "adding_to_cart": "Dodavanje...",
       "add_to_cart_error": "Pogreška prilikom dodavanja u košaricu",
       "sold_out": "Rasprodano",
-      "unavailable": "Nedostupno",
-      "quantity_error_max": "Maksimum za ovaj artikl iznosi {{ maximum }}",
-      "quantity": "Količina",
-      "quantity_increments": "Povećanje od {{ increment }}",
-      "quantity_minimum": "Minimalno {{ minimum }}",
-      "quantity_maximum": "Maksimalno {{ maximum }}",
-      "in_cart": "u košarici"
+      "unavailable": "Nedostupno"
     }
   },
   "fields": {

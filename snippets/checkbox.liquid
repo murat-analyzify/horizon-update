@@ -1,19 +1,35 @@
-{%- doc -%}
+{% comment %}
   Renders a checkbox input and label
 
-  @param {string} id - input id attribute
-  @param {string} name - input name attribute
-  @param {string} value - input value attribute
-  @param {string} label - label text
-  @param {boolean} checked - whether the input is checked
-  @param {string} events - event attributes for the input, e.g. 'on:click="/action"'
-  @param {boolean} disabled - whether the input is disabled
-  @param {boolean} [required] - whether the input is required
-  @param {string} [formId] - form id attribute for the input
-  @param {string} [inputRef] - input ref attribute for use with component framework
-  @param {string} [labelRef] - label ref attribute for use with component framework
-  @param {boolean} [autofocus] - whether the input should be autofocused
-{%- enddoc -%}
+  Accepts:
+  - name: @string - input name
+  - value: @string - input value
+  - label: @string - label text
+  - checked: @boolean - whether the input is checked
+  - id: @string - input id
+  - disabled: @boolean - whether the input is disabled
+  - inputRef (optional): @string - input ref for use with component framework
+  - labelRef (optional): @string - label ref for use with component framework
+  - autofocus: (optional) @boolean - whether the input should be autofocused
+  - count: (optional) @number - item count to display next to label
+{% endcomment %}
+
+{%- comment -%}
+  Only capitalize labels for color filters (each word's first letter).
+  For all other filters, use the original label as-is.
+{%- endcomment -%}
+{% if name contains 'filter.p.m.custom.color_filter_group' %}
+  {% capture capitalized_label %}
+    {% assign _words = label | downcase | split: ' ' %}
+    {% for _w in _words %}
+      {{ _w | capitalize }}{% unless forloop.last %} {% endunless %}
+    {% endfor %}
+  {% endcapture %}
+  {% assign capitalized_label = capitalized_label | strip %}
+{% else %}
+  {% assign capitalized_label = label %}
+{% endif %}
+
 <div
   class="checkbox"
   {{ events }}
@@ -24,18 +40,12 @@
     value="{{ value }}"
     id="{{ id }}"
     class="checkbox__input"
-    data-label="{{ label }}"
+    data-label="{{ capitalized_label }}"
     {% if checked %}
       checked
     {% endif %}
     {% if disabled %}
       disabled
-    {% endif %}
-    {% if required %}
-      required aria-required="true"
-    {% endif %}
-    {% if formId != blank %}
-      form="{{ formId }}"
     {% endif %}
     {% if inputRef != blank %}
       ref="{{ inputRef }}"
@@ -51,8 +61,20 @@
       ref="{{ labelRef }}"
     {% endif %}
     role="checkbox"
+    {% if color_swatch != blank %}
+      style="align-items: center;"
+    {% endif %}
   >
-    {{ 'icon-checkmark.svg' | inline_asset_content }}
-    <span class="checkbox__label-text">{{- label -}}</span>
+    {% unless color_swatch != blank %}
+      {{ 'icon-checkmark.svg' | inline_asset_content }}
+    {% endunless %}
+    {% if color_swatch != blank %}
+      <div style="width: 20px; height: 20px; background: var({{ color_swatch }}); margin-right: 6px; flex-shrink: 0; "></div>
+    {% endif %}
+    <span class="checkbox__label-text" {% if color_swatch != blank %}style="font-weight: var(--checkbox-checked-font-weight, normal); color: var(--checkbox-checked-color, inherit);"{% endif %}>
+      {{- capitalized_label -}}{% if count != blank %} 
+       <span class="checkbox__count">({{ count }})</span>
+     {% endif %}
+    </span>
   </label>
 </div>

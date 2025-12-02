@@ -1,5 +1,6 @@
+
+
 {% liquid
-  assign block_settings = block.settings
   assign use_inverse_logo = false
 
   if section.settings.enable_transparent_header_home and template.name == 'index' and section.settings.home_color_scheme == 'inverse'
@@ -24,57 +25,56 @@
   based on the .header[transparent] selector
 {% endcomment %}
 <a
-  {% if template.name == 'index' and block_settings.hide_logo_on_home_page %}
+  {% if template.name == 'index' and block.settings.hide_logo_on_home_page %}
     data-hidden-on-home-page
   {% endif %}
-  href="{{ routes.root_url }}"
+  href="/"
   class="size-style spacing-style header-logo"
   style="
-    {% render 'size-style', settings: block_settings %}
-    {% render 'spacing-style', settings: block_settings %}
+    {% render 'size-style', settings: block.settings %}
+    {% render 'spacing-style', settings: block.settings %}
     --font-family: var(--font-body--family);
     --font-style: var(--font-body--style);
     --font-weight: 600;
   "
   {{ block.shopify_attributes }}
 >
-  {% liquid
-    assign logo_width = settings.logo_height | times: settings.logo.aspect_ratio | ceil
-    assign logo_width_mobile = settings.logo_height_mobile | times: settings.logo.aspect_ratio | ceil
-    assign inverse_logo_width = settings.logo_height | times: inverse_logo.aspect_ratio | ceil
-    assign inverse_logo_width_mobile = settings.logo_height_mobile | times: inverse_logo.aspect_ratio | ceil
-    assign logo_style = '--header-logo-image-width: ' | append: logo_width | append: 'px;' | append: '--header-logo-image-width-mobile: ' | append: logo_width_mobile | append: 'px; --header-logo-image-height: ' | append: settings.logo_height | append: 'px; --header-logo-image-height-mobile: ' | append: settings.logo_height_mobile | append: 'px;'
-    assign inverse_logo_style = '--header-logo-image-width: ' | append: inverse_logo_width | append: 'px;' | append: '--header-logo-image-width-mobile: ' | append: inverse_logo_width_mobile | append: 'px; --header-logo-image-height: ' | append: settings.logo_height | append: 'px; --header-logo-image-height-mobile: ' | append: settings.logo_height_mobile | append: 'px;'
-  %}
-
   <span
-    class="header-logo__image-container header-logo__image-container--original"
+    class="header-logo__original"
     data-testid="header-logo"
   >
     {% render 'image',
       image: settings.logo,
       class: 'header-logo__image',
-      height: settings.logo_height,
-      text_fallback: shop.name,
-      style: logo_style
+      height: block.settings.custom_height,
+      text_fallback: shop.name
     %}
   </span>
 
   {% if use_inverse_logo %}
     <span
-      class="header-logo__image-container header-logo__image-container--inverse"
+      class="header-logo__inverse"
       data-testid="header-logo-inverse"
     >
       {% render 'image',
         image: inverse_logo,
         class: 'header-logo__image',
-        height: settings.logo_height,
-        text_fallback: shop.name,
-        style: inverse_logo_style
+        height: block.settings.custom_height,
+        text_fallback: shop.name
       %}
     </span>
   {% endif %}
 </a>
+
+<style>
+  .header-logo__image {
+    --header-logo-image-height: {{ block.settings.custom_height_mobile }}px;
+
+    @media screen and (width >= 750px) {
+      --header-logo-image-height: {{ block.settings.custom_height }}px;
+    }
+  }
+</style>
 
 {% stylesheet %}
   .header-logo {
@@ -104,11 +104,11 @@
       }
     }
 
-    @media screen and (max-width: 749px) {
+    @media screen and (width < 750px) {
       padding: 0;
     }
 
-    @media screen and (min-width: 750px) {
+    @media screen and (width >= 750px) {
       flex-shrink: 0;
     }
 
@@ -118,21 +118,15 @@
   }
 
   .header-logo__image {
+    height: var(--header-logo-image-height);
     object-fit: contain;
-    height: var(--header-logo-image-height-mobile);
-    width: var(--header-logo-image-width-mobile);
-
-    @media screen and (min-width: 750px) {
-      height: var(--header-logo-image-height);
-      width: var(--header-logo-image-width);
-    }
   }
 
-  .header-logo:has(.header-logo__image-container--inverse) .header-logo__image-container--original {
+  .header-logo:has(.header-logo__inverse) .header-logo__original {
     display: var(--header-logo-display, block);
   }
 
-  .header-logo__image-container--inverse {
+  .header-logo__inverse {
     display: var(--header-logo-inverse-display, none);
   }
 {% endstylesheet %}
@@ -154,8 +148,34 @@
     {
       "type": "checkbox",
       "id": "hide_logo_on_home_page",
-      "label": "t:settings.hide_logo_on_home_page",
-      "info": "t:info.hide_logo_on_home_page_help"
+      "label": "t:settings.hide_logo_on_home_page"
+    },
+    {
+      "type": "header",
+      "content": "t:content.size",
+      "visible_if": "{{ settings.logo != blank }}"
+    },
+    {
+      "type": "range",
+      "id": "custom_height",
+      "label": "t:settings.desktop_height",
+      "min": 12,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 20,
+      "visible_if": "{{ settings.logo != blank }}"
+    },
+    {
+      "type": "range",
+      "id": "custom_height_mobile",
+      "label": "t:settings.mobile_height",
+      "min": 12,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 20,
+      "visible_if": "{{ settings.logo != blank }}"
     },
     {
       "type": "header",

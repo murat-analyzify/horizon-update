@@ -1,19 +1,16 @@
-{%- doc -%}
-  Renders a slideshow arrow control
-
-  @param {string} action - { 'previous' | 'next' } The action to perform when the arrow is clicked.
-  @param {string} [icon_style] - { 'arrow' | 'chevron' } The style of the icon, defaults to 'arrow'.
-  @param {string} [icon_shape] - { 'none' | 'circle' | 'square' } The shape of the icon background, defaults to 'none'.
-  @param {string} [icon_size] - { 'small' | 'medium' | 'large' } The size of the icon, defaults to 'medium'.
-
-  @example
+{% comment %}
+  Usage:
   {%- render 'slideshow-arrow', action: 'previous' -%}
-{%- enddoc -%}
+
+  Accepts:
+  - icon_style: {String} 'arrow' | 'chevron' (optional) -- the style of the icon, defaults to 'arrow'
+  - icon_size: {String} 'small' | 'medium' | 'large' (optional) -- the size of the icon, defaults to 'medium'
+  - icon_shape: {String} 'circle' | 'square' (optional) -- the shape of the control, defaults to 'none'
+{% endcomment %}
 
 {%- liquid
   assign icon_name = 'arrow'
   assign style = icon_style | default: 'arrow'
-  assign shape = icon_shape | default: 'none'
 
   if icon_style contains 'chevron'
     assign icon_name = 'caret'
@@ -22,15 +19,18 @@
   if icon_style contains 'large'
     assign icon_size = 'large'
   endif
+
+  assign shape = icon_shape | default: 'none'
 -%}
 
 <button
   class="
     slideshow-control slideshow-control--{{ action }}
     {% if icon_size %} slideshow-control--{{ icon_size }}{% endif %}
-    {% if shape != 'none' %} slideshow-control--shape-{{ shape }}{% endif %}
+    slideshow-control--shape-{{ shape }}
     slideshow-control--style-{{ style }}
-    button button-unstyled button-unstyled--transparent
+    button
+    {% if shape == 'none' %} button-unstyled button-unstyled--transparent{% endif %}
     {% if action == 'previous' %} flip-x{% endif %}
   "
   {% # theme-check-disable %}

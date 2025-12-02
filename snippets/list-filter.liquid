@@ -1,4 +1,4 @@
-{%- doc -%}
+{% doc %}
   Renders a list or swatch filter.
 
   @param {object} filter - The filter to render
@@ -9,7 +9,365 @@
   @param {boolean} [should_render_clear] - Whether to render the clear button
   @param {boolean} [show_swatch_label] - Whether to show the swatch label
   @param {boolean} [in_drawer] - Whether the filter is in a drawer
-{%- enddoc -%}
+{% enddoc %}
+
+{% stylesheet %}
+  .facets input:checked + label {
+    font-weight: 500;
+  }
+  .facets__filters-wrapper .facets__label {
+  font-size: 14px;
+}
+.filter-drawer .facets__filters-wrapper .facets__label {
+  font-weight: 600;
+}
+.facets__summary span.svg-wrapper{
+  align-items:center!important;
+}
+
+  .facets .checkbox:not(:has(.checkbox__input:disabled)):hover .icon-checkmark {
+    border-color: rgb(from var(--color-foreground) r g b / 40%);
+    background-color: rgb(from var(--color-foreground) r g b / 5%);
+  }
+
+  .facets .checkbox:has(.checkbox__input:checked):not(:has(.checkbox__input:disabled)):hover .icon-checkmark {
+    background-color: rgb(from var(--color-foreground) r g b / 85%);
+  }
+
+  .facets .checkbox:not(:has(.checkbox__input:disabled)):hover .checkbox__label-text {
+    color: rgb(from var(--color-foreground) r g b / 90%);
+  }
+
+
+  /* Pill style */
+  .facets__pill-label {
+    --pill-label-padding-inline: var(--padding-xs);
+    --pill-label-border-width: var(--variant-picker-button-border-width);
+    --pill-label-height: var(--button-size-md);
+    --pill-label-focus-outline-color: var(--color-foreground);
+    --pill-label-color: var(--color-foreground);
+    --pill-label-background-color: var(--color-background);
+    --pill-label-border-opacity: var(--facets-low-opacity);
+
+    display: inline-flex;
+    position: relative;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 0 0 var(--pill-label-border-width)
+      rgb(from var(--pill-label-color) r g b / var(--pill-label-border-opacity));
+    border-radius: var(--pill-label-border-radius);
+    height: var(--pill-label-height);
+    width: 100%;
+    padding-inline: var(--pill-label-padding-inline);
+    color: rgb(from var(--pill-label-color) r g b / 100%);
+    background-color: rgb(from var(--pill-label-background-color) r g b / 100%);
+    cursor: pointer;
+      background-color var(--animation-speed) var(--animation-easing);
+    outline-color: var(--pill-label-focus-outline-color);
+
+    &:hover {
+      --pill-label-border-opacity: 100%;
+    }
+  }
+
+  .facets__pill-input {
+    &:checked + .facets__pill-label {
+      --pill-label-color: var(--color-background);
+      --pill-label-background-color: var(--color-foreground);
+      --pill-label-border-opacity: 0;
+      font-weight: 500;
+    }
+
+    &:disabled + .facets__pill-label {
+      opacity: var(--disabled-opacity);
+      cursor: not-allowed;
+
+      &:hover {
+        --pill-label-border-opacity: var(--facets-low-opacity);
+      }
+    }
+  }
+
+  .facets__pill-label-text {
+    margin-top: 4px;
+  }
+
+  .facets__status-wrapper {
+    display: flex;
+    align-items: center;
+  }
+
+  .facets--drawer .facets__status-wrapper {
+    @media screen and (width < 750px) {
+      gap: var(--gap-3xs);
+    }
+  }
+
+  .facets--vertical .facets__status-wrapper {
+    gap: var(--gap-xs);
+  }
+
+  .facets--horizontal .facets__status-wrapper {
+    gap: 0;
+  }
+
+  .facets__pill-input:disabled + .facets__pill-label svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-radius: var(--style-border-radius-md);
+  }
+
+  .facets__pill-label svg line {
+    stroke-width: 1.5px;
+    stroke: rgb(from var(--color-foreground) r g b / var(--facets-low-opacity));
+  }
+
+  .facets__pill-wrapper {
+    position: relative;
+  }
+
+  .facets__pill-input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  /* Swatches */
+  .facets__status--swatches {
+    display: none;
+  }
+
+  .facets__swatch-wrapper {
+    display: flex;
+  }
+
+  .facets__inputs-list--swatches .variant-option__button-label {
+    --color-variant-text: var(--color-foreground);
+  }
+
+  .facets__inputs-list--swatches {
+    --variant-picker-swatch-width: 32px;
+    --variant-picker-swatch-height: 32px;
+
+    @media screen and (width >= 750px) {
+      --variant-picker-swatch-width: 26px;
+      --variant-picker-swatch-height: 26px;
+    }
+  }
+
+  .facets--vertical .facets__inputs-wrapper .facets__inputs-list--swatches-grid {
+    gap: var(--gap-sm);
+  }
+
+  .facets--vertical .facets__inputs-list--swatches .facets__inputs-list-item {
+    display: flex;
+  }
+
+  .facets__inputs-wrapper .facets__inputs-list--swatches-grid {
+    --columns: 2;
+    display: grid;
+    grid-template-columns: repeat(var(--columns), 1fr);
+  }
+
+  .facets__inputs-wrapper .facets__inputs-list--swatches-grid .variant-option--swatches {
+    cursor: pointer;
+    overflow: visible;
+
+    &.variant-option--swatches-disabled,
+    &:has(input:disabled) {
+      cursor: not-allowed;
+    }
+  }
+
+  .facets__inputs-wrapper .facets__inputs-list--swatches-grid label {
+    cursor: pointer;
+    word-break: break-word;
+    white-space: normal;
+
+    .variant-option--swatches-disabled &,
+    .variant-option--swatches:has(input:disabled) & {
+      cursor: not-allowed;
+    }
+  }
+
+  .facets__inputs-wrapper .facets__inputs-list--swatches-grid .variant-option__button-label--has-swatch {
+    align-items: center;
+    overflow: visible;
+    justify-content: flex-start;
+    display: flex;
+    width: 100%;
+    flex-basis: unset;
+    gap: var(--gap-sm);
+  }
+
+  .facets__inputs-wrapper .facets__inputs-list--swatches-grid .variant-option__button-label:has(:checked) {
+    color: rgb(from var(--color-foreground) r g b / 100%);
+    background-color: rgb(from var(--color-background) r g b / 100%);
+    font-weight: 500;
+  }
+
+  .facets .variant-option--swatches {
+    --options-border-radius: var(--variant-picker-swatch-radius);
+    width: auto;
+  }
+
+  .facets--horizontal .facets__status--swatches {
+    @media screen and (width >= 750px) {
+      display: flex;
+    }
+  }
+
+  .facets--horizontal .sorting-filter .facets__status {
+    @media screen and (width >= 750px) {
+      display: none;
+    }
+  }
+
+  .facets__status--swatches .swatch {
+    width: calc(var(--variant-picker-swatch-width) / 1.5);
+    height: calc(var(--variant-picker-swatch-height) / 1.5);
+  }
+
+  .facets__status--swatches .swatch + .swatch {
+    margin-left: calc(var(--variant-picker-swatch-width) / -3);
+    outline: 1px solid rgb(from var(--color-background) r g b / 100%);
+  }
+
+  .variant-option--images {
+    position: relative;
+  }
+
+  .variant-option--images {
+    --image-facet-border-width: var(--variant-picker-button-border-width);
+    --image-facet-border-opacity: var(--facets-low-opacity);
+    --image-facet-border-radius: var(--style-border-radius-xs);
+
+    border-radius: var(--image-facet-border-radius);
+    box-shadow: inset 0 0 0 var(--image-facet-border-width)
+      rgb(from var(--color-foreground) r g b / var(--image-facet-border-opacity));
+
+    &:hover:not(:has(input:disabled)),
+    &:has(input:checked) {
+      --image-facet-border-opacity: 100%;
+    }
+
+    &:has(input:checked) {
+      font-weight: 500;
+    }
+
+    &:has(input:checked):hover {
+      --image-facet-border-width: calc(var(--variant-picker-button-border-width) + 0.5px);
+    }
+
+    &:has(input:focus-visible) {
+      outline: var(--focus-outline-width) solid currentcolor;
+      outline-offset: var(--focus-outline-offset);
+    }
+
+    &:has(input:disabled),
+    &:has(input:disabled):hover {
+      --image-facet-border-opacity: 0;
+      opacity: var(--disabled-opacity);
+      cursor: not-allowed;
+
+      img {
+        opacity: var(--disabled-opacity);
+      }
+
+      input,
+      label,
+      .facets__image-label {
+        cursor: not-allowed;
+      }
+
+      .facets__image-wrapper {
+        border: var(--style-border-width) solid rgba(from var(--color-foreground) r g b / 0.3);
+        border-radius: var(--image-facet-border-radius);
+      }
+    }
+  }
+
+  .facets__inputs-wrapper .facets__inputs-list--images {
+    display: grid;
+    grid-template-columns: repeat(var(--image-columns), 125px);
+    gap: var(--gap-sm);
+  }
+
+  .facets--drawer .facets__inputs-wrapper .facets__inputs-list--images {
+    grid-template-columns: repeat(3, 1fr);
+
+    @media screen and (width >= 750px) {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .facets--vertical .facets__inputs-wrapper .facets__inputs-list--images {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .facets--drawer .facets__inputs-list--images {
+    padding-top: var(--padding-xs);
+  }
+
+  .facets__image-wrapper {
+    aspect-ratio: 1/1;
+    width: 100%;
+    padding: var(--padding-xs);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .facets__image-wrapper img {
+    height: 100%;
+    width: 100%;
+    object-fit: contain;
+    border-radius: calc(var(--border-radius) / 2);
+  }
+
+  /* Position disabled-svg */
+  .variant-option--images svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    stroke-width: var(--border-width);
+    stroke: rgb(from var(--color-foreground) r g b / 0.3);
+  }
+
+  /* Position label text and handle overflow */
+  .facets__inputs-list-item,
+  .variant-option--images {
+    min-width: 0;
+  }
+
+  .facets__image-label {
+    width: 100%;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding-block-end: var(--padding-xs);
+    cursor: pointer;
+
+    .variant-option--images:has(input:disabled) & {
+      cursor: not-allowed;
+    }
+  }
+
+  .facets__inputs-list--swatches .variant-option__button-label:hover:not(:has(input:disabled)) {
+    font-weight: 500;
+  }
+
+  .variant-option--images:not(:has(input:disabled)) .facets__image-label:hover {
+    font-weight: 500;
+  }
+{% endstylesheet %}
 
 {% liquid
   assign is_swatch = false
@@ -32,10 +390,7 @@
     data-close-with-escape="true"
   {% endif %}
   open-by-default-on-mobile
-  {% if filter_style == 'vertical' %}
-    open
-    open-by-default-on-desktop
-  {% endif %}
+
   data-filter-param-name="{{ filter.param_name | escape | replace: '.', '-' }}"
 >
   <details
@@ -44,19 +399,27 @@
     {% if filter_style == 'horizontal' %}
       data-auto-close-details="desktop"
     {% endif %}
-  >
-    <summary class="facets__summary">
-      <span class="facets__label">{{ filter.label }}</span>
+  
+  >    
 
-      <div class="facets__status-wrapper">
+  <summary class="facets__summary" style="display:flex; align-items:center;">
+    {% if filter.label contains 'Color' %}
+      <p class="facets__label">{{ filter.label }}</p>
+    {% else %}
+      <span class="facets__label">{{ filter.label }}</span>
+    {% endif %}
+    <div class="facets__status-wrapper">
+      {% unless filter.param_name == 'filter.p.m.custom.hierarchy_paths' %}
         {% if is_swatch %}
           <facet-status-component
             class="facets__status facets__status--swatches"
             facet-type="swatches"
+            data-instant-update
           >
             <span
               class="facets__swatch-wrapper{% if active_value_count > 3 %} bubble facets__bubble{% endif %}"
               ref="facetStatus"
+              data-instant-update
             >
               {%- liquid
                 if active_value_count > 3
@@ -70,88 +433,89 @@
             </span>
           </facet-status-component>
         {% else %}
+
           <facet-status-component
             class="facets__status"
             facet-type="list"
-            data-filter-style="{{ filter_style }}"
+            data-instant-update
           >
             <span
-              {% if filter_style == 'horizontal' %}
-                {% if active_value_count > 1 %}
-                  class="bubble facets__bubble"
-                {% endif %}
-              {% else %}
-                {% if active_value_count > 0 %}
-                  class="bubble facets__bubble"
-                {% endif %}
+              {% if active_value_count > 0 %}
+                class="bubble facets__bubble"
               {% endif %}
               hide-when-empty
               ref="facetStatus"
+              data-instant-update
             >
               {%- liquid
-                if filter_style == 'horizontal' and active_value_count == 1
-                  echo filter.active_values[0].label
-                elsif active_value_count > 0
+                if active_value_count > 0
                   echo active_value_count
                 endif
               -%}
             </span>
           </facet-status-component>
         {% endif %}
-        <span class="svg-wrapper icon-caret icon-animated">
-          {{- 'icon-caret.svg' | inline_asset_content -}}
-        </span>
-      </div>
-    </summary>
-    <floating-panel-component
-      {% unless filter_style == 'vertical' %}
-        data-close-on-resize
       {% endunless %}
-      class="facets__inputs facets__panel-content details-content{% if filter_style == 'horizontal' %} color-{{ settings.popover_color_scheme }}{% endif %}"
-      id="facet-inputs-{{ filter.param_name | escape | replace: '.', '-' }}"
+      <span class="svg-wrapper icon-caret icon-animated">
+        {{- 'icon-caret.svg' | inline_asset_content -}}
+      </span>
+    </div>
+  </summary>
+  
+  <floating-panel-component
+    {% unless filter_style == 'vertical' %}
+      data-close-on-resize
+    {% endunless %}
+    class="facets__inputs facets__panel-content details-content{% if filter_style == 'horizontal' %} color-{{ settings.popover_color_scheme }}{% endif %}"
+    id="facet-inputs-{{ filter.param_name | escape | replace: '.', '-' }}"
+  >
+    <facet-inputs-component
+      on:change="/updateFilters"
+      id="facet-inputs-component-{{ filter.param_name | escape | replace: '.', '-' }}"
     >
-      <facet-inputs-component
-        on:change="/updateFilters"
-        id="facet-inputs-component-{{ filter.param_name | escape | replace: '.', '-' }}"
-      >
+      {% if filter.param_name == 'filter.p.m.custom.hierarchy_paths' %}
+        {% render 'category-tree', filter: filter, sectionId: sectionId %}
+      {% else %}
         {% liquid
           assign has_active_values = false
-          assign inital_visible_values = 10
-          if is_swatch
-            assign inital_visible_values = 22
-          endif
-          if is_image
-            assign inital_visible_values = 6
-          endif
-          assign max_visible_values = inital_visible_values | plus: 1
           assign render_show_more = false
-          assign should_render_for_swatch = is_swatch
-          if is_swatch and show_swatch_label
-            assign should_render_for_swatch = false
-          endif
-          if filter.values.size > max_visible_values and should_render_for_swatch == false
-            assign render_show_more = true
-          endif
-        %}
-        {% liquid
-          if render_show_more
-            if filter_style == 'horizontal'
-              echo '<show-more-component class="show-more" data-expanded="false" data-disable-on-desktop="true" data-skip-node-update="true">'
-            else
-              echo '<show-more-component class="show-more" data-expanded="false" data-skip-node-update="true">'
-            endif
-          endif
           assign should_use_pills = true
 
-          for value in filter.values
-            if value.label.size > 3
-              assign should_use_pills = false
-              break
-            endif
-          endfor
+          comment
+            Size filtresi her zaman checkbox formatında olsun
+          endcomment
+          if filter.label contains 'Size'
+            assign should_use_pills = false
+          else
+            for value in filter.values
+              if value.label.size > 3
+                assign should_use_pills = false
+                break
+              endif
+            endfor
+          endif
 
           if filter.type == 'boolean'
             assign should_use_pills = false
+          endif
+
+          comment
+            Sort color filter values by count (highest to lowest)
+          endcomment
+          assign sorted_values = blank
+          if filter.label contains 'Color'
+            assign color_items = ''
+            for value in filter.values
+              assign padded_count = value.count | prepend: '0000000000' | slice: -10, 10
+              assign item_data = padded_count | append: '|||VALUE|||' | append: forloop.index0
+              if color_items == blank
+                assign color_items = item_data
+              else
+                assign color_items = color_items | append: ':::' | append: item_data
+              endif
+            endfor
+            assign sorted_items = color_items | split: ':::' | sort | reverse
+            assign sorted_values = filter.values
           endif
         %}
 
@@ -196,27 +560,21 @@
             {% endif %}
             name="{{ filter.label }}"
           >
-            {%- for value in filter.values -%}
-              {% liquid
-                assign input_id = 'Filter-' | append: filter.param_name | escape | append: '-' | append: forloop.index | replace: '.', '-' | append: '-' | append: filter_style | append: '-' | append: in_drawer
-                assign is_disabled = false
-                if value.count == 0 and value.active == false
-                  assign is_disabled = true
-                endif
-                assign hidden_class = null
-                if forloop.index > inital_visible_values and render_show_more
-                  assign hidden_class = 'hidden'
-                  if filter_style == 'horizontal'
-                    assign hidden_class = 'mobile:hidden'
+            {%- if filter.label contains 'Color' and sorted_items.size > 0 -%}
+              {%- for sorted_item in sorted_items -%}
+                {%- assign item_index_str = sorted_item | split: '|||VALUE|||' | last -%}
+                {%- assign item_index = item_index_str | times: 1 -%}
+                {%- assign value = filter.values[item_index] -%}
+                {% liquid
+                  assign input_id = 'Filter-' | append: filter.param_name | escape | append: '-' | append: forloop.index | replace: '.', '-' | append: '-' | append: filter_style | append: '-' | append: in_drawer
+                  assign is_disabled = false
+                  if value.count == 0 and value.active == false
+                    assign is_disabled = true
                   endif
-                endif
-              %}
+                %}
               <li
                 data-skip-node-update="true"
-                class="facets__inputs-list-item{% if hidden_class %} {{ hidden_class }}{% endif %}"
-                {% if hidden_class %}
-                  ref="showMoreItems[]"
-                {% endif %}
+                class="facets__inputs-list-item"
               >
                 {% if value.active %}
                   {% assign has_active_values = true %}
@@ -266,7 +624,7 @@
                       for="{{ input_id }}"
                       tabindex="-1"
                     >
-                      {{- value.label }}
+                      {{- value.label }}{% if value.count != blank %} ({{ value.count }}){% endif %}
                     </label>
                   </fieldset>
                 {% elsif is_swatch %}
@@ -276,7 +634,7 @@
                     on:keydown="#facet-inputs-component-{{ filter.param_name | escape | replace: '.', '-' }}/handleKeyDown"
                   >
                     <label
-                      class="variant-option__button-label variant-option__button-label--has-swatch swatch-rounded"
+                      class="variant-option__button-label variant-option__button-label--has-swatch"
                       on:pointerenter="/prefetchPage"
                       on:pointerleave="/cancelPrefetchPage"
                     >
@@ -319,12 +677,39 @@
                         for="{{ input_id }}"
                         tabindex="-1"
                       >
-                        {{- value.label }}
+                        {{- value.label }}{% if value.count != blank %} ({{ value.count }}){% endif %}
                       </label>
                     </label>
                   </fieldset>
+                {% elsif filter.label contains 'Color' %}
+                  {% liquid
+                    assign color_name = value.label | downcase | replace: ' ', '-'
+                    assign color_var = '--colorfilter--' | append: color_name
+                  %}
+                  {% render 'checkbox',
+                    name: value.param_name,
+                    value: value.value,
+                    label: value.label,
+                    checked: value.active,
+                    id: input_id,
+                    disabled: is_disabled,
+                    inputRef: 'facetInputs[]',
+                    events: 'on:pointerenter="/prefetchPage" on:pointerleave="/cancelPrefetchPage"',
+                    autofocus: autofocus,
+                    color_swatch: color_var,
+                    count: value.count
+                  %}
                 {% else %}
                   {% if should_use_pills %}
+                    {% liquid
+                      assign is_color_filter = false
+                      assign color_var = null
+                      if filter.label contains 'Color'
+                        assign is_color_filter = true
+                        assign color_name = value.label | downcase | replace: ' ', '-'
+                        assign color_var = '--colorfilter--' | append: color_name
+                      endif
+                    %}
                     <div
                       class="facets__pill-wrapper"
                       on:keydown="#facet-inputs-component-{{ filter.param_name | escape | replace: '.', '-' }}/handleKeyDown"
@@ -352,8 +737,22 @@
                         class="facets__pill-label"
                         for="{{ input_id }}"
                         tabindex="0"
+                        {% if is_color_filter %}style="display: flex; align-items: center; gap: 6px;"{% endif %}
                       >
-                        {{- value.label }}
+                        {% if is_color_filter %}
+                          <span style="width: 12px; height: 12px; background: var({{ color_var }}); flex-shrink: 0; border-radius: 50%; border: 1px solid rgb(from var(--color-foreground) r g b / 0.2);"></span>
+                        {% endif %}
+                        {%- liquid
+                          assign display_label = value.label
+                          if filter.label contains 'Size'
+                            assign display_label = value.label
+                          endif
+                          # For boolean filters, show filter name instead of "Yes"
+                          if filter.type == 'boolean'
+                            assign display_label = filter.label
+                          endif
+                        -%}
+                        <span class="facets__pill-label-text">{{- display_label }}{% if value.count != blank %} ({{ value.count }}){% endif %}</span>
                         {% if is_disabled %}
                           <svg
                             aria-hidden="true"
@@ -377,414 +776,268 @@
                       disabled: is_disabled,
                       inputRef: 'facetInputs[]',
                       events: 'on:pointerenter="/prefetchPage" on:pointerleave="/cancelPrefetchPage"',
-                      autofocus: autofocus
+                      autofocus: autofocus,
+                      count: value.count
                     %}
                   {% endif %}
                 {% endif %}
               </li>
-            {%- endfor -%}
+              {%- endfor -%}
+            {%- else -%}
+              {%- for value in filter.values -%}
+                {% liquid
+                  # Skip "No" option for boolean filters (Sale Only, Just In, etc.)
+                  if filter.type == 'boolean' and value.value == '0'
+                    continue
+                  endif
+
+                  assign input_id = 'Filter-' | append: filter.param_name | escape | append: '-' | append: forloop.index | replace: '.', '-' | append: '-' | append: filter_style | append: '-' | append: in_drawer
+                  assign is_disabled = false
+                  if value.count == 0 and value.active == false
+                    assign is_disabled = true
+                  endif
+                %}
+              <li
+                data-skip-node-update="true"
+                class="facets__inputs-list-item"
+              >
+                {% if value.active %}
+                  {% assign has_active_values = true %}
+                {% endif %}
+                {% if is_image %}
+                  <fieldset
+                    class="variant-option variant-option--buttons variant-option--images"
+                    aria-label="{{ value.label }}"
+                    on:keydown="#facet-inputs-component-{{ filter.param_name | escape | replace: '.', '-' }}/handleKeyDown"
+                  >
+                    <div class="facets__image-wrapper">
+                      {% if value.image %}
+                        {{ value.image | image_url: width: 300 | image_tag: alt: value.alt }}
+                      {% endif %}
+                      {% if is_disabled %}
+                        <svg
+                          aria-hidden="true"
+                          width="100%"
+                          height="100%"
+                          viewBox="0 0 100 100"
+                          preserveAspectRatio="none"
+                        >
+                          <line x1="100" y1="0" x2="0" y2="100" vector-effect="non-scaling-stroke" />
+                        </svg>
+                      {% endif %}
+                    </div>
+                    <input
+                      tabindex="0"
+                      type="checkbox"
+                      name="{{ value.param_name }}"
+                      value="{{ value.value }}"
+                      aria-label="{{ value.label }}"
+                      id="{{ input_id }}"
+                      {% if value.active %}
+                        checked
+                      {% endif %}
+                      {% if is_disabled %}
+                        disabled
+                      {% endif %}
+                      {% if autofocus %}
+                        autofocus
+                      {% endif %}
+                      ref="facetInputs[]"
+                    >
+                    <label
+                      class="facets__image-label"
+                      for="{{ input_id }}"
+                      tabindex="-1"
+                    >
+                      {{- value.label }}{% if value.count != blank %} ({{ value.count }}){% endif %}
+                    </label>
+                  </fieldset>
+                {% elsif is_swatch %}
+                  <fieldset
+                    class="variant-option variant-option--buttons variant-option--swatches {% if is_disabled %}variant-option--swatches-disabled{% endif %}"
+                    aria-label="{{ value.label }}"
+                    on:keydown="#facet-inputs-component-{{ filter.param_name | escape | replace: '.', '-' }}/handleKeyDown"
+                  >
+                    <label
+                      class="variant-option__button-label variant-option__button-label--has-swatch"
+                      on:pointerenter="/prefetchPage"
+                      on:pointerleave="/cancelPrefetchPage"
+                    >
+                      <div
+                        class="variant-option__swatch-wrapper"
+                      >
+                        <input
+                          tabindex="0"
+                          type="checkbox"
+                          name="{{ value.param_name }}"
+                          value="{{ value.value }}"
+                          aria-label="{{ value.label }}"
+                          id="{{ input_id }}"
+                          {% if value.active %}
+                            checked
+                          {% endif %}
+                          {% if is_disabled %}
+                            disabled
+                          {% endif %}
+                          {% if autofocus %}
+                            autofocus
+                          {% endif %}
+                          ref="facetInputs[]"
+                        >
+                        {% render 'swatch', swatch: value.swatch, mode: 'filter' %}
+                        {% if is_disabled %}
+                          <svg
+                            aria-hidden="true"
+                            width="100%"
+                            height="100%"
+                            viewBox="0 0 100 100"
+                            preserveAspectRatio="none"
+                          >
+                            <line x1="100" y1="0" x2="0" y2="100" vector-effect="non-scaling-stroke" />
+                          </svg>
+                        {% endif %}
+                      </div>
+                      <label
+                        class="{% if show_swatch_label %}facets__swatch-label{% else %}hidden{% endif %}"
+                        for="{{ input_id }}"
+                        tabindex="-1"
+                      >
+                        {{- value.label }}{% if value.count != blank %} ({{ value.count }}){% endif %}
+                      </label>
+                    </label>
+                  </fieldset>
+                {% elsif filter.label contains 'Color' %}
+                  {% liquid
+                    assign color_name = value.label | downcase | replace: ' ', '-'
+                    assign color_var = '--colorfilter--' | append: color_name
+                  %}
+                  {% render 'checkbox',
+                    name: value.param_name,
+                    value: value.value,
+                    label: value.label,
+                    checked: value.active,
+                    id: input_id,
+                    disabled: is_disabled,
+                    inputRef: 'facetInputs[]',
+                    events: 'on:pointerenter="/prefetchPage" on:pointerleave="/cancelPrefetchPage"',
+                    autofocus: autofocus,
+                    color_swatch: color_var,
+                    count: value.count
+                  %}
+                {% else %}
+                  {% if should_use_pills %}
+                    {% liquid
+                      assign is_color_filter = false
+                      assign color_var = null
+                      if filter.label contains 'Color'
+                        assign is_color_filter = true
+                        assign color_name = value.label | downcase | replace: ' ', '-'
+                        assign color_var = '--colorfilter--' | append: color_name
+                      endif
+                    %}
+                    <div
+                      class="facets__pill-wrapper"
+                      on:keydown="#facet-inputs-component-{{ filter.param_name | escape | replace: '.', '-' }}/handleKeyDown"
+                    >
+                      <input
+                        type="checkbox"
+                        name="{{ value.param_name }}"
+                        value="{{ value.value }}"
+                        id="{{ input_id }}"
+                        class="facets__pill-input"
+                        data-label="{{ value.label }}"
+                        {% if value.active %}
+                          checked
+                        {% endif %}
+                        {% if is_disabled %}
+                          disabled
+                        {% endif %}
+                        {% if autofocus %}
+                          autofocus
+                        {% endif %}
+                        ref="facetInputs[]"
+                        tabindex="-1"
+                      >
+                      <label
+                        class="facets__pill-label"
+                        for="{{ input_id }}"
+                        tabindex="0"
+                        {% if is_color_filter %}style="display: flex; align-items: center; gap: 6px;"{% endif %}
+                      >
+                        {% if is_color_filter %}
+                          <span style="width: 12px; height: 12px; background: var({{ color_var }}); flex-shrink: 0; border-radius: 50%; border: 1px solid rgb(from var(--color-foreground) r g b / 0.2);"></span>
+                        {% endif %}
+                        {%- liquid
+                          assign display_label = value.label
+                          if filter.label contains 'Size'
+                            assign display_label = value.label
+                          endif
+                          # For boolean filters, show filter name instead of "Yes"
+                          if filter.type == 'boolean'
+                            assign display_label = filter.label
+                          endif
+                        -%}
+                        <span class="facets__pill-label-text">{{- display_label }}{% if value.count != blank %} ({{ value.count }}){% endif %}</span>
+                        {% if is_disabled %}
+                          <svg
+                            aria-hidden="true"
+                            width="100%"
+                            height="100%"
+                            viewBox="0 0 100 100"
+                            preserveAspectRatio="none"
+                          >
+                            <line x1="100" y1="0" x2="0" y2="100" vector-effect="non-scaling-stroke" />
+                          </svg>
+                        {% endif %}
+                      </label>
+                    </div>
+                  {% else %}
+                    {%- liquid
+                      # For boolean filters, show filter name instead of "Yes"
+                      assign checkbox_label = value.label
+                      if filter.type == 'boolean'
+                        assign checkbox_label = filter.label
+                      endif
+                    -%}
+                    {% render 'checkbox',
+                      name: value.param_name,
+                      value: value.value,
+                      label: checkbox_label,
+                      checked: value.active,
+                      id: input_id,
+                      disabled: is_disabled,
+                      inputRef: 'facetInputs[]',
+                      events: 'on:pointerenter="/prefetchPage" on:pointerleave="/cancelPrefetchPage"',
+                      autofocus: autofocus,
+                      count: value.count
+                    %}
+                  {% endif %}
+                {% endif %}
+              </li>
+              {%- endfor -%}
+            {%- endif -%}
           </ul>
         </div>
-        {% if render_show_more %}
-          <button
-            class="show-more__button button-unstyled button-unstyled--with-icon{% if filter_style == 'horizontal' %} desktop:hidden{% endif %}"
-            ref="showMoreButton"
-            on:click="/toggle"
-            aria-expanded="false"
-            aria-controls="filters-list-{{ sectionId }}-{{ filter.param_name | escape | replace: '.', '-' }}"
-          >
-            <span class="svg-wrapper icon-plus">
-              {{- 'icon-plus.svg' | inline_asset_content -}}
-            </span>
-            <span class="show-more__label show-more__label--more">
-              {{- 'actions.show_more' | t -}}
-            </span>
-            <span class="show-more__label show-more__label--less">
-              {{- 'actions.show_less' | t -}}
-            </span>
-          </button>
-          {% echo '</show-more-component>' %}
-        {% endif %}
+      {% endif %}
 
-        {% if should_render_clear %}
-          <facet-clear-component>
-            <div
-              class="facets__clear {% if has_active_values %}facets__clear--active{% endif %}"
-              ref="clearButton"
+      {% if should_render_clear %}
+        <facet-clear-component>
+          <div
+            class="facets__clear {% if has_active_values %}facets__clear--active{% endif %}"
+            ref="clearButton"
+          >
+            <button
+              type="button"
+              on:click="/clearFilter"
+              on:keydown="/clearFilter"
+              class="clear-filter button button-secondary"
             >
-              <button
-                type="button"
-                on:click="/clearFilter"
-                on:keydown="/clearFilter"
-                class="clear-filter button button-secondary"
-              >
-                {{- 'actions.clear' | t -}}
-              </button>
-            </div>
-          </facet-clear-component>
-        {% endif %}
-      </facet-inputs-component>
-    </floating-panel-component>
+              {{- 'actions.clear' | t -}}
+            </button>
+          </div>
+        </facet-clear-component>
+      {% endif %}
+    </facet-inputs-component>
+  </floating-panel-component>
   </details>
 </accordion-custom>
-
-{% stylesheet %}
-  .facets input:checked + label {
-    font-weight: 500;
-  }
-
-  .facets .checkbox .icon-checkmark {
-    transition: border-color 0.2s ease, background-color 0.2s ease;
-  }
-
-  .facets .checkbox:not(:has(.checkbox__input:disabled)):hover .icon-checkmark {
-    border-color: rgb(var(--color-foreground-rgb) / var(--opacity-40-60));
-    background-color: rgb(var(--color-foreground-rgb) / var(--opacity-5));
-  }
-
-  .facets .checkbox:has(.checkbox__input:checked):not(:has(.checkbox__input:disabled)):hover .icon-checkmark {
-    background-color: rgb(var(--color-foreground-rgb) / var(--opacity-85));
-  }
-
-  .facets .checkbox:not(:has(.checkbox__input:disabled)):hover .checkbox__label-text {
-    color: rgb(var(--color-foreground-rgb) / var(--opacity-90));
-  }
-
-  .facets .checkbox .checkbox__label-text {
-    transition: color 0.2s ease, font-weight 0.2s ease;
-  }
-
-  /* Pill style */
-  .facets__pill-label {
-    --pill-label-padding-inline: var(--padding-xs);
-    --pill-label-border-radius: var(--style-border-radius-md);
-    --pill-label-border-width: var(--variant-picker-button-border-width);
-    --pill-label-height: var(--button-size-md);
-    --pill-label-focus-outline-color: var(--color-foreground);
-    --pill-label-color: var(--color-foreground);
-    --pill-label-color-rgb: var(--color-foreground-rgb);
-    --pill-label-background-color: var(--color-background);
-    --pill-label-background-color-rgb: var(--color-background-rgb);
-    --pill-label-border-opacity: var(--facets-low-opacity);
-
-    display: inline-flex;
-    position: relative;
-    align-items: center;
-    justify-content: center;
-    box-shadow: inset 0 0 0 var(--pill-label-border-width) rgb(var(--pill-label-color-rgb) / var(--opacity-10-25));
-    border-radius: var(--pill-label-border-radius);
-    height: var(--pill-label-height);
-    width: 100%;
-    padding-inline: var(--pill-label-padding-inline);
-    color: rgb(var(--pill-label-color-rgb));
-    background-color: rgb(var(--pill-label-background-color-rgb));
-    cursor: pointer;
-    transition: color var(--animation-speed) var(--animation-easing),
-      background-color var(--animation-speed) var(--animation-easing);
-    outline-color: var(--pill-label-focus-outline-color);
-
-    &:hover {
-      --pill-label-border-opacity: 100%;
-    }
-  }
-
-  .facets__pill-input {
-    &:checked + .facets__pill-label {
-      --pill-label-color-rgb: var(--color-background-rgb);
-      --pill-label-background-color-rgb: var(--color-foreground-rgb);
-      --pill-label-border-opacity: 0;
-
-      font-weight: 500;
-    }
-
-    &:disabled + .facets__pill-label {
-      opacity: var(--disabled-opacity);
-      cursor: not-allowed;
-
-      &:hover {
-        --pill-label-border-opacity: var(--facets-low-opacity);
-      }
-    }
-  }
-
-  .facets__status-wrapper {
-    display: flex;
-    align-items: center;
-  }
-
-  .facets--drawer .facets__status-wrapper {
-    @media screen and (max-width: 749px) {
-      gap: var(--gap-3xs);
-    }
-  }
-
-  .facets--vertical .facets__status-wrapper {
-    gap: var(--gap-xs);
-  }
-
-  .facets--horizontal .facets__status-wrapper {
-    gap: 0;
-  }
-
-  .facets__pill-input:disabled + .facets__pill-label svg {
-    position: absolute;
-    top: 0;
-    left: 0;
-    border-radius: var(--style-border-radius-md);
-  }
-
-  .facets__pill-label svg line {
-    stroke-width: 1.5px;
-    stroke: rgb(var(--color-foreground-rgb) / var(--facets-low-opacity));
-  }
-
-  .facets__pill-wrapper {
-    position: relative;
-  }
-
-  .facets__pill-input {
-    position: absolute;
-    inset: 0;
-    margin: 0;
-    opacity: 0;
-    cursor: pointer;
-  }
-
-  /* Swatches */
-  .facets__status--swatches {
-    display: none;
-  }
-
-  .facets__swatch-wrapper {
-    display: flex;
-  }
-
-  .facets__inputs-list--swatches .variant-option__button-label {
-    --color-variant-text: var(--color-foreground);
-  }
-
-  .facets__inputs-list--swatches {
-    --variant-picker-swatch-width: 32px;
-    --variant-picker-swatch-height: 32px;
-
-    @media screen and (min-width: 750px) {
-      --variant-picker-swatch-width: 26px;
-      --variant-picker-swatch-height: 26px;
-    }
-  }
-
-  .facets--vertical .facets__inputs-wrapper .facets__inputs-list--swatches-grid {
-    gap: var(--gap-sm);
-  }
-
-  .facets--vertical .facets__inputs-list--swatches .facets__inputs-list-item {
-    display: flex;
-  }
-
-  .facets__inputs-wrapper .facets__inputs-list--swatches-grid {
-    --columns: 2;
-
-    display: grid;
-    grid-template-columns: repeat(var(--columns), 1fr);
-  }
-
-  .facets__inputs-wrapper .facets__inputs-list--swatches-grid .variant-option--swatches {
-    cursor: pointer;
-    overflow: visible;
-
-    &.variant-option--swatches-disabled,
-    &:has(input:disabled) {
-      cursor: not-allowed;
-    }
-  }
-
-  .facets__inputs-wrapper .facets__inputs-list--swatches-grid label {
-    cursor: pointer;
-    word-break: break-word;
-    white-space: normal;
-
-    .variant-option--swatches-disabled &,
-    .variant-option--swatches:has(input:disabled) & {
-      cursor: not-allowed;
-    }
-  }
-
-  .facets__inputs-wrapper .facets__inputs-list--swatches-grid .variant-option__button-label--has-swatch {
-    align-items: center;
-    overflow: visible;
-    justify-content: flex-start;
-    display: flex;
-    width: 100%;
-    flex-basis: unset;
-    gap: var(--gap-sm);
-  }
-
-  .facets__inputs-wrapper .facets__inputs-list--swatches-grid .variant-option__button-label:has(:checked) {
-    color: rgb(var(--color-foreground-rgb));
-    background-color: rgb(var(--color-background-rgb));
-    font-weight: 500;
-    transition: font-weight 0.2s ease;
-  }
-
-  .facets .variant-option--swatches {
-    --options-border-radius: var(--variant-picker-swatch-radius);
-
-    width: auto;
-  }
-
-  .facets--horizontal .facets__status--swatches {
-    @media screen and (min-width: 750px) {
-      display: flex;
-    }
-  }
-
-  .facets--horizontal .sorting-filter .facets__status {
-    @media screen and (min-width: 750px) {
-      display: none;
-    }
-  }
-
-  .facets__status--swatches .swatch {
-    width: calc(var(--variant-picker-swatch-width) / 1.5);
-    height: calc(var(--variant-picker-swatch-height) / 1.5);
-  }
-
-  .facets__status--swatches .swatch + .swatch {
-    margin-left: calc(var(--variant-picker-swatch-width) / -3);
-    outline: 1px solid rgb(var(--color-background-rgb));
-  }
-
-  .variant-option--images {
-    position: relative;
-  }
-
-  .variant-option--images {
-    --image-facet-border-width: var(--variant-picker-button-border-width);
-    --image-facet-border-opacity: var(--facets-low-opacity);
-    --image-facet-border-radius: var(--style-border-radius-xs);
-
-    border-radius: var(--image-facet-border-radius);
-    box-shadow: inset 0 0 0 var(--image-facet-border-width)
-      rgb(var(--color-foreground-rgb) / var(--image-facet-border-opacity));
-
-    &:hover:not(:has(input:disabled)),
-    &:has(input:checked) {
-      --image-facet-border-opacity: 100%;
-    }
-
-    &:has(input:checked) {
-      font-weight: 500;
-      transition: font-weight 0.2s ease;
-    }
-
-    &:has(input:checked):hover {
-      --image-facet-border-width: calc(var(--variant-picker-button-border-width) + 0.5px);
-    }
-
-    &:has(input:focus-visible) {
-      outline: var(--focus-outline-width) solid currentcolor;
-      outline-offset: var(--focus-outline-offset);
-    }
-
-    &:has(input:disabled),
-    &:has(input:disabled):hover {
-      --image-facet-border-opacity: 0;
-
-      opacity: var(--disabled-opacity);
-      cursor: not-allowed;
-
-      img {
-        opacity: var(--disabled-opacity);
-      }
-
-      input,
-      label,
-      .facets__image-label {
-        cursor: not-allowed;
-      }
-
-      .facets__image-wrapper {
-        border: var(--style-border-width) solid rgb(var(--color-foreground-rgb) / var(--opacity-30));
-        border-radius: var(--image-facet-border-radius);
-      }
-    }
-  }
-
-  .facets__inputs-wrapper .facets__inputs-list--images {
-    display: grid;
-    grid-template-columns: repeat(var(--image-columns), 125px);
-    gap: var(--gap-sm);
-  }
-
-  .facets--drawer .facets__inputs-wrapper .facets__inputs-list--images {
-    grid-template-columns: repeat(3, 1fr);
-
-    @media screen and (min-width: 750px) {
-      grid-template-columns: repeat(4, 1fr);
-    }
-  }
-
-  .facets--vertical .facets__inputs-wrapper .facets__inputs-list--images {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .facets--drawer .facets__inputs-list--images {
-    padding-top: var(--padding-xs);
-  }
-
-  .facets__image-wrapper {
-    aspect-ratio: 1/1;
-    width: 100%;
-    padding: var(--padding-xs);
-    position: relative;
-    overflow: hidden;
-  }
-
-  .facets__image-wrapper img {
-    height: 100%;
-    width: 100%;
-    object-fit: contain;
-    border-radius: calc(var(--border-radius) / 2);
-  }
-
-  /* Position disabled-svg */
-  .variant-option--images svg {
-    position: absolute;
-    top: 0;
-    left: 0;
-    bottom: 0;
-    right: 0;
-    width: 100%;
-    height: 100%;
-    stroke-width: var(--border-width);
-    stroke: rgb(var(--color-foreground-rgb) / var(--opacity-5));
-  }
-
-  /* Position label text and handle overflow */
-  .facets__inputs-list-item,
-  .variant-option--images {
-    min-width: 0;
-  }
-
-  .facets__image-label {
-    width: 100%;
-    text-align: center;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    padding-block-end: var(--padding-xs);
-    cursor: pointer;
-
-    .variant-option--images:has(input:disabled) & {
-      cursor: not-allowed;
-    }
-  }
-
-  .facets__inputs-list--swatches .variant-option__button-label:hover:not(:has(input:disabled)) {
-    font-weight: 500;
-  }
-
-  .variant-option--images:not(:has(input:disabled)) .facets__image-label:hover {
-    font-weight: 500;
-  }
-{% endstylesheet %}

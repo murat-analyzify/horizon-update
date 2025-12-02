@@ -1,0 +1,420 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "blocks": {
+        "heading": {
+          "type": "text",
+          "name": "Title",
+          "settings": {
+            "text": "<h1>{{ closest.page.title }}</h1>"
+          }
+        },
+        "page-content": {
+          "type": "page-content",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "heading",
+        "page-content"
+      ],
+      "disabled": true,
+      "settings": {
+        "padding_top": 36,
+        "padding_bottom": 36,
+        "custom_mobile_padding": false,
+        "mobile_padding_top": 20,
+        "mobile_padding_bottom": 20,
+        "subheading": "",
+        "additional_info": "",
+        "hide_page_title": false,
+        "custom_css": ""
+      }
+    },
+    "simple_image_banner_kXAKFj": {
+      "type": "simple-image-banner",
+      "blocks": {
+        "icon_bmrtC6": {
+          "type": "icon",
+          "settings": {
+            "icon": "shopify://shop_images/Layer_1_1.png",
+            "icon_width": 75,
+            "icon_alignment": "center",
+            "padding_top": 0,
+            "padding_bottom": 16
+          }
+        },
+        "heading_knnnMx": {
+          "type": "heading",
+          "settings": {
+            "heading": "Saint Bernard Has Been One of the Southwest’s Premier Apparel, Ski and Snowboard Specialty Shops Since 1978.",
+            "heading_mobile": "",
+            "heading_size": 42,
+            "custom_mobile_size": true,
+            "mobile_heading_size": 24,
+            "padding_top": 0,
+            "padding_bottom": 16
+          }
+        },
+        "text_Qc4hkU": {
+          "type": "text",
+          "settings": {
+            "text": "<p>With humble roots, we started our family owned shop with an unparalleled effort on customer service and continue to make that our main focus today.</p>",
+            "text_style": "body",
+            "padding_top": 0,
+            "padding_bottom": 16
+          }
+        },
+        "buttons_ypYEnm": {
+          "type": "buttons",
+          "settings": {
+            "button_label_1": "Apply Online",
+            "button_link_1": "https://www.indeed.com/cmp/Saint-Bernard/about",
+            "button_new_window_1": true,
+            "button_style_secondary_1": false,
+            "button_label_2": "Download Application",
+            "button_link_2": "https://cdn.shopify.com/s/files/1/0747/2005/1476/files/SB_Employment_Application_bBTh5e6DS_wbEQEDOZrSK.pdf?v=1686693029",
+            "button_style_secondary_2": true,
+            "padding_top": 0,
+            "padding_bottom": 0
+          }
+        }
+      },
+      "block_order": [
+        "icon_bmrtC6",
+        "heading_knnnMx",
+        "text_Qc4hkU",
+        "buttons_ypYEnm"
+      ],
+      "custom_css": [
+        "p {color: #ffffff;}"
+      ],
+      "name": "Simple image banner",
+      "settings": {
+        "color_scheme": "scheme-a7752f53-7348-475e-8e22-ec5249387d9c",
+        "full_width": true,
+        "bg_image": "shopify://shop_images/page-careers-banner-desktop.jpg",
+        "mobile_bg_image": "shopify://shop_images/page-careers-banner.jpg",
+        "overlay_color": "#281313",
+        "image_overlay_opacity": 60,
+        "banner_height": 80,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "mobile_padding_top": 0,
+        "mobile_padding_bottom": 36,
+        "show_section_divider": false
+      }
+    },
+    "rich_text_4D3p9G": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_QewqJH": {
+          "type": "heading",
+          "settings": {
+            "heading": "Land Your Dream Job - About Saint Bernard",
+            "font_size": 36,
+            "mobile_font_size": 24,
+            "heading_alignment": "center",
+            "margin_top": 0,
+            "mobile_margin_top": 0
+          }
+        },
+        "text_kEMFGL": {
+          "type": "text",
+          "settings": {
+            "text": "<p>With an extremely talented team and insatiable work ethic, we're among the most knowledgeable in the industry focusing on the latest snow-sports developments and annually receiving training in the latest equipment and apparel innovations from industry experts. In addition to a fantastic selection of snow-sports equipment and apparel, we also offer an outstanding line of footwear and fashion apparel. We carry everything from jackets that can withstand arctic weather to skis & snowboards for all ages all from top brands like The North Face, Patagonia, Canada Goose, K2, Burton, Ugg and more.</p>",
+            "font_size": 16,
+            "mobile_font_size": 14,
+            "text_color": "",
+            "text_alignment": "center",
+            "margin_top": 24,
+            "mobile_margin_top": 16
+          }
+        },
+        "divider_wDrGNp": {
+          "type": "divider",
+          "settings": {
+            "margin_top": 100,
+            "mobile_margin_top": 100
+          }
+        }
+      },
+      "block_order": [
+        "heading_QewqJH",
+        "text_kEMFGL",
+        "divider_wDrGNp"
+      ],
+      "name": "Rich text",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "",
+        "padding_top": 56,
+        "padding_bottom": 80,
+        "custom_mobile_padding": true,
+        "mobile_padding_top": 16,
+        "mobile_padding_bottom": 16
+      }
+    },
+    "rich_text_xA7UWw": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_qq9eLA": {
+          "type": "heading",
+          "settings": {
+            "heading": "Company Benefits",
+            "font_size": 36,
+            "mobile_font_size": 24,
+            "heading_alignment": "center",
+            "margin_top": 0,
+            "mobile_margin_top": 0
+          }
+        },
+        "text_MjYDDk": {
+          "type": "text",
+          "settings": {
+            "text": "<p>We believe the best way to attract great talent is by delivering a benefits package that—just like our store—is unlike anything offered by anyone else. That’s why we provide a suite of premier benefits, including comprehensive medical, dental, and vision, Employee discount and wholesale purchase programs, a lengthy allowance of Paid Time Off , and an unsurpassed 401(k) plan.</p>",
+            "font_size": 16,
+            "mobile_font_size": 14,
+            "text_color": "",
+            "text_alignment": "center",
+            "margin_top": 24,
+            "mobile_margin_top": 16
+          }
+        }
+      },
+      "block_order": [
+        "heading_qq9eLA",
+        "text_MjYDDk"
+      ],
+      "name": "Rich text",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "",
+        "padding_top": 56,
+        "padding_bottom": 80,
+        "custom_mobile_padding": true,
+        "mobile_padding_top": 16,
+        "mobile_padding_bottom": 16
+      }
+    },
+    "collapsible_content_LCwDbV": {
+      "type": "collapsible-content",
+      "blocks": {
+        "collapsible_row_RCqmha": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Generous Paid Vacation Policy",
+            "row_content": "<p>Full Time Employees are eligible for 2 weeks of paid vacation during their first year of employment. Earn up to 6 weeks of paid vacation as your time with Saint Bernard flies by.</p>"
+          }
+        },
+        "collapsible_row_nmdaBN": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Medical, Dental & Vision",
+            "row_content": "<p>Full time employees and their families are eligible to enroll in our employer sponsored medical, unlimited dental and vision insurance policy through Humana.</p>"
+          }
+        },
+        "collapsible_row_86qU7N": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "401k with 50% Employee Matching",
+            "row_content": "<p>After one year of employment you are able to contribute to our 401k plan. Saint Bernard matches 50% of your contribution.</p>"
+          }
+        },
+        "collapsible_row_hBcYqm": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Parental Leave",
+            "row_content": "<p>Our newest addition to our growing benefits package is the Parental Leave Policy offering 6 weeks of paid time off to be with your new family member.</p>"
+          }
+        },
+        "collapsible_row_BQe8wV": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Health Centric Culture",
+            "row_content": "<p>We promote health and wellness throughout the company culture and provide unique opportunities to experience various healthy food and activities.</p>"
+          }
+        },
+        "collapsible_row_6zbJMH": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Employee Discounts",
+            "row_content": "<p>All employees have access to year round discounts in stores as well as frequent wholesale prices on select brands AND two store-wide 50% off days every year.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "collapsible_row_RCqmha",
+        "collapsible_row_nmdaBN",
+        "collapsible_row_86qU7N",
+        "collapsible_row_hBcYqm",
+        "collapsible_row_BQe8wV",
+        "collapsible_row_6zbJMH"
+      ],
+      "name": "Collapsible content",
+      "settings": {
+        "caption": "",
+        "heading": "",
+        "heading_size": 20,
+        "mobile_heading_size": 24,
+        "heading_alignment": "center",
+        "layout": "none",
+        "color_scheme": "",
+        "container_color_scheme": "",
+        "open_first_collapsible_row": true,
+        "mobile_row_heading_size": 16,
+        "mobile_row_content_size": 14,
+        "mobile_row_spacing": 24,
+        "padding_top": 0,
+        "padding_bottom": 36,
+        "custom_mobile_padding": false,
+        "mobile_padding_top": 0,
+        "mobile_padding_bottom": 20,
+        "show_section_divider": false
+      }
+    },
+    "divider_6kTaWf": {
+      "type": "divider",
+      "name": "t:names.divider_section",
+      "settings": {
+        "color_scheme": "",
+        "section_width": "full-width",
+        "thickness": 1,
+        "corner_radius": "square",
+        "width_percent": 100,
+        "alignment_horizontal": "center",
+        "padding-block-start": 16,
+        "padding-block-end": 16
+      }
+    },
+    "store_locations_jPHMaX": {
+      "type": "store-locations",
+      "blocks": {
+        "location_EyiDbW": {
+          "type": "location",
+          "repeater": "{{ page.metafields.custom.stores.value }}",
+          "settings": {
+            "image": "{{ block.repeater.image.value }}",
+            "name": "{{ block.repeater.name.value }}",
+            "city": "{{ block.repeater.city.value }}",
+            "state": "{{ block.repeater.state.value }}",
+            "address": "{{ block.repeater.address.value }}",
+            "phone": "{{ block.repeater.phone.value }}",
+            "opening_hours": "<p>{{ block.repeater.opening_hours | metafield_tag }}</p>",
+            "directions": "{{ block.repeater.directions.value }}",
+            "store_details_page": "{{ block.repeater.store_details.value }}"
+          }
+        }
+      },
+      "block_order": [
+        "location_EyiDbW"
+      ],
+      "name": "Store locations",
+      "settings": {
+        "color_scheme": "",
+        "heading": "<p>St. Bernard Store Locations</p>",
+        "heading_size": 32,
+        "mobile_heading_size": 24,
+        "heading_alignment": "text-center",
+        "image_ratio": "adapt",
+        "columns_desktop": 4,
+        "columns_mobile": "1",
+        "enable_swipe": true,
+        "pagination_style": "none",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "rich_text_B8xHLd": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_WQUErc": {
+          "type": "heading",
+          "settings": {
+            "heading": "Saint Bernard Headquarters",
+            "font_size": 36,
+            "mobile_font_size": 24,
+            "heading_alignment": "center",
+            "margin_top": 0,
+            "mobile_margin_top": 0
+          }
+        },
+        "caption_3pgaKR": {
+          "type": "caption",
+          "settings": {
+            "caption": "Dallas, Texas",
+            "font_size": 16,
+            "mobile_font_size": 12,
+            "text_uppercase": false,
+            "caption_alignment": "center",
+            "margin_top": 12,
+            "mobile_margin_top": 8
+          }
+        },
+        "caption_CEDYTp": {
+          "type": "caption",
+          "settings": {
+            "caption": "8700 Ambassador Row, Dallas TX - 75247",
+            "font_size": 14,
+            "mobile_font_size": 12,
+            "text_uppercase": false,
+            "caption_alignment": "center",
+            "margin_top": 12,
+            "mobile_margin_top": 8
+          }
+        },
+        "caption_WrEnfe": {
+          "type": "caption",
+          "settings": {
+            "caption": "1.800.461.4450 | Mon - Fri: 9am - 5pm",
+            "font_size": 14,
+            "mobile_font_size": 12,
+            "text_uppercase": false,
+            "caption_alignment": "center",
+            "margin_top": 12,
+            "mobile_margin_top": 8
+          }
+        }
+      },
+      "block_order": [
+        "heading_WQUErc",
+        "caption_3pgaKR",
+        "caption_CEDYTp",
+        "caption_WrEnfe"
+      ],
+      "name": "Rich text",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "",
+        "padding_top": 56,
+        "padding_bottom": 80,
+        "custom_mobile_padding": true,
+        "mobile_padding_top": 16,
+        "mobile_padding_bottom": 16
+      }
+    }
+  },
+  "order": [
+    "main",
+    "simple_image_banner_kXAKFj",
+    "rich_text_4D3p9G",
+    "rich_text_xA7UWw",
+    "collapsible_content_LCwDbV",
+    "divider_6kTaWf",
+    "store_locations_jPHMaX",
+    "rich_text_B8xHLd"
+  ]
+}

@@ -1,655 +1,9 @@
-{%- doc -%}
-  Renders a header drawer menu triggered by the top details element.
-
-  @param {object} linklist - The linklist to render
-  @param {string} [class] - Additional classes to add to the drawer
-  @param {string} [data_header_drawer_type] - The type of header drawer to render
-  @param {object} [block] - The block that can be used to provide settings
-  @param {object} [section] - The section that can be used to provide settings
-
-  @example
-  {% render 'header-drawer', linklist: section.settings.menu, class: 'header-drawer--mobile' %}
-{%- enddoc -%}
-
-{% liquid
-  assign block_settings = block.settings
-  assign max_featured_items = 4
-  assign image_border_radius = block_settings.image_border_radius
-
-  if block_settings.menu_style == 'featured_collections'
-    assign ratio = block_settings.featured_collections_aspect_ratio
-  elsif block_settings.menu_style == 'featured_products'
-    assign ratio = block_settings.featured_products_aspect_ratio
-  endif
-
-  ##
-  # We only eager load heavy elements of the page when rendering this template
-  # through the Section Rendering API.
-  #
-  # This keeps the initial render lightweight, minimizing the impact on TTFB.
-  # The second render then refreshes the page with additional content.
-  #
-  # At the moment, we check if the Section Rendering API is being used by
-  # checking if section.index is blank.
-  assign eager_loading = false
-  if section.index == blank
-    assign eager_loading = true
-  endif
-%}
-
-<script
-  src="{{ 'header-drawer.js' | asset_url }}"
-  type="module"
-  fetchpriority="low"
-></script>
-
-<header-drawer
-  class="header-drawer {{ class }}"
-  style="--menu-image-border-radius: {{ image_border_radius }}px; --resource-card-corner-radius: {{ image_border_radius }}px;"
->
-  <details
-    id="Details-menu-drawer-container"
-    data-skip-node-update="true"
-    class="menu-drawer-container"
-    ref="details"
-    scroll-lock
-  >
-    <summary
-      class="header__icon header__icon--menu header__icon--summary"
-      aria-label="{{ 'accessibility.menu' | t }}"
-      on:click="/toggle"
-    >
-      <span class="svg-wrapper header-drawer-icon header-drawer-icon--open">
-        {{- 'icon-menu.svg' | inline_asset_content -}}
-      </span>
-      <span class="svg-wrapper header-drawer-icon header-drawer-icon--close">
-        {{- 'icon-close.svg' | inline_asset_content -}}
-      </span>
-    </summary>
-    <div
-      data-header-drawer
-      class="
-        menu-drawer
-        motion-reduce
-        color-{{ block_settings.color_scheme }}
-      "
-    >
-      <button
-        class="button button-unstyled close-button menu-drawer__close-button"
-        type="button"
-        aria-label="{{ 'actions.close' | t }}"
-        on:click="/close"
-      >
-        <span class="svg-wrapper header-drawer-icon header-drawer-icon--close">
-          {{- 'icon-close.svg' | inline_asset_content -}}
-        </span>
-      </button>
-      <nav
-        class="menu-drawer__navigation"
-        style="
-          {%- render 'menu-font-styles', settings: block_settings, menu_type: 'drawer' %}
-          {%- render 'submenu-font-styles', settings: block_settings %}
-        "
-      >
-        <ul
-          class="menu-drawer__menu has-submenu"
-          role="list"
-        >
-          {%- comment -%}
-            Handle menus with fewer than 3 levels of links
-          {%- endcomment -%}
-          {% if linklist.levels < 3 %}
-            {% assign first_accordion_open = false %}
-            {% assign animation_index = 0 %}
-            {%- for link in linklist.links -%}
-              {% assign animation_index = animation_index | plus: 1 %}
-              <li
-                style="--menu-drawer-animation-index: {{ animation_index }};"
-                class="{%- if block_settings.drawer_accordion -%}menu-drawer__list-item--deep{%- else -%}menu-drawer__list-item--flat{%- endif -%}{% if block_settings.drawer_dividers %} menu-drawer__list-item--divider{% endif %}"
-              >
-                {% if block_settings.drawer_accordion and link.links != blank %}
-                  {%- comment -%}
-                    Accordion for links with children, in menus with fewer than 3 levels of links
-                  {%- endcomment -%}
-                  {% liquid
-                    assign accordion_state = ''
-                    if first_accordion_open == false and block_settings.drawer_accordion_expand_first
-                      assign first_accordion_open = true
-                      assign accordion_state = 'open-by-default-on-mobile'
-                    endif
-                  %}
-                  <accordion-custom {{ accordion_state }}>
-                    <details
-                      id="Details-menu-drawer-{{ link.handle }}"
-                    >
-                      <summary
-                        id="HeaderDrawer-{{ link.handle }}"
-                        class="menu-drawer__menu-item menu-drawer__menu-item--mainlist menu-drawer__animated-element focus-inset"
-                      >
-                        <span class="menu-drawer__menu-item-text wrap-text">{{ link.title | escape }}</span>
-                        <span class="svg-wrapper icon-plus">
-                          {{- 'icon-plus.svg' | inline_asset_content -}}
-                        </span>
-                      </summary>
-                      {% liquid
-                        assign render_link_image = false
-                        if block_settings.menu_style == 'collection_images'
-                          assign catalog_links = link.links | where: 'type', 'catalog_link'
-                          assign collection_list_links = link.links | where: 'type', 'collections_link'
-                          assign collection_links = link.links | where: 'type', 'collection_link'
-                          if catalog_links.size > 0 or collection_list_links.size > 0 or collection_links.size > 0
-                            assign render_link_image = true
-                          endif
-                        endif
-                      %}
-                      <ul
-                        class="menu-drawer__menu menu-drawer__menu--childlist menu-drawer__animated-element details-content{% if render_link_image %} menu-drawer__menu--grid{% endif %}"
-                        role="list"
-                        tabindex="-1"
-                      >
-                        {%- for childlink in link.links -%}
-                          <li
-                            class="menu-drawer__list-item"
-                            style="--menu-drawer-animation-index: {{ forloop.index }};"
-                          >
-                            <a
-                              id="HeaderDrawer-{{ link.handle }}-{{ childlink.handle }}"
-                              href="{{ childlink.url }}"
-                              class="menu-drawer__menu-item menu-drawer__menu-item--child focus-inset{% if childlink.current %} menu-drawer__menu-item--active{% endif %}"
-                              {% if childlink.current %}
-                                aria-current="page"
-                              {% endif %}
-                            >
-                              {% if render_link_image %}
-                                {% render 'link-featured-image',
-                                  link: childlink,
-                                  class: 'menu-drawer__link-image',
-                                  sizes: 'auto, 400px'
-                                %}
-                              {% endif %}
-                              <span class="menu-drawer__menu-item-text wrap-text">{{ childlink.title | escape }}</span>
-                            </a>
-                          </li>
-                        {%- endfor -%}
-                      </ul>
-                    </details>
-                  </accordion-custom>
-                {% elsif block_settings.drawer_accordion == false and link.links != blank %}
-                  {%- comment -%}
-                    Flat menus for links with children, in menus with fewer than 3 levels of links
-                  {%- endcomment -%}
-                  <a
-                    id="HeaderDrawer-{{ link.handle }}"
-                    href="{{ link.url }}"
-                    class="menu-drawer__menu-item menu-drawer__menu-item--mainlist menu-drawer__animated-element focus-inset{% if link.current %} menu-drawer__menu-item--active{% endif %}"
-                    {% if link.current %}
-                      aria-current="page"
-                    {% endif %}
-                  >
-                    <span class="menu-drawer__menu-item-text wrap-text">{{ link.title | escape }}</span>
-                  </a>
-                  {% liquid
-                    assign render_link_image = false
-                    if block_settings.menu_style == 'collection_images'
-                      assign catalog_links = link.links | where: 'type', 'catalog_link'
-                      assign collection_list_links = link.links | where: 'type', 'collections_link'
-                      assign collection_links = link.links | where: 'type', 'collection_link'
-                      if catalog_links.size > 0 or collection_list_links.size > 0 or collection_links.size > 0
-                        assign render_link_image = true
-                      endif
-                    endif
-                  %}
-                  <ul
-                    class="menu-drawer__menu menu-drawer__menu--childlist{% if render_link_image %} menu-drawer__menu--grid{% endif %}"
-                    role="list"
-                    tabindex="-1"
-                  >
-                    {%- for childlink in link.links -%}
-                      <li
-                        class="menu-drawer__list-item"
-                        style="--menu-drawer-animation-index: {{ animation_index }};"
-                      >
-                        <a
-                          href="{{ childlink.url }}"
-                          class="menu-drawer__menu-item menu-drawer__menu-item--child menu-drawer__animated-element focus-inset{% if childlink.current %} menu-drawer__menu-item--active{% endif %}"
-                        >
-                          {% if render_link_image %}
-                            {% render 'link-featured-image',
-                              link: childlink,
-                              class: 'menu-drawer__link-image',
-                              sizes: 'auto, 400px'
-                            %}
-                          {% endif %}
-                          <span class="menu-drawer__menu-item-text wrap-text">{{ childlink.title | escape }}</span>
-                        </a>
-                      </li>
-                    {%- endfor -%}
-                  </ul>
-                {% else %}
-                  {%- comment -%}
-                    Simple links for links with no children (regardless of accordion setting), in menus with fewer than 3 levels of links
-                  {%- endcomment -%}
-                  <a
-                    id="HeaderDrawer-{{ link.handle }}"
-                    href="{{ link.url }}"
-                    class="menu-drawer__menu-item menu-drawer__menu-item--mainlist menu-drawer__animated-element focus-inset{% if link.current %} menu-drawer__menu-item--active{% endif %}"
-                    {% if link.current %}
-                      aria-current="page"
-                    {% endif %}
-                  >
-                    <span class="menu-drawer__menu-item-text wrap-text">{{ link.title | escape }}</span>
-                  </a>
-                {% endif %}
-              </li>
-            {%- endfor -%}
-          {% else %}
-            {%- comment -%}
-              Handle menus with 3 levels of links
-            {%- endcomment -%}
-            {% assign animation_index = 0 %}
-            {%- for link in linklist.links -%}
-              {% assign animation_index = animation_index | plus: 1 %}
-              <li
-                class="menu-drawer__list-item"
-                style="--menu-drawer-animation-index: {{ animation_index }};"
-              >
-                {%- if link.links != blank -%}
-                  {%- comment -%}
-                    Regardless of the Accordion setting, in menus with 3 levels of links, we use a details element to handle the top level of the menu for links that have children.
-                  {%- endcomment -%}
-                  <details
-                    id="Details-menu-drawer-menu-item-{{ forloop.index }}"
-                    class="menu-drawer__menu-container{% if block_settings.drawer_dividers %} menu-drawer__menu-container--divider{% endif %}"
-                  >
-                    <summary
-                      id="HeaderDrawer-{{ link.handle }}"
-                      class="menu-drawer__menu-item menu-drawer__menu-item--mainlist menu-drawer__animated-element focus-inset{% if link.child_active %} menu-drawer__menu-item--active{% endif %}"
-                      on:click="header-drawer/open"
-                    >
-                      <span class="menu-drawer__menu-item-text wrap-text">{{ link.title | escape }}</span>
-                      <span class="svg-wrapper icon-caret icon-caret--forward">
-                        {{- 'icon-caret.svg' | inline_asset_content -}}
-                      </span>
-                    </summary>
-                    <div
-                      id="link-{{ link.handle | escape }}"
-                      class="menu-drawer__submenu has-submenu gradient motion-reduce"
-                      tabindex="-1"
-                      style="--menu-drawer-animation-index: {{ animation_index }};"
-                    >
-                      <div class="menu-drawer__inner-submenu">
-                        <div class="menu-drawer__nav-buttons">
-                          <button
-                            class="button menu-drawer__back-button focus-inset"
-                            aria-expanded="true"
-                            on:click="header-drawer/back"
-                            aria-label="{{ 'actions.back' | t }}"
-                          >
-                            <span class="svg-wrapper icon-caret icon-caret--backward">
-                              {{- 'icon-caret.svg' | inline_asset_content -}}
-                            </span>
-                            <span class="menu-drawer__menu-item-text wrap-text">{{ link.title | escape }}</span>
-                          </button>
-                          <button
-                            class="button close-button menu-drawer__close-button"
-                            type="button"
-                            aria-label="{{ 'actions.close' | t }}"
-                            on:click="header-drawer/close"
-                          >
-                            <span class="svg-wrapper header-drawer-icon header-drawer-icon--close">
-                              {{- 'icon-close.svg' | inline_asset_content -}}
-                            </span>
-                          </button>
-                        </div>
-                        {% liquid
-                          assign render_link_image = false
-                          if block_settings.menu_style == 'collection_images'
-                            assign catalog_links = link.links | where: 'type', 'catalog_link'
-                            assign collection_list_links = link.links | where: 'type', 'collections_link'
-                            assign collection_links = link.links | where: 'type', 'collection_link'
-                            if catalog_links.size > 0 or collection_list_links.size > 0 or collection_links.size > 0
-                              assign render_link_image = true
-                            endif
-                          endif
-                        %}
-                        <ul
-                          class="menu-drawer__menu menu-drawer__menu--childlist{% if render_link_image and link.levels == 1 %} menu-drawer__menu--grid{% endif %}"
-                          role="list"
-                          tabindex="-1"
-                        >
-                          {% assign first_accordion_open = false -%}
-                          {%- for childlink in link.links -%}
-                            <li
-                              class="
-                                menu-drawer__list-item
-                                {% if childlink.links != blank -%}
-                                  {% if block_settings.drawer_accordion -%} menu-drawer__list-item--deep{% else -%} menu-drawer__list-item--flat{%- endif -%}
-                                {%- endif -%}
-                                {% if block_settings.drawer_dividers %} menu-drawer__list-item--divider{% endif %}
-                              "
-                            >
-                              {%- if childlink.links == blank -%}
-                                {%- comment -%}
-                                  Simple links for links with no children (regardless of accordion setting), in menus with 3 levels of links
-                                  This link is currently using --parent class style but --child would match the pattern on desktop
-                                {%- endcomment -%}
-                                <a
-                                  id="HeaderDrawer-{{ link.handle }}-{{ childlink.handle }}"
-                                  href="{{ childlink.url }}"
-                                  class="menu-drawer__menu-item menu-drawer__menu-item--parent focus-inset{% if childlink.current %} menu-drawer__menu-item--active{% endif %}"
-                                  {% if childlink.current %}
-                                    aria-current="page"
-                                  {% endif %}
-                                >
-                                  {% if render_link_image and link.levels == 1 %}
-                                    {% render 'link-featured-image',
-                                      link: childlink,
-                                      class: 'menu-drawer__link-image',
-                                      sizes: 'auto, 400px'
-                                    %}
-                                  {% endif %}
-                                  <span class="menu-drawer__menu-item-text wrap-text">
-                                    {{- childlink.title | escape -}}
-                                  </span>
-                                </a>
-                              {%- else -%}
-                                {% liquid
-                                  assign accordion_state = ''
-                                  if first_accordion_open == false and block_settings.drawer_accordion and block_settings.drawer_accordion_expand_first
-                                    assign first_accordion_open = true
-                                    assign accordion_state = 'open-by-default-on-mobile'
-                                  endif
-                                %}
-                                {% if block_settings.drawer_accordion %}
-                                  {%- comment -%}
-                                    Accordion for links with children, in menus with 3 levels of links
-                                  {%- endcomment -%}
-                                  <accordion-custom {{ accordion_state }}>
-                                    <details
-                                      id="Details-menu-drawer-{{ link.handle }}-{{ childlink.handle }}"
-                                    >
-                                      <summary
-                                        id="HeaderDrawer-{{ link.handle }}-{{ childlink.handle }}"
-                                        class="menu-drawer__menu-item menu-drawer__menu-item--parent focus-inset"
-                                      >
-                                        <span class="menu-drawer__menu-item-text wrap-text">
-                                          {{- childlink.title | escape -}}
-                                        </span>
-                                        <span class="svg-wrapper icon-plus">
-                                          {{- 'icon-plus.svg' | inline_asset_content -}}
-                                        </span>
-                                      </summary>
-                                      {% liquid
-                                        assign render_link_image = false
-                                        if block_settings.menu_style == 'collection_images'
-                                          assign catalog_links = childlink.links | where: 'type', 'catalog_link'
-                                          assign collection_list_links = childlink.links | where: 'type', 'collections_link'
-                                          assign collection_links = childlink.links | where: 'type', 'collection_link'
-                                          if catalog_links.size > 0 or collection_list_links.size > 0 or collection_links.size > 0
-                                            assign render_link_image = true
-                                          endif
-                                        endif
-                                      %}
-                                      <ul
-                                        class="menu-drawer__menu menu-drawer__menu--grandchildlist details-content{% if render_link_image %} menu-drawer__menu--grid{% endif %}"
-                                        role="list"
-                                        tabindex="-1"
-                                      >
-                                        {%- for grandchildlink in childlink.links -%}
-                                          <li
-                                            class="menu-drawer__list-item"
-                                            style="--menu-drawer-animation-index: {{ forloop.index }};"
-                                          >
-                                            <a
-                                              id="HeaderDrawer-{{ link.handle }}-{{ childlink.handle }}-{{ grandchildlink.handle }}"
-                                              href="{{ grandchildlink.url }}"
-                                              class="menu-drawer__menu-item menu-drawer__menu-item--child focus-inset{% if grandchildlink.current %} menu-drawer__menu-item--active{% endif %}"
-                                              {% if grandchildlink.current %}
-                                                aria-current="page"
-                                              {% endif %}
-                                            >
-                                              {% if render_link_image %}
-                                                {% render 'link-featured-image',
-                                                  link: grandchildlink,
-                                                  class: 'menu-drawer__link-image',
-                                                  sizes: 'auto, 400px'
-                                                %}
-                                              {% endif %}
-                                              <span class="menu-drawer__menu-item-text wrap-text">
-                                                {{- grandchildlink.title | escape -}}
-                                              </span>
-                                            </a>
-                                          </li>
-                                        {%- endfor -%}
-                                      </ul>
-                                    </details>
-                                  </accordion-custom>
-                                {% else %}
-                                  {%- comment -%}
-                                    Flat menus for links with children, in menus with 3 levels of links
-                                  {%- endcomment -%}
-                                  <a
-                                    id="HeaderDrawer-{{ link.handle }}-{{ childlink.handle }}"
-                                    href="{{ childlink.url }}"
-                                    class="menu-drawer__menu-item menu-drawer__menu-item--parent focus-inset{% if childlink.current %} menu-drawer__menu-item--active{% endif %}"
-                                  >
-                                    <span class="menu-drawer__menu-item-text wrap-text">
-                                      {{- childlink.title | escape -}}
-                                    </span>
-                                  </a>
-                                  {% liquid
-                                    assign render_link_image = false
-                                    if block_settings.menu_style == 'collection_images'
-                                      assign catalog_links = childlink.links | where: 'type', 'catalog_link'
-                                      assign collection_list_links = childlink.links | where: 'type', 'collections_link'
-                                      assign collection_links = childlink.links | where: 'type', 'collection_link'
-                                      if catalog_links.size > 0 or collection_list_links.size > 0 or collection_links.size > 0
-                                        assign render_link_image = true
-                                      endif
-                                    endif
-                                  %}
-                                  <ul
-                                    class="menu-drawer__menu menu-drawer__menu--grandchildlist details-content{% if render_link_image %} menu-drawer__menu--grid{% endif %}"
-                                    role="list"
-                                    tabindex="-1"
-                                  >
-                                    {%- for grandchildlink in childlink.links -%}
-                                      <li
-                                        class="menu-drawer__list-item"
-                                        style="--menu-drawer-animation-index: {{ forloop.index }};"
-                                      >
-                                        <a
-                                          id="HeaderDrawer-{{ link.handle }}-{{ childlink.handle }}-{{ grandchildlink.handle }}"
-                                          href="{{ grandchildlink.url }}"
-                                          class="menu-drawer__menu-item menu-drawer__menu-item--child focus-inset{% if grandchildlink.current %} menu-drawer__menu-item--active{% endif %}"
-                                          {% if grandchildlink.current %}
-                                            aria-current="page"
-                                          {% endif %}
-                                        >
-                                          {% if render_link_image %}
-                                            {% render 'link-featured-image',
-                                              link: grandchildlink,
-                                              class: 'menu-drawer__link-image',
-                                              sizes: 'auto, 400px'
-                                            %}
-                                          {% endif %}
-                                          <span class="menu-drawer__menu-item-text wrap-text">
-                                            {{- grandchildlink.title | escape -}}
-                                          </span>
-                                        </a>
-                                      </li>
-                                    {%- endfor -%}
-                                  </ul>
-                                {%- endif -%}
-                              {%- endif -%}
-                            </li>
-                          {%- endfor -%}
-                        </ul>
-                        {% liquid
-                          if eager_loading
-                            if block_settings.menu_style == 'featured_collections'
-                              assign featured_collections = link.links | where: 'type', 'collection_link'
-                            endif
-
-                            if block_settings.menu_style == 'featured_products'
-                              assign collection_linklist = link.links | where: 'type', 'collection_link' | first
-                              assign featured_products_collection = collection_linklist.object
-                            endif
-                          else
-                            assign featured_collections = null | sort
-                            assign featured_products_collection = null | sort
-                          endif
-                        -%}
-
-                        {% if featured_collections.size > 0 or featured_products_collection.products_count > 0 %}
-                          <div
-                            class="menu-drawer__featured-content menu-drawer__featured-content--childlist"
-                            style="--menu-drawer-animation-index: {{ linklist.links.size | plus: 1 }};"
-                          >
-                            <ul class="menu-drawer__featured-content-list list-unstyled">
-                              {% if featured_collections.size > 0 %}
-                                {%- for collection in featured_collections limit: max_featured_items -%}
-                                  <li class="menu-drawer__featured-content-list-item menu-drawer__featured-content-list-item--collection">
-                                    {% render 'resource-card',
-                                      resource: collection.object,
-                                      resource_type: 'collection',
-                                      style: 'overlay',
-                                      image_aspect_ratio: ratio,
-                                      image_sizes: 'auto, 400px'
-                                    %}
-                                  </li>
-                                {%- endfor -%}
-                              {% else %}
-                                {% paginate featured_products_collection.products by max_featured_items %}
-                                  {%- for product in featured_products_collection.products limit: max_featured_items -%}
-                                    <li class="menu-drawer__featured-content-list-item menu-drawer__featured-content-list-item--product">
-                                      {% render 'resource-card',
-                                        resource: product,
-                                        resource_type: 'product',
-                                        image_aspect_ratio: ratio,
-                                        image_sizes: 'auto, 400px'
-                                      %}
-                                    </li>
-                                  {%- endfor -%}
-                                {% endpaginate %}
-                              {% endif %}
-                            </ul>
-                          </div>
-                        {% endif %}
-                      </div>
-                    </div>
-                  </details>
-                {%- else -%}
-                  {%- comment -%}
-                    Simple links for links with no children (regardless of accordion setting), in menus with 3 levels of links
-                  {%- endcomment -%}
-                  <a
-                    id="HeaderDrawer-{{ link.handle }}"
-                    href="{{ link.url }}"
-                    class="menu-drawer__menu-item menu-drawer__menu-item--mainlist menu-drawer__animated-element focus-inset{% if link.current %} menu-drawer__menu-item--active{% endif %}"
-                    {% if link.current %}
-                      aria-current="page"
-                    {% endif %}
-                  >
-                    <span class="menu-drawer__menu-item-text wrap-text">{{ link.title | escape }}</span>
-                  </a>
-                {%- endif -%}
-              </li>
-            {%- endfor -%}
-          {% endif %}
-        </ul>
-      </nav>
-      <div
-        class="menu-drawer__utility-links menu-drawer__animated-element"
-        style="--menu-drawer-animation-index: {{ linklist.links.size }};"
-      >
-        {% liquid
-          assign show_language = section.settings.show_language
-          if localization.available_languages.size <= 1
-            assign show_language = false
-          endif
-
-          assign show_country = section.settings.show_country
-          if localization.available_countries.size <= 1
-            assign show_country = false
-          endif
-        %}
-        {% if data_header_drawer_type == 'mobile-drawer' and show_country or show_language %}
-          {% render 'drawer-localization',
-            show_country: show_country,
-            show_language: show_language,
-            country_style: section.settings.country_selector_style
-          %}
-        {%- endif -%}
-      </div>
-
-      {% liquid
-        if block_settings.menu_style == 'featured_collections'
-          assign top_level_featured_collections = linklist.links | where: 'type', 'collection_link'
-        endif
-
-        if eager_loading and block_settings.menu_style == 'featured_products'
-          for link in linklist.links
-            if link.type == 'collection_link'
-              assign collection_linklist = link
-              assign top_level_featured_products_collection = collection_linklist.object
-              break
-            elsif link.type == 'catalog_link' or link.type == 'collections_link'
-              assign top_level_featured_products_collection = collections.all
-              break
-            endif
-          endfor
-        endif
-      -%}
-      {% if top_level_featured_collections.size > 0 or top_level_featured_products_collection.products_count > 0 %}
-        <div
-          class="menu-drawer__featured-content"
-          style="--menu-drawer-animation-index: {{ linklist.links.size | plus: 1 }};"
-        >
-          <ul class="menu-drawer__featured-content-list menu-drawer__animated-element list-unstyled">
-            {% if top_level_featured_collections.size > 0 %}
-              {%- for collection in top_level_featured_collections limit: max_featured_items -%}
-                <li class="menu-drawer__featured-content-list-item menu-drawer__featured-content-list-item--collection">
-                  {% render 'resource-card',
-                    resource: collection.object,
-                    resource_type: 'collection',
-                    style: 'overlay',
-                    image_aspect_ratio: ratio,
-                    image_sizes: 'auto, 400px'
-                  %}
-                </li>
-              {%- endfor -%}
-            {% elsif top_level_featured_products_collection.products_count > 0 %}
-              {% paginate top_level_featured_products_collection.products by max_featured_items %}
-                {%- for product in top_level_featured_products_collection.products limit: max_featured_items -%}
-                  <li class="menu-drawer__featured-content-list-item menu-drawer__featured-content-list-item--product">
-                    {% render 'resource-card',
-                      resource: product,
-                      resource_type: 'product',
-                      image_aspect_ratio: ratio,
-                      image_sizes: 'auto, 400px'
-                    %}
-                  </li>
-                {%- endfor -%}
-              {% endpaginate %}
-            {% endif %}
-          </ul>
-        </div>
-      {% endif %}
-    </div>
-    <div
-      class="menu-drawer__backdrop"
-      on:click="header-drawer/close"
-    ></div>
-  </details>
-</header-drawer>
-
 {% stylesheet %}
   .header__icon--menu {
     position: initial;
   }
 
-  @media screen and (min-width: 750px) {
+  @media screen and (width >= 750px) {
     .header--desktop header-menu + .header__drawer header-drawer {
       display: none;
     }
@@ -674,7 +28,7 @@
     min-height: 60px;
     align-items: center;
 
-    @media screen and (min-width: 750px) {
+    @media screen and (width >= 750px) {
       min-height: 0;
     }
   }
@@ -686,7 +40,7 @@
   .menu-drawer__navigation {
     padding: 0;
 
-    @media screen and (min-width: 750px) {
+    @media screen and (width >= 750px) {
       margin-top: var(--drawer-header-desktop-top);
     }
   }
@@ -696,7 +50,7 @@
   }
 
   details[open] .header__icon--menu .header-drawer-icon--close {
-    @media screen and (min-width: 750px) {
+    @media screen and (width >= 750px) {
       display: none;
     }
   }
@@ -704,7 +58,7 @@
   details[open] .header__icon--menu .header-drawer-icon--open {
     display: none;
 
-    @media screen and (min-width: 750px) {
+    @media screen and (width >= 750px) {
       display: flex;
     }
   }
@@ -727,7 +81,7 @@
     box-shadow: var(--shadow-drawer);
     flex-direction: column;
 
-    @media screen and (min-width: 750px) {
+    @media screen and (width >= 750px) {
       width: 25rem;
     }
 
@@ -737,7 +91,7 @@
   }
 
   .menu-drawer:has(details[open]) {
-    overflow: initial;
+    overflow: hidden;
   }
 
   .menu-drawer__backdrop {
@@ -769,7 +123,6 @@
     opacity: 1;
     display: flex;
     flex-direction: column;
-    will-change: transform;
   }
 
   .menu-drawer__inner-container {
@@ -788,10 +141,11 @@
   .menu-drawer__inner-submenu {
     display: flex;
     flex-direction: column;
+    padding-left: 18px;
     height: 100%;
     overflow-y: auto;
 
-    @media screen and (min-width: 750px) {
+    @media screen and (width >= 750px) {
       margin-top: var(--drawer-header-desktop-top);
     }
   }
@@ -827,7 +181,7 @@
   .menu-drawer__menu--childlist:not(:has(.menu-drawer__animated-element)) {
     margin-block-end: var(--margin-xs);
 
-    @media screen and (min-width: 750px) {
+    @media screen and (width >= 750px) {
       margin-block-end: 2.5rem;
     }
   }
@@ -868,7 +222,7 @@
   .menu-drawer__menu--childlist .menu-drawer__list-item--flat {
     margin-block-end: var(--margin-sm);
 
-    @media screen and (min-width: 750px) {
+    @media screen and (width >= 750px) {
       margin-block-end: var(--margin-lg);
     }
   }
@@ -886,14 +240,6 @@
     animation: menu-drawer-nav-open var(--drawer-animation-speed) ease-in-out;
     animation-delay: calc(var(--drawer-animation-speed) + (var(--menu-drawer-animation-index) - 1) * 0.1s);
     animation-fill-mode: backwards;
-  }
-
-  .menu-drawer__menu accordion-custom .details-content--no-animation {
-    animation: none;
-    visibility: visible;
-    opacity: 1;
-    transform: translateX(0);
-    transition: none;
   }
 
   .menu-drawer__menu details,
@@ -975,7 +321,7 @@
 
   .menu-drawer__menu-item {
     display: flex;
-    padding: var(--padding-2xs) 0;
+    padding: 0;
     position: relative;
     text-decoration: none;
     justify-content: space-between;
@@ -998,37 +344,22 @@
     object-fit: cover;
   }
 
-  /* Fix alignment for collection image mode links without images in drawer */
-
-  /* Target menu items in grids that have images */
-  .menu-drawer__menu--grid:has(.menu-drawer__link-image) .menu-drawer__menu-item:not(:has(> .menu-drawer__link-image)) {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: flex-start;
-    row-gap: var(--padding-3xs);
-    padding: 0;
-  }
-
-  .menu-drawer__menu--grid:has(.menu-drawer__link-image)
-    .menu-drawer__menu-item:not(:has(> .menu-drawer__link-image))::before {
-    content: '';
-    display: block;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    background-color: var(--color-foreground-muted);
-    opacity: 0.1;
-    border-radius: var(--menu-image-border-radius);
-  }
-
   .menu-drawer__close-button {
-    position: relative;
-    right: auto;
-    top: auto;
-    width: fit-content;
-    height: fit-content;
-    padding: var(--padding-lg);
-    will-change: transform;
+    background-color: transparent;
+    color: var(--color-foreground);
+    padding: var(--padding-xl);
+    box-shadow: none;
+    transition: transform 200ms ease-in-out;
+  }
+
+  .menu-drawer__close-button:hover {
+    transform: scale(1.1);
+  }
+
+  .menu-drawer__close-button .svg-wrapper,
+  .menu-drawer__close-button svg {
+    width: var(--icon-size-xs);
+    height: var(--icon-size-xs);
   }
 
   .menu-drawer__back-button {
@@ -1048,8 +379,9 @@
   }
 
   .menu-drawer__menu-item-text {
-    overflow: hidden;
+    overflow-x: hidden;
     text-overflow: ellipsis;
+    font-size: medium;
   }
 
   /** Styles when the country selector is hidden */
@@ -1068,7 +400,6 @@
     margin: 0;
     padding-block: var(--padding-lg);
     padding-inline-start: var(--padding-xl);
-    flex-shrink: 0;
   }
 
   .menu-drawer__list-item--divider .menu-drawer__menu-item > .svg-wrapper {
@@ -1088,7 +419,7 @@
     left: 0;
     background-color: var(--color-background);
     z-index: var(--layer-flat);
-    transform: translateX(-5%);
+    transform: translateX(5%);
     visibility: hidden;
     overflow-y: auto;
     opacity: 0;
@@ -1105,8 +436,18 @@
     flex-direction: column;
     padding: 0;
     margin-block: auto var(--padding-sm);
-    margin-inline-start: var(--padding-xl);
+    border-top: 1px solid #ddd;
     background-color: rgb(var(--color-foreground) 0.03);
+  }
+
+  .menu-drawer__utility-links ul {
+    padding-block-start: var(--padding-xl);
+  }
+  @media screen and (width <= 750px) {
+    .menu-drawer__utility-links ul{
+      display:grid;
+      gap:12px;
+    }
   }
 
   .menu-drawer__account {
@@ -1148,7 +489,6 @@
     100% {
       visibility: visible;
       opacity: 1;
-      transform: translateX(0);
     }
   }
 
@@ -1165,4 +505,287 @@
       transform: translateX(-1rem);
     }
   }
+
+  .menu-drawer__utility-item--phone a {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+  }
 {% endstylesheet %}
+
+{% liquid
+  assign max_featured_items = max_featured_items | default: 4
+  assign image_border_radius = block.settings.image_corner_radius
+
+  if block.settings.menu_style == 'featured_collections'
+    assign ratio = block.settings.featured_collections_aspect_ratio
+  elsif block.settings.menu_style == 'featured_products'
+    assign ratio = block.settings.featured_products_aspect_ratio
+  endif
+%}
+
+<script
+  src="{{ 'header-drawer.js' | asset_url }}"
+  type="module"
+></script>
+
+<header-drawer
+  class="header-drawer {{ class }}"
+  style="--menu-image-border-radius: {{ image_border_radius }}px;"
+>
+  <details
+    id="Details-menu-drawer-container"
+    class="menu-drawer-container"
+    ref="details"
+    scroll-lock
+  >
+    <summary
+      class="header__icon header__icon--menu header__icon--summary"
+      aria-label="{{ 'accessibility.menu' | t }}"
+      on:click="/toggle"
+    >
+      <span class="svg-wrapper header-drawer-icon header-drawer-icon--open">
+        {{- 'icon-menu.svg' | inline_asset_content -}}
+      </span>
+      <span class="svg-wrapper header-drawer-icon header-drawer-icon--close">
+        {{- 'icon-close.svg' | inline_asset_content -}}
+      </span>
+    </summary>
+    <div
+      data-header-drawer
+      class="
+        menu-drawer
+        motion-reduce
+        color-{{ settings.drawer_color_scheme }}
+      "
+    >
+      <button
+        class="button menu-drawer__close-button"
+        type="button"
+        aria-label="{{ 'actions.close' | t }}"
+        on:click="/close"
+      >
+        <span class="svg-wrapper header-drawer-icon header-drawer-icon--close">
+          {{- 'icon-close.svg' | inline_asset_content -}}
+        </span>
+      </button>
+      <nav
+        class="menu-drawer__navigation"
+        style="
+          {%- render 'menu-font-styles', settings: block.settings, menu_type: 'drawer' %}
+          {%- render 'submenu-font-styles', settings: block.settings %}
+        "
+      >
+        <ul
+          class="menu-drawer__menu has-submenu"
+          role="list"
+        >
+          {% assign animation_index = 0 %}
+          {%- for link in linklist.links -%}
+            {% assign animation_index = animation_index | plus: 1 %}
+            <li
+              class="menu-drawer__list-item"
+              style="--menu-drawer-animation-index: {{ animation_index }};"
+            >
+              {%- if link.links != blank -%}
+                <details
+                  id="Details-menu-drawer-menu-item-{{ forloop.index }}"
+                  class="menu-drawer__menu-container{% if block.settings.drawer_dividers %} menu-drawer__menu-container--divider{% endif %}"
+                >
+                  <summary
+                    id="HeaderDrawer-{{ link.handle }}"
+                    class="menu-drawer__menu-item menu-drawer__menu-item--mainlist menu-drawer__animated-element focus-inset{% if link.child_active %} menu-drawer__menu-item--active{% endif %}"
+                    on:click="header-drawer/open"
+                  >
+                    <span class="menu-drawer__menu-item-text">{{ link.title | escape }}</span>
+                    <span class="svg-wrapper icon-caret icon-caret--forward">
+                      {{- 'icon-caret.svg' | inline_asset_content -}}
+                    </span>
+                  </summary>
+                  <div
+                    id="link-{{ link.handle | escape }}"
+                    class="menu-drawer__submenu has-submenu gradient motion-reduce"
+                    tabindex="-1"
+                    style="--menu-drawer-animation-index: {{ animation_index }};"
+                  >
+                    <div class="menu-drawer__inner-submenu">
+                      <div class="menu-drawer__nav-buttons">
+                        <button
+                          class="button menu-drawer__back-button focus-inset"
+                          aria-expanded="true"
+                          on:click="header-drawer/back"
+                        >
+                          <span class="svg-wrapper icon-caret icon-caret--backward">
+                            {{- 'icon-caret.svg' | inline_asset_content -}}
+                          </span>
+                          <span class="menu-drawer__menu-item-text">{{ link.title | escape }}</span>
+                        </button>
+                        <button
+                          class="button menu-drawer__close-button"
+                          type="button"
+                          aria-label="{{ 'actions.close' | t }}"
+                          on:click="header-drawer/close"
+                        >
+                          <span class="svg-wrapper header-drawer-icon header-drawer-icon--close">
+                            {{- 'icon-close.svg' | inline_asset_content -}}
+                          </span>
+                        </button>
+                      </div>
+                      
+                      <ul
+                        class="menu-drawer__menu menu-drawer__menu--childlist"
+                        role="list"
+                        tabindex="-1"
+                      >
+                        {%- for childlink in link.links -%}
+                          <li
+                            class="menu-drawer__list-item {% if block.settings.drawer_dividers %} menu-drawer__list-item--divider{% endif %}"
+                          >
+                            {%- if childlink.links == blank -%}
+                              <a
+                                id="HeaderDrawer-{{ link.handle }}-{{ childlink.handle }}"
+                                href="{{ childlink.url }}"
+                                class="menu-drawer__menu-item menu-drawer__menu-item--parent focus-inset{% if childlink.current %} menu-drawer__menu-item--active{% endif %}"
+                                {% if childlink.current %}
+                                  aria-current="page"
+                                {% endif %}
+                              >
+                                <span class="menu-drawer__menu-item-text">
+                                  {{- childlink.title | escape -}}
+                                </span>
+                              </a>
+                            {%- else -%}
+                              <details
+                                id="Details-submenu-drawer-menu-item-{{ forloop.index }}"
+                                class="menu-drawer__menu-container"
+                              >
+                                <summary
+                                  id="HeaderDrawer-Submenu-{{ childlink.handle }}"
+                                  class="menu-drawer__menu-item menu-drawer__menu-item--parent focus-inset"
+                                  on:click="header-drawer/open"
+                                >
+                                  <span class="menu-drawer__menu-item-text">{{ childlink.title | escape }}</span>
+                                  <span class="svg-wrapper icon-caret icon-caret--forward">
+                                    {{- 'icon-caret.svg' | inline_asset_content -}}
+                                  </span>
+                                </summary>
+                                <div
+                                  id="sublink-{{ childlink.handle | escape }}"
+                                  class="menu-drawer__submenu has-submenu gradient motion-reduce"
+                                  tabindex="-1"
+                                >
+                                  <div class="menu-drawer__inner-submenu">
+                                    <div class="menu-drawer__nav-buttons">
+                                      <button
+                                        class="button menu-drawer__back-button focus-inset"
+                                        aria-expanded="true"
+                                        on:click="header-drawer/back"
+                                      >
+                                        <span class="svg-wrapper icon-caret icon-caret--backward">
+                                          {{- 'icon-caret.svg' | inline_asset_content -}}
+                                        </span>
+                                        <span class="menu-drawer__menu-item-text">{{ childlink.title | escape }}</span>
+                                      </button>
+                                      <button
+                                        class="button menu-drawer__close-button"
+                                        type="button"
+                                        aria-label="{{ 'actions.close' | t }}"
+                                        on:click="header-drawer/close"
+                                      >
+                                        <span class="svg-wrapper header-drawer-icon header-drawer-icon--close">
+                                          {{- 'icon-close.svg' | inline_asset_content -}}
+                                        </span>
+                                      </button>
+                                    </div>
+                                    <ul
+                                      class="menu-drawer__menu menu-drawer__menu--grandchildlist"
+                                      role="list"
+                                      tabindex="-1"
+                                    >
+                                      {%- for grandchildlink in childlink.links -%}
+                                        <li class="menu-drawer__list-item">
+                                          <a
+                                            id="HeaderDrawer-{{ link.handle }}-{{ childlink.handle }}-{{ grandchildlink.handle }}"
+                                            href="{{ grandchildlink.url }}"
+                                            class="menu-drawer__menu-item menu-drawer__menu-item--child focus-inset{% if grandchildlink.current %} menu-drawer__menu-item--active{% endif %}"
+                                            {% if grandchildlink.current %}
+                                              aria-current="page"
+                                            {% endif %}
+                                          >
+                                            <span class="menu-drawer__menu-item-text">
+                                              {{- grandchildlink.title | escape -}}
+                                            </span>
+                                          </a>
+                                        </li>
+                                      {%- endfor -%}
+                                    </ul>
+                                  </div>
+                                </div>
+                              </details>
+                            {%- endif -%}
+                          </li>
+                        {%- endfor -%}
+                      </ul>
+                    </div>
+                  </div>
+                </details>
+              {%- else -%}
+                <a
+                  id="HeaderDrawer-{{ link.handle }}"
+                  href="{{ link.url }}"
+                  class="menu-drawer__menu-item menu-drawer__menu-item--mainlist menu-drawer__animated-element focus-inset{% if link.current %} menu-drawer__menu-item--active{% endif %}"
+                  {% if link.current %}
+                    aria-current="page"
+                  {% endif %}
+                >
+                  <span class="menu-drawer__menu-item-text">{{ link.title | escape }}</span>
+                </a>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+      
+      <div class="menu-drawer__utility-links">
+        <ul class="menu-drawer__menu has-submenu list-menu" role="list">
+          <li>
+            <a href="/account/login"
+              class="menu-drawer__utility-item  menu-drawer__menu-item list-menu__item link link--text focus-inset medium-hide large-up-hide"
+              data-uw-rm-brl="PR" data-uw-original-href="/account/login">Login</a>
+          </li>
+          <li>
+            <a href="/products/e-gift-card"
+              class="menu-drawer__utility-item menu-drawer__menu-item list-menu__item link link--text focus-inset"
+              data-uw-rm-brl="PR" data-uw-original-href="/products/e-gift-card">Gift Cards
+            </a>
+          </li>
+          <li>
+            <a href="/pages/store-locations-v2"
+              class="menu-drawer__utility-item menu-drawer__menu-item list-menu__item link link--text focus-inset"
+              data-uw-rm-brl="PR" data-uw-original-href="/pages/store-locations-v2">Store Locations
+            </a>
+          </li>
+          <li class="menu-drawer__utility-item--phone">
+            <a href="tel:8004614450"
+              class="menu-drawer__utility-item menu-drawer__menu-item list-menu__item link link--text focus-inset"
+              aria-label="call 8004614450" data-uw-rm-vglnk="" uw-rm-vague-link-id="tel:8004614450$call 8004614450">
+              <svg
+                class="icon icon-phone" style="margin-right: 10px;" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24" fill="none" width="18">
+                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"
+                  d="M14.5 6.5c.74.14 1.47.47 2 1s.86 1.26 1 2M15 3c1.53.17 2.91.91 4 2a6.73 6.73 0 0 1 2 4m0 7.48v2.7c0 1.04-.93 1.9-1.97 1.81A15.83 15.83 0 0 1 3 4.97 1.83 1.83 0 0 1 4.8 3h2.71c.44 0 .87.15 1.2.44.95.8 1.56 3.57 1.32 4.66-.18.86-1.04 1.46-1.63 2.04a14.47 14.47 0 0 0 5.43 5.42c.59-.58 1.19-1.44 2.05-1.63 1.1-.23 3.87.38 4.68 1.33.29.34.44.77.43 1.22Z">
+                </path>
+              </svg>
+              1.800.461.4450
+            </a>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+    <div
+      class="menu-drawer__backdrop"
+      on:click="header-drawer/close"
+    ></div>
+  </details>
+</header-drawer>

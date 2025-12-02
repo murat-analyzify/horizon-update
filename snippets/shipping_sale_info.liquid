@@ -1,0 +1,41 @@
+{% comment %}
+  Renders shipping information for products on sale
+
+  Accepts:
+  - product_variant: {Object} Product variant object or Line item variant object in case of cart page
+  - product: {Object} Product object (optional, for checking if ANY variant has sale pricing)
+
+  Usage:
+  {% render 'shipping-sale-info',
+    product_variant: product.selected_or_first_available_variant,
+    product: product
+  %}
+{% endcomment %}
+
+{% liquid
+  assign current_variant_on_sale = false
+  if product_variant.price < product_variant.compare_at_price
+    assign current_variant_on_sale = true
+  endif
+
+  assign product_has_sale_variants = false
+  if product
+    for variant in product.variants
+      if variant.compare_at_price and variant.compare_at_price > variant.price
+        assign product_has_sale_variants = true
+        break
+      endif
+    endfor
+  endif
+%}
+
+{% if current_variant_on_sale %}
+  <div id="shipping-sale-policy-caption" class="caption policy-caption rte">{{ 'products.product.shipping_sale_info' | t }}</div>
+{% elsif product_has_sale_variants %}
+  {%- comment -%}
+    Render an invisible placeholder to prevent layout shift when switching to sale variants.
+    The JavaScript will manage showing/hiding this element.
+  {%- endcomment -%}
+  <div id="shipping-sale-policy-caption" class="caption policy-caption rte" style="visibility: hidden;">{{ 'products.product.shipping_sale_info' | t }}</div>
+{% endif %}
+  

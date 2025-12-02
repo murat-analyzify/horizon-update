@@ -1,77 +1,4 @@
-{%- doc -%}
-  Renders a header menu block.
 
-  @param {string} [variant] - What version of the menu to render. Defaults to header menu.
-  @param {string} [transparent] - Show a transparent menu
-{%- enddoc -%}
-
-{% liquid
-  assign block_settings = block.settings
-  assign animation_speed = 200
-%}
-
-{% case variant %}
-  {% when 'mobile' %}
-    <div
-      class="header__drawer desktop:hidden"
-      ref="headerDrawerContainer"
-      {{ block.shopify_attributes }}
-    >
-      {% render 'header-drawer',
-        class: 'header__drawer--mobile',
-        linklist: block_settings.menu,
-        data_header_drawer_type: 'mobile-drawer'
-      %}
-    </div>
-
-  {% when 'navigation_bar' %}
-    {% if block_settings.navigation_bar == true %}
-      <div
-        class="menu-list menu-list--mobile{% if transparent == blank %} color-{{ block_settings.color_scheme_navigation_bar }}{% endif %}"
-        style="--menu-horizontal-gap: 15px; --mobile-nav-margin: auto;"
-      >
-        <div class="menu-list__scroll-container">
-          <ul
-            class="menu-list__list list-unstyled"
-            role="list"
-          >
-            {% for link in block_settings.menu.links %}
-              <li>
-                <a
-                  href="{{ link.url }}"
-                  id="MenuItem-{{ link.handle }}"
-                  class="menu-list__item"
-                  {% if link.current %}
-                    aria-current="page"
-                  {% endif %}
-                >
-                  {{- link.title -}}
-                </a>
-              </li>
-            {% endfor %}
-          </ul>
-        </div>
-      </div>
-    {% endif %}
-  {% else %}
-    <header-menu
-      ref="headerMenu"
-      class="header-menu mobile:hidden"
-      data-animation-delay="{{ animation_speed }}"
-      {{ block.shopify_attributes }}
-      style="--submenu-animation-speed: {{ animation_speed }}ms;"
-    >
-      <div class="header-menu__inner">
-        {%- render 'header-menu' %}
-      </div>
-
-      <script
-        src="{{ 'header-menu.js' | asset_url }}"
-        type="module"
-        fetchpriority="low"
-      ></script>
-    </header-menu>
-{% endcase %}
 
 {% stylesheet %}
   .menu-list--mobile {
@@ -106,7 +33,7 @@
   .menu-list__scroll-container {
     position: relative;
     overflow-x: auto;
-    mask-image: linear-gradient(to right, transparent, #000 20px, #000 calc(100% - 20px), transparent);
+    mask-image: linear-gradient(to right, transparent, black 20px, black calc(100% - 20px), transparent);
     padding-block: var(--padding-2xs);
   }
 
@@ -116,7 +43,7 @@
 
   /* Drawer menu featured content */
   .menu-drawer__featured-content {
-    z-index: var(--layer-base);
+    z-index: var(--layer-lowest);
     container-type: inline-size;
   }
 
@@ -191,7 +118,7 @@
       color: var(--menu-top-level-font-color);
     }
 
-    @media screen and (min-width: 750px) {
+    @media screen and (width >= 750px) {
       font-size: var(--menu-top-level-font-size-desktop);
     }
   }
@@ -204,7 +131,7 @@
   .menu-list:where(:has(.menu-list__list-item:focus-within)),
   .menu-list:where(:has(.menu-list__list-item:not([aria-hidden='true']) .menu-list__link--active)) {
     .menu-list__link {
-      color: rgb(var(--menu-top-level-font-color-rgb) / var(--opacity-subdued-text));
+      color: rgb(from var(--menu-top-level-font-color) r g b / var(--opacity-subdued-text));
     }
   }
 
@@ -216,10 +143,10 @@
   }
 
   .overflow-menu::part(list) {
+    gap: 0 var(--menu-horizontal-gap);
+
     /* Make sure focus outline is not cut off by overflow hidden */
     --focus-outline-size: calc(var(--focus-outline-offset) + var(--focus-outline-width));
-
-    gap: 0 var(--menu-horizontal-gap);
   }
 
   .overflow-menu {
@@ -238,10 +165,8 @@
     height: var(--submenu-height);
     background-color: var(--color-background);
     box-shadow: var(--shadow-popover);
-    clip-path: inset(0.5px 0 -100px 0); /* stylelint-disable-line */
-    opacity: var(--submenu-opacity, 1);
-    transition: height var(--submenu-animation-speed) var(--ease-out-cubic),
-      opacity var(--animation-speed-slow) var(--ease-out-cubic) var(--animation-speed-fast);
+    clip-path: inset(0.5px 0 -100px 0);
+    transition: height var(--submenu-animation-speed) var(--ease-out-cubic);
     z-index: calc(var(--layer-header-menu) - 1);
   }
 
@@ -268,14 +193,14 @@
 
     box-shadow: var(--shadow-drawer);
     visibility: hidden;
-    background-color: var(--color-background);
+    background-color: transparent;
     position: absolute;
     width: 100%;
     left: 0;
     top: calc(100% - 1px + var(--border-bottom-width));
     z-index: var(--layer-header-menu);
     padding-inline: var(--padding-inline);
-    clip-path: rect(0 100% var(--submenu-height) 0); /* stylelint-disable-line */
+    clip-path: rect(0 100% var(--submenu-height) 0);
     transition: clip-path var(--submenu-animation-speed) var(--ease-out-cubic);
   }
 
@@ -286,17 +211,15 @@
   /* Keep the submenus open when they are hovered */
   .menu-list__submenu:is(:hover),
   .overflow-menu::part(overflow):hover {
-    --submenu-content-opacity: 1;
-
     visibility: visible;
+    --submenu-content-opacity: 1;
   }
 
   .menu-list__list-item:has([data-animating]) > .menu-list__submenu {
+    visibility: visible;
     --submenu-content-opacity: 0;
 
-    visibility: visible;
-
-    &::before {
+    &:before {
       height: 0;
     }
   }
@@ -311,7 +234,6 @@
 
   .overflow-menu::part(overflow) {
     --menu-top-level-font-size: var(--font-size--xlarge);
-
     display: grid;
     grid-template-columns: var(--full-page-grid-with-margins);
   }
@@ -327,20 +249,8 @@
     grid-gap: 0;
   }
 
-  /* Make overflow menu scrollable when content exceeds viewport */
-  .menu-list__submenu-inner,
-  .overflow-menu::part(overflow-list) {
-    max-height: calc(80vh - var(--header-height));
-    overflow-y: auto;
-    overflow-x: hidden;
-
-    scrollbar-width: thin;
-    scrollbar-color: rgb(var(--color-foreground-rgb) / var(--opacity-40)) transparent;
-  }
-
   .menu-list__list-item:is([slot='overflow']) {
     --menu-top-level-font-color: var(--color-foreground);
-    --menu-top-level-font-color-rgb: var(--color-foreground-rgb);
 
     display: contents;
     white-space: normal;
@@ -424,7 +334,7 @@
     }
   }
 
-  @media screen and (max-width: 989px) {
+  @media screen and (width < 990px) {
     .mega-menu__content-list-item--hidden-tablet {
       display: none;
     }
@@ -446,40 +356,13 @@
     border-radius: var(--menu-image-border-radius);
   }
 
-  /* Fix alignment for collection image mode links without images */
-
-  /* Target only top-level links (direct children of column > div) in collection image mode */
-  .mega-menu__grid:has(.mega-menu__link-image)
-    .mega-menu__column
-    > div
-    > .mega-menu__link:not(:has(.mega-menu__link-image)) {
-    display: flex;
-    flex-direction: column;
-    padding-inline: 0;
-    padding-block: var(--padding-sm) 0;
-  }
-
-  .mega-menu__grid:has(.mega-menu__link-image)
-    .mega-menu__column
-    > div
-    > .mega-menu__link:not(:has(.mega-menu__link-image))::before {
-    content: '';
-    display: block;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    margin-bottom: var(--padding-sm);
-    background-color: var(--color-foreground-muted);
-    opacity: 0.1;
-    border-radius: var(--menu-image-border-radius);
-  }
-
   .mega-menu__grid {
     display: grid;
     grid-template-columns: repeat(var(--menu-columns-tablet), minmax(0, 1fr));
     gap: var(--menu-vertical-gap) var(--menu-horizontal-gap);
     width: 100%;
 
-    @media screen and (min-width: 990px) {
+    @media screen and (width >= 990px) {
       grid-template-columns: repeat(var(--menu-columns-desktop), minmax(0, 1fr));
     }
   }
@@ -500,36 +383,40 @@
     grid-column: span 4;
   }
 
-  .mega-menu__column--wide-collection-image {
+  .mega-menu__column--collection-image {
     grid-column: span 1;
 
-    @media screen and (min-width: 990px) {
+    @media screen and (width >= 990px) {
       grid-column: span 2;
     }
   }
 
-  .mega-menu__submenu .mega-menu__column--wide-collection-image {
+  .mega-menu__column--collection-image .mega-menu__link {
+    text-transform: var(--title-case);
+  }
+
+  .mega-menu__submenu .mega-menu__column--collection-image {
     grid-column: span 1;
   }
 
-  .mega-menu__content-list {
+  .mega-menu__content-column {
     display: grid;
     justify-content: end;
     gap: var(--menu-vertical-gap) var(--menu-horizontal-gap);
   }
 
-  .mega-menu__content-list--products {
+  .mega-menu__content-column--products {
     grid-template-columns: repeat(var(--menu-content-columns-tablet), minmax(0, 1fr));
 
-    @media screen and (min-width: 990px) {
+    @media screen and (width >= 990px) {
       grid-template-columns: repeat(var(--menu-content-columns-desktop), minmax(0, 1fr));
     }
   }
 
-  .mega-menu__content-list--collections {
+  .mega-menu__content-column--collections {
     grid-template-columns: repeat(var(--menu-content-columns-tablet), minmax(0, 300px));
 
-    @media screen and (min-width: 990px) {
+    @media screen and (width >= 990px) {
       grid-template-columns: repeat(var(--menu-content-columns-desktop), minmax(0, 300px));
     }
   }
@@ -540,15 +427,15 @@
     grid-column: span var(--menu-columns-tablet);
     gap: var(--menu-vertical-gap) var(--menu-horizontal-gap);
 
-    @media screen and (min-width: 990px) {
+    @media screen and (width >= 990px) {
       grid-column: span var(--menu-columns-desktop);
     }
   }
 
-  .mega-menu__content {
+  .mega-menu__content-list {
     grid-column: span var(--menu-content-columns-tablet) / -1;
 
-    @media screen and (min-width: 990px) {
+    @media screen and (width >= 990px) {
       grid-column: span var(--menu-content-columns-desktop) / -1;
     }
   }
@@ -573,7 +460,7 @@
   }
 
   .mega-menu__more-list-item .mega-menu__link {
-    color: rgb(var(--menu-top-level-font-color-rgb) / var(--opacity-subdued-text));
+    color: rgb(from var(--menu-top-level-font-color) r g b / var(--opacity-subdued-text));
   }
 
   .mega-menu__more-list-item:where(:hover, .active) .mega-menu__link {
@@ -590,6 +477,81 @@
   }
 {% endstylesheet %}
 
+{% liquid
+  assign animation_speed = 200
+
+  if block.settings.menu_style == 'featured_products' and block.settings.product_title_case == 'uppercase'
+    assign title_case_style = ' --title-case: uppercase;'
+  elsif block.settings.menu_style == 'featured_collections' and block.settings.collection_title_case == 'uppercase'
+    assign title_case_style = ' --title-case: uppercase;'
+  elsif block.settings.menu_style == 'collection_images' and block.settings.collection_title_case == 'uppercase'
+    assign title_case_style = ' --title-case: uppercase;'
+  endif
+%}
+
+{% case variant %}
+  {% when 'mobile' %}
+    <div
+      class="header__drawer desktop:hidden"
+      ref="headerDrawerContainer"
+      style="{{ title_case_style }}"
+      {{ block.shopify_attributes }}
+    >
+      {% render 'header-drawer',
+        class: 'header__drawer--mobile',
+        linklist: block.settings.menu,
+        data_header_drawer_type: 'mobile-drawer'
+      %}
+    </div>
+
+  {% when 'navigation_bar' %}
+    {% if block.settings.navigation_bar == true %}
+      <div
+        class="menu-list menu-list--mobile{% if transparent == blank %} color-{{ block.settings.color_scheme_navigation_bar }}{% endif %}"
+        style="--menu-horizontal-gap: 15px; --mobile-nav-margin: auto;{{ title_case_style }}"
+      >
+        <div class="menu-list__scroll-container">
+          <ul
+            class="menu-list__list list-unstyled"
+            role="list"
+          >
+            {% for link in block.settings.menu.links %}
+              <li>
+                <a
+                  href="{{ link.url }}"
+                  id="MenuItem-{{ link.handle }}"
+                  class="menu-list__item"
+                  {% if link.current %}
+                    aria-current="page"
+                  {% endif %}
+                >
+                  {{- link.title -}}
+                </a>
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    {% endif %}
+  {% else %}
+    <header-menu
+      ref="headerMenu"
+      class="header-menu mobile:hidden"
+      data-animation-delay="{{ animation_speed }}"
+      {{ block.shopify_attributes }}
+      style="--submenu-animation-speed: {{ animation_speed }}ms;{{ title_case_style }}"
+    >
+      <div class="header-menu__inner">
+        {%- render 'header-menu' %}
+      </div>
+
+      <script
+        src="{{ 'header-menu.js' | asset_url }}"
+        type="module"
+      ></script>
+    </header-menu>
+{% endcase %}
+
 {% schema %}
 {
   "name": "t:names.menu",
@@ -602,62 +564,145 @@
       "default": "main-menu"
     },
     {
+      "type": "select",
+      "id": "menu_style",
+      "label": "t:settings.style",
+      "options": [
+        {
+          "value": "text",
+          "label": "t:options.text_only"
+        },
+        {
+          "value": "collection_images",
+          "label": "t:options.collection_images"
+        },
+        {
+          "value": "featured_products",
+          "label": "t:options.featured_products"
+        },
+        {
+          "value": "featured_collections",
+          "label": "t:options.featured_collections"
+        }
+      ],
+      "default": "collection_images"
+    },
+    {
+      "type": "select",
+      "id": "featured_products_aspect_ratio",
+      "label": "t:settings.image_ratio",
+      "options": [
+        {
+          "value": "adapt",
+          "label": "t:options.adapt_to_image"
+        },
+        {
+          "value": "4 / 5",
+          "label": "t:options.portrait"
+        },
+        {
+          "value": "1 / 1",
+          "label": "t:options.square"
+        }
+      ],
+      "default": "4 / 5",
+      "visible_if": "{{ block.settings.menu_style == 'featured_products' }}"
+    },
+    {
+      "type": "select",
+      "id": "featured_collections_aspect_ratio",
+      "label": "t:settings.image_ratio",
+      "options": [
+        {
+          "value": "adapt",
+          "label": "t:options.adapt_to_image"
+        },
+        {
+          "value": "16 / 9",
+          "label": "t:options.landscape"
+        },
+        {
+          "value": "1 / 1",
+          "label": "t:options.square"
+        }
+      ],
+      "default": "16 / 9",
+      "visible_if": "{{ block.settings.menu_style == 'featured_collections' }}"
+    },
+    {
+      "type": "range",
+      "id": "image_border_radius",
+      "label": "t:settings.image_border_radius",
+      "min": 0,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "visible_if": "{{ block.settings.menu_style != 'text' }}"
+    },
+    {
+      "type": "select",
+      "id": "product_title_case",
+      "label": "t:settings.product_title_case",
+      "options": [
+        {
+          "value": "default",
+          "label": "t:options.default"
+        },
+        {
+          "value": "uppercase",
+          "label": "t:options.uppercase"
+        }
+      ],
+      "default": "default",
+      "visible_if": "{{ block.settings.menu_style == 'featured_products' }}"
+    },
+    {
+      "type": "select",
+      "id": "collection_title_case",
+      "label": "t:settings.collection_title_case",
+      "options": [
+        {
+          "value": "default",
+          "label": "t:options.default"
+        },
+        {
+          "value": "uppercase",
+          "label": "t:options.uppercase"
+        }
+      ],
+      "default": "default",
+      "visible_if": "{{ block.settings.menu_style == 'featured_collections' or block.settings.menu_style == 'collection_images' }}"
+    },
+    {
       "type": "color_scheme",
       "id": "color_scheme",
       "label": "t:settings.color_scheme",
       "default": "primary"
     },
     {
-      "type": "header",
-      "content": "t:content.typography"
-    },
-    {
-      "type": "select",
-      "id": "type_font_primary_size",
-      "label": "t:settings.top_level_size",
-      "options": [
-        {
-          "value": "0.625rem",
-          "label": "10px"
-        },
-        {
-          "value": "0.75rem",
-          "label": "12px"
-        },
-        {
-          "value": "0.875rem",
-          "label": "14px"
-        },
-        {
-          "value": "1rem",
-          "label": "16px"
-        },
-        {
-          "value": "1.125rem",
-          "label": "18px"
-        }
-      ],
-      "default": "1rem"
-    },
-    {
       "type": "select",
       "id": "menu_font_style",
-      "label": "t:settings.submenu_text_style",
+      "label": "t:settings.text_hierarchy",
       "options": [
         {
           "value": "regular",
-          "label": "t:options.small"
+          "label": "t:options.classic"
         },
         {
           "value": "inverse",
-          "label": "t:options.medium"
+          "label": "t:options.inverse"
         },
         {
           "value": "inverse_large",
-          "label": "t:options.large"
+          "label": "t:options.inverse_large"
         }
       ],
       "default": "inverse"
+    },
+    {
+      "type": "header",
+      "content": "t:content.typography_primary"
     },
     {
       "type": "select",
@@ -685,6 +730,78 @@
     },
     {
       "type": "select",
+      "id": "type_font_primary_size",
+      "label": "t:settings.size",
+      "options": [
+        {
+          "value": "0.625rem",
+          "label": "10px"
+        },
+        {
+          "value": "0.75rem",
+          "label": "12px"
+        },
+        {
+          "value": "0.875rem",
+          "label": "14px"
+        },
+        {
+          "value": "1rem",
+          "label": "16px"
+        },
+        {
+          "value": "1.125rem",
+          "label": "18px"
+        },
+        {
+          "value": "1.25rem",
+          "label": "20px"
+        },
+        {
+          "value": "1.5rem",
+          "label": "24px"
+        },
+        {
+          "value": "2rem",
+          "label": "32px"
+        },
+        {
+          "value": "2.5rem",
+          "label": "40px"
+        },
+        {
+          "value": "3rem",
+          "label": "48px"
+        },
+        {
+          "value": "3.5rem",
+          "label": "56px"
+        },
+        {
+          "value": "4.5rem",
+          "label": "72px"
+        },
+        {
+          "value": "5.5rem",
+          "label": "88px"
+        },
+        {
+          "value": "7.5rem",
+          "label": "120px"
+        },
+        {
+          "value": "9.5rem",
+          "label": "152px"
+        },
+        {
+          "value": "11.5rem",
+          "label": "184px"
+        }
+      ],
+      "default": "1rem"
+    },
+    {
+      "type": "select",
       "id": "type_case_primary_link",
       "label": "t:settings.text_case",
       "options": [
@@ -701,85 +818,91 @@
     },
     {
       "type": "header",
-      "content": "t:content.submenu_feature"
+      "content": "t:content.typography_secondary"
     },
     {
       "type": "select",
-      "id": "menu_style",
-      "label": "t:settings.media_type",
-      "info": "t:info.media_type_info",
+      "id": "type_font_secondary_link",
+      "label": "t:settings.font",
       "options": [
         {
-          "value": "text",
-          "label": "t:options.none"
+          "value": "body",
+          "label": "t:options.body"
         },
         {
-          "value": "collection_images",
-          "label": "t:options.collection_images"
+          "value": "subheading",
+          "label": "t:options.subheading"
         },
         {
-          "value": "featured_products",
-          "label": "t:options.featured_products"
+          "value": "heading",
+          "label": "t:options.heading"
         },
         {
-          "value": "featured_collections",
-          "label": "t:options.featured_collections"
+          "value": "accent",
+          "label": "t:options.accent"
         }
       ],
-      "default": "collection_images"
+      "default": "subheading"
     },
     {
       "type": "select",
-      "id": "featured_products_aspect_ratio",
-      "label": "t:settings.image_ratio",
+      "id": "type_case_secondary_link",
+      "label": "t:settings.text_case",
       "options": [
         {
-          "value": "adapt",
-          "label": "t:options.auto"
+          "value": "none",
+          "label": "t:options.default"
         },
         {
-          "value": "4 / 5",
-          "label": "t:options.portrait"
-        },
-        {
-          "value": "1 / 1",
-          "label": "t:options.square"
+          "value": "uppercase",
+          "label": "t:options.uppercase"
         }
       ],
-      "default": "4 / 5",
-      "visible_if": "{{ block.settings.menu_style == 'featured_products' }}"
+      "default": "none"
+    },
+    {
+      "type": "header",
+      "content": "t:content.typography_tertiary"
     },
     {
       "type": "select",
-      "id": "featured_collections_aspect_ratio",
-      "label": "t:settings.image_ratio",
+      "id": "type_font_tertiary_link",
+      "label": "t:settings.font",
       "options": [
         {
-          "value": "adapt",
-          "label": "t:options.auto"
+          "value": "body",
+          "label": "t:options.body"
         },
         {
-          "value": "16 / 9",
-          "label": "t:options.landscape"
+          "value": "subheading",
+          "label": "t:options.subheading"
         },
         {
-          "value": "1 / 1",
-          "label": "t:options.square"
+          "value": "heading",
+          "label": "t:options.heading"
+        },
+        {
+          "value": "accent",
+          "label": "t:options.accent"
         }
       ],
-      "default": "16 / 9",
-      "visible_if": "{{ block.settings.menu_style == 'featured_collections' }}"
+      "default": "body"
     },
     {
-      "type": "range",
-      "id": "image_border_radius",
-      "label": "t:settings.image_border_radius",
-      "min": 0,
-      "max": 32,
-      "step": 1,
-      "unit": "px",
-      "default": 0,
-      "visible_if": "{{ block.settings.menu_style != 'text' }}"
+      "type": "select",
+      "id": "type_case_tertiary_link",
+      "label": "t:settings.text_case",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:options.default"
+        },
+        {
+          "value": "uppercase",
+          "label": "t:options.uppercase"
+        }
+      ],
+      "default": "none"
     },
     {
       "type": "header",

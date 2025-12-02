@@ -41,7 +41,7 @@ class CollectionLinks extends Component {
   }
 
   get currentIndex() {
-    return this.links.findIndex((link) => link.getAttribute('aria-current') === 'true');
+    return this.links.findIndex((link) => link.getAttribute('aria-selected') === 'true');
   }
 
   /**
@@ -66,7 +66,7 @@ class CollectionLinks extends Component {
     const selectedIndex = clamp(index, 0, links.length - 1);
 
     for (const [index, link] of links.entries()) {
-      link.setAttribute('aria-current', Boolean(index === selectedIndex).toString());
+      link.setAttribute('aria-selected', Boolean(index === selectedIndex).toString());
     }
   }
 
@@ -155,21 +155,9 @@ class CollectionLinks extends Component {
 
     /** @param {PointerEvent} event */
     const updateImagePosition = (event) => {
-      const imageHeight = selectedImage.offsetHeight;
-      const imageWidth = selectedImage.offsetWidth;
-      const viewportHeight = window.innerHeight;
-      const viewportWidth = window.innerWidth;
-      const offset = 15;
-
-      const wouldBeCutOff = event.clientY + imageHeight + offset > viewportHeight;
-      const yPos = wouldBeCutOff ? event.clientY - imageHeight - offset : event.clientY + offset;
-
-      const xPos = Math.min(Math.max(offset, event.clientX + offset), viewportWidth - imageWidth - offset);
-
-      selectedImage.style.setProperty('--x', `${xPos}px`);
-      selectedImage.style.setProperty('--y', `${yPos}px`);
+      selectedImage.style.setProperty('--x', `${event.clientX}px`);
+      selectedImage.style.setProperty('--y', `${event.clientY}px`);
     };
-
     const reset = () => {
       selectedImage.removeAttribute('reveal');
       target.removeEventListener('mousemove', updateImagePosition);

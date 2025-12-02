@@ -1,73 +1,10 @@
-{%- assign block_settings = block.settings -%}
+
 
 <script
   src="{{ 'search-page-input.js' | asset_url }}"
   defer
   type="module"
 ></script>
-
-{% if block_settings.inherit_color_scheme == false %}
-  {% assign color_scheme = block_settings.color_scheme | prepend: ' color-' %}
-{% endif %}
-
-<form
-  action="{{ routes.search_url }}"
-  method="get"
-  role="search"
-  class="search-page-input__parent"
->
-  <search-page-input-component
-    style="{% render 'size-style', settings: block_settings %}{% render 'spacing-style', settings: block_settings %}"
-    {{ block.shopify_attributes }}
-  >
-    <label
-      for="SearchPageInput--{{ block.id }}"
-      class="visually-hidden"
-    >
-      {{ 'content.search_input_label' | t }}
-    </label>
-    <span class="svg-wrapper search__icon{{ color_scheme }}">
-      {{ 'icon-search.svg' | inline_asset_content }}
-    </span>
-    <input
-      name="type"
-      value="product"
-      type="hidden"
-    >
-    <input
-      class="search-page-input{{ color_scheme }}"
-      id="SearchPageInput--{{ block.id }}"
-      type="search"
-      name="q"
-      ref="searchPageInput"
-      on:keydown="/handleKeyDown"
-      value="{{ search.terms | escape }}"
-      placeholder="{{ 'content.search_input_placeholder' | t }}"
-    >
-    <button
-      type="button"
-      name="reset"
-      class="button-unstyled search__reset-button{{ color_scheme }}"
-      aria-label="{{ 'accessibility.reset_search' | t }}"
-      on:click="/handleClearClick"
-    >
-      <span class="svg-wrapper search__reset-button-icon">
-        {{ 'icon-reset.svg' | inline_asset_content }}
-      </span>
-      <span class="search__reset-button-text">
-        {{ 'actions.clear' | t }}
-      </span>
-    </button>
-  </search-page-input-component>
-
-  {% if search.results.size == 0 and search.terms != blank %}
-    <div class="search-results__no-results">
-      <p>
-        {{ 'content.search_results_no_results_check_spelling' | t: terms: search.terms }}
-      </p>
-    </div>
-  {% endif %}
-</form>
 
 {% stylesheet %}
   .search-page-input {
@@ -81,13 +18,13 @@
     border-radius: var(--style-border-radius-inputs);
     border: var(--style-border-width-inputs) solid var(--color-input-border);
 
-    @media screen and (max-width: 749px) {
+    @media screen and (width < 750px) {
       padding-inline: calc(var(--margin-xs) + var(--icon-size-lg) + var(--padding-md));
     }
   }
 
   .search-page-input::placeholder {
-    color: rgb(var(--color-input-text-rgb) / var(--opacity-subdued-text));
+    color: rgba(from var(--color-input-text) r g b / var(--opacity-subdued-text));
   }
 
   .search-page-input__parent {
@@ -110,7 +47,7 @@
     background-color: var(--color-background);
     margin: var(--margin-2xl) 0 var(--margin-md);
 
-    @media screen and (max-width: 749px) {
+    @media screen and (width < 750px) {
       max-width: 100%;
     }
   }
@@ -139,7 +76,7 @@
   search-page-input-component .search__icon {
     left: var(--margin-lg);
 
-    @media screen and (max-width: 749px) {
+    @media screen and (width < 750px) {
       left: var(--margin-md);
     }
   }
@@ -155,7 +92,7 @@
     transition: opacity var(--animation-speed) var(--animation-easing),
       visibility var(--animation-speed) var(--animation-easing);
 
-    @media screen and (max-width: 749px) {
+    @media screen and (width < 750px) {
       right: var(--margin-md);
     }
   }
@@ -197,6 +134,72 @@
     display: none;
   }
 {% endstylesheet %}
+
+{% if block.settings.inherit_color_scheme == false %}
+  {% assign color_scheme = block.settings.color_scheme | prepend: ' color-' %}
+{% endif %}
+
+<form
+  action="{{ routes.search_url }}"
+  method="get"
+  role="search"
+  class="search-page-input__parent"
+>
+  <search-page-input-component
+    style="{% render 'size-style', settings: block.settings %}{% render 'spacing-style', settings: block.settings %}"
+    {{ block.shopify_attributes }}
+  >
+    <label
+      for="SearchPageInput--{{ block.id }}"
+      class="visually-hidden"
+    >
+      {{ 'content.search_input_label' | t }}
+    </label>
+    <span class="svg-wrapper search__icon{{ color_scheme }}">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M9.90215 15.8C13.1618 15.8 15.8043 13.1585 15.8043 9.9C15.8043 6.64152 13.1618 4 9.90215 4C6.64248 4 4 6.64152 4 9.9C4 13.1585 6.64248 15.8 9.90215 15.8Z" stroke="#4F4F4F" stroke-width="1.5" stroke-miterlimit="10"/>
+        <path d="M14.2168 14.1099L20.0987 19.9299" stroke="#4F4F4F" stroke-width="1.5" stroke-miterlimit="10"/>
+      </svg>
+    </span>
+    <input
+      name="type"
+      value="product"
+      type="hidden"
+    >
+    <input
+      class="search-page-input{{ color_scheme }}"
+      id="SearchPageInput--{{ block.id }}"
+      type="search"
+      name="q"
+      ref="searchPageInput"
+      on:keydown="/handleKeyDown"
+      value="{{ search.terms | escape }}"
+      placeholder="{{ 'content.search_input_placeholder' | t }}"
+    >
+    <button
+      type="button"
+      name="reset"
+      class="button-unstyled search__reset-button{{ color_scheme }}"
+      aria-label="{{ 'accessibility.reset_search' | t }}"
+      on:click="/handleClearClick"
+    >
+      <span class="svg-wrapper search__reset-button-icon">
+        {{ 'icon-reset.svg' | inline_asset_content }}
+      </span>
+      <span class="search__reset-button-text">
+        {{ 'actions.clear' | t }}
+      </span>
+    </button>
+  </search-page-input-component>
+
+  {% if search.results.size == 0 and search.terms != blank %}
+    <div class="search-results__no-results">
+      <p>
+        {{ 'content.search_results_no_results_check_spelling' | t: terms: search.terms }}
+      </p>
+    </div>
+  {% endif %}
+</form>
 
 {% schema %}
 {

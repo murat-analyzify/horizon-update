@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "blocks": {
     "load_video": "Video laden: {{ description }}",
@@ -16,6 +25,47 @@
       "comment": "Reactie",
       "post_success": "Bedankt dat je contact met ons hebt opgenomen. Je hoort zo snel mogelijk van ons.",
       "error_heading": "Pas het volgende aan:"
+    },
+    "unit_price": {
+      "per_item": {
+        "single": "{{price}} per stuk",
+        "one": "{{price}} per {{count}} artikel",
+        "other": "{{price}} per {{count}} artikelen"
+      },
+      "per_unit": {
+        "single": "{{price}}/{{unit}}",
+        "one": "{{price}}/{{count}}{{unit}}",
+        "other": "{{price}}/{{count}}{{unit}}"
+      },
+      "per_unit_accessibility": {
+        "single": "{{price}} per {{unit}}",
+        "one": "{{price}} per {{count}}{{unit}}",
+        "other": "{{price}} per {{count}}{{unit}}"
+      },
+      "unit": {
+        "mg": "mg",
+        "g": "g",
+        "kg": "kg",
+        "ml": "ml",
+        "cl": "cl",
+        "l": "l",
+        "m3": "m³",
+        "mm": "mm",
+        "cm": "cm",
+        "m": "m",
+        "m2": "m²",
+        "oz": "oz",
+        "lb": "lb",
+        "floz": "fl oz",
+        "pt": "pt",
+        "qt": "qt",
+        "gal": "gal",
+        "in": "in",
+        "ft": "ft",
+        "yd": "yd",
+        "ft2": "ft²",
+        "item": "artikel"
+      }
     }
   },
   "accessibility": {
@@ -50,17 +100,10 @@
     "scroll_to": "Scrol naar {{ title }}",
     "loading_product_recommendations": "Productaanbevelingen laden",
     "discount": "Kortingscode toepassen",
-    "discount_menu": "Kortingscodes",
     "discount_applied": "Toegepaste kortingscode: {{ code }}",
+    "open_cart_drawer": "Winkelwagenoptie openen",
     "inventory_status": "Voorraadstatus",
-    "pause_video": "Video pauzeren",
-    "find_country": "Land zoeken",
-    "localization_region_and_language": "Regio- en taalkiezer",
-    "decrease_quantity": "Aantal verlagen",
-    "increase_quantity": "Aantal verhogen",
-    "quantity": "Aantal",
-    "rating": "Beoordeling van dit product is {{ rating }} van 5",
-    "nested_product": "{{ product_title }} voor {{ parent_title }}"
+    "pause_video": "Video pauzeren"
   },
   "actions": {
     "add_to_cart": "Aan winkelwagen toevoegen",
@@ -97,10 +140,7 @@
     "apply": "Toepassen",
     "sign_in_options": "Andere inlogopties",
     "sign_up": "Aanmelden",
-    "open_image_in_full_screen": "Afbeelding openen in volledig scherm",
-    "sort": "Sorteren",
-    "show_all_options": "Alle opties tonen",
-    "open": "Openen"
+    "open_image_in_full_screen": "Afbeelding openen in volledig scherm"
   },
   "content": {
     "reviews": "recensies",
@@ -117,7 +157,6 @@
     "seller_note": "Speciale instructies",
     "cart_subtotal": "Subtotaal",
     "discounts": "Kortingen",
-    "discount": "Korting",
     "duties_and_taxes_included_shipping_at_checkout_with_policy_html": "Douanerechten en belastingen inbegrepen. Kortingen en <a href=\"{{ link }}\">verzending</a> worden bij de checkout berekend.",
     "duties_and_taxes_included_shipping_at_checkout_without_policy": "Douanerechten en belastingen inbegrepen. Kortingen en verzending worden bij de checkout berekend.",
     "taxes_included_shipping_at_checkout_with_policy_html": "Belastingen inbegrepen. Kortingen en <a href=\"{{ link }}\">verzending</a> worden bij de checkout berekend.",
@@ -176,7 +215,7 @@
     "featured_products": "Uitgelichte producten",
     "filters": "Filters",
     "no_products_found": "Geen producten gevonden.",
-    "price_filter_html": "De hoogste prijs is {{ price }}",
+    "price_filter": "De hoogste prijs is {{ price }}",
     "use_fewer_filters_html": "Probeer minder filters te gebruiken of <a class=\"{{ class }}\" href=\"{{ link }}\">wis alle filters</a>.",
     "blog_details_separator": "|",
     "read_more": "Meer informatie...",
@@ -209,31 +248,7 @@
       "one": "{{ count }} over",
       "other": "{{ count }} over"
     },
-    "shipping_policy": "Verzendkosten worden berekend bij de checkout.",
-    "shipping_discount_error": "Verzendkortingen worden bij de checkout getoond nadat het adres is ingevoerd",
-    "discount_code_error": "Kortingscode kan niet worden toegepast op je winkelwagen",
-    "powered_by": "Deze winkel wordt mogelijk gemaakt door",
-    "store_owner_link_html": "Ben jij de winkeleigenaar? <a href=\"{{ link }}\">Log hier in</a>",
-    "recipient_form_send_to": "Verzenden naar",
-    "recipient_form_email_label": "E-mailadres ontvanger",
-    "recipient_form_email_label_my_email": "Mijn e-mailadres",
-    "recipient_form_email_address": "E-mailadres ontvanger",
-    "recipient_form_name_label": "Naam ontvanger (optioneel)",
-    "recipient_form_message": "Bericht (optioneel)",
-    "recipient_form_characters_used": "{{ used_chars }}/{{ max_chars }} tekens gebruikt",
-    "recipient_form_send_on": "JJJJ-MM-DD",
-    "recipient_form_send_on_label": "Verzenden op (optioneel)",
-    "recipient_form_fields_visible": "De formuliervelden voor de ontvanger zijn nu zichtbaar",
-    "recipient_form_fields_hidden": "De formuliervelden voor de ontvanger zijn nu verborgen",
-    "recipient_form_error": "Er is een fout opgetreden bij de indiening van het formulier",
-    "product_custom_property_character_count": "{{ used_chars }}/{{ max_chars }} tekens gebruikt",
-    "terms_and_policies": "Voorwaarden en beleid",
-    "pagination": {
-      "nav_label": "Navigatie paginering",
-      "previous": "Vorige",
-      "next": "Volgende",
-      "page": "Pagina {{ page }}"
-    }
+    "shipping_policy": "Verzendkosten worden berekend bij de checkout."
   },
   "gift_cards": {
     "issued": {
@@ -253,12 +268,7 @@
     "password": "Wachtwoord",
     "search": "Zoeken",
     "product_title": "Producttitel",
-    "collection_title": "Collectietitel",
-    "blog_posts": "Blogposts",
-    "blog_post_title": "Titel",
-    "blog_post_author": "Auteur",
-    "blog_post_date": "Datum",
-    "blog_post_description": "Een uittreksel van de content van je blogpost"
+    "collection_title": "Collectietitel"
   },
   "products": {
     "product": {
@@ -267,13 +277,7 @@
       "added_to_cart": "Toegevoegd aan winkelwagen",
       "add_to_cart_error": "Fout bij het toevoegen aan de winkelwagen",
       "sold_out": "Uitverkocht",
-      "unavailable": "Niet beschikbaar",
-      "quantity_error_max": "Voor dit artikel geldt een maximum van {{ maximum }}.",
-      "quantity": "Aantal",
-      "quantity_increments": "Stappen van {{ increment }}",
-      "quantity_minimum": "Minimum van {{ minimum }}",
-      "quantity_maximum": "Maximum van {{ maximum }}",
-      "in_cart": "in winkelwagen"
+      "unavailable": "Niet beschikbaar"
     }
   },
   "fields": {

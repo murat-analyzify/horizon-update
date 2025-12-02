@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "blocks": {
     "load_video": "Načítať video: {{ description }}",
@@ -16,6 +25,53 @@
       "comment": "Komentár",
       "post_success": "Ďakujeme, že ste nás kontaktovali. Budeme sa vám venovať čo najskôr.",
       "error_heading": "Upravte tieto údaje:"
+    },
+    "unit_price": {
+      "per_item": {
+        "single": "{{price}} za položku",
+        "one": "{{price}} za {{count}} položku",
+        "other": "{{price}} za {{count}} položky/položiek",
+        "few": "{{price}} za {{count}} položky/položiek",
+        "many": "{{price}} za {{count}} položky/položiek"
+      },
+      "per_unit": {
+        "single": "{{price}}/{{unit}}",
+        "one": "{{price}}/{{count}} {{unit}}",
+        "other": "{{price}}/{{count}} {{unit}}",
+        "few": "{{price}}/{{count}} {{unit}}",
+        "many": "{{price}}/{{count}} {{unit}}"
+      },
+      "per_unit_accessibility": {
+        "single": "{{price}} za {{unit}}",
+        "one": "{{price}} za {{count}} {{unit}}",
+        "other": "{{price}} za {{count}} {{unit}}",
+        "few": "{{price}} za {{count}} {{unit}}",
+        "many": "{{price}} za {{count}} {{unit}}"
+      },
+      "unit": {
+        "mg": "mg",
+        "g": "g",
+        "kg": "kg",
+        "ml": "ml",
+        "cl": "cl",
+        "l": "l",
+        "m3": "m³",
+        "mm": "mm",
+        "cm": "cm",
+        "m": "m",
+        "m2": "m²",
+        "oz": "oz",
+        "lb": "lb",
+        "floz": "fl oz",
+        "pt": "pt",
+        "qt": "qt",
+        "gal": "gal",
+        "in": "in",
+        "ft": "ft",
+        "yd": "yd",
+        "ft2": "ft²",
+        "item": "položka"
+      }
     }
   },
   "accessibility": {
@@ -53,16 +109,9 @@
     "loading_product_recommendations": "Načítavajú sa odporúčané produkty",
     "discount": "Použiť zľavový kód",
     "discount_applied": "Použitý zľavový kód: {{ code }}",
+    "open_cart_drawer": "Otvoriť zoznam košíka",
     "inventory_status": "Stav zásob",
-    "pause_video": "Pozastaviť video",
-    "find_country": "Nájsť krajinu",
-    "localization_region_and_language": "Výber oblasti a jazyka",
-    "decrease_quantity": "Znížiť množstvo",
-    "increase_quantity": "Zvýšiť množstvo",
-    "rating": "Hodnotenie tohto produktu je {{ rating }} z 5",
-    "quantity": "Množstvo",
-    "nested_product": "{{ product_title }} pre {{ parent_title }}",
-    "discount_menu": "Zľavové kódy"
+    "pause_video": "Pozastaviť video"
   },
   "actions": {
     "add_to_cart": "Pridať do košíka",
@@ -101,10 +150,7 @@
     "apply": "Použiť",
     "sign_in_options": "Ďalšie možnosti prihlásenia",
     "sign_up": "Zaregistrovať sa",
-    "open_image_in_full_screen": "Otvoriť obrázok na celú obrazovku",
-    "sort": "Zoradiť",
-    "show_all_options": "Zobraziť všetky možnosti",
-    "open": "Otvoriť"
+    "open_image_in_full_screen": "Otvoriť obrázok na celú obrazovku"
   },
   "content": {
     "reviews": "recenz.",
@@ -121,7 +167,6 @@
     "seller_note": "Špeciálne pokyny",
     "cart_subtotal": "Medzisúčet",
     "discounts": "Zľavy",
-    "discount": "Zľava",
     "duties_and_taxes_included_shipping_at_checkout_with_policy_html": "Vrátane ciel a daní. Zľavy a <a href=\"{{ link }}\">doprava</a> sa vypočítajú pri platbe.",
     "duties_and_taxes_included_shipping_at_checkout_without_policy": "Vrátane ciel a daní. Zľavy a doprava sa vypočítajú pri platbe.",
     "taxes_included_shipping_at_checkout_with_policy_html": "Vrátane daní. Zľavy a <a href=\"{{ link }}\">doprava</a> sa vypočítajú pri platbe.",
@@ -185,7 +230,7 @@
     "no_products_found": "Nenašli sa žiadne produkty.",
     "use_fewer_filters_html": "Skúste použiť menej filtrov alebo <a class=\"{{ class }}\" href=\"{{ link }}\">vymazať všetky filtre</a>.",
     "filters": "Filtre",
-    "price_filter_html": "Najvyššia cena je {{ price }}",
+    "price_filter": "Najvyššia cena je {{ price }}",
     "blog_details_separator": "|",
     "read_more": "Prečítať si viac...",
     "wrong_password": "Heslo je nesprávne",
@@ -215,34 +260,6 @@
       "other": "Zostáva {{ count }}",
       "few": "Zostáva {{ count }}",
       "many": "Zostáva {{ count }}"
-    },
-    "powered_by": "Tento obchod bude prevádzkovať",
-    "store_owner_link_html": "Ste vlastníkom obchodu? <a href=\"{{ link }}\">Prihláste sa tu</a>",
-    "shipping_discount_error": "Zľavy na dopravu sa zobrazia pri platbe po pridaní adresy",
-    "discount_code_error": "Zľavový kód nie je vo vašom košíku možné použiť",
-    "page_placeholder_title": "Názov stránky",
-    "page_placeholder_content": "Výberom stránky zobrazíte jej obsah.",
-    "placeholder_image": "Obrázok zástupného objektu",
-    "shipping_policy": "Doprava sa vypočíta v pokladni.",
-    "recipient_form_send_to": "Odoslať na",
-    "recipient_form_email_label": "E-mail príjemcu",
-    "recipient_form_email_label_my_email": "Môj e-mail",
-    "recipient_form_email_address": "E-mailová adresa príjemcu",
-    "recipient_form_name_label": "Meno príjemcu (voliteľné)",
-    "recipient_form_message": "Správa (voliteľné)",
-    "recipient_form_characters_used": "Použitých {{ used_chars }} znakov z {{ max_chars }}",
-    "recipient_form_send_on": "RRRR-MM-DD",
-    "recipient_form_send_on_label": "Dátum odoslania (voliteľné)",
-    "recipient_form_fields_visible": "Polia formulára príjemcu sú teraz viditeľné",
-    "recipient_form_fields_hidden": "Polia formulára príjemcu sú teraz skryté",
-    "recipient_form_error": "There was an error with the form submission",
-    "product_custom_property_character_count": "Počet použitých znakov: {{ used_chars }} z {{ max_chars }}",
-    "terms_and_policies": "Pravidlá a podmienky",
-    "pagination": {
-      "nav_label": "Navigácia po stránkach",
-      "previous": "Predchádzajúce",
-      "next": "Nasledujúce",
-      "page": "Stránka {{ page }}"
     }
   },
   "gift_cards": {
@@ -261,29 +278,14 @@
   },
   "placeholders": {
     "password": "Heslo",
-    "search": "Vyhľadať",
-    "product_title": "Názov produktu",
-    "collection_title": "Názov kolekcie",
-    "blog_posts": "Blogové príspevky",
-    "blog_post_title": "Názov",
-    "blog_post_author": "Autor",
-    "blog_post_date": "Dátum",
-    "blog_post_description": "Úryvok obsahu vášho blogového príspevku"
+    "search": "Vyhľadať"
   },
   "products": {
     "product": {
       "add_to_cart": "Pridať do košíka",
       "added_to_cart": "Pridané do košíka",
       "adding_to_cart": "Pridávanie...",
-      "add_to_cart_error": "Chyba pri pridávaní do košíka",
-      "sold_out": "Vypredané",
-      "unavailable": "Nedostupné",
-      "quantity_error_max": "Táto položka má maximum {{ maximum }}",
-      "quantity": "Množstvo",
-      "quantity_increments": "Prírastky po {{ increment }}",
-      "quantity_minimum": "Minimum {{ minimum }}",
-      "quantity_maximum": "Maximum {{ maximum }}",
-      "in_cart": "v košíku"
+      "add_to_cart_error": "Chyba pri pridávaní do košíka"
     }
   },
   "fields": {

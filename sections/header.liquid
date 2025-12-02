@@ -1,3 +1,5 @@
+
+
 {% liquid
   assign order = 'logo,menu,localization,search,mobile_search,actions'
 
@@ -45,17 +47,6 @@
     content_for 'block', type: '_header-logo', id: 'header-logo'
   endcapture
 
-  capture menu
-    content_for 'block', type: '_header-menu', id: 'header-menu'
-  endcapture
-
-  capture mobile_menu
-    content_for 'block', type: '_header-menu', id: 'header-menu', variant: 'mobile'
-  endcapture
-
-  capture navigation_bar
-    content_for 'block', type: '_header-menu', id: 'header-menu', variant: 'navigation_bar', transparent: transparent
-  endcapture
 
   capture actions
     render 'header-actions'
@@ -65,32 +56,15 @@
     assign search_class = 'mobile:hidden'
   endif
 
-  # Handle localization positioning
-  if section.settings.localization_position == 'left'
-    if section.settings.search_position == 'left'
-      if shop.customer_accounts_enabled
-        assign order = 'mobile_search,logo,search,localization,menu,actions'
-      else
-        assign order = 'logo,search,localization,menu,mobile_search,actions'
-      endif
+  if section.settings.search_position == 'left'
+    if shop.customer_accounts_enabled
+      assign order = 'mobile_search,logo,search,menu,localization,actions'
     else
-      if shop.customer_accounts_enabled
-        assign order = 'mobile_search,logo,localization,menu,search,actions'
-      else
-        assign order = 'logo,localization,menu,search,mobile_search,actions'
-      endif
-    endif
-  else
-    if section.settings.search_position == 'left'
-      if shop.customer_accounts_enabled
-        assign order = 'mobile_search,logo,search,menu,localization,actions'
-      else
-        assign order = 'logo,search,menu,localization,mobile_search,actions'
-      endif
+      assign order = 'logo,search,menu,localization,mobile_search,actions'
     endif
   endif
   capture search
-    render 'search', style: search_style, class: search_class
+    render 'search', style: search_style, class: search_class, search_position: section.settings.search_position
   endcapture
 
   # Skip mobile search under specific conditions:
@@ -195,9 +169,6 @@
   data-skip-node-update
   data-scroll-direction="none"
 >
-  {%- if request.page_type == 'index' -%}
-    <h1 class="visually-hidden">{{ shop.name }}</h1>
-  {%- endif -%}
   {% for row in rows %}
     {% liquid
       assign scheme = 'color_scheme_' | append: row
@@ -205,7 +176,7 @@
 
       case row
         when 'top'
-          assign first = mobile_menu
+          assign first = ''
 
           if bottom_row_blocks.size > 0 and section.settings.divider_size == 'page-width'
             assign class = class | append: ' divider--page-width'
@@ -277,7 +248,6 @@
   body {
     --header-height: 0px;
     --header-group-height: var(--header-height);
-    --transparent-header-offset-boolean: 0; /* stylelint-disable-line declaration-property-value-disallowed-list */
   }
 
   body:has(> #header-group > header) {
@@ -291,10 +261,8 @@
   .header[transparent] {
     --language-button-background-color: transparent;
     --language-button-border-color: transparent;
-
     /* used to apply transparency to .header__row, will only ever be transparent or unset */
     --header-bg-color: transparent;
-
     /* used to display the appropriate logo based on transparency state */
     --header-logo-display: none;
     --header-logo-inverse-display: block;
@@ -303,73 +271,67 @@
     top: 0;
     left: 0;
     right: 0;
-
     /* transparent color scheme on .header should never apply its background color */
     background-color: transparent;
     z-index: var(--layer-overlay);
 
     &[transparent='not-sticky'][data-sticky-state='active'],
-    /* Only show opaque background when hovering over menu items with children (mega menu)
-       Multiple selectors for performance: each simple :has() check is faster than one complex selector with multiple conditions */
-    &:has(.mega-menu__list:hover),
-    &:has(.menu-list__link[aria-haspopup]:is(:hover, [aria-expanded='true'], [data-animating])),
-    &:has(.menu-list__list-item[slot='overflow'] .menu-list__link:is(:hover, [aria-expanded='true'], [data-animating])) {
+    &:has(
+        .header__row:hover,
+        [role='menu']:is(:hover),
+        [role='menuitem']:is([aria-expanded='true']),
+        nav[header-menu]:is(:focus-within),
+        .menu-list__link[data-animating],
+        .account-popover[open],
+        .localization-wrapper:not([hidden])
+      ) {
+      /* should be opaque, negate all transparent properties */
       --header-logo-display: unset;
       --header-logo-inverse-display: unset;
       --header-bg-color: unset;
       --color-foreground: inherit;
-      --color-foreground-rgb: inherit;
       --color-background: inherit;
-      --color-background-rgb: inherit;
       --color-border: inherit;
-      --color-border-rgb: inherit;
-
-      .header__row {
-        /* Faster transition for "in" animation */
-        transition: color var(--animation-values-fast), border-color var(--animation-values-fast),
-          background-color var(--animation-values-fast);
-      }
     }
 
     .header__row {
-      /* Slower transition for "out" animation */
-      transition: color var(--animation-values-slow), border-color var(--animation-values-slow),
-        background-color var(--animation-values-slow);
+      transition: color var(--animation-speed) var(--animation-easing),
+        border-color var(--animation-speed) var(--animation-easing),
+        background-color var(--animation-speed) var(--animation-easing);
     }
   }
 
-  :is(.header[transparent]:not([data-sticky-state='active']), .header[transparent='always'][data-sticky-state='active'])
-    .header__row:not(
+  :is(
+      .header[transparent]:not([data-sticky-state='active']),
+      .header[transparent='always'][data-sticky-state='active'],
+      .account-popover[open],
+      .localization-wrapper:not([hidden])
+    )
+    .header__row:not(:hover):not(
       :has(
-          .mega-menu__list:hover,
-          .menu-list__link[aria-haspopup]:is(:hover, [aria-expanded='true'], [data-animating]),
-          .menu-list__list-item[slot='overflow'] .menu-list__link:is(:hover, [aria-expanded='true'], [data-animating])
+          .header-menu[aria-expanded='true'],
+          .menu-list__link[data-animating],
+          .account-popover[open],
+          .localization-wrapper:not([hidden])
         )
     ) {
     /* while transparent, header-row ignores its color-scheme settings, pull from the header-component */
     --color-foreground: inherit;
-    --color-foreground-rgb: inherit;
     --color-border: inherit;
-    --color-border-rgb: inherit;
     --color-primary-button-background: inherit;
     --color-primary-button-text: inherit;
   }
 
-  .header--inherit-color-scheme-on-menu-open:has(.mega-menu__list:hover) .header__row,
   .header--inherit-color-scheme-on-menu-open:has(
-      .menu-list__link[aria-haspopup]:is(:hover, [aria-expanded='true'], [data-animating])
-    )
-    .header__row,
-  .header--inherit-color-scheme-on-menu-open:has(
-      .menu-list__list-item[slot='overflow'] .menu-list__link:is(:hover, [aria-expanded='true'], [data-animating])
+      [role='menu']:is(:hover),
+      [role='menuitem']:is([aria-expanded='true']),
+      nav[header-menu]:is(:focus-within),
+      .menu-list__link[data-animating]
     )
     .header__row {
     --color-foreground: inherit;
-    --color-foreground-rgb: inherit;
     --color-background: inherit;
-    --color-background-rgb: inherit;
     --color-border: inherit;
-    --color-border-rgb: inherit;
   }
 
   .header-section {
@@ -383,7 +345,6 @@
   .header-section:has(> #header-component[sticky='always']),
   .header-section:has(> #header-component[sticky='scroll-up'][data-sticky-state='active']) {
     position: sticky;
-
     /* Use -1 instead of 0 so intersection observer can track sticky state */
     top: -1px;
     z-index: var(--layer-sticky);
@@ -405,7 +366,6 @@
 
   .header__row {
     position: relative;
-
     /* will default to bg from its color scheme unless --header-bg-color is transparent */
     background-color: var(--header-bg-color, var(--color-background));
   }
@@ -416,7 +376,7 @@
     border-bottom: var(--border-bottom-width) solid var(--color-border);
   }
 
-  @media screen and (max-width: 749px) {
+  @media screen and (width < 750px) {
     .header__row--top:not(.divider--page-width),
     .header__row--top.divider--page-width .header__columns {
       border-bottom-width: var(--border-bottom-width-mobile);
@@ -424,7 +384,7 @@
   }
 
   .header__row.divider--page-width:not(.section--page-width) .header__columns {
-    @media screen and (min-width: 750px) {
+    @media screen and (width >= 750px) {
       padding-inline-start: 0;
       padding-inline-end: 0;
       margin-inline-start: var(--page-margin);
@@ -435,9 +395,8 @@
   .header__column {
     display: flex;
     align-items: center;
-
     /* on mobile, header__column nodes are ignored to create a new grid-template-area based on all visible content */
-    @media screen and (max-width: 749px) {
+    @media screen and (width < 750px) {
       display: contents;
     }
   }
@@ -468,6 +427,11 @@
   }
 
   .header__columns {
+    display: grid;
+    grid-template-areas: 'left center right';
+    grid-gap: var(--gap-xl);
+    grid-template-columns: var(--header-template-columns);
+
     /* Three column layout */
     --header-left: 1fr;
     --header-center: auto;
@@ -476,11 +440,6 @@
 
     /* Mobile layout */
     --header-mobile-bookend: 44px;
-
-    display: grid;
-    grid-template-areas: 'left center right';
-    grid-gap: var(--gap-xl);
-    grid-template-columns: var(--header-template-columns);
 
     /* If menu is in center column */
     &:has(.header__column--center header-menu) {
@@ -491,10 +450,9 @@
 
     /* If there is no center column, make the column the menu is in grow eagerly */
     &:where(:not(:has(.header__column--center))) {
-      @media screen and (min-width: 750px) {
-        --header-template-columns: var(--header-left) var(--header-right);
-
+      @media screen and (width >= 750px) {
         grid-template-areas: 'left right';
+        --header-template-columns: var(--header-left) var(--header-right);
       }
 
       /* If the header-menu is in the right column */
@@ -502,7 +460,6 @@
         --header-right: auto;
         --header-left: minmax(max-content, 1fr);
       }
-
       /* If the header-menu is in the left column */
       &:has(.header__column--left header-menu) {
         --header-left: auto;
@@ -510,10 +467,9 @@
       }
     }
 
-    @media screen and (max-width: 749px) {
+    @media screen and (width < 750px) {
       --header-template-columns: var(--header-mobile-bookend) var(--header-mobile-bookend) 1fr
         var(--header-mobile-bookend) var(--header-mobile-bookend);
-
       grid-template-areas: 'leftA leftB center rightA rightB';
       grid-column: span 3;
       column-gap: 0;
@@ -548,42 +504,6 @@
     grid-template-columns: 1fr;
   }
 
-  /* Check for hover support to avoid unnecessary expensive recalculations when tapping on mobile */
-  @media (hover: hover) {
-    /* Column-specific dimming effect when any interactive element is hovered
-      Multiple selectors for performance: each simple :has() check is faster than one complex selector with multiple conditions */
-    .header__column:has(header-menu:hover),
-    .header__column:has(.header-actions__action:hover),
-    .header__column:has(.dropdown-localization__button:hover),
-    .header__column:has(.header__icon--menu:hover) {
-      header-menu:not(:hover),
-      .header-actions__action:not(:hover),
-      .dropdown-localization__button:not(:hover),
-      .header__icon--menu:not(:hover) {
-        opacity: var(--opacity-subdued-text);
-        transition: opacity var(--animation-speed) var(--animation-easing);
-      }
-    }
-  }
-
-  /* Ensure smooth transitions for all interactive elements */
-  header-menu,
-  .header-actions__action,
-  .dropdown-localization__button,
-  .header__icon--menu {
-    transition: opacity var(--animation-speed) var(--animation-easing);
-  }
-
-  /* Extend hover area through padding to prevent flickering on actual menu items */
-  .menu-list__list-item:where(:not([slot='overflow'])) > .menu-list__link[aria-haspopup],
-  .menu-list__list-item:where(:not([slot='overflow'])) > .menu-list__link,
-  .menu-list__list-item:where(:not([slot='overflow'])) > button.menu-list__link {
-    margin-block: calc(-2 * var(--header-padding));
-    padding-block: calc(2 * var(--header-padding));
-    margin-inline: calc(-1 * var(--gap-xl) / 2);
-    padding-inline: calc(var(--gap-xl) / 2);
-  }
-
   /* Set header paddings based on height setting */
   .header {
     --header-padding: var(--padding-sm);
@@ -607,7 +527,6 @@
     .header__row--top .header__columns {
       --padding-block-end: 0px;
     }
-
     .header__row--bottom .header__columns {
       --padding-block-start: 0px;
     }
@@ -621,11 +540,13 @@
   /* When the header is transparent, and when there is no header-section below it, offset the first main-section with
    * the height of the header
    */
-
-  main > .shopify-section:first-child .section:not(.disable-section-top-offset) {
+  body:has(> #header-group #header-component[transparent]):not(:has(> #header-group .header-section + .shopify-section))
+    > main
+    > .shopify-section:first-child
+    .section:not(.disable-section-top-offset) {
     &.spacing-style,
     .spacing-style {
-      --section-top-offset: calc(var(--header-height) * var(--transparent-header-offset-boolean));
+      --section-top-offset: var(--header-height);
 
       /* Any nested sections should not be offset */
       :is(.spacing-style, .inherit-spacing) {
@@ -635,19 +556,10 @@
 
     /* Make sticky content immediately stick to the top of the page */
     .sticky-content {
-      margin-top: calc(var(--header-height) * var(--transparent-header-offset-boolean) * -1);
+      margin-top: calc(var(--header-height) * -1);
     }
   }
 {% endstylesheet %}
-
-{% unless request.design_mode %}
-  <script type="module">
-    import { hydrate } from '@theme/section-hydration';
-    const url = new URL(window.location.href);
-    url.searchParams.delete('page');
-    hydrate('{{ section.id }}', url);
-  </script>
-{% endunless %}
 
 {% schema %}
 {
@@ -795,59 +707,6 @@
       "label": "t:settings.language_selector",
       "info": "t:info.manage_languages",
       "default": true
-    },
-    {
-      "type": "select",
-      "id": "localization_font",
-      "label": "t:settings.font",
-      "options": [
-        {
-          "value": "heading",
-          "label": "t:options.heading"
-        },
-        {
-          "value": "subheading",
-          "label": "t:options.subheading"
-        },
-        {
-          "value": "body",
-          "label": "t:options.body"
-        },
-        {
-          "value": "accent",
-          "label": "t:options.accent"
-        }
-      ],
-      "default": "heading",
-      "visible_if": "{{ section.settings.show_country or section.settings.show_language }}"
-    },
-    {
-      "type": "select",
-      "id": "localization_font_size",
-      "label": "t:settings.size",
-      "options": [
-        {
-          "value": "0.625rem",
-          "label": "10px"
-        },
-        {
-          "value": "0.75rem",
-          "label": "12px"
-        },
-        {
-          "value": "0.875rem",
-          "label": "14px"
-        },
-        {
-          "value": "1rem",
-          "label": "16px"
-        },
-        {
-          "value": "1.125rem",
-          "label": "18px"
-        }
-      ],
-      "default": "1rem"
     },
     {
       "type": "select",

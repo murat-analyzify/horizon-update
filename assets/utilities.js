@@ -6,26 +6,6 @@ export const requestIdleCallback =
   typeof window.requestIdleCallback == 'function' ? window.requestIdleCallback : setTimeout;
 
 /**
- * Executes a callback in a separate task after the next frame.
- * Using to defer non-critical tasks until after the interaction is complete.
- * @see https://web.dev/articles/optimize-inp#yield_to_allow_rendering_work_to_occur_sooner
- * @param {() => any} callback - The callback to execute
- */
-export const requestYieldCallback = (callback) => {
-  requestAnimationFrame(() => {
-    setTimeout(callback, 0);
-  });
-};
-
-/**
- * Tells if we are on a low power device based on the number of CPU cores and RAM
- * @returns {boolean} True if the device is a low power device, false otherwise
- */
-export function isLowPowerDevice() {
-  return Number(navigator.hardwareConcurrency) <= 2 || Number(navigator.deviceMemory) <= 2;
-}
-
-/**
  * Check if the browser supports View Transitions API
  * @returns {boolean} True if the browser supports View Transitions API, false otherwise
  */
@@ -47,34 +27,36 @@ export const viewTransition = {
  */
 const viewTransitionTypes = {
   'product-grid': async () => {
-    const grid = document.querySelector('.product-grid');
-    const productCards = /** @type {HTMLElement[]} */ ([
-      ...document.querySelectorAll('.product-grid .product-grid__item'),
-    ]);
-
-    if (!grid || !productCards.length) return;
-
-    await new Promise((resolve) =>
-      requestIdleCallback(() => {
-        const cardsToAnimate = getCardsToAnimate(grid, productCards);
-
-        productCards.forEach((card, index) => {
-          if (index < cardsToAnimate) {
-            card.style.setProperty('view-transition-name', `product-card-${card.dataset.productId}`);
-          } else {
-            card.style.setProperty('content-visibility', 'hidden');
-          }
-        });
-
-        resolve(null);
-      })
+    const productCards = /** @type {NodeListOf<HTMLElement>} */ (
+      document.querySelectorAll('.product-grid .product-grid__item')
     );
+    if (!productCards.length) return;
+    
+    // Only animate cards in/near viewport (performance optimization)
+    // Reduced buffer from 1000px to 200px - only cards user can actually see
+    const visibleProductCards = await getIntersectingElements(productCards, {
+      rootMargin: `200px 0px`,
+    });
 
-    return () =>
-      productCards.forEach((card) => {
-        card.style.removeProperty('view-transition-name');
-        card.style.removeProperty('content-visibility');
-      });
+    // Limit to max 20 cards to prevent performance issues on large grids
+    // Users won't notice transitions on cards they can't see anyway
+    const cardsToAnimate = visibleProductCards.slice(0, 20);
+
+    cardsToAnimate.forEach((card) => {
+      // Use both productId and variantId to ensure uniqueness for show_multiple_colors products
+      const productId = card.dataset.productId;
+      const variantId = card.dataset.variantId;
+      const transitionName = variantId ? `product-card-${productId}-${variantId}` : `product-card-${productId}`;
+      card.style.setProperty('view-transition-name', transitionName);
+      
+      // Add will-change hint for better performance
+      card.style.setProperty('will-change', 'opacity, transform');
+    });
+
+    return () => cardsToAnimate.forEach((card) => {
+      card.style.removeProperty('view-transition-name');
+      card.style.removeProperty('will-change');
+    });
   },
 };
 
@@ -85,7 +67,6 @@ const viewTransitionTypes = {
  * @returns {Promise<void>} A promise that resolves when the view transition finishes
  */
 export function startViewTransition(callback, types) {
-  // eslint-disable-next-line no-async-promise-executor
   return new Promise(async (resolve) => {
     // Check if View Transitions API is supported
     if (supportsViewTransitions() && !prefersReducedMotion()) {
@@ -188,6 +169,66 @@ export function debounce(fn, wait) {
 }
 
 /**
+ * Creates an adaptive debounced function that adjusts delay based on user behavior.
+ * Rapid successive calls get a longer delay, deliberate calls get a shorter delay.
+ *
+ * @template {(...args: any[]) => any} T
+ * @param {T} fn The function to debounce
+ * @param {Object} [delays] Delay configuration
+ * @param {number} [delays.min=150] Minimum delay for deliberate actions
+ * @param {number} [delays.max=500] Maximum delay for rapid actions
+ * @param {number} [delays.threshold=1000] Time threshold to detect rapid clicks
+ * @returns {T & { cancel(): void, flush(): void }} Debounced function with cancel and flush methods
+ */
+export function adaptiveDebounce(fn, delays = {}) {
+  const { min = 150, max = 500, threshold = 1000 } = delays;
+  
+  /** @type {number | undefined} */
+  let timeout;
+  let lastCall = 0;
+  /** @type {any} */
+  let lastArgs;
+  /** @type {any} */
+  let lastThis;
+
+  /** @param {...any} args */
+  function debounced(...args) {
+    const now = Date.now();
+    const timeSinceLastCall = now - lastCall;
+    
+    // Adaptive: More rapid clicks = longer debounce
+    const delay = timeSinceLastCall < threshold 
+      ? max  // User is rapidly clicking
+      : min; // User made deliberate click
+    
+    lastArgs = args;
+    lastThis = this;
+    
+    clearTimeout(timeout);
+    timeout = setTimeout(() => {
+      fn.apply(lastThis, lastArgs);
+    }, delay);
+    
+    lastCall = now;
+  }
+
+  // Cancel pending execution
+  debounced.cancel = () => {
+    clearTimeout(timeout);
+  };
+  
+  // Execute immediately
+  debounced.flush = () => {
+    clearTimeout(timeout);
+    if (lastArgs) {
+      fn.apply(lastThis, lastArgs);
+    }
+  };
+
+  return /** @type {T & { cancel(): void, flush(): void }} */ (debounced);
+}
+
+/**
  * Creates a throttled function that calls the provided function (fn) at most once per every wait milliseconds
  *
  * @template {(...args: any[]) => any} T
@@ -258,27 +299,14 @@ export function formatMoney(value) {
 }
 
 /**
- * Check if the document is ready/loaded and call the callback when it is.
+ * Check if the document is ready and call the callback when it is.
  * @param {() => void} callback The function to call when the document is ready.
  */
-export function onDocumentLoaded(callback) {
+export function onDocumentReady(callback) {
   if (document.readyState === 'complete') {
     callback();
   } else {
     window.addEventListener('load', callback);
-  }
-}
-
-/**
- * Check if the DOM is ready and call the callback when it is.
- * This fires when the DOM is fully parsed but before all resources are loaded.
- * @param {() => void} callback The function to call when the DOM is ready.
- */
-export function onDocumentReady(callback) {
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', callback);
-  } else {
-    callback();
   }
 }
 
@@ -336,7 +364,7 @@ export function isPointWithinElement(x, y, element) {
  * A media query for large screens
  * @type {MediaQueryList}
  */
-export const mediaQueryLarge = matchMedia('(min-width: 750px)');
+export const mediaQueryLarge = matchMedia('(width >= 750px)');
 
 /**
  * Check if the current breakpoint is mobile
@@ -474,79 +502,49 @@ export function getVisibleElements(root, elements, ratio = 1, axis) {
   });
 }
 
-export function getIOSVersion() {
-  const { userAgent } = navigator;
-  const isIOS = /(iPhone|iPad)/i.test(userAgent);
-
-  if (!isIOS) return null;
-
-  const version = userAgent.match(/OS ([\d_]+)/)?.[1];
-  const [major, minor] = version?.split('_') || [];
-  if (!version || !major) return null;
-
-  return {
-    fullString: version.replace('_', '.'),
-    major: parseInt(major, 10),
-    minor: minor ? parseInt(minor, 10) : 0,
-  };
-}
-
 /**
- * Determines which grid items should be animated during a transition.
- * It makes an estimation based on the zoom-out card size because it's
- * the common denominator for both transition states. I.e. transitioning either
- * from 10 to 20 cards the other way around, both need 20 cards to be animated.
- * @param {Element} grid - The grid element
- * @param {Element[]} cards - The cards to animate
- * @returns {number} - Number of cards that should be animated
+ * Asynchronously resolves to the subset of elements that are visible
+ * (i.e., intersecting the viewport or supplied root) **when the first
+ * IntersectionObserver callback fires**.
+ *
+ * A one-shot `IntersectionObserver` is created; after the first batch of
+ * `IntersectionObserverEntry` objects arrives, it disconnects itself and
+ * the promise resolves with only the intersecting targets.
+ *
+ * @template {Element} T
+ *
+ * @async
+ * @param {Readonly<NodeListOf<T>> | Iterable<T>} elements
+ *        Collection of elements to test for visibility.
+ * @param {IntersectionObserverInit} [options={}]
+ *        Standard IntersectionObserver options (`root`, `rootMargin`, `threshold`).
+ *
+ * @returns {Promise<T[]>}
+ *          Promise that resolves with the visible elements.
  */
-function getCardsToAnimate(grid, cards) {
-  if (!grid || !cards || cards.length === 0) return 0;
+export async function getIntersectingElements(elements, options = {}) {
+  /** @type {T[]} */
+  const elArray = Array.from(elements);
 
-  const itemSample = cards[0];
-  if (!itemSample) return 0;
-
-  // Calculate the visible area of the grid for the Y axis. Assume X is always fully visible:
-  const gridRect = grid.getBoundingClientRect();
-  const visibleArea = {
-    top: Math.max(0, gridRect.top),
-    bottom: Math.min(window.innerHeight, gridRect.bottom),
-  };
-
-  const visibleHeight = Math.round(visibleArea.bottom - visibleArea.top);
-  if (visibleHeight <= 0) return 0;
-
-  /** @type {import('product-card').ProductCard | null} */
-  const cardSample = itemSample.querySelector('product-card');
-  const gridStyle = getComputedStyle(grid);
-
-  const galleryAspectRatio = cardSample?.refs?.cardGallery?.style.getPropertyValue('--gallery-aspect-ratio') || '';
-  let aspectRatio = parseFloat(galleryAspectRatio) || 0.5;
-  if (galleryAspectRatio?.includes('/')) {
-    const [width = '1', height = '2'] = galleryAspectRatio.split('/');
-    aspectRatio = parseInt(width, 10) / parseInt(height, 10);
+  // Short-circuit: nothing to observe or API unavailable.
+  if (!elArray.length || typeof IntersectionObserver === 'undefined') {
+    return [];
   }
 
-  const cardGap = parseInt(cardSample?.refs?.productCardLink?.style.getPropertyValue('--product-card-gap') || '') || 12;
-  const gridGap = parseInt(gridStyle.getPropertyValue('--product-grid-gap')) || 12;
+  return new Promise((resolve) => {
+    /** @type {IntersectionObserver} */
+    const observer = new IntersectionObserver((entries, obs) => {
+      /** @type {T[]} */
+      const visible = /** @type {T[]} */ (
+        entries.filter((e) => e.isIntersecting).map((e) => /** @type {T} */ (e.target))
+      );
 
-  // Assume only a couple of lines of text in the card details (title and price).
-  // If the title wraps into more lines, we might just animate more cards, but that's fine.
-  const detailsSize = ((parseInt(gridStyle.fontSize) || 16) + 2) * 2;
+      obs.disconnect(); // one-shot: tear down immediately
+      resolve(visible);
+    }, options);
 
-  const isMobile = window.innerWidth < 750;
-
-  // Always use the zoom-out state card width
-  const cardWidth = isMobile ? Math.round((gridRect.width - gridGap) / 2) : 100;
-  const cardHeight = Math.round(cardWidth / aspectRatio) + cardGap + detailsSize;
-
-  // Calculate the number of cards that fit in the visible area:
-  // - The width estimation is pretty accurate, we can ignore decimals.
-  // - The height estimation needs to account for peeking rows, so we round up.
-  const columnsInGrid = isMobile ? 2 : Math.floor((gridRect.width + gridGap) / (cardWidth + gridGap));
-  const rowsInGrid = Math.ceil((visibleHeight - gridGap) / (cardHeight + gridGap));
-
-  return columnsInGrid * rowsInGrid;
+    elArray.forEach((el) => observer.observe(el));
+  });
 }
 
 /**
@@ -585,16 +583,6 @@ export function changeMetaThemeColor(colorSourceElement) {
   const metaThemeColor = document.head.querySelector('meta[name="theme-color"]');
   const containerStyle = window.getComputedStyle(colorSourceElement);
   if (metaThemeColor) metaThemeColor.setAttribute('content', containerStyle.backgroundColor);
-}
-
-/**
- * Gets the `view` URL search parameter value, if it exists.
- * Useful for Section Rendering API calls to get HTML markup for the correct template view.
- * Primarily used in testing alternative template views.
- * @returns {string | null} The view parameter value, or null if it doesn't exist
- */
-export function getViewParameterValue() {
-  return new URLSearchParams(window.location.search).get('view');
 }
 
 class Scheduler {

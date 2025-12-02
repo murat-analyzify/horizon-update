@@ -1,16 +1,27 @@
-{% if closest.product == blank %}
+
+
+{% if block.settings.product == blank and request.design_mode %}
   {% assign text = 'placeholders.product_title' | t %}
   {% assign product_title = '<p>' | append: text | append: '</p>' %}
-  {% render 'text', fallback_text: product_title, block: block %}
-{% elsif closest.product != blank %}
-  {% assign product_title = '<p>' | append: closest.product.title | append: '</p>' %}
-  <a
-    class="contents user-select-text"
-    ref="productTitleLink"
-    href="{% render 'product-card-variant-url', product: closest.product %}"
-  >
-    {% render 'text', fallback_text: product_title, block: block %}
-  </a>
+  {% render 'text', fallback_text: product_title, block: block, class: 'vendor-title-text' %}
+{% elsif block.settings.product != blank %}
+  {% liquid
+    assign clean_title = block.settings.product.title
+    if block.settings.product.vendor and block.settings.product.vendor != blank
+      assign vendor_upper = block.settings.product.vendor | upcase
+      assign title_upper = block.settings.product.title | upcase
+      if title_upper contains vendor_upper
+        assign vendor_length = vendor_upper.size
+        assign title_start = title_upper | slice: 0, vendor_length
+        if title_start == vendor_upper
+          assign clean_title = block.settings.product.title | slice: vendor_length, block.settings.product.title.size
+          assign clean_title = clean_title | strip
+        endif
+      endif
+    endif
+  %}
+  {% assign product_title = '<p>' | append: clean_title | append: '</p>' %}
+  {% render 'text', fallback_text: product_title, block: block, class: 'vendor-title-text' %}
 {% endif %}
 
 {% schema %}
@@ -19,8 +30,9 @@
   "tag": null,
   "settings": [
     {
-      "type": "paragraph",
-      "content": "t:content.resource_reference_product_title"
+      "type": "product",
+      "id": "product",
+      "label": "t:settings.product"
     },
     {
       "type": "header",
@@ -395,8 +407,11 @@
   ],
   "presets": [
     {
-      "name": "t:names.title",
-      "category": "t:categories.product"
+      "name": "t:names.product_title",
+      "category": "t:categories.product",
+      "settings": {
+        "product": "{{ closest.product }}"
+      }
     }
   ]
 }

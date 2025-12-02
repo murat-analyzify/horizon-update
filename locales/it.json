@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "blocks": {
     "load_video": "Carica il video: {{ description }}",
@@ -16,6 +25,50 @@
       "comment": "Commento",
       "post_success": "Grazie per averci contattato. Risponderemo il prima possibile.",
       "error_heading": "Correggi gli errori seguenti:"
+    },
+    "unit_price": {
+      "per_item": {
+        "single": "{{price}} per ciascun articolo",
+        "one": "{{price}} per {{count}} articolo",
+        "other": "{{price}} per {{count}} articoli",
+        "many": "{{price}} per {{count}} articoli"
+      },
+      "per_unit": {
+        "single": "{{price}}/{{unit}}",
+        "one": "{{price}}/{{count}}{{unit}}",
+        "other": "{{price}}/{{count}}{{unit}}",
+        "many": "{{price}}/{{count}}{{unit}}"
+      },
+      "per_unit_accessibility": {
+        "single": "{{price}} per {{unit}}",
+        "one": "{{price}} per {{count}}{{unit}}",
+        "other": "{{price}} per {{count}}{{unit}}",
+        "many": "{{price}} per {{count}}{{unit}}"
+      },
+      "unit": {
+        "mg": "mg",
+        "g": "g",
+        "kg": "kg",
+        "ml": "ml",
+        "cl": "cl",
+        "l": "l",
+        "m3": "m³",
+        "mm": "mm",
+        "cm": "cm",
+        "m": "m",
+        "m2": "m²",
+        "oz": "oz",
+        "lb": "lb",
+        "floz": "fl oz",
+        "pt": "pt",
+        "qt": "qt",
+        "gal": "gal",
+        "in": "in",
+        "ft": "ft",
+        "yd": "yd",
+        "ft2": "ft²",
+        "item": "articolo"
+      }
     }
   },
   "accessibility": {
@@ -51,17 +104,10 @@
     "scroll_to": "Scorri fino a {{ title }}",
     "loading_product_recommendations": "Caricamento delle raccomandazioni sui prodotti",
     "discount": "Applica un codice sconto",
-    "discount_menu": "Codici sconto",
     "discount_applied": "Codice sconto applicato: {{ code }}",
+    "open_cart_drawer": "Apri finestra del carrello",
     "inventory_status": "Stato delle scorte",
-    "pause_video": "Metti video in pausa",
-    "find_country": "Trova paese",
-    "localization_region_and_language": "Selettore dell'area geografica e della lingua",
-    "decrease_quantity": "Diminuisci quantità",
-    "increase_quantity": "Aumenta quantità",
-    "quantity": "Quantità",
-    "rating": "Il voto per questo prodotto è {{ rating }} su 5",
-    "nested_product": "{{ product_title }} per {{ parent_title }}"
+    "pause_video": "Metti video in pausa"
   },
   "actions": {
     "add_to_cart": "Aggiungi al carrello",
@@ -99,10 +145,7 @@
     "apply": "Applica",
     "sign_in_options": "Altre opzioni di accesso",
     "sign_up": "Iscriviti",
-    "open_image_in_full_screen": "Apri immagine a schermo intero",
-    "sort": "Ordina",
-    "show_all_options": "Mostra tutte le opzioni",
-    "open": "Apri"
+    "open_image_in_full_screen": "Apri immagine a schermo intero"
   },
   "content": {
     "reviews": "recensioni",
@@ -119,7 +162,6 @@
     "seller_note": "Istruzioni speciali",
     "cart_subtotal": "Subtotale",
     "discounts": "Sconti",
-    "discount": "Sconto",
     "duties_and_taxes_included_shipping_at_checkout_with_policy_html": "Dazi e imposte inclusi. Sconti e <a href=\"{{ link }}\">spedizione</a> calcolati al check-out.",
     "duties_and_taxes_included_shipping_at_checkout_without_policy": "Dazi e imposte inclusi. Sconti e spedizione calcolati al check-out.",
     "taxes_included_shipping_at_checkout_with_policy_html": "Imposte incluse. Sconti e <a href=\"{{ link }}\">spedizione</a> calcolati al check-out.",
@@ -181,7 +223,7 @@
     "price_from": "Da {{ price }}",
     "use_fewer_filters_html": "Prova a usare meno filtri oppure <a class=\"{{ class }}\" href=\"{{ link }}\">cancella tutti i filtri</a>.",
     "filters": "Filtri",
-    "price_filter_html": "Il prezzo più alto è {{ price }}",
+    "price_filter": "Il prezzo più alto è {{ price }}",
     "blog_details_separator": "|",
     "read_more": "Maggiori informazioni...",
     "account_title": "Account",
@@ -213,31 +255,6 @@
       "one": "{{ count }} rimasto",
       "other": "{{ count }} rimasto",
       "many": "{{ count }} rimasto"
-    },
-    "discount_code_error": "Il codice sconto non può essere applicato al tuo carrello",
-    "shipping_policy": "Spese di spedizione calcolate al check-out.",
-    "powered_by": "Questo negozio sarà ospitato su",
-    "store_owner_link_html": "Il negozio è di tua proprietà? <a href=\"{{ link }}\">Accedi qui</a>",
-    "shipping_discount_error": "Gli sconti sulla spedizione vengono mostrati al momento del check-out dopo l'aggiunta di un indirizzo",
-    "recipient_form_send_to": "Invia a",
-    "recipient_form_email_label": "Email del destinatario",
-    "recipient_form_email_label_my_email": "La mia email",
-    "recipient_form_email_address": "Indirizzo email del destinatario",
-    "recipient_form_name_label": "Nome destinatario (facoltativo)",
-    "recipient_form_message": "Messaggio (facoltativo)",
-    "recipient_form_characters_used": "{{ used_chars }}/{{ max_chars }} caratteri utilizzati",
-    "recipient_form_send_on": "GG/MM/AAAA",
-    "recipient_form_send_on_label": "Spedisci il giorno (opzionale)",
-    "recipient_form_fields_visible": "I campi del modulo destinatario sono ora visibili",
-    "recipient_form_fields_hidden": "I campi del modulo destinatario sono ora nascosti",
-    "recipient_form_error": "Si è verificato un errore durante l'invio del modulo",
-    "product_custom_property_character_count": "{{ used_chars }}/{{ max_chars }} caratteri utilizzati",
-    "terms_and_policies": "Termini e informative",
-    "pagination": {
-      "nav_label": "Navigazione impaginazione",
-      "previous": "Indietro",
-      "next": "Avanti",
-      "page": "Pagina {{ page }}"
     }
   },
   "gift_cards": {
@@ -258,12 +275,7 @@
     "password": "Password",
     "search": "Ricerca",
     "product_title": "Titolo del prodotto",
-    "collection_title": "Titolo della collezione",
-    "blog_posts": "Articoli del blog",
-    "blog_post_title": "Titolo",
-    "blog_post_author": "Autore",
-    "blog_post_date": "Data",
-    "blog_post_description": "Un estratto dal contenuto del tuo articolo del blog"
+    "collection_title": "Titolo della collezione"
   },
   "products": {
     "product": {
@@ -272,13 +284,7 @@
       "adding_to_cart": "Aggiunta in corso...",
       "add_to_cart_error": "Errore durante l'aggiunta al carrello",
       "sold_out": "Esaurito",
-      "unavailable": "Non disponibile",
-      "quantity_error_max": "Questo articolo ha un massimo di {{ maximum }}",
-      "quantity": "Quantità",
-      "quantity_increments": "Incrementi di {{ increment }}",
-      "quantity_minimum": "Minimo di {{ minimum }}",
-      "quantity_maximum": "Massimo di {{ maximum }}",
-      "in_cart": "nel carrello"
+      "unavailable": "Non disponibile"
     }
   },
   "fields": {

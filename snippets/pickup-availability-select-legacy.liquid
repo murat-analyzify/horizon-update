@@ -1,0 +1,248 @@
+{% comment %}
+  /**
+  * This is the new code that we will use for handling the pickup feature, and displaying location inventory on the frontend
+  * We now use metafields, and shopify flow to display the inventory:
+  * You can find the flow here: https://saintbernard-com.myshopify.com/admin/apps/flow/web/overview/7a13ba1c-7364-4f6e-b902-255b186a974d
+  **/
+{% endcomment %}
+
+{{ 'component-pickup-locations.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  if product.metafields.inv_qty
+    assign strlen = product.metafields.inv_qty | json | size
+  else
+    assign strlen = 0
+  endif
+-%}
+
+{% if strlen > 2 or template == 'cart' %}
+  {% comment %} {% style %}
+    #pickup-select {
+      background: url("{{ 'icon-arrow-dropdown.svg' | asset_url }}");
+      background-repeat: no-repeat;
+      background-position: calc(100% - 1.2rem) center;
+      background-size: 1.0rem;
+    }
+  {% endstyle %} {% endcomment %}
+
+  <script>
+    let inventoryParser = {
+        inventoryJson : JSON.parse('{{ product.metafields.inv_qty | json }}'),
+        locationMap : {
+            "gid://shopify/Location/21433221174" : "Houston Curbside Pickup",
+            "gid://shopify/Location/21364015158" : "Inwood Curbside Pickup",
+            "gid://shopify/Location/21913600054" : "Outlet Curbside Pickup",
+            "gid://shopify/Location/60916564022" : "Southlake Curbside Pickup",
+            "gid://shopify/Location/62768611382" : "San Antonio Curbside Pickup",
+            "gid://shopify/Location/63259443254" : "Austin Curbside Pickup"
+        },
+        loadData : function(variantId, inventoryJson) {
+            //let's get the selected variantId
+            let selectedVariantId = variantId;
+
+            {% if product %}
+            if(typeof(selectedVariantId == undefined)) {
+                selectedVariantId = {{ product.variants[0].id }};
+            }
+            {% endif %}
+            //get from the url if it's there, because it's more accurate
+            if(window.location.search.includes("variant")){
+            selectedVariantId =window.location.search.split('variant=')[1].split('&')[0];
+            }
+
+            return inventoryJson.inventory["gid://shopify/ProductVariant/"+selectedVariantId];
+
+        },
+        createDropdown : function(inventoryData, dropdownElem, selectedLoc = "", itemWeight) {
+            // Create label
+            let label = document.createElement('label');
+            label.htmlFor = "pickup-select";
+            label.textContent = "Shipping Option";
+            label.className = "visually-hidden";
+            
+            let selectBox = document.createElement('select');
+            selectBox.id = "pickup-select";
+            selectBox.name="properties[Shipping Option]";
+            selectBox.setAttribute('aria-label', 'Shipping Option');
+
+            {% if template == "cart" %}
+                selectBox.onchange = inventoryParser.updateSelectedPickup;
+            {% endif %}
+            //add ship to me option, which is selected by default
+                {% if template == "cart" %}
+                if (itemWeight != '9999.0') {
+                var option = document.createElement('option');
+                option.text="Ship To Me";
+                option.value = "Ship to me";
+
+                if(selectedLoc == "Ship to me") {
+                option.selected = true;
+                }
+                selectBox.appendChild(option);
+                }
+            {% else %}
+                {% unless weight == 9999 %}
+                var option = document.createElement('option');
+                option.text="Ship To Me";
+                option.value = "Ship to me";
+
+                if(selectedLoc == "Ship to me") {
+                option.selected = true;
+                }
+                selectBox.appendChild(option);
+                {% endunless %}
+            {% endif %}
+
+            /**
+                * Loop over the locations in our location map, and create the dropdown
+                * This ensures we only display locations we want to show
+                **/
+            for(i in inventoryParser.locationMap) {
+                // Get stock count, default to 0 if location not in inventory data
+                var stockCount = (typeof(inventoryData[i]) !== "undefined") ? inventoryData[i] : 0;
+
+                var option = document.createElement('option');
+                option.value= "pickup " + inventoryParser.locationMap[i];
+
+                if(selectedLoc == i || selectedLoc == "pickup " + inventoryParser.locationMap[i]) {
+                    option.selected = true;
+                }
+
+                option.text = inventoryParser.locationMap[i] + " - " + stockCount;
+                if(stockCount <= 0) {
+                    option.disabled = true;
+                }
+                selectBox.appendChild(option);
+            }
+
+            dropdownElem.innerHTML = "";
+            dropdownElem.appendChild(label);
+            dropdownElem.appendChild(selectBox);
+        }
+      {% if template == "cart" %}
+        ,updateSelectedPickup : function(event, redirect = true) {
+          let body = JSON.stringify({
+            line: event.target.parentElement.dataset.lineId,
+            properties: {
+              'Shipping Option': event.target.value,
+            }
+          });
+          fetch(`${routes.cart_change_url}`, { ...fetchConfig(), ...{ body } })
+            .then((response) => {
+                location.reload();
+            });
+      }
+      {% endif %}
+    }
+
+    {% unless template == "cart" %}
+      //wait for page to load before we start
+      window.addEventListener('load', function () {
+          let inventoryData = inventoryParser.loadData(ShopifyAnalytics.meta.selectedVariantId, inventoryParser.inventoryJson);
+          inventoryParser.createDropdown(inventoryData,document.getElementById('pickup_select_holder'));
+      });
+      
+      // Listen for variant updates from the variant picker
+      document.addEventListener('variant:update', function (event) {
+          const variantId = event.detail?.resource?.id;
+          const variantAvailable = event.detail?.resource?.available;
+          const dropdownHolder = document.getElementById('pickup_select_holder');
+          
+          if (!dropdownHolder) return;
+          
+          // If no variant ID or variant not available, hide the dropdown
+          if (!variantId || !variantAvailable) {
+              dropdownHolder.innerHTML = '';
+              dropdownHolder.classList.remove('pickup-select');
+              dropdownHolder.style.setProperty('display', 'none', 'important');
+              return;
+          }
+          
+          // Load inventory data for the new variant
+          let inventoryData = inventoryParser.loadData(variantId, inventoryParser.inventoryJson);
+          
+          if (!inventoryData || typeof inventoryData === 'undefined') {
+              inventoryData = {};
+          }
+          
+          // Show dropdown holder and add the pickup-select class for the arrow
+          dropdownHolder.style.removeProperty('display');
+          if (!dropdownHolder.classList.contains('pickup-select')) {
+              dropdownHolder.classList.add('pickup-select');
+          }
+          
+          // Recreate the dropdown with new data
+          inventoryParser.createDropdown(inventoryData, dropdownHolder);
+          
+          // Check if dropdown is empty and hide if so
+          if (!dropdownHolder.querySelector('select')) {
+              dropdownHolder.innerHTML = '';
+              dropdownHolder.classList.remove('pickup-select');
+              dropdownHolder.style.setProperty('display', 'none', 'important');
+          }
+      });
+    {% endunless %}
+
+    {% if template == "cart" %}
+      function init() {
+        let products = document.querySelectorAll('[data-inventory-json]');
+        for(elem of products) {
+          let inventoryData = inventoryParser.loadData(elem.dataset.productVariantId, JSON.parse(elem.dataset.inventoryJson));
+
+          let dropDownHolder = document.getElementById('pickup_select_holder_'+elem.dataset.productVariantId);
+          // skip iteration if no pickup select is found e.g. gift-card product
+          if (!dropDownHolder) continue;
+          let itemWeight = elem.dataset.weight;
+          inventoryParser.createDropdown(inventoryData, dropDownHolder, dropDownHolder.dataset.selectedOption, itemWeight);
+        }
+      }
+
+      window.addEventListener('load', function () {
+        init();
+        subscribe(PUB_SUB_EVENTS.cartUpdate, () => {
+          init();
+        });
+      });
+    {% endif %}
+  </script>
+
+  {% comment %}
+    Html snippets needed for cart page and product page
+  {% endcomment %}
+  {% unless template == 'cart' %}
+    <div class="pickup-locations">
+      {%- unless request.page_type == 'cart' -%}
+        <h2 class="h5 font-body-bold heading">
+          {% if weight == 9999 %}
+            {{ 'products.product.pickup_availability.pickup_heading' | t }}
+          {% else %}
+            {{ 'products.product.pickup_availability.ship_or_pickup_heading' | t }}
+          {% endif %}
+        </h2>
+        <p class="caption">
+          <label for="properties[{{ 'products.product.pickup_availability.property_shipping_option' | t }}]">
+            {{ 'products.product.pickup_availability.ship_or_pickup_select_subheading' | t }}
+            <span class="pickup-tooltip__icon">
+              {% render 'icon-tooltip' %}
+            </span>
+            <span class="pickup-tooltip-wrapper">
+              <span class="pickup-tooltip__text">{{ 'products.product.pickup_availability.pickup_tooltip' | t }}</span>
+            </span>
+          </label>
+        </p>
+      {%- else -%}
+        <h2 class="caption text-body">
+          {% if weight == 9999 %}
+            <p class="cart_pickup_note">{{ 'products.product.pickup_availability.pickup_note' | t }}</p>
+          {% endif %}
+          <label for="properties[{{ 'products.product.pickup_availability.property_shipping_option' | t }}]">
+            {{- 'products.product.pickup_availability.property_shipping_option' | t }}:
+            <span class="pickup_shipping_option">{{ item_shipping_option }}</span></label
+          >
+        </h2>
+      {%- endunless -%}
+      <div id="pickup_select_holder" class="pickup-select"></div>
+    </div>
+  {% endunless %}
+{% endif %}

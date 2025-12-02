@@ -1,0 +1,506 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "blocks": {
+        "heading": {
+          "type": "text",
+          "name": "Title",
+          "settings": {
+            "text": "<h1>{{ closest.page.title }}</h1>"
+          }
+        },
+        "page-content": {
+          "type": "page-content",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "heading",
+        "page-content"
+      ],
+      "disabled": true,
+      "settings": {
+        "padding_top": 36,
+        "padding_bottom": 36,
+        "custom_mobile_padding": false,
+        "mobile_padding_top": 20,
+        "mobile_padding_bottom": 20,
+        "subheading": "",
+        "additional_info": "",
+        "hide_page_title": false,
+        "custom_css": ""
+      }
+    },
+    "simple_image_banner_JeT7eM": {
+      "type": "simple-image-banner",
+      "blocks": {
+        "icon_g6Wwdk": {
+          "type": "icon",
+          "settings": {
+            "icon": "shopify://shop_images/Layer_1_1.png",
+            "icon_width": 75,
+            "icon_alignment": "center",
+            "padding_top": 0,
+            "padding_bottom": 16
+          }
+        },
+        "caption_VyPyCV": {
+          "type": "caption",
+          "settings": {
+            "caption": "MOUNTAIN READY DEEP IN THE HEART OF TEXAS",
+            "padding_top": 0,
+            "padding_bottom": 16
+          }
+        },
+        "heading_MADXBM": {
+          "type": "heading",
+          "settings": {
+            "heading": "The Snow Shop Locations",
+            "heading_mobile": "",
+            "heading_size": 48,
+            "custom_mobile_size": true,
+            "mobile_heading_size": 32,
+            "padding_top": 0,
+            "padding_bottom": 16
+          }
+        }
+      },
+      "block_order": [
+        "icon_g6Wwdk",
+        "caption_VyPyCV",
+        "heading_MADXBM"
+      ],
+      "name": "Simple image banner",
+      "settings": {
+        "color_scheme": "scheme-6",
+        "full_width": true,
+        "bg_image": "shopify://shop_images/page-about-us-banner.jpg",
+        "overlay_color": "#1b0909",
+        "image_overlay_opacity": 60,
+        "banner_height": 70,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "mobile_padding_top": 0,
+        "mobile_padding_bottom": 0,
+        "show_section_divider": false
+      }
+    },
+    "store_locations_xGTUM3": {
+      "type": "store-locations",
+      "blocks": {
+        "location_XTjpaD": {
+          "type": "location",
+          "repeater": "{{ page.metafields.custom.stores.value }}",
+          "settings": {
+            "image": "{{ block.repeater.image.value }}",
+            "name": "{{ block.repeater.name.value }}",
+            "city": "{{ block.repeater.city.value }}",
+            "state": "{{ block.repeater.state.value }}",
+            "address": "{{ block.repeater.address.value }}",
+            "phone": "{{ block.repeater.phone.value }}",
+            "opening_hours": "<p>{{ block.repeater.opening_hours | metafield_tag }}</p>",
+            "directions": "{{ block.repeater.directions.value }}",
+            "store_details_page": "{{ block.repeater.store_details.value }}"
+          }
+        }
+      },
+      "block_order": [
+        "location_XTjpaD"
+      ],
+      "name": "Store locations",
+      "settings": {
+        "color_scheme": "",
+        "heading": "",
+        "heading_size": 32,
+        "mobile_heading_size": 24,
+        "heading_alignment": "text-center",
+        "image_ratio": "adapt",
+        "columns_desktop": 4,
+        "columns_mobile": "1",
+        "enable_swipe": true,
+        "pagination_style": "none",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "rich_text_PMc6VQ": {
+      "type": "rich-text",
+      "blocks": {
+        "text_TR4NeU": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Call or visit one of these stores to make an appointment. If you have an appointment and are unable to keep your appointment please let us know at least 24 hours in advance so that we may schedule a new time for you. Thank you for your consideration.</p>",
+            "font_size": 16,
+            "mobile_font_size": 14,
+            "text_color": "",
+            "text_alignment": "center",
+            "margin_top": 24,
+            "mobile_margin_top": 16
+          }
+        }
+      },
+      "block_order": [
+        "text_TR4NeU"
+      ],
+      "name": "Rich text",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "",
+        "padding_top": 56,
+        "padding_bottom": 80,
+        "custom_mobile_padding": true,
+        "mobile_padding_top": 0,
+        "mobile_padding_bottom": 40
+      }
+    },
+    "table_W6zCNx": {
+      "type": "table",
+      "blocks": {
+        "row_HhicLp": {
+          "type": "row",
+          "settings": {
+            "col_1_data": "New Alpine Ski Binding Mount & Test",
+            "col_2_data": "FREE",
+            "col_3_data": "$75",
+            "col_4_data": "Row data"
+          }
+        },
+        "row_W3FN8L": {
+          "type": "row",
+          "settings": {
+            "col_1_data": "Alpine Ski Binding Remount / Test",
+            "col_2_data": "FREE",
+            "col_3_data": "$85",
+            "col_4_data": "Row data"
+          }
+        },
+        "row_PeUeq8": {
+          "type": "row",
+          "settings": {
+            "col_1_data": "System Binding Mount /Test",
+            "col_2_data": "FREE",
+            "col_3_data": "$45",
+            "col_4_data": "Row data"
+          }
+        },
+        "row_nL73fD": {
+          "type": "row",
+          "settings": {
+            "col_1_data": "Hand Wax",
+            "col_2_data": "$10",
+            "col_3_data": "$15",
+            "col_4_data": "Row data"
+          }
+        },
+        "row_eRgPe3": {
+          "type": "row",
+          "settings": {
+            "col_1_data": "Edge",
+            "col_2_data": "$10",
+            "col_3_data": "$15",
+            "col_4_data": "Row data"
+          }
+        },
+        "row_LJAbyq": {
+          "type": "row",
+          "settings": {
+            "col_1_data": "Misc. Repair Charges - Includes Base Repair, Epoxy, Etc...",
+            "col_2_data": "Varies (Up to Tech)",
+            "col_3_data": "Varies (Up to Tech)",
+            "col_4_data": "Row data"
+          }
+        },
+        "row_JWzNVf": {
+          "type": "row",
+          "settings": {
+            "col_1_data": "Tune 1 - Edge & Wax",
+            "col_2_data": "$15",
+            "col_3_data": "$25",
+            "col_4_data": "Row data"
+          }
+        },
+        "row_yQAgf6": {
+          "type": "row",
+          "settings": {
+            "col_1_data": "Tune 2 - Belt Sand, Edge & Wax**",
+            "col_2_data": "$20",
+            "col_3_data": "$35",
+            "col_4_data": "Row data"
+          }
+        },
+        "row_fVFNjJ": {
+          "type": "row",
+          "settings": {
+            "col_1_data": "Tune 3 - Stone Grind, Edge & Wax**",
+            "col_2_data": "$40",
+            "col_3_data": "$55",
+            "col_4_data": "Row data"
+          }
+        },
+        "row_BrchiK": {
+          "type": "row",
+          "settings": {
+            "col_1_data": "Tune 4 - Stone Grind, Bevel, Hot Wax & Release Test**",
+            "col_2_data": "$45",
+            "col_3_data": "$65",
+            "col_4_data": "Row data"
+          }
+        },
+        "row_QzqAHi": {
+          "type": "row",
+          "settings": {
+            "col_1_data": "Tune 5 - Stone Grind, Bevel, Hot Wax & Light Base Repair**",
+            "col_2_data": "$55",
+            "col_3_data": "$75",
+            "col_4_data": "Row data"
+          }
+        },
+        "row_FVFaH3": {
+          "type": "row",
+          "settings": {
+            "col_1_data": "Tune 6 -Stone Grind, Bevel, Hot Wax, Release Test & Light Bsae Repair**",
+            "col_2_data": "$60",
+            "col_3_data": "$85",
+            "col_4_data": "Row data"
+          }
+        }
+      },
+      "block_order": [
+        "row_HhicLp",
+        "row_W3FN8L",
+        "row_PeUeq8",
+        "row_nL73fD",
+        "row_eRgPe3",
+        "row_LJAbyq",
+        "row_JWzNVf",
+        "row_yQAgf6",
+        "row_fVFNjJ",
+        "row_BrchiK",
+        "row_QzqAHi",
+        "row_FVFaH3"
+      ],
+      "name": "Table",
+      "settings": {
+        "color_scheme": "",
+        "number_of_columns": 3,
+        "col_1_width": 54,
+        "col_2_width": 24,
+        "col_3_width": 24,
+        "col_4_width": 10,
+        "table_heading": "Ski Tuning Service",
+        "heading_size": 32,
+        "mobile_heading_size": 24,
+        "heading_alignment": "center",
+        "col_1_head": "Pricing",
+        "col_2_head": "Cost with Purchase*",
+        "col_3_head": "Cost without Purchase",
+        "col_4_head": "Head content",
+        "padding_top": 80,
+        "padding_bottom": 16,
+        "mobile_header_size": 16,
+        "mobile_row_title_size": 18,
+        "mobile_row_content_size": 16,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 16
+      }
+    },
+    "rich_text_XAqer8": {
+      "type": "rich-text",
+      "blocks": {
+        "text_ynLxWA": {
+          "type": "text",
+          "settings": {
+            "text": "<p>*If purchased from saintbernard.com, just bring in your online order receipt to get the cost with purchase pricing.<br/>**Not availble at our San Antonio store location.</p>",
+            "font_size": 16,
+            "mobile_font_size": 14,
+            "text_color": "",
+            "text_alignment": "left",
+            "margin_top": 0,
+            "mobile_margin_top": 0
+          }
+        }
+      },
+      "block_order": [
+        "text_ynLxWA"
+      ],
+      "name": "Rich text",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "",
+        "padding_top": 0,
+        "padding_bottom": 72,
+        "custom_mobile_padding": true,
+        "mobile_padding_top": 0,
+        "mobile_padding_bottom": 20
+      }
+    },
+    "divider_Xbj8gy": {
+      "type": "divider",
+      "name": "t:names.divider_section",
+      "settings": {
+        "color_scheme": "",
+        "section_width": "full-width",
+        "thickness": 1,
+        "corner_radius": "square",
+        "width_percent": 100,
+        "alignment_horizontal": "center",
+        "padding-block-start": 16,
+        "padding-block-end": 16
+      }
+    },
+    "table_BYYfzW": {
+      "type": "table",
+      "blocks": {
+        "row_KR6kPn": {
+          "type": "row",
+          "settings": {
+            "col_1_data": "Heat Molding - Liner Only",
+            "col_2_data": "$40",
+            "col_3_data": "Row data",
+            "col_4_data": "Row data"
+          }
+        },
+        "row_KrGxy9": {
+          "type": "row",
+          "settings": {
+            "col_1_data": "Heat Molding - Liner & Shell",
+            "col_2_data": "$80",
+            "col_3_data": "Row data",
+            "col_4_data": "Row data"
+          }
+        },
+        "row_NpBCxf": {
+          "type": "row",
+          "settings": {
+            "col_1_data": "Boot Stretch",
+            "col_2_data": "$99",
+            "col_3_data": "Row data",
+            "col_4_data": "Row data"
+          }
+        },
+        "row_B3Xm3M": {
+          "type": "row",
+          "settings": {
+            "col_1_data": "Master Fit Custom Footbed",
+            "col_2_data": "$100",
+            "col_3_data": "Row data",
+            "col_4_data": "Row data"
+          }
+        },
+        "row_emtg3J": {
+          "type": "row",
+          "settings": {
+            "col_1_data": "Misc. Repair Charges",
+            "col_2_data": "Varies (Up to Tech)",
+            "col_3_data": "Row data",
+            "col_4_data": "Row data"
+          }
+        }
+      },
+      "block_order": [
+        "row_KR6kPn",
+        "row_KrGxy9",
+        "row_NpBCxf",
+        "row_B3Xm3M",
+        "row_emtg3J"
+      ],
+      "name": "Table",
+      "settings": {
+        "color_scheme": "",
+        "number_of_columns": 2,
+        "col_1_width": 60,
+        "col_2_width": 24,
+        "col_3_width": 24,
+        "col_4_width": 24,
+        "table_heading": "Custom Boot Fitting",
+        "heading_size": 24,
+        "mobile_heading_size": 24,
+        "heading_alignment": "center",
+        "col_1_head": "Free Custom Boot Fitting by MasterFit Certified Staff with the Purchase of Any Boots from Saint Bernard*",
+        "col_2_head": "",
+        "col_3_head": "",
+        "col_4_head": "",
+        "padding_top": 80,
+        "padding_bottom": 16,
+        "mobile_header_size": 16,
+        "mobile_row_title_size": 18,
+        "mobile_row_content_size": 16,
+        "padding_top_mobile": 20,
+        "padding_bottom_mobile": 0
+      }
+    },
+    "rich_text_GH3bqA": {
+      "type": "rich-text",
+      "blocks": {
+        "caption_7RjVHk": {
+          "type": "caption",
+          "settings": {
+            "caption": "*If purchased from saintbernard.com, just bring in your online order receipt to get the cost with purchase pricing.",
+            "font_size": 12,
+            "mobile_font_size": 12,
+            "text_uppercase": false,
+            "caption_alignment": "left",
+            "margin_top": 12,
+            "mobile_margin_top": 8
+          }
+        }
+      },
+      "block_order": [
+        "caption_7RjVHk"
+      ],
+      "name": "Rich text",
+      "settings": {
+        "desktop_content_position": "left",
+        "content_alignment": "left",
+        "color_scheme": "",
+        "padding_top": 0,
+        "padding_bottom": 48,
+        "custom_mobile_padding": false,
+        "mobile_padding_top": 42,
+        "mobile_padding_bottom": 60
+      }
+    },
+    "simple_image_banner_Ae3nR6": {
+      "type": "simple-image-banner",
+      "name": "Simple image banner",
+      "settings": {
+        "color_scheme": "",
+        "full_width": false,
+        "bg_image": "shopify://shop_images/image_51.png",
+        "mobile_bg_image": "shopify://shop_images/image_48.png",
+        "overlay_color": "#000000",
+        "image_overlay_opacity": 0,
+        "banner_height": 50,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "mobile_padding_top": 0,
+        "mobile_padding_bottom": 0,
+        "show_section_divider": false
+      }
+    }
+  },
+  "order": [
+    "main",
+    "simple_image_banner_JeT7eM",
+    "store_locations_xGTUM3",
+    "rich_text_PMc6VQ",
+    "table_W6zCNx",
+    "rich_text_XAqer8",
+    "divider_Xbj8gy",
+    "table_BYYfzW",
+    "rich_text_GH3bqA",
+    "simple_image_banner_Ae3nR6"
+  ]
+}

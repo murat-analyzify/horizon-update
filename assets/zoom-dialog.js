@@ -1,12 +1,8 @@
 import { Component } from '@theme/component';
 import {
-  supportsViewTransitions,
-  startViewTransition,
-  onAnimationEnd,
   prefersReducedMotion,
   debounce,
   preloadImage,
-  isLowPowerDevice,
 } from '@theme/utilities';
 import { scrollIntoView } from '@theme/scrolling';
 import { ZoomMediaSelectedEvent } from '@theme/events';
@@ -49,29 +45,8 @@ export class ZoomDialog extends Component {
     const targetImage = media[index];
     const targetThumbnail = thumbnails.children[index];
 
-    const open = () => {
-      dialog.showModal();
+    dialog.showModal();
 
-      for (const target of [targetThumbnail, targetImage]) {
-        target?.scrollIntoView({ behavior: 'instant' });
-      }
-    };
-
-    /** @type {HTMLElement | null} */
-    const sourceImage = event.target instanceof Element ? event.target.closest('li,slideshow-slide') : null;
-
-    if (!supportsViewTransitions() || isLowPowerDevice() || !sourceImage || !targetImage) return open();
-
-    const transitionName = `gallery-item`;
-    sourceImage.style.setProperty('view-transition-name', transitionName);
-
-    await startViewTransition(() => {
-      open();
-      sourceImage.style.removeProperty('view-transition-name');
-      targetImage.style.setProperty('view-transition-name', transitionName);
-    });
-
-    targetImage.style.removeProperty('view-transition-name');
 
     this.selectThumbnail(index, { behavior: 'instant' });
   }
@@ -130,41 +105,7 @@ export class ZoomDialog extends Component {
    * Closes the zoom dialog.
    */
   async close() {
-    const { dialog, media } = this.refs;
-
-    if (!supportsViewTransitions() || isLowPowerDevice()) return this.closeDialog();
-
-    // Find the most visible image using IntersectionObserver
-    const mostVisibleElement = await getMostVisibleElement(media);
-
-    // Get the index and set up transition
-    const activeIndex = media.indexOf(mostVisibleElement);
-    const transitionName = `gallery-item`;
-
-    const mediaGallery = /** @type {import('./media-gallery').MediaGallery | undefined} */ (
-      this.closest('media-gallery')
-    );
-
-    const slideshowActive = mediaGallery?.presentation === 'carousel';
-
-    const slide = slideshowActive ? mediaGallery.slideshow?.slides?.[activeIndex] : mediaGallery?.media?.[activeIndex];
-
-    if (!slide) return this.closeDialog();
-
-    dialog.classList.add('dialog--closed');
-
-    await onAnimationEnd(this.refs.thumbnails);
-
-    mostVisibleElement.style.setProperty('view-transition-name', transitionName);
-
-    await startViewTransition(() => {
-      mostVisibleElement.style.removeProperty('view-transition-name');
-      slide.style.setProperty('view-transition-name', transitionName);
-      this.closeDialog();
-    });
-
-    slide.style.removeProperty('view-transition-name');
-    dialog.classList.remove('dialog--closed');
+    this.closeDialog();
   }
 
   closeDialog() {

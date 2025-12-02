@@ -5,12 +5,19 @@ import { debounce, isClickedOutside, onAnimationEnd } from '@theme/utilities';
  * A custom element that manages a dialog.
  *
  * @typedef {object} Refs
- * @property {HTMLDialogElement} dialog – The dialog element.
+ * @property {HTMLDialogElement} dialog - The dialog element.
+ * @property {HTMLElement} [backdrop] - Optional custom backdrop element.
  *
  * @extends Component<Refs>
  */
 export class DialogComponent extends Component {
   requiredRefs = ['dialog'];
+
+  /**
+   * Optional observer for icon toggle functionality
+   * @type {MutationObserver | null}
+   */
+  _iconToggleObserver = null;
 
   connectedCallback() {
     super.connectedCallback();
@@ -25,6 +32,12 @@ export class DialogComponent extends Component {
     if (this.minWidth || this.maxWidth) {
       window.removeEventListener('resize', this.#handleResize);
     }
+    
+    // Cleanup icon toggle observer if exists
+    if (this._iconToggleObserver) {
+      this._iconToggleObserver.disconnect();
+      this._iconToggleObserver = null;
+    }
   }
 
   #handleResize = debounce(() => {
@@ -38,30 +51,33 @@ export class DialogComponent extends Component {
     }
   }, 50);
 
-  #previousScrollY = 0;
-
   /**
    * Shows the dialog.
    */
   showDialog() {
-    const { dialog } = this.refs;
+    const { dialog, backdrop } = this.refs;
 
     if (dialog.open) return;
 
-    const scrollY = window.scrollY;
-    this.#previousScrollY = scrollY;
-
-    // Prevent layout thrashing by separating DOM reads from DOM writes
-    requestAnimationFrame(() => {
-      document.body.style.width = '100%';
-      document.body.style.position = 'fixed';
-      document.body.style.top = `-${scrollY}px`;
-
+    // Use show() instead of showModal() if custom backdrop exists
+    if (backdrop) {
+      dialog.show();
+      backdrop.classList.add('backdrop-visible');
+    } else {
       dialog.showModal();
-      this.dispatchEvent(new DialogOpenEvent());
+    }
+    
+    this.dispatchEvent(new DialogOpenEvent());
 
+    // Wait until the next tick to add the event listeners to avoid race condition
+    // when `showDialog` is called within a click event listener.
+    setTimeout(() => {
       this.addEventListener('click', this.#handleClick);
       this.addEventListener('keydown', this.#handleKeyDown);
+      
+      if (backdrop) {
+        backdrop.addEventListener('click', this.#handleBackdropClick);
+      }
     });
   }
 
@@ -69,12 +85,17 @@ export class DialogComponent extends Component {
    * Closes the dialog.
    */
   closeDialog = async () => {
-    const { dialog } = this.refs;
+    const { dialog, backdrop } = this.refs;
 
     if (!dialog.open) return;
 
     this.removeEventListener('click', this.#handleClick);
     this.removeEventListener('keydown', this.#handleKeyDown);
+    
+    if (backdrop) {
+      backdrop.removeEventListener('click', this.#handleBackdropClick);
+      backdrop.classList.add('backdrop-closing');
+    }
 
     dialog.classList.add('dialog-closing');
 
@@ -82,14 +103,13 @@ export class DialogComponent extends Component {
       subtree: false,
     });
 
-    document.body.style.width = '';
-    document.body.style.position = '';
-    document.body.style.top = '';
-    window.scrollTo({ top: this.#previousScrollY, behavior: 'instant' });
-
     dialog.close();
     dialog.classList.remove('dialog-closing');
-
+    
+    if (backdrop) {
+      backdrop.classList.remove('backdrop-visible', 'backdrop-closing');
+    }
+    
     this.dispatchEvent(new DialogCloseEvent());
   };
 
@@ -116,6 +136,16 @@ export class DialogComponent extends Component {
       this.closeDialog();
     }
   }
+
+  /**
+   * Closes the dialog when the user clicks on the backdrop.
+   *
+   * @param {MouseEvent} event - The mouse event.
+   */
+  #handleBackdropClick = (event) => {
+    event.preventDefault();
+    this.closeDialog();
+  };
 
   /**
    * Closes the dialog when the user presses the escape key.
@@ -169,14 +199,16 @@ export class DialogCloseEvent extends CustomEvent {
 document.addEventListener(
   'toggle',
   (event) => {
-    if (event.target instanceof HTMLDetailsElement) {
+    if (event.target instanceof HTMLDialogElement || event.target instanceof HTMLDetailsElement) {
       if (event.target.hasAttribute('scroll-lock')) {
         const { open } = event.target;
 
         if (open) {
           document.documentElement.setAttribute('scroll-lock', '');
+          document.body.setAttribute('scroll-lock', '');
         } else {
           document.documentElement.removeAttribute('scroll-lock');
+          document.body.removeAttribute('scroll-lock');
         }
       }
     }

@@ -1,3 +1,5 @@
+
+
 {% assign collection = block.settings.collection %}
 
 {% style %}
@@ -20,13 +22,7 @@
   {% content_for 'blocks' %}
 {% endcapture %}
 
-{% render 'collection-card',
-  card_image: card_image,
-  children: children,
-  block: block,
-  collection: collection,
-  section: section
-%}
+{% render 'collection-card', card_image: card_image, children: children, block: block %}
 
 {% schema %}
 {
@@ -202,11 +198,15 @@
       "blocks": {
         "collection-card-image": {
           "type": "_collection-card-image",
-          "static": true
+          "static": true,
+          "settings": {
+            "collection": "{{ closest.collection }}"
+          }
         },
         "collection-title": {
           "type": "collection-title",
           "settings": {
+            "collection": "{{ closest.collection }}",
             "type_preset": "h4"
           }
         }

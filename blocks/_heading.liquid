@@ -1,8 +1,4 @@
-{%- doc -%}
-  Renders a heading block.
 
-  @param {string} text
-{%- enddoc -%}
 
 {% render 'text', width: '100%', block: block, fallback_text: text %}
 
@@ -263,6 +259,7 @@
       "type": "richtext",
       "id": "text",
       "label": "t:settings.text",
+      "default": "t:html_defaults.share_information_about_your",
       "visible_if": "{{ block.settings.read_only != true }}"
     },
     {

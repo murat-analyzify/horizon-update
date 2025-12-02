@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "blocks": {
     "load_video": "加载视频：{{ description }}",
@@ -16,6 +25,47 @@
       "comment": "评论",
       "post_success": "感谢您联系我们。我们会尽快回复您。",
       "error_heading": "请调整以下内容："
+    },
+    "unit_price": {
+      "per_item": {
+        "single": "单价为 {{price}}",
+        "one": "{{count}} 件商品为 {{price}}",
+        "other": "{{count}} 件商品为 {{price}}"
+      },
+      "per_unit": {
+        "single": "{{price}}/{{unit}}",
+        "one": "{{price}}/{{count}}{{unit}}",
+        "other": "{{price}}/{{count}}{{unit}}"
+      },
+      "per_unit_accessibility": {
+        "single": "{{price}}/{{unit}}",
+        "one": "{{price}}/{{count}}{{unit}}",
+        "other": "{{price}}/{{count}}{{unit}}"
+      },
+      "unit": {
+        "mg": "毫克",
+        "g": "克",
+        "kg": "千克",
+        "ml": "毫升",
+        "cl": "厘升",
+        "l": "升",
+        "m3": "立方米",
+        "mm": "毫米",
+        "cm": "厘米",
+        "m": "米",
+        "m2": "平方米",
+        "oz": "盎司",
+        "lb": "磅",
+        "floz": "液量盎司",
+        "pt": "品脱",
+        "qt": "夸脱",
+        "gal": "加仑",
+        "in": "英寸",
+        "ft": "英尺",
+        "yd": "码",
+        "ft2": "平均英尺",
+        "item": "商品"
+      }
     }
   },
   "accessibility": {
@@ -50,17 +100,10 @@
     "scroll_to": "滚动到 {{ title }}",
     "loading_product_recommendations": "加载产品推荐",
     "discount": "应用折扣码",
-    "discount_menu": "折扣码",
     "discount_applied": "已应用折扣码：{{ code }}",
+    "open_cart_drawer": "打开购物车抽屉",
     "inventory_status": "库存状态",
-    "pause_video": "暂停视频",
-    "localization_region_and_language": "区域和语言选择器",
-    "find_country": "查找国家/地区",
-    "decrease_quantity": "减少数量",
-    "increase_quantity": "增加数量",
-    "quantity": "数量",
-    "rating": "此产品的评分是 {{ rating }}/5",
-    "nested_product": "{{ product_title }}（{{ parent_title }}）"
+    "pause_video": "暂停视频"
   },
   "actions": {
     "add_to_cart": "添加到购物车",
@@ -97,10 +140,7 @@
     "apply": "应用",
     "sign_in_options": "其他登录选项",
     "sign_up": "注册",
-    "open_image_in_full_screen": "全屏打开图片",
-    "sort": "排序",
-    "show_all_options": "显示所有选项",
-    "open": "打开"
+    "open_image_in_full_screen": "全屏打开图片"
   },
   "content": {
     "reviews": "评价",
@@ -117,7 +157,6 @@
     "seller_note": "特殊说明",
     "cart_subtotal": "小计",
     "discounts": "折扣",
-    "discount": "折扣",
     "duties_and_taxes_included_shipping_at_checkout_with_policy_html": "已含关税和税费。结账时计算折扣和<a href=\"{{ link }}\">运费</a>。",
     "duties_and_taxes_included_shipping_at_checkout_without_policy": "已含关税和税费。结账时计算折扣和运费。",
     "taxes_included_shipping_at_checkout_with_policy_html": "已含税费。结账时计算折扣和<a href=\"{{ link }}\">运费</a>。",
@@ -177,7 +216,7 @@
     "price_from": "{{ price }} 起",
     "use_fewer_filters_html": "尝试减少使用的筛选条件数量，或<a class=\"{{ class }}\" href=\"{{ link }}\">清除所有筛选条件</a>。",
     "filters": "筛选条件",
-    "price_filter_html": "最高价格为 {{ price }}",
+    "price_filter": "最高价格为 {{ price }}",
     "blog_details_separator": "|",
     "read_more": "阅读详细内容…",
     "account_title": "账户",
@@ -208,31 +247,6 @@
     "inventory_low_stock_show_count": {
       "one": "剩余 {{ count }}",
       "other": "剩余 {{ count }}"
-    },
-    "shipping_discount_error": "添加地址后，结账时会显示运费折扣",
-    "discount_code_error": "折扣码无法应用于您的购物车",
-    "shipping_policy": "结账时计算运费。",
-    "powered_by": "此商店依托",
-    "store_owner_link_html": "您是否为店主？<a href=\"{{ link }}\">在此处登录</a>",
-    "recipient_form_send_to": "发送至",
-    "recipient_form_email_label": "收件人电子邮件",
-    "recipient_form_email_label_my_email": "我的电子邮件",
-    "recipient_form_email_address": "收件人电子邮件地址",
-    "recipient_form_name_label": "收件人姓名（可选）",
-    "recipient_form_message": "消息（可选）",
-    "recipient_form_characters_used": "已输入 {{ used_chars }} 个字符，最多 {{ max_chars }} 个",
-    "recipient_form_send_on": "年-月-日",
-    "recipient_form_send_on_label": "发送日期（可选）",
-    "recipient_form_fields_visible": "收件人表单字段现在可见",
-    "recipient_form_fields_hidden": "收件人表单字段现已隐藏",
-    "recipient_form_error": "提交表单时出现错误",
-    "product_custom_property_character_count": "已输入 {{ used_chars }} 个字符，最多 {{ max_chars }} 个",
-    "terms_and_policies": "条款和政策",
-    "pagination": {
-      "nav_label": "分页导航",
-      "previous": "上一页",
-      "next": "下一页",
-      "page": "第 {{ page }} 页"
     }
   },
   "gift_cards": {
@@ -251,29 +265,14 @@
   },
   "placeholders": {
     "password": "密码",
-    "search": "搜索",
-    "product_title": "产品标题",
-    "collection_title": "产品系列标题",
-    "blog_posts": "博客文章",
-    "blog_post_title": "标题",
-    "blog_post_author": "作者",
-    "blog_post_date": "日期",
-    "blog_post_description": "博客文章内容摘录"
+    "search": "搜索"
   },
   "products": {
     "product": {
       "add_to_cart": "添加到购物车",
       "added_to_cart": "添加到购物车",
       "adding_to_cart": "正在添加...",
-      "add_to_cart_error": "添加到购物车时出错",
-      "sold_out": "售罄",
-      "unavailable": "不可售",
-      "quantity_error_max": "此商品上限为 {{ maximum }}",
-      "quantity": "数量",
-      "quantity_increments": "增量为 {{ increment }}",
-      "quantity_minimum": "最少 {{ minimum }} 个",
-      "quantity_maximum": "最多 {{ maximum }} 个",
-      "in_cart": "在购物车中"
+      "add_to_cart_error": "添加到购物车时出错"
     }
   },
   "fields": {

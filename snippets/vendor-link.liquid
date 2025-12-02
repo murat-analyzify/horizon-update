@@ -1,0 +1,10 @@
+{% comment %}
+  Vendor Link Snippet
+  Renders vendor name as a clickable link to the vendor collection with brand- prefix
+{% endcomment %}
+
+{% if product.vendor and product.vendor != blank %}
+  <a href="/collections/brand-{{ product.vendor | handle }}" style="color: inherit; text-decoration: none;">
+    {{ product.vendor }}
+  </a>
+{% endif %}

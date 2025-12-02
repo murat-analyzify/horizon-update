@@ -6,17 +6,15 @@
  * or related systems. Please exercise caution as any changes
  * made to this file may be overwritten.
  * ------------------------------------------------------------
- */
- {
+ */{
   "sections": {
     "collection_list_Wfgh3m": {
-      "type": "main-collection-list",
+      "type": "collection-list",
       "blocks": {
         "group_4FtiAg": {
           "type": "group",
           "name": "t:names.header",
           "settings": {
-            "link": "",
             "open_in_new_tab": false,
             "content_direction": "column",
             "vertical_on_mobile": true,
@@ -55,11 +53,11 @@
               "type": "text",
               "name": "t:names.text",
               "settings": {
-                "text": "<h1>Shop by collection</h1>",
+                "text": "<h3>Collections</h3>",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",
-                "type_preset": "h2",
+                "type_preset": "h1",
                 "font": "var(--font-primary--family)",
                 "font_size": "",
                 "line_height": "normal",
@@ -83,10 +81,11 @@
           ]
         },
         "static-collection-card": {
-          "type": "_collection-card",
+          "type": "collection-card",
           "name": "t:names.collection_card",
           "static": true,
           "settings": {
+            "collection": "{{ closest.collection }}",
             "placement": "below_image",
             "horizontal_alignment": "flex-start",
             "vertical_alignment": "flex-start",
@@ -103,6 +102,7 @@
               "type": "collection-title",
               "name": "t:names.collection_title",
               "settings": {
+                "collection": "{{ closest.collection }}",
                 "width": "fit-content",
                 "max_width": "normal",
                 "alignment": "left",
@@ -129,7 +129,8 @@
               "name": "t:names.collection_card_image",
               "static": true,
               "settings": {
-                "image_ratio": "adapt",
+                "collection": "{{ closest.collection }}",
+                "image_ratio": "portrait",
                 "toggle_overlay": false,
                 "overlay_color": "#00000026",
                 "overlay_style": "solid",
@@ -150,7 +151,7 @@
       "block_order": [
         "group_4FtiAg"
       ],
-      "name": "t:names.collection_list",
+      "name": "t:names.collections_grid",
       "settings": {
         "layout_type": "grid",
         "carousel_on_mobile": false,

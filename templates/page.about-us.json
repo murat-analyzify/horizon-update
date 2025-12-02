@@ -1,0 +1,539 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "blocks": {
+        "heading": {
+          "type": "text",
+          "name": "Title",
+          "settings": {
+            "text": "<h1>{{ closest.page.title }}</h1>"
+          }
+        },
+        "page-content": {
+          "type": "page-content",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "heading",
+        "page-content"
+      ],
+      "disabled": true,
+      "settings": {
+        "padding_top": 36,
+        "padding_bottom": 36,
+        "custom_mobile_padding": false,
+        "mobile_padding_top": 20,
+        "mobile_padding_bottom": 20,
+        "subheading": "",
+        "additional_info": "",
+        "hide_page_title": false,
+        "custom_css": ""
+      }
+    },
+    "slideshow_GWftUw": {
+      "type": "slideshow",
+      "blocks": {
+        "slide_Q3Fnrq": {
+          "type": "_slide",
+          "settings": {
+            "media_type_1": "image",
+            "image_1": "shopify://shop_images/AboutUs.2.jpg",
+            "content_direction": "column",
+            "vertical_on_mobile": true,
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "center",
+            "align_baseline": false,
+            "horizontal_alignment_flex_direction_column": "center",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 12,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "toggle_overlay": true,
+            "overlay_color": "#00000069",
+            "overlay_style": "solid",
+            "gradient_direction": "to top",
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "group_ic9Hn4": {
+              "type": "group",
+              "settings": {
+                "link": "",
+                "open_in_new_tab": false,
+                "content_direction": "column",
+                "vertical_on_mobile": true,
+                "horizontal_alignment": "flex-start",
+                "vertical_alignment": "center",
+                "align_baseline": false,
+                "horizontal_alignment_flex_direction_column": "center",
+                "vertical_alignment_flex_direction_column": "center",
+                "gap": 12,
+                "width": "custom",
+                "custom_width": 50,
+                "width_mobile": "custom",
+                "custom_width_mobile": 85,
+                "height": "fit",
+                "custom_height": 100,
+                "inherit_color_scheme": false,
+                "color_scheme": "scheme-6",
+                "background_media": "none",
+                "video_position": "cover",
+                "background_image_position": "cover",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "toggle_overlay": false,
+                "overlay_color": "#00000026",
+                "overlay_style": "solid",
+                "gradient_direction": "to top",
+                "padding-block-start": 48,
+                "padding-block-end": 48,
+                "padding-inline-start": 48,
+                "padding-inline-end": 48,
+                "custom_class": ""
+              },
+              "blocks": {
+                "icon_Ft8AgJ": {
+                  "type": "icon",
+                  "name": "t:names.icon",
+                  "settings": {
+                    "icon": "price_tag",
+                    "image_upload": "shopify://shop_images/Layer_1_1.png",
+                    "width": 70,
+                    "link": "",
+                    "open_in_new_tab": false
+                  },
+                  "blocks": {}
+                },
+                "text_PrDtkk": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>St. Bernard</p>",
+                    "width": "fit-content",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "h1",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "mobile_font_size": "",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "color": "var(--color-foreground)",
+                    "h4_font": "'ZalandoSansExpanded', var(--font-heading--family)",
+                    "h4_font_weight": "700",
+                    "h4_font_size": "",
+                    "h4_line_height": "",
+                    "h4_letter_spacing": "",
+                    "h4_text_transform": "none",
+                    "h4_color": "#000000",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "custom_class": "",
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                },
+                "text_hmmKik": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Family Owned Since 1978.</p>",
+                    "width": "fit-content",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "custom",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1.25rem",
+                    "mobile_font_size": "",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "color": "var(--color-foreground)",
+                    "h4_font": "'ZalandoSansExpanded', var(--font-heading--family)",
+                    "h4_font_weight": "700",
+                    "h4_font_size": "",
+                    "h4_line_height": "",
+                    "h4_letter_spacing": "",
+                    "h4_text_transform": "none",
+                    "h4_color": "#000000",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "custom_class": "",
+                    "padding-block-start": 25,
+                    "padding-block-end": 20,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "icon_Ft8AgJ",
+                "text_PrDtkk",
+                "text_hmmKik"
+              ]
+            }
+          },
+          "block_order": [
+            "group_ic9Hn4"
+          ]
+        }
+      },
+      "block_order": [
+        "slide_Q3Fnrq"
+      ],
+      "name": "t:names.slideshow",
+      "settings": {
+        "icons_style": "arrows_large",
+        "slideshow_controls_style": "dots",
+        "color_scheme": "",
+        "autoplay": false,
+        "autoplay_speed": 4,
+        "section_width": "full-width",
+        "slide_height": "medium",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
+    "rich_text_pEWwgN": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_3Tqqff": {
+          "type": "heading",
+          "settings": {
+            "heading": "Our Mission",
+            "font_size": 36,
+            "mobile_font_size": 24,
+            "heading_alignment": "center",
+            "margin_top": 0,
+            "mobile_margin_top": 0
+          }
+        },
+        "text_N9W8aA": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Whether it’s a ski trip to Colorado, a long weekend in Cabo, or just a baby shower down the street, we’ve got you covered. Family-owned since 1978. Outfitting you for the sun, the snow, and everything in between.</p>",
+            "font_size": 16,
+            "mobile_font_size": 14,
+            "text_color": "",
+            "text_alignment": "center",
+            "margin_top": 24,
+            "mobile_margin_top": 16
+          }
+        },
+        "text_YPRBax": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>“Powered by Creative, Passionate People”</strong></p>",
+            "font_size": 16,
+            "mobile_font_size": 14,
+            "text_color": "",
+            "text_alignment": "center",
+            "margin_top": 24,
+            "mobile_margin_top": 16
+          }
+        },
+        "divider_fPWAQy": {
+          "type": "divider",
+          "settings": {
+            "margin_top": 56,
+            "mobile_margin_top": 16
+          }
+        }
+      },
+      "block_order": [
+        "heading_3Tqqff",
+        "text_N9W8aA",
+        "text_YPRBax",
+        "divider_fPWAQy"
+      ],
+      "name": "Rich text",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "",
+        "padding_top": 56,
+        "padding_bottom": 80,
+        "custom_mobile_padding": true,
+        "mobile_padding_top": 42,
+        "mobile_padding_bottom": 16
+      }
+    },
+    "rich_text_QBFVmK": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_RT9HHf": {
+          "type": "heading",
+          "settings": {
+            "heading": "About St. Bernard",
+            "font_size": 48,
+            "mobile_font_size": 24,
+            "heading_alignment": "center",
+            "margin_top": 0,
+            "mobile_margin_top": 0
+          }
+        },
+        "caption_LM97E6": {
+          "type": "caption",
+          "settings": {
+            "caption": "40+ YEARS STRONG",
+            "font_size": 16,
+            "mobile_font_size": 12,
+            "text_uppercase": false,
+            "caption_alignment": "center",
+            "margin_top": 12,
+            "mobile_margin_top": 8
+          }
+        }
+      },
+      "block_order": [
+        "heading_RT9HHf",
+        "caption_LM97E6"
+      ],
+      "name": "Rich text",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "",
+        "padding_top": 56,
+        "padding_bottom": 80,
+        "custom_mobile_padding": true,
+        "mobile_padding_top": 16,
+        "mobile_padding_bottom": 16
+      }
+    },
+    "multirow_DBx6Ed": {
+      "type": "multirow",
+      "blocks": {
+        "row_Uk8nac": {
+          "type": "row",
+          "settings": {
+            "image": "shopify://shop_images/Screenshot_2025-05-06_at_8.45.18_AM.png",
+            "caption": "",
+            "heading": "",
+            "text": "<p><strong>Where You Go Before You Go</strong></p><p>At Saint Bernard, we believe the journey starts well before departure. Whether you're heading to the mountains, the beach, or just out to dinner, we’re here to outfit your moments — from the first plan to the last detail.</p><p>Since 1978, we’ve curated clothing, footwear, and gear that reflect a life well lived. What began as a specialty ski shop in Dallas has evolved into a destination for thoughtful style and refined adventure. Today, we bring together trusted names, independent labels, and timeless essentials for men, women, and kids — all with an eye toward quality and discovery.</p><p>Saint Bernard isn’t just about what you wear; it’s about how you show up — ready, relaxed, and unmistakably yourself.</p><p>So whether you're chasing snow, sun, or something in between, start here.</p>",
+            "button_label": "",
+            "button_link": ""
+          }
+        },
+        "row_YPLpYm": {
+          "type": "row",
+          "settings": {
+            "image": "shopify://shop_images/DSC_1932.jpg",
+            "caption": "",
+            "heading": "",
+            "text": "<p>While it’s true that we Texans don’t see a lot of snow down here, when it comes to our goods, we made it our mission to know everything that we can about quality, performance, and of course, style. We’re committed to bringing only the top of the line technical equipment plus the best industry expertise around to get you exactly what you and your family need to recreate better, together.<br/>And just like our mascot, the St. Bernard, we’re always working hard to look after our customers to keep you safe and happy — both on and off the slopes.<br/>But we’re so much more than a ski shop: for us, St. Bernard is a way of life. And for over 40 years, we have been proud to make St. Bernard a tradition that extends from our family to yours.</p>",
+            "button_label": "",
+            "button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "row_Uk8nac",
+        "row_YPLpYm"
+      ],
+      "name": "Multirow",
+      "settings": {
+        "desktop_image_width": "medium",
+        "heading_font_size": 40,
+        "text_style": "body",
+        "button_style": "outline",
+        "desktop_content_position": "middle",
+        "desktop_content_alignment": "left",
+        "desktop_image_placement": "alternate",
+        "color_scheme": "",
+        "container_color_scheme": "",
+        "mobile_content_alignment": "left",
+        "mobile_image_width": 400,
+        "mobile_heading_font_size": 28,
+        "mobile_text_font_size": 16,
+        "padding_top": 40,
+        "padding_bottom": 80
+      }
+    },
+    "rich_text_7JWR7y": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_wCQTLt": {
+          "type": "heading",
+          "settings": {
+            "heading": "Our Brands",
+            "font_size": 48,
+            "mobile_font_size": 24,
+            "heading_alignment": "center",
+            "margin_top": 0,
+            "mobile_margin_top": 0
+          }
+        },
+        "caption_bJbpFd": {
+          "type": "caption",
+          "settings": {
+            "caption": "TOP BRANDS HAND-PICKED FOR EVERY OCCASION",
+            "font_size": 16,
+            "mobile_font_size": 12,
+            "text_uppercase": false,
+            "caption_alignment": "center",
+            "margin_top": 12,
+            "mobile_margin_top": 8
+          }
+        }
+      },
+      "block_order": [
+        "heading_wCQTLt",
+        "caption_bJbpFd"
+      ],
+      "name": "Rich text",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "",
+        "padding_top": 56,
+        "padding_bottom": 0,
+        "custom_mobile_padding": true,
+        "mobile_padding_top": 0,
+        "mobile_padding_bottom": 0
+      }
+    },
+    "multicolumn_RFaBnj": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_aeg3m6": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Brands-W.jpg",
+            "image_display_mode": "full",
+            "force_square_images": false,
+            "enable_hover_effect": true,
+            "heading": "",
+            "text": "",
+            "html_description": "",
+            "link_label": "",
+            "link": "",
+            "isColumnURL": false,
+            "second_link_label": "",
+            "second_link": ""
+          }
+        },
+        "column_qV3ziW": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Brands-M.jpg",
+            "image_display_mode": "full",
+            "force_square_images": false,
+            "enable_hover_effect": true,
+            "heading": "",
+            "text": "",
+            "html_description": "",
+            "link_label": "",
+            "link": "",
+            "isColumnURL": false,
+            "second_link_label": "",
+            "second_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_aeg3m6",
+        "column_qV3ziW"
+      ],
+      "name": "Multicolumn",
+      "settings": {
+        "heading": "",
+        "heading_size": 20,
+        "mobile_heading_size": 24,
+        "content_alignment": "center",
+        "description": "",
+        "header_margin_bottom": 0,
+        "number_of_columns_on_desktop": 2,
+        "single_column_alignment": "center",
+        "single_column_max_width": 720,
+        "column_padding_size": 0,
+        "column_alignment": "center",
+        "secondary_background": "none",
+        "column_border": false,
+        "button_label": "",
+        "button_link": "",
+        "color_scheme": "",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "mobile_image_size": 400,
+        "padding_top": 80,
+        "padding_bottom": 32,
+        "mobile_padding_top": 48,
+        "mobile_padding_bottom": 24,
+        "grid_gap_size": 30,
+        "show_section_divider": false
+      }
+    },
+    "store_locations_Lw4Ybr": {
+      "type": "store-locations",
+      "blocks": {
+        "location_qmBLkg": {
+          "type": "location",
+          "repeater": "{{ page.metafields.custom.stores.value }}",
+          "settings": {
+            "image": "{{ block.repeater.image.value }}",
+            "name": "{{ block.repeater.name.value }}",
+            "city": "{{ block.repeater.city.value }}",
+            "state": "{{ block.repeater.state.value }}",
+            "address": "{{ block.repeater.address.value }}",
+            "phone": "{{ block.repeater.phone.value }}",
+            "opening_hours": "<p>{{ block.repeater.opening_hours | metafield_tag }}</p>",
+            "directions": "{{ block.repeater.directions.value }}",
+            "store_details_page": "{{ block.repeater.store_details.value }}"
+          }
+        }
+      },
+      "block_order": [
+        "location_qmBLkg"
+      ],
+      "name": "Store locations",
+      "settings": {
+        "color_scheme": "",
+        "heading": "<p>St. Bernard Store Locations</p>",
+        "heading_size": 32,
+        "mobile_heading_size": 24,
+        "heading_alignment": "text-center",
+        "image_ratio": "adapt",
+        "columns_desktop": 4,
+        "columns_mobile": "1",
+        "enable_swipe": true,
+        "pagination_style": "none",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    }
+  },
+  "order": [
+    "main",
+    "slideshow_GWftUw",
+    "rich_text_pEWwgN",
+    "rich_text_QBFVmK",
+    "multirow_DBx6Ed",
+    "rich_text_7JWR7y",
+    "multicolumn_RFaBnj",
+    "store_locations_Lw4Ybr"
+  ]
+}

@@ -1,12 +1,54 @@
-{%- doc -%}
+{% comment %}
   Renders a contact form with name, email, phone, and comment fields.
 
-  @param {object} settings - Block settings, required for the 'spacing-style' and 'size-style' snippets.
-  @param {string} submit_button - HTML for the submit button, rendered via a `content_for` block.
+  Accepts:
 
-  @example
-  {% render 'contact-form', settings: block.settings, submit_button: content_for_submit_button %}
-{%- enddoc -%}
+  @param {object} settings - Settings for 'spacing-style' and 'size-style' snippets in the contact form.
+  @param {string} submit_button - HTML for the submit button (rendered via content_for block)
+{% endcomment %}
+
+{% stylesheet %}
+  .contact-form__form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-md);
+  }
+
+  .contact-form__form-row {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-md);
+
+    @media screen and (width >= 750px) {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+
+  .contact-form__input {
+    width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--color-foreground);
+    background-color: var(--color-input-background);
+    padding: var(--padding-lg) var(--padding-xl);
+    border-radius: var(--style-border-radius-inputs);
+    border: var(--style-border-width-inputs) solid var(--color-input-border);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .contact-form__input--textarea {
+    resize: vertical;
+    min-height: var(--input-textarea-min-height);
+  }
+
+  .contact-form__error,
+  .contact-form__success {
+    display: flex;
+    align-items: center;
+    gap: var(--gap-xs);
+  }
+{% endstylesheet %}
 
 <div
   class="
@@ -125,46 +167,3 @@
     {{ submit_button }}
   {%- endform -%}
 </div>
-
-{% stylesheet %}
-  .contact-form__form {
-    display: flex;
-    flex-direction: column;
-    gap: var(--gap-md);
-  }
-
-  .contact-form__form-row {
-    display: flex;
-    flex-direction: column;
-    gap: var(--gap-md);
-
-    @media screen and (min-width: 750px) {
-      flex-direction: row;
-      align-items: center;
-    }
-  }
-
-  .contact-form__input {
-    width: 100%;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    color: var(--color-input-text);
-    background-color: var(--color-input-background);
-    padding: var(--padding-lg) var(--padding-xl);
-    border-radius: var(--style-border-radius-inputs);
-    border: var(--style-border-width-inputs) solid var(--color-input-border);
-    -webkit-font-smoothing: antialiased;
-  }
-
-  .contact-form__input--textarea {
-    resize: vertical;
-    min-height: var(--input-textarea-min-height);
-  }
-
-  .contact-form__error,
-  .contact-form__success {
-    display: flex;
-    align-items: center;
-    gap: var(--gap-xs);
-  }
-{% endstylesheet %}

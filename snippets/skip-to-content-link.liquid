@@ -1,13 +1,31 @@
-{%- doc -%}
+{% comment %}
   Renders a skip to content link, visible on focus only.
   Parent element must have position: relative to ensure proper positioning.
 
-  @param {string} href - The URL to skip to, usually an id like "#MainContent".
-  @param {string} text - The text to display, in the form of a translation key for a locale file.
+  Accepts:
+  - href: @string - The URL to skip to, usually an id like "#MainContent".
+  - text: @string - The text to display, in the form of a translation key for a locale file.
+{% endcomment %}
 
-  @example
-  {% render 'skip-to-content-link', href: '#MainContent', text: 'Skip to main content' %}
-{%- enddoc -%}
+{% stylesheet %}
+  .skip-to-content-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 9999;
+    min-width: 48px;
+    min-height: 48px;
+    padding: 12px 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .skip-to-content-link:focus {
+    left: 0;
+  }
+{% endstylesheet %}
+
 <a
   class="skip-to-content-link button-secondary"
   href="{{ href }}"

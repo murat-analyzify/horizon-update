@@ -1,0 +1,168 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "blocks": {
+        "heading": {
+          "type": "text",
+          "name": "Title",
+          "settings": {
+            "text": "<h1>{{ closest.page.title }}</h1>"
+          }
+        },
+        "page-content": {
+          "type": "page-content",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "heading",
+        "page-content"
+      ],
+      "settings": {
+        "padding_top": 36,
+        "padding_bottom": 36,
+        "custom_mobile_padding": false,
+        "mobile_padding_top": 20,
+        "mobile_padding_bottom": 20,
+        "subheading": "",
+        "additional_info": "",
+        "hide_page_title": false,
+        "custom_css": ""
+      }
+    },
+    "collapsible_content_KCiDzB": {
+      "type": "collapsible-content",
+      "blocks": {
+        "collapsible_row_eNBY9X": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Who Am I Ordering From?",
+            "row_content": "<p>Saint Bernard is a family-owned and operated business since 1978. With retail stores in the Dallas, San Antonio, Houston and Austin areas, our goal is to provide our customers with the highest quality merchandise, fast shipping and great customer service. Our headquarters is in Dallas, TX.</p>"
+          }
+        },
+        "collapsible_row_RRC9fp": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Where Do You Ship Orders?",
+            "row_content": "<p>We currently only ship orders within the contiguous US and are temporarily unable to ship items to Army Post Office (APO) or Fleet Post Office (FPO) addresses. We apologize for any inconvenience.</p>"
+          }
+        },
+        "collapsible_row_hTGXJ7": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How Can I Contact You?",
+            "row_content": "<p>You may call our customer service line toll-free at <a href=\"tel:1-800-461-4450\" title=\"tel:1-800-461-4450\"><strong>1-800-461-4450</strong></a> during business hours, or email us at <a href=\"mailto:info@saintbernard.com\" title=\"mailto:info@saintbernard.com\"><strong>info@saintbernard.com</strong></a> with any questions.</p><p>Or, if you prefer, here is our mailing address:<br/><strong>Saint Bernard:</strong> 8700 AMBASSADOR ROW, DALLAS TX - 75247</p>"
+          }
+        },
+        "collapsible_row_TCMKnW": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How Can I Pay for My Order?",
+            "row_content": "<p>We accept major credit cards (Visa, Mastercard, American Express, Discover). For fast service, be sure include your billing address and telephone number with your order. Your credit card will be authorized when your order is placed, although it will not be charged until your order ships.</p><p>We also accept PayPal</p>"
+          }
+        },
+        "collapsible_row_bXCnFt": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Do I Have to Pay Sales Tax on My Order?",
+            "row_content": "<p>Since we are based in Texas, only Texas customers are required to pay sales tax.</p>"
+          }
+        },
+        "collapsible_row_KjbBey": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "When Will My Package Arrive?",
+            "row_content": "<p>When the order is shipped, you will receive tracking information from either FedEx, UPS or USPS in an email shortly after your package ships.</p>"
+          }
+        },
+        "collapsible_row_XB8VEG": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How Do I Check the Status of My Order?",
+            "row_content": "<p>You will receive a confirmation email with a tracking number when you place your order. Keep your order number for future reference. If you created an account, you can check the status of your order by logging into the “<strong>My Account</strong>” section of our website. You will receive a shipping confirmation once your order has shipped. If you have any questions or concerns, please contact us.</p>"
+          }
+        },
+        "collapsible_row_QCYCxd": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "I Didn't Receive an Order Confirmation E-mail",
+            "row_content": "<p>Please contact us at <a href=\"tel:1-800-461-4450\" title=\"tel:1-800-461-4450\"><strong>1-800-461-4450</strong></a><strong> </strong>during business hours, or email us at <a href=\"mailto:info@saintbernard.com\" title=\"mailto:info@saintbernard.com\"><strong>info@saintbernard.com</strong></a><strong> </strong>to request a copy of your receipt be sent to you.</p>"
+          }
+        },
+        "collapsible_row_cdUxmX": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "I Forgot or Need to Change Something on My Order",
+            "row_content": "<p>If you need to change or alter your order, please contact us as soon as possible. Most orders are processed and shipped on the same day.</p>"
+          }
+        },
+        "collapsible_row_4a94Hy": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "This Item Isn't What I Wanted. Can I Return It?",
+            "row_content": "<p>Absolutely! Unworn items are eligible for refunds within 45 days of purchase, excluding Final Sale products. <a href=\"https://www.saintbernard.com/pages/order-return-policy-v2\" target=\"_blank\" title=\"https://www.saintbernard.com/pages/order-return-policy-v2\">Click here</a> to get more Return details.</p><p>For any purchases older than 6 months, please contact Customer Support and we will see how we can assist.</p>"
+          }
+        },
+        "collapsible_row_yCE9Kw": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Is The Online Inventory Accurate?",
+            "row_content": "<p>Our teams make every effort to update our online availability in real time, but occasionally we may sell out a particular style, especially if an item is heavily discounted.</p>"
+          }
+        },
+        "collapsible_row_Ezdk7w": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What Happens If My Order Is Canceled?",
+            "row_content": "<p>Sorry if that happened! Regardless of the cancellation reason, we will update you as soon as possible via email. You will not be charged for the canceled items.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "collapsible_row_eNBY9X",
+        "collapsible_row_RRC9fp",
+        "collapsible_row_hTGXJ7",
+        "collapsible_row_TCMKnW",
+        "collapsible_row_bXCnFt",
+        "collapsible_row_KjbBey",
+        "collapsible_row_XB8VEG",
+        "collapsible_row_QCYCxd",
+        "collapsible_row_cdUxmX",
+        "collapsible_row_4a94Hy",
+        "collapsible_row_yCE9Kw",
+        "collapsible_row_Ezdk7w"
+      ],
+      "name": "Collapsible content",
+      "settings": {
+        "caption": "",
+        "heading": "",
+        "heading_size": 20,
+        "heading_alignment": "center",
+        "layout": "none",
+        "color_scheme": "",
+        "container_color_scheme": "",
+        "open_first_collapsible_row": true,
+        "padding_top": 0,
+        "padding_bottom": 36,
+        "custom_mobile_padding": false,
+        "mobile_padding_top": 20,
+        "mobile_padding_bottom": 20,
+        "show_section_divider": false
+      }
+    }
+  },
+  "order": [
+    "main",
+    "collapsible_content_KCiDzB"
+  ]
+}

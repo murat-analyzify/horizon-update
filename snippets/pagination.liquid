@@ -1,0 +1,509 @@
+{% comment %}
+  Pagination component for collection and search pages
+  Uses Shopify Section Rendering API for better performance
+  
+  @param {object} paginate - Pagination object from Liquid
+  @param {string} [class] - Additional CSS classes
+  @param {string} [aria_label] - Aria label for pagination
+{% endcomment %}
+
+{% if paginate.pages > 1 %}
+  <nav 
+    class="pagination {{ class | default: '' }}"
+    role="navigation"
+    aria-label="{{ aria_label | default: 'Pagination' }}"
+    data-pagination
+    data-section-id="{{ section.id }}"
+  >
+    <div class="pagination__container">
+      {% comment %} Previous page link {% endcomment %}
+      {% if paginate.previous %}
+        <button 
+          data-pagination-url="{{ paginate.previous.url }}"
+          class="pagination__link pagination__link--prev"
+          aria-label="Previous page"
+        >
+          <svg class="pagination__icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      {% else %}
+        <span class="pagination__link pagination__link--prev pagination__link--disabled" aria-disabled="true">
+          <svg class="pagination__icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      {% endif %}
+
+      {% comment %} Page numbers with ellipsis {% endcomment %}
+      <div class="pagination__numbers">
+        {% assign current_page = paginate.current_page %}
+        {% assign total_pages = paginate.pages %}
+        {% assign delta = 2 %}
+        
+        {% comment %} Show first page {% endcomment %}
+        {% if current_page == 1 %}
+          <span class="pagination__link pagination__link--number pagination__link--current" aria-current="page">
+            1
+          </span>
+        {% else %}
+          <button 
+            data-pagination-url="{{ paginate.parts.first.url }}" 
+            class="pagination__link pagination__link--number"
+            aria-label="Page 1"
+          >
+            1
+          </button>
+        {% endif %}
+        
+        {% comment %} Left ellipsis {% endcomment %}
+        {% assign left_gap = current_page | minus: delta | minus: 1 %}
+        {% if left_gap > 1 %}
+          <span class="pagination__ellipsis" aria-hidden="true">…</span>
+        {% endif %}
+        
+        {% comment %} Pages around current page {% endcomment %}
+        {% assign start_page = current_page | minus: delta %}
+        {% assign end_page = current_page | plus: delta %}
+        
+        {% if start_page < 2 %}
+          {% assign start_page = 2 %}
+        {% endif %}
+        
+        {% if end_page >= total_pages %}
+          {% assign end_page = total_pages | minus: 1 %}
+        {% endif %}
+        
+        {% for i in (start_page..end_page) %}
+          {% if i == current_page %}
+            <span class="pagination__link pagination__link--number pagination__link--current" aria-current="page">
+              {{ i }}
+            </span>
+          {% else %}
+            {% for part in paginate.parts %}
+              {% if part.title == i and part.is_link %}
+                <button 
+                  data-pagination-url="{{ part.url }}" 
+                  class="pagination__link pagination__link--number"
+                  aria-label="Page {{ i }}"
+                >
+                  {{ i }}
+                </button>
+                {% break %}
+              {% endif %}
+            {% endfor %}
+          {% endif %}
+        {% endfor %}
+        
+        {% comment %} Right ellipsis {% endcomment %}
+        {% assign right_gap = total_pages | minus: current_page | minus: delta %}
+        {% if right_gap > 1 %}
+          <span class="pagination__ellipsis" aria-hidden="true">…</span>
+        {% endif %}
+        
+        {% comment %} Show last page {% endcomment %}
+        {% if total_pages > 1 %}
+          {% if current_page == total_pages %}
+            <span class="pagination__link pagination__link--number pagination__link--current" aria-current="page">
+              {{ total_pages }}
+            </span>
+          {% else %}
+            <button 
+              data-pagination-url="{{ paginate.parts.last.url }}" 
+              class="pagination__link pagination__link--number"
+              aria-label="Page {{ total_pages }}"
+            >
+              {{ total_pages }}
+            </button>
+          {% endif %}
+        {% endif %}
+      </div>
+
+      {% comment %} Next page link {% endcomment %}
+      {% if paginate.next %}
+        <button 
+          data-pagination-url="{{ paginate.next.url }}"
+          class="pagination__link pagination__link--next"
+          aria-label="Next page"
+        >
+          <svg class="pagination__icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      {% else %}
+        <span class="pagination__link pagination__link--next pagination__link--disabled" aria-disabled="true">
+          <svg class="pagination__icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      {% endif %}
+    </div>
+
+  
+  </nav>
+{% endif %}
+
+{% stylesheet %}
+  .pagination {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    margin: 2rem 0;
+    padding: 0 1rem;
+  }
+
+  .pagination__container {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .pagination__numbers {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .pagination__link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.375rem;
+    text-decoration: none;
+    color: var(--color-foreground);
+    background: transparent;
+    border: 1px solid transparent;
+    transition: all 0.2s ease;
+    font-weight: 500;
+    min-width: 2.5rem;
+    justify-content: center;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+  }
+
+  .pagination__link:focus-visible {
+    outline: 2px solid var(--color-foreground);
+    outline-offset: 2px;
+  }
+
+  .pagination__link--current {
+    border-bottom: none;
+    border-radius: 0;
+    position: relative;
+  }
+
+  .pagination__link--current::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 35%;
+    height: 1px;
+    background: currentColor;
+  }
+
+  .pagination__link--disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  .pagination__link--number {
+    min-width: 2.5rem;
+  }
+
+  .pagination__ellipsis {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.5rem;
+    height: 2.5rem;
+    padding: 0.5rem 0.75rem;
+    color: var(--color-foreground-75);
+    font-weight: 500;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .pagination__icon {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+  }
+
+  .pagination__info {
+    text-align: center;
+    color: var(--color-foreground-75);
+    font-size: 0.875rem;
+  }
+
+  /* Loading state */
+  .pagination--loading {
+    pointer-events: none;
+    opacity: 0.6;
+  }
+
+  @media screen and (max-width: 749px) {
+    .pagination__link {
+      padding: 0.375rem 0.5rem;
+      font-size: 0.875rem;
+    }
+
+    .pagination__link--number {
+      min-width: 2rem;
+    }
+
+    .pagination__ellipsis {
+      min-width: 2rem;
+      height: 2rem;
+      padding: 0.375rem 0.5rem;
+    }
+
+    .pagination__text {
+      display: none;
+    }
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  class PaginationHandler {
+    constructor() {
+      this.container = null;
+      this.sectionContainer = null;
+      this.sectionId = null;
+      this.isUpdating = false;
+      this.abortController = null;
+      this.selectors = {
+        pagination: '[data-pagination]',
+        paginationUrl: '[data-pagination-url]',
+        sectionContainer: '[id^="shopify-section"]'
+      };
+      
+      this.init();
+    }
+
+    init() {
+      this.container = document.querySelector(this.selectors.pagination);
+      if (!this.container) return;
+
+      this.sectionId = this.container.getAttribute('data-section-id');
+      
+      this.sectionContainer = this.container.closest(this.selectors.sectionContainer);
+      
+      if (!this.sectionId) {
+        console.warn('Pagination: Section ID not found');
+        return;
+      }
+
+      // Event listeners handled globally - no need to attach/reattach
+    }
+
+    // Event listeners are now handled globally via document delegation
+    // This eliminates the need for re-attaching listeners after DOM updates
+
+    navigateToPage(url) {
+      // Update URL
+      window.history.pushState({}, '', url);
+      
+      // Get page parameter from new URL
+      const urlObj = new URL(url, window.location.origin);
+      const page = urlObj.searchParams.get('page') || '1';
+      
+      this.updateSection(page);
+    }
+
+    async updateSection(page) {
+      if (this.isUpdating) {
+        this.abortController?.abort();
+      }
+
+      this.isUpdating = true;
+      this.abortController = new AbortController();
+
+      this.setLoadingState(true);
+
+      setTimeout(() => {
+        this.scrollToTop();
+      }, 600);
+
+      try {
+        const url = this.buildSectionUrl(page);
+        
+        const response = await fetch(url, {
+          signal: this.abortController.signal
+        });
+        
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        
+        const html = await response.text();
+        
+        this.updateSectionContent(html);
+        
+        this.dispatchSectionEvent('shopify:section:load');
+        
+      } catch (error) {
+        if (error.name === 'AbortError') {
+          console.log('Pagination request aborted');
+        } else {
+          console.error('Pagination error:', error);
+          window.location.href = window.location.href;
+        }
+      } finally {
+        this.isUpdating = false;
+        this.abortController = null;
+        this.setLoadingState(false);
+      }
+    }
+
+    buildSectionUrl(page) {
+      const url = new URL(window.location);
+      
+      // Keep all existing parameters (including filters)
+      // Only update sections and page parameters
+      url.searchParams.set('sections', this.sectionId);
+      url.searchParams.set('page', page);
+      
+      return url.toString();
+    }
+
+    updateSectionContent(responseText) {
+      try {
+        const data = JSON.parse(responseText);        
+        const sectionHtml = data[this.sectionId];
+        
+        if (!sectionHtml) {
+          throw new Error('Section HTML not found in response');
+        }
+        
+        // Parse new HTML
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(sectionHtml, 'text/html');
+        const newSection = doc.querySelector(this.selectors.sectionContainer);
+        
+        if (!newSection || !this.sectionContainer) {
+          throw new Error('Section container not found');
+        }
+        
+        this.sectionContainer.innerHTML = newSection.innerHTML;
+        
+        const newTitle = doc.querySelector('title');
+        if (newTitle) {
+          document.title = newTitle.textContent;
+        }
+        
+        // Update container reference after new content is loaded
+        this.container = document.querySelector(this.selectors.pagination);
+        
+      } catch (error) {
+        console.error('Error parsing section response:', error);
+        throw error;
+      }
+    }
+
+    setLoadingState(isLoading) {
+      if (this.container) {
+        this.container.classList.toggle('pagination--loading', isLoading);
+      }
+    }
+
+    dispatchSectionEvent(eventName) {
+      const event = new CustomEvent(eventName, {
+        detail: {
+          sectionId: this.sectionId
+        },
+        bubbles: true
+      });
+      
+      document.dispatchEvent(event);
+    }
+
+    scrollToTop() {
+      const scrollOptions = {
+        top: 0,
+        behavior: 'smooth'
+      };
+      
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        scrollOptions.behavior = 'auto';
+      }
+      
+      window.scrollTo(scrollOptions);
+    }
+  }
+
+  // Singleton pattern
+  let paginationInstance = null;
+
+  const initPagination = () => {
+    if (!paginationInstance) {
+      paginationInstance = new PaginationHandler();
+    } else {
+      // Update container reference - DOM might have been morphed
+      paginationInstance.container = document.querySelector('[data-pagination]');
+    }
+  };
+
+  const reinitPagination = () => {
+    if (paginationInstance) {
+      // Just update container reference - global delegation handles events
+      paginationInstance.container = document.querySelector('[data-pagination]');
+    }
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initPagination);
+  } else {
+    initPagination();
+  }
+
+  // Restart pagination after section rerendering
+  document.addEventListener('shopify:section:load', reinitPagination);
+  
+  // Also restart pagination when filters are updated
+  document.addEventListener('filter:update', () => {
+    // Wait a bit after filter update so DOM can be updated
+    setTimeout(reinitPagination, 100);
+  });
+
+  // Global event delegation - handles all pagination clicks efficiently
+  // Not affected by DOM changes, eliminates need for re-attaching listeners
+  document.addEventListener('click', (e) => {
+    const paginationButton = e.target.closest('[data-pagination-url]');
+    if (!paginationButton || !paginationInstance) return;
+    
+    e.preventDefault();
+    
+    if (paginationInstance.isUpdating) return;
+    
+    const url = paginationButton.getAttribute('data-pagination-url');
+    if (url) {
+      paginationInstance.navigateToPage(url);
+    }
+  });
+
+  window.addEventListener('popstate', () => {
+    const page = new URLSearchParams(window.location.search).get('page') || '1';
+    
+    if (paginationInstance && !paginationInstance.isUpdating) {
+      paginationInstance.updateSection(page);
+    }
+  });
+
+  if (Shopify && Shopify.designMode) {
+    document.addEventListener('shopify:section:load', (event) => {
+      if (event.detail.sectionId && paginationInstance) {
+        // Just update container reference in design mode
+        paginationInstance.container = document.querySelector('[data-pagination]');
+      }
+    });
+  }
+{% endjavascript %}

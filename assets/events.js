@@ -49,6 +49,21 @@ export class VariantSelectedEvent extends Event {
 /**
  * Event fired after a variant is updated
  * @extends {Event}
+ * 
+ * IMPORTANT: The `data.html` Document is shared by reference across all listeners.
+ * If you need to morph elements from this Document, clone them first to avoid
+ * mutating the shared Document and corrupting data for other listeners.
+ * 
+ * @example
+ * // CORRECT - Clone before morphing
+ * const element = event.detail.data.html.querySelector('...');
+ * const clonedElement = element.cloneNode(true);
+ * morph(targetElement, clonedElement);
+ * 
+ * @example
+ * // WRONG - Don't morph directly (mutates shared Document)
+ * const element = event.detail.data.html.querySelector('...');
+ * morph(targetElement, element); // BAD! Mutates shared Document
  */
 export class VariantUpdateEvent extends Event {
   /**
@@ -63,17 +78,19 @@ export class VariantUpdateEvent extends Event {
    * @param {string} [resource.featured_media.preview_image.src] - The src URL of the preview image
    * @param {string} sourceId - The id of the element the action was triggered from
    * @param {Object} data - Additional event data
-   * @param {Document} data.html - The new document fragment for the variant
+   * @param {Document} data.html - The new document fragment for the variant (shared by reference - clone before morphing!)
    * @param {string} data.productId - The product ID of the updated variant, used to ensure the correct product form is updated
    * @param {Object} [data.newProduct] - If a new product was loaded as part of the variant update (combined listing)
    * @param {string} data.newProduct.id - The id of the new product
    * @param {string} data.newProduct.url - The url of the new product
+   * @param {number} [sequenceNumber] - The sequence number to track request order and prevent race conditions
    */
-  constructor(resource, sourceId, data) {
+  constructor(resource, sourceId, data, sequenceNumber = 0) {
     super(ThemeEvents.variantUpdate, { bubbles: true });
     this.detail = {
       resource: resource || null,
       sourceId,
+      sequenceNumber,
       data: {
         html: data.html,
         productId: data.productId,
@@ -152,17 +169,13 @@ export class CartErrorEvent extends Event {
    * Creates a new CartErrorEvent
    * @param {string} sourceId - The id of the element the action was triggered from
    * @param {string} message - A message from the server response
-   * @param {Object} description - Description from the server response
-   * @param {Object} errors - Errors from the server response
    */
-  constructor(sourceId, message, description, errors) {
+  constructor(sourceId, message) {
     super(ThemeEvents.cartError, { bubbles: true });
     this.detail = {
       sourceId,
       data: {
         message,
-        errors,
-        description,
       },
     };
   }
@@ -275,15 +288,25 @@ export class MegaMenuHoverEvent extends Event {
 
 /** Event class for facet filtering updates */
 export class FilterUpdateEvent extends Event {
-  /** @param {URLSearchParams} queryParams */
-  constructor(queryParams) {
+  /**
+   * @param {URLSearchParams} queryParams
+   * @param {Object} [filterState] - Additional filter state for instant UI updates
+   * @param {Object} [filterState.activeFilters] - Map of active filter values by param name
+   * @param {string} [filterState.sortBy] - Current sort option
+   */
+  constructor(queryParams, filterState = {}) {
     super(ThemeEvents.FilterUpdate, { bubbles: true });
     this.detail = {
       queryParams,
+      filterState,
     };
   }
 
   shouldShowClearAll() {
-    return [...this.detail.queryParams.entries()].filter(([key]) => key.startsWith('filter.')).length > 0;
+    return (
+      [...this.detail.queryParams.entries()].filter(([key]) =>
+        key.startsWith("filter."),
+      ).length > 0
+    );
   }
 }

@@ -1,3 +1,5 @@
+
+
 {% render 'text', block: block %}
 
 {% schema %}
@@ -8,7 +10,8 @@
     {
       "type": "richtext",
       "id": "text",
-      "label": "t:settings.text"
+      "label": "t:settings.text",
+      "default": "t:html_defaults.share_information_about_your"
     },
     {
       "type": "header",
@@ -210,6 +213,59 @@
     },
     {
       "type": "select",
+      "id": "mobile_font_size",
+      "label": "Mobile size",
+      "options": [
+        {
+          "value": "",
+          "label": "Same as desktop"
+        },
+        {
+          "value": "0.625rem",
+          "label": "10px"
+        },
+        {
+          "value": "0.75rem",
+          "label": "12px"
+        },
+        {
+          "value": "0.875rem",
+          "label": "14px"
+        },
+        {
+          "value": "1rem",
+          "label": "16px"
+        },
+        {
+          "value": "1.125rem",
+          "label": "18px"
+        },
+        {
+          "value": "1.25rem",
+          "label": "20px"
+        },
+        {
+          "value": "1.5rem",
+          "label": "24px"
+        },
+        {
+          "value": "2rem",
+          "label": "32px"
+        },
+        {
+          "value": "2.5rem",
+          "label": "40px"
+        },
+        {
+          "value": "3rem",
+          "label": "48px"
+        }
+      ],
+      "default": "",
+      "visible_if": "{{ block.settings.type_preset == 'custom' }}"
+    },
+    {
+      "type": "select",
       "id": "line_height",
       "label": "t:settings.line_height",
       "options": [
@@ -310,6 +366,179 @@
     },
     {
       "type": "header",
+      "content": "H4 Custom Settings"
+    },
+    {
+      "type": "select",
+      "id": "h4_font",
+      "label": "Font Family",
+      "options": [
+        {
+          "value": "'ZalandoSansExpanded', var(--font-heading--family)",
+          "label": "ZalandoSansExpanded (Default)"
+        },
+        {
+          "value": "var(--font-body--family)",
+          "label": "t:options.body"
+        },
+        {
+          "value": "var(--font-subheading--family)",
+          "label": "t:options.subheading"
+        },
+        {
+          "value": "var(--font-heading--family)",
+          "label": "t:options.heading"
+        },
+        {
+          "value": "var(--font-accent--family)",
+          "label": "t:options.accent"
+        }
+      ],
+      "default": "'ZalandoSansExpanded', var(--font-heading--family)",
+      "visible_if": "{{ block.settings.type_preset == 'h4' }}"
+    },
+    {
+      "type": "select",
+      "id": "h4_font_weight",
+      "label": "Font Weight",
+      "options": [
+        {
+          "value": "400",
+          "label": "Normal (400)"
+        },
+        {
+          "value": "700",
+          "label": "Bold (700)"
+        },
+        {
+          "value": "900",
+          "label": "Black (900)"
+        }
+      ],
+      "default": "700",
+      "visible_if": "{{ block.settings.type_preset == 'h4' }}"
+    },
+    {
+      "type": "select",
+      "id": "h4_font_size",
+      "label": "Font Size",
+      "options": [
+        {
+          "value": "",
+          "label": "Default (Theme Settings)"
+        },
+        {
+          "value": "0.875rem",
+          "label": "14px"
+        },
+        {
+          "value": "1rem",
+          "label": "16px"
+        },
+        {
+          "value": "1.125rem",
+          "label": "18px"
+        },
+        {
+          "value": "1.25rem",
+          "label": "20px"
+        },
+        {
+          "value": "1.5rem",
+          "label": "24px"
+        },
+        {
+          "value": "2rem",
+          "label": "32px"
+        }
+      ],
+      "default": "",
+      "visible_if": "{{ block.settings.type_preset == 'h4' }}"
+    },
+    {
+      "type": "select",
+      "id": "h4_line_height",
+      "label": "Line Height",
+      "options": [
+        {
+          "value": "",
+          "label": "Default (Theme Settings)"
+        },
+        {
+          "value": "1.2",
+          "label": "Tight (1.2)"
+        },
+        {
+          "value": "1.5",
+          "label": "Normal (1.5)"
+        },
+        {
+          "value": "1.8",
+          "label": "Loose (1.8)"
+        }
+      ],
+      "default": "",
+      "visible_if": "{{ block.settings.type_preset == 'h4' }}"
+    },
+    {
+      "type": "select",
+      "id": "h4_letter_spacing",
+      "label": "Letter Spacing",
+      "options": [
+        {
+          "value": "",
+          "label": "Default (Theme Settings)"
+        },
+        {
+          "value": "-0.02em",
+          "label": "Tight"
+        },
+        {
+          "value": "0",
+          "label": "Normal"
+        },
+        {
+          "value": "0.05em",
+          "label": "Loose"
+        }
+      ],
+      "default": "",
+      "visible_if": "{{ block.settings.type_preset == 'h4' }}"
+    },
+    {
+      "type": "select",
+      "id": "h4_text_transform",
+      "label": "Text Transform",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "uppercase",
+          "label": "Uppercase"
+        },
+        {
+          "value": "lowercase",
+          "label": "Lowercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "Capitalize"
+        }
+      ],
+      "default": "none",
+      "visible_if": "{{ block.settings.type_preset == 'h4' }}"
+    },
+    {
+      "type": "color",
+      "id": "h4_color",
+      "label": "Text Color",
+      "default": "#000000",
+      "visible_if": "{{ block.settings.type_preset == 'h4' }}"
+    },
+    {
+      "type": "header",
       "content": "t:content.appearance"
     },
     {
@@ -335,6 +564,13 @@
       "max": 50,
       "step": 1,
       "visible_if": "{{ block.settings.background }}"
+    },
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "Custom Class Name",
+      "info": "Add custom class name to the text block",
+      "placeholder": "my-custom-class"
     },
     {
       "type": "header",
@@ -386,14 +622,14 @@
       "name": "t:names.text",
       "category": "t:categories.basic",
       "settings": {
-        "text": "t:html_defaults.make_things_better_extended"
+        "text": "<p>We make things that work better and last longer. Our products solve real problems with clean design and honest materials.</p>"
       }
     },
     {
       "name": "t:names.heading",
       "category": "t:categories.basic",
       "settings": {
-        "text": "t:html_defaults.new_arrivals_h2"
+        "text": "<h2>New arrivals</h2>"
       }
     }
   ]
